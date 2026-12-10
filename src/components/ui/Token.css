@@ -3,12 +3,12 @@
   flex-shrink: 0;
   align-items: center;
   gap: var(--spacing-1);
-  height: 20px;
+  height: 24px; /* SM 24 · MD 28 */
   padding-inline: var(--spacing-2);
   border-radius: var(--radius-inner);
   white-space: nowrap;
 }
-.ds-token--md { height: 24px; }
+.ds-token--md { height: 28px; }
 .ds-token > img { flex-shrink: 0; }
 
 .ds-token--default { background: var(--core-neutral); color: var(--text-primary); }

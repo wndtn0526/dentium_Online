@@ -4,7 +4,8 @@ import './Button.css';
 /**
  * XDS Button — 브라이트몰 Library "Button" (183:266)
  *  Variant : Ghost · Secondary · Primary
- *  Size    : LG(36) · MD(32)
+ *  Size    : LG(44) · MD(38) · SM(34) — Size 변수 Element/Large · Medium · Small
+ *  Label   : Label(17 SemiBold). 화면에서 다른 텍스트 스타일을 덮어쓴 경우 textStyle로 지정합니다(예: 규격 버튼 H5).
  *  State   : Rest / Hover / Pressed / Disabled / Focused — CSS 의사 클래스와 props 로 표현합니다.
  *   - Hover    → 기본 채우기 위에 Core/Overlay Hover
  *   - Pressed  → 기본 채우기 위에 Core/Overlay Pressed (누르고 있는 동안만, 떼면 Rest)
@@ -13,7 +14,9 @@ import './Button.css';
  */
 type ButtonProps = ComponentPropsWithRef<'button'> & {
   variant?: 'ghost' | 'secondary' | 'primary';
-  size?: 'lg' | 'md';
+  size?: 'lg' | 'md' | 'sm';
+  /** 라벨 텍스트 스타일 클래스 — 기본 t-label */
+  textStyle?: string;
   icon?: ReactNode;
   iconOnly?: boolean;
   /** 외부 상태(예: 패널 열림)에 의해 Pressed 모양을 유지해야 할 때 */
@@ -29,6 +32,7 @@ export function Button({
   iconOnly = false,
   active = false,
   selected = false,
+  textStyle = 't-label',
   className = '',
   children,
   type = 'button',
@@ -49,7 +53,7 @@ export function Button({
   return (
     <button type={type} className={classes} {...rest}>
       {icon && <span className="xds-button__icon">{icon}</span>}
-      {!iconOnly && <span className="xds-button__label t-label">{children}</span>}
+      {!iconOnly && <span className={`xds-button__label ${textStyle}`}>{children}</span>}
     </button>
   );
 }

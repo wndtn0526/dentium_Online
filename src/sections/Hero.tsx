@@ -77,7 +77,7 @@ export function Hero() {
             <button type="button" aria-label="이전 배너" onClick={() => go(-1)}>
               <img src="assets/icons/chevron-left.svg" alt="" width={16} height={16} />
             </button>
-            <p className="hero__count t-large" aria-live="polite">
+            <p className="hero__count t-h4" aria-live="polite">
               <span className="hero__current">{String(index + 1).padStart(2, '0')}</span>
               <img className="hero__divider" src="assets/hero/line.svg" alt="" />
               <span className="hero__total">

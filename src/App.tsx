@@ -23,7 +23,7 @@ export default function App() {
 
   return (
     <>
-      <Header compact={!!product} categoryOpen={categoryOpen} onCategoryClick={() => setCategoryOpen((v) => !v)} />
+      <Header categoryOpen={categoryOpen} onCategoryClick={() => setCategoryOpen((v) => !v)} />
       {product ? <ProductDetailPage product={product} /> : <HomePage />}
       <Footer />
       <PageScrollbar />

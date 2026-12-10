@@ -94,7 +94,7 @@ export function MonthlySeminar() {
                       {s.details.map((d) => (
                         <div key={d.label} className="seminar-card__detail">
                           <dt>{d.label}</dt>
-                          <dd>{d.value}</dd>
+                          <dd title={d.value}>{d.value}</dd>
                         </div>
                       ))}
                     </dl>

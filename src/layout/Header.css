@@ -5,34 +5,27 @@
   box-shadow: 0 2px 6px var(--effects-elevation-shadow), 0 1px 1px var(--effects-elevation-shadow);
 }
 
-/* ---------- GNB 영역 (136) ---------- */
+/* ---------- GNB 영역 (112.5) ---------- */
 .gnb {
   background: var(--core-background-surface);
 }
-/* 높이 136 = 위아래 36 + 아이콘 박스 64 */
+/* 높이 112.5 = 위 32 + 검색 영역 64.5(위 3.5 + 검색바 61) + 아래 16 — 메인 · 서브 페이지 공통 */
 .gnb__inner {
   position: relative;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--spacing-6);
-  padding-block: 36px;
+  gap: 24px;
+  padding-block: 32px 16px;
 }
 .gnb__left {
   display: flex;
   flex: 1;
   align-items: flex-start;
-  gap: var(--spacing-6);
+  gap: 24px;
   min-width: 0;
   padding-top: 3.5px;
 }
-/* 서브 페이지 GNB 112 = 위 32 + 아이콘 박스 64 + 아래 16 (Figma 2800:5210) */
-@media (min-width: 1024px) {
-  .gnb--compact .gnb__inner {
-    padding-block: 32px var(--spacing-4);
-  }
-}
-
 /* 메뉴(Ghost Button)와 같은 상태 속성 */
 .state-overlay {
   background-color: var(--core-background-surface);
@@ -50,8 +43,8 @@
   display: flex;
   align-items: center;
   height: 56px;
-  padding-inline: var(--spacing-2);
-  margin-inline: calc(var(--spacing-2) * -1);
+  padding-inline: 8px;
+  margin-inline: calc(8px * -1);
   border-radius: var(--radius-element);
 }
 
@@ -59,7 +52,7 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: 16px;
 }
 .gnb__alarm {
   position: relative;
@@ -70,7 +63,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-half);
+  gap: 4px;
   width: 64px;
   height: 64px;
   border-radius: var(--icon-box-radius);
@@ -87,7 +80,7 @@
 .header-menu__inner {
   display: flex;
   align-items: center;
-  gap: var(--spacing-2);
+  gap: 8px;
   height: 100%;
   overflow-x: auto;
   scrollbar-width: none;
@@ -102,7 +95,7 @@
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
   .gnb__inner {
-    padding-block: var(--spacing-6);
+    padding-block: 24px;
   }
 }
 
@@ -111,8 +104,8 @@
   .gnb__inner {
     flex-wrap: wrap;
     align-items: center;
-    row-gap: var(--spacing-3);
-    padding-block: var(--spacing-3) var(--spacing-4);
+    row-gap: 12px;
+    padding-block: 12px 16px;
   }
   .gnb__left {
     display: contents;

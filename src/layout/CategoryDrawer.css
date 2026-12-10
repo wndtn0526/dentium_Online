@@ -44,27 +44,27 @@
   transform: translateX(0);
 }
 
-/* ---------- Header (72) ---------- */
+/* ---------- Header (82 = 12 + 아바타 58 + 12) ---------- */
 .lnb__header {
   display: flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
-  padding: var(--spacing-3) var(--spacing-2) var(--spacing-3) var(--spacing-3);
+  height: 82px;
+  padding: 12px 8px 12px 12px;
   border-bottom: var(--border-width) solid var(--border-default);
 }
 .lnb__profile {
   display: flex;
   align-items: center;
-  gap: var(--spacing-3);
+  gap: 12px;
 }
 .lnb__avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 58px; /* Avatar · Medium */
+  height: 58px;
   border-radius: var(--radius-full);
   background: var(--core-neutral);
   color: var(--text-secondary);
@@ -90,34 +90,41 @@
 .lnb__children {
   flex: 1;
   min-height: 0;
-  padding: var(--spacing-2);
+  padding: 8px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-/* SideNavSection — Header (px 8 · py 4) */
+/* 닫기: Button LG Icon Only(44) · 아이콘 칸 20 안에 16 글리프(icon-legacy/glyph close) */
+.lnb__close .xds-button__icon img {
+  width: 16px;
+  height: 16px;
+  margin: 2px;
+}
+
+/* SideNavSection (위아래 Spacing/1) — Header (px 8 · py 4) */
 .side-nav-section {
   padding: var(--spacing-1) 0;
 }
 .side-nav-section > * {
-  padding-inline: var(--spacing-2);
+  padding-inline: 8px;
 }
 .side-nav-section__title {
-  padding-top: var(--spacing-1);
+  padding-top: 4px;
   color: var(--core-accent);
 }
 .side-nav-section__subtitle {
-  padding-bottom: var(--spacing-1);
+  padding-bottom: 4px;
   color: var(--text-secondary);
 }
 
-/* SideNavItem — h36 · px8 · gap8 · radius Element */
+/* SideNavItem · lg — h Element/Large · px · gap Spacing/2 · radius Element */
 .side-nav-item {
   display: flex;
   align-items: center;
   gap: var(--spacing-2);
   width: 100%;
-  height: 36px;
+  height: var(--element-large);
   padding-inline: var(--spacing-2);
   border-radius: var(--radius-element);
   color: var(--text-primary);
@@ -135,8 +142,8 @@
 }
 .side-nav-item__indent {
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 .side-nav-item__expand {
   visibility: hidden;
@@ -155,10 +162,11 @@
 /* 패널 영역: 2Depth 행 끝(312)부터 시작해 8px 브리지 후 Drawer 우측(320)에 패널 */
 .lnb-panel-area {
   position: fixed; /* Drawer(transform) 기준 */
-  left: calc(320px - var(--spacing-2));
-  padding-left: var(--spacing-2);
+  left: calc(320px - 8px);
+  padding-left: 8px;
   z-index: 1;
 }
+/* panelContent — 패딩 Spacing/4 · 목록과 프로모션 카드 사이 Spacing/6 */
 .lnb-panel {
   display: flex;
   align-items: flex-start;
@@ -177,16 +185,16 @@
 .lnb-panel__columns {
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-4);
+  gap: 16px;
 }
 
-/* 가장 넓은 패널(880 = 3Depth 3열 + 프로모션 카드)이 Drawer 옆에 다 들어가지 않는 화면(1216px 미만, 마우스 사용)에서는
- * 프로모션 카드를 숨겨 3·4Depth 목록을 온전히 보여 줍니다(최대 616). 데이터가 더 늘어나도 화면 밖으로 나가지 않도록 가로 스크롤을 둡니다. */
+/* 가장 넓은 패널(892 = 패딩 20 + 3Depth 3열 584 + 28 + 프로모션 카드 240 + 20)이 Drawer 옆에 다 들어가지 않는 화면
+ * (1228px 미만, 마우스 사용)에서는 프로모션 카드를 숨겨 3·4Depth 목록을 온전히 보여 줍니다(최대 624). 데이터가 더 늘어나도 화면 밖으로 나가지 않도록 가로 스크롤을 둡니다. */
 .lnb-panel {
-  max-width: calc(100vw - 320px - var(--spacing-4));
+  max-width: calc(100vw - 320px - 16px);
   overflow-x: auto;
 }
-@media (max-width: 1215px) {
+@media (max-width: 1227px) {
   .lnb-panel .lnb-featured {
     display: none;
   }
@@ -197,8 +205,8 @@
   flex-direction: column;
   flex-wrap: nowrap;
   align-items: stretch;
-  gap: var(--spacing-2);
-  padding: var(--spacing-1) 0 var(--spacing-2) var(--spacing-6);
+  gap: 8px;
+  padding: 4px 0 8px 24px;
 }
 .lnb-panel__columns--inline .lnb-panel__col {
   width: auto;
@@ -207,7 +215,7 @@
   gap: 0;
 }
 .lnb-panel__columns--inline .side-nav-item--d4 {
-  padding-left: var(--spacing-5);
+  padding-left: 20px;
 }
 .lnb-panel__col {
   display: flex;
@@ -216,14 +224,14 @@
 }
 /* 4Depth 가 없는 3Depth — 세로 나열(gap 24) */
 .lnb-panel__col--singles {
-  gap: var(--spacing-6);
+  gap: 24px;
 }
 
-/* SideNavItemSelected — 3Depth (Bold) */
+/* SideNavItemSelected — 3Depth (Label) · h Element/Medium · px Spacing/2 */
 .side-nav-item-selected {
   display: flex;
   align-items: center;
-  height: 32px;
+  height: var(--element-medium);
   padding-inline: var(--spacing-2);
   border-radius: var(--radius-element);
   color: var(--text-primary);
@@ -235,9 +243,9 @@
   background: var(--core-overlay-pressed);
 }
 
-/* SideNavItem — 4Depth (h32 · Text/Accent) / 호버 Primary/300 */
+/* SideNavItem · md — 4Depth (h Element/Medium · Text/Accent) / 호버 Primary/300 */
 .side-nav-item--d4 {
-  height: 32px;
+  height: var(--element-medium);
   color: var(--text-accent);
 }
 
@@ -255,7 +263,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 120px;
+  height: 144px;
   border-radius: var(--radius-container);
   background: var(--core-neutral);
 }

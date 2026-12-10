@@ -3,7 +3,7 @@
   padding-block: 56px;
 }
 .pdp__crumbs {
-  margin-bottom: var(--spacing-4);
+  margin-bottom: 16px;
 }
 .pdp__main {
   display: grid;
@@ -13,9 +13,9 @@
     'gallery info'
     'history info';
   column-gap: calc(var(--grid-gutter) * 2);
-  row-gap: var(--spacing-6);
+  row-gap: 24px;
   align-items: start;
-  margin-top: var(--spacing-4);
+  margin-top: 16px;
 }
 .pdp__gallery {
   grid-area: gallery;
@@ -51,6 +51,6 @@
 
 @media (max-width: 767px) {
   .pdp {
-    padding-block: var(--spacing-6) 40px;
+    padding-block: 24px 40px;
   }
 }

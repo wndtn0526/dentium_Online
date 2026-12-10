@@ -33,7 +33,7 @@
 }
 .product-card__sale {
   display: flex;
-  gap: var(--spacing-2);
+  gap: 8px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -60,10 +60,11 @@
 }
 
 /* ---------- horizontal (썸네일 120) ---------- */
+/* 썸네일 · 정보 사이와 정보 안 간격은 Figma에서 변수 없이 8 */
 .product-card--horizontal {
   flex-direction: row;
   align-items: flex-start;
-  gap: var(--spacing-2);
+  gap: 8px;
 }
 .product-card--horizontal .product-card__thumb {
   width: 120px;
@@ -71,6 +72,7 @@
 }
 .product-card--horizontal .product-card__info {
   flex: 1;
+  gap: 8px;
 }
 
 /* ---------- 순위 배지 (44 스퀘어클) ---------- */

@@ -8,7 +8,7 @@ import './QuickMenu.css';
  */
 const SEAM_LAYERS = 3;
 
-/** 퀵 메뉴 — 9개 · 아이콘 박스 60 안에 60 × 60 컬러 아이콘 */
+/** 퀵 메뉴 — 9개 · 아이콘 박스 80 안에 60 × 60 컬러 아이콘 */
 export function QuickMenu() {
   return (
     <nav className="quick-menu" aria-label="바로가기">

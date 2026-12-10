@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import './SectionHeader.css';
 
-/** 섹션 타이틀(H1 24) + 서브(Large Regular 17, Text/Secondary) + 우측 액션 */
+/** 섹션 타이틀(H1 29) + 서브(Large Regular 20, Text/Secondary) + 우측 액션 */
 type SectionHeaderProps = {
   title: ReactNode;
   description?: ReactNode;

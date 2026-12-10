@@ -1,7 +1,7 @@
 .section-header {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2);
+  gap: 8px;
 }
 .section-header__row {
   display: flex;

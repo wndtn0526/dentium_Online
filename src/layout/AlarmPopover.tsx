@@ -3,7 +3,7 @@ import { Token } from '../components/ui/Token';
 import { Divider } from '../components/ui/Divider';
 import './AlarmPopover.css';
 
-/** 알림 팝오버 — Figma "Alarm" (1255:*) · 324px · Elevation/Medium */
+/** 알림 팝오버 — Figma "Alarm" (1255:12688) · 383px · Elevation/Medium */
 export function AlarmPopover({ onClose }: { onClose: () => void }) {
   return (
     <div className="alarm" role="dialog" aria-label="내 알림">

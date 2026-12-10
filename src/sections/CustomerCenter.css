@@ -18,12 +18,29 @@
   justify-content: flex-end;
   gap: var(--spacing-4);
 }
+/* 데스크톱: 카드 308 × 2 + 간격 20 = 636 — 6컬럼(632)보다 넓어 오른쪽 끝에 맞춰 왼쪽으로 4 넘칩니다(Figma와 같음). */
+@media (min-width: 1024px) {
+  .support__cards {
+    justify-self: end;
+    width: max-content;
+  }
+}
+/* 이메일처럼 끊을 곳이 없는 긴 값은 카드 폭에서 줄바꿈합니다. */
+.support__value {
+  overflow-wrap: anywhere;
+}
+/* 콘텐츠 1280: 이메일(H2 24)이 카드 안쪽 폭(260)보다 17 길어 Figma처럼 한 줄로 두고 오른쪽 여백으로 넘깁니다. */
+@media (min-width: 1328px) {
+  .support__value {
+    white-space: nowrap;
+  }
+}
 .support__card {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
+  gap: 4px;
   width: var(--col-3);
-  /* Figma 테두리는 안쪽(inside) — 바깥 기준 20px 위치에 내용이 오도록 보정 */
+  /* Card · Padding=spacious(Spacing/5). Figma 테두리는 안쪽(inside)이라 테두리 두께만큼 빼서 보정 */
   padding: calc(var(--spacing-5) - var(--border-width));
   border: var(--border-width) solid var(--border-emphasized);
   border-radius: var(--radius-container);
@@ -39,7 +56,7 @@
 /* ---------- Tablet: 문구 아래 카드 2개를 같은 폭으로 ---------- */
 @media (max-width: 1023px) {
   .support__inner {
-    row-gap: var(--spacing-6);
+    row-gap: 24px;
   }
   .support__cards {
     justify-content: flex-start;
@@ -61,8 +78,5 @@
   }
   .support__cards {
     flex-direction: column;
-  }
-  .support__value {
-    overflow-wrap: anywhere;
   }
 }

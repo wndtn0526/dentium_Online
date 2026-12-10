@@ -78,7 +78,7 @@ export function SearchBar() {
           <input
             id="gnb-search"
             ref={inputRef}
-            className="search__input t-large"
+            className="search__input t-h3"
             type="text"
             autoComplete="off"
             placeholder="검색어를 입력해 주세요"

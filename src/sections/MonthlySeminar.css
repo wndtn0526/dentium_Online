@@ -1,5 +1,6 @@
+/* Figma 프레임: 위 56 · 콘텐츠 · 아래 46 */
 .seminar {
-  padding-block: 56px;
+  padding-block: 56px 46px;
   background: var(--surface-card);
 }
 /* 콘텐츠 1280: Figma 1068 — 탭 전환 시 높이 고정 */
@@ -9,19 +10,19 @@
 .seminar__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-6);
+  gap: 24px;
 }
 .seminar__head {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2);
+  gap: 8px;
 }
 .seminar__title { color: var(--text-primary); }
 .seminar__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-4);
+  gap: 16px;
 }
 /* 탭이 화면보다 길면 가로 스크롤 */
 .seminar__bar > .ds-tabs {
@@ -51,7 +52,7 @@
   flex-direction: column;
   justify-content: space-between;
   min-height: 100%;
-  padding: var(--spacing-4);
+  padding: 16px;
   overflow: hidden;
   border-radius: var(--radius-container);
   background: var(--secondary-blue-900);
@@ -88,18 +89,18 @@
   display: flex;
   flex-direction: column;
 }
-.seminar-banner__copy { gap: var(--spacing-2); }
+.seminar-banner__copy { gap: 8px; }
 .seminar-banner__heading {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--spacing-1);
+  gap: 4px;
 }
-.seminar-banner__kinds { gap: var(--spacing-4); }
+.seminar-banner__kinds { gap: 16px; }
 .seminar-banner__kind {
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-1);
+  gap: 4px;
 }
 .seminar-banner__icon {
   display: flex;
@@ -111,19 +112,20 @@
 .seminar-banner__kind-text {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-half);
+  gap: 2px;
 }
 
 /* ---------- 세미나 카드 ---------- */
 .seminar__list {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2);
+  gap: 8px;
 }
+/* Card · Padding=compact (Spacing/1) */
 .seminar-card {
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-5);
+  gap: 20px;
   padding: var(--spacing-1);
   border-radius: var(--radius-container);
 }
@@ -154,18 +156,18 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: 16px;
   min-width: 0;
 }
 .seminar-card__heading {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
+  gap: 4px;
 }
 .seminar-card__title-row {
   display: flex;
   align-items: center;
-  gap: var(--spacing-2);
+  gap: 8px;
 }
 .seminar-card__title { color: var(--text-primary); }
 .seminar-card__summary { color: var(--text-accent); }
@@ -173,11 +175,11 @@
 .seminar-card__details {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2);
+  gap: 8px;
 }
 .seminar-card__detail {
   display: flex;
-  gap: var(--spacing-2);
+  gap: 8px;
 }
 .seminar-card__detail dt {
   flex-shrink: 0;
@@ -185,7 +187,16 @@
   color: var(--text-secondary);
 }
 .seminar-card__detail dd {
+  min-width: 0;
   color: var(--text-accent);
+}
+/* 데스크톱: Figma처럼 한 줄 — 카드보다 긴 값(장소 등)은 말줄임(전체 문구는 title) */
+@media (min-width: 1024px) {
+  .seminar-card__detail dd {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 /* 빈 상태 — EmptyState 패턴 */
@@ -194,9 +205,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-2);
+  gap: 8px;
   min-height: 280px;
-  padding: var(--spacing-4);
+  padding: 16px;
   color: var(--text-disabled);
 }
 
@@ -204,14 +215,14 @@
 @media (max-width: 1023px) {
   .seminar__body {
     grid-template-columns: 100%;
-    row-gap: var(--spacing-4);
+    row-gap: 16px;
   }
   .seminar-banner {
     flex-direction: row;
     align-items: flex-end;
-    gap: var(--spacing-6);
+    gap: 24px;
     min-height: 0;
-    padding: var(--spacing-6);
+    padding: 24px;
   }
   /* 세로형 크롭(left −94.69% · 285%) 대신 영역을 덮도록 */
   .seminar-banner__bg img {
@@ -226,11 +237,11 @@
   .seminar-banner {
     flex-direction: column;
     align-items: stretch;
-    padding: var(--spacing-4);
+    padding: 16px;
   }
   .seminar-card {
     flex-direction: column;
-    gap: var(--spacing-4);
+    gap: 16px;
   }
   .seminar-card__poster {
     width: 100%;

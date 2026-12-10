@@ -4,10 +4,10 @@ import type { Crumb } from '../components/ui/Breadcrumbs';
  * 상품 상세 — Figma 상품 상세(2800:6687) 기준 데이터
  *
  * [Figma 그대로] 상품명 · 브랜드 토큰 · 이미지 · 판매단위 · 배송비 · 규격(Diameter · Length) · 할인율 10%
- *               · 기본 선택(Ø 3.6 / 08mm) · 품목코드 NTI382007B · 2026년 월별 구매 수 · 최근 구매일
+ *               · 기본 선택(Ø 3.6 / 08mm) · 품목코드 NTI382007B · 보험코드 L7502414 · 2026년 월별 구매 수 · 최근 구매일
  * [정리]  Figma는 정가와 판매가가 모두 138,000원인 자리표시 값이라, 정가 138,000원에 10%를 적용해
  *         판매가 124,200원으로 계산합니다. 수량을 바꾸면 합계가 함께 바뀝니다.
- * [샘플]  Ø 3.6 / 08mm 외 규격의 품목코드, 2025년 구매 이력은 화면 확인용 샘플입니다.
+ * [샘플]  Ø 3.6 / 08mm 외 규격의 품목코드 · 보험코드, 2025년 구매 이력은 화면 확인용 샘플입니다.
  */
 
 export type ProductImage = { src: string; alt: string };
@@ -91,6 +91,14 @@ export const salePrice = (p: ProductDetail) => Math.round((p.listPrice * (100 - 
 export function itemCode(diameter: string, length: string) {
   if (diameter === '3.6' && length === '08') return 'NTI382007B';
   return `NTI${diameter.replace('.', '')}20${length}`;
+}
+
+/** 보험코드 — Ø 3.6 / 08mm 는 Figma 값, 나머지는 같은 형식의 샘플 */
+export function insuranceCode(diameter: string, length: string) {
+  if (diameter === '3.6' && length === '08') return 'L7502414';
+  const d = Math.round(parseFloat(diameter) * 10);
+  const l = parseInt(length, 10);
+  return `L75${String(d).padStart(2, '0')}${String(l).padStart(2, '0')}${length.endsWith('B') ? '1' : '0'}`;
 }
 
 /** 규격 표기 — "Ø 3.6/08mm" */

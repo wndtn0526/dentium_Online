@@ -73,6 +73,7 @@ export function CategoryDrawer({ open, onClose }: Props) {
             ref={closeRef}
             iconOnly
             aria-label="카테고리 닫기"
+            className="lnb__close"
             icon={<img src="assets/lnb/close.svg" alt="" width={16} height={16} />}
             onClick={onClose}
           />
@@ -97,8 +98,8 @@ export function CategoryDrawer({ open, onClose }: Props) {
                     onClick={() => toggle(d1.id)}
                     onMouseEnter={() => !compact && setHovered(null)}
                   >
-                    <img src={isOpen ? 'assets/lnb/chevron-up.svg' : 'assets/lnb/chevron-down.svg'} alt="" width={16} height={16} />
-                    <span className="side-nav-item__label t-body">{d1.label}</span>
+                    <img src={isOpen ? 'assets/lnb/chevron-up.svg' : 'assets/lnb/chevron-down.svg'} alt="" width={20} height={20} />
+                    <span className="side-nav-item__label t-label">{d1.label}</span>
                   </button>
 
                   {isOpen && (
@@ -159,7 +160,7 @@ function Depth2Item({ item, active, onEnter, onLeave }: { item: Depth2; active: 
       >
         <span className="side-nav-item__indent" aria-hidden />
         <span className="side-nav-item__label t-body">{item.label}</span>
-        <img className="side-nav-item__expand" src="assets/lnb/chevron-right.svg" alt="" width={16} height={16} />
+        <img className="side-nav-item__expand" src="assets/lnb/chevron-right.svg" alt="" width={20} height={20} />
       </a>
       {active && <Depth3Panel ref={panelRef} item={item} top={top} />}
     </li>
@@ -184,8 +185,8 @@ function Depth2Accordion({ item, open, onToggle }: { item: Depth2; open: boolean
           className="side-nav-item__expand"
           src={open ? 'assets/lnb/chevron-up.svg' : 'assets/lnb/chevron-down.svg'}
           alt=""
-          width={16}
-          height={16}
+          width={20}
+          height={20}
         />
       </button>
       {open && <Depth3Columns item={item} id={panelId} inline />}
@@ -201,7 +202,7 @@ function Depth3Panel({ item, top, ref }: { item: Depth2; top: number; ref: React
 
         <a href="#" className="lnb-featured">
           <span className="lnb-featured__image">
-            <img src="assets/lnb/image.svg" alt="" width={16} height={16} />
+            <img src="assets/lnb/image.svg" alt="" width={20} height={20} />
           </span>
           <span className="lnb-featured__body">
             <span className="t-h4 lnb-featured__eyebrow">{featuredPromotion.eyebrow}</span>

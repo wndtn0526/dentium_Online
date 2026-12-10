@@ -1,5 +1,5 @@
 .footer {
-  padding: var(--spacing-6) 0 80px;
+  padding: 24px 0 80px;
   background: var(--core-accent);
   color: var(--text-secondary);
 }
@@ -16,26 +16,26 @@
 }
 .footer__links {
   display: flex;
-  gap: var(--spacing-4);
+  gap: 16px;
 }
 .footer__social {
   display: flex;
   align-items: center;
-  gap: var(--spacing-1);
+  gap: 4px;
 }
 .footer__sns {
   display: flex;
-  padding: var(--spacing-1);
+  padding: 4px;
   border-radius: var(--radius-full);
 }
 .footer__sns + .footer__sns {
-  margin-left: var(--spacing-1); /* 아이콘 사이 gap 8 */
+  margin-left: 4px; /* 아이콘 사이 gap 8 */
 }
 .footer__family {
   display: flex;
   align-items: center;
-  gap: var(--spacing-1);
-  padding: var(--spacing-half) var(--spacing-2);
+  gap: 4px;
+  padding: 2px 8px;
   color: var(--text-on-dark);
 }
 
@@ -52,12 +52,12 @@
 .footer__company-info {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-6);
+  gap: 24px;
 }
 .footer__brand {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
+  gap: 4px;
 }
 .footer__brand address {
   font-style: normal;
@@ -69,32 +69,34 @@
 .footer__rows {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
+  gap: 4px;
 }
 .footer__row {
   display: flex;
-  gap: var(--spacing-4);
+  gap: 16px;
   white-space: nowrap;
 }
 .footer__pair {
   display: flex;
-  gap: var(--spacing-1);
+  gap: 4px;
 }
 
 .footer__cs {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--spacing-6);
+  gap: 24px;
   min-width: 0;
 }
+/* 고객센터 운영시간 줄(Body 17 기준 623)이 칸(446)보다 길어 칸 안에서 줄바꿈합니다(Figma는 콘텐츠 밖으로 넘침). */
 .footer__cs .footer__row {
-  gap: var(--spacing-6);
+  flex-wrap: wrap;
+  gap: 4px 24px;
 }
 .footer__pay {
   display: flex;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: 16px;
 }
 /* Toss Payments 로고 — 165 × 20 박스 안 크롭 (Figma 값) */
 .footer__toss {
@@ -114,7 +116,7 @@
 .footer__tel {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
+  gap: 4px;
   color: var(--text-on-dark);
 }
 
@@ -127,7 +129,7 @@
   .footer__row,
   .footer__cs .footer__row {
     flex-wrap: wrap;
-    gap: var(--spacing-1) var(--spacing-4);
+    gap: 4px 16px;
     white-space: normal;
   }
   .footer__pair {
@@ -161,11 +163,11 @@
   .footer__top {
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--spacing-4);
+    gap: 16px;
   }
   .footer__links {
     flex-wrap: wrap;
-    gap: var(--spacing-2) var(--spacing-4);
+    gap: 8px 16px;
   }
   .footer__pay {
     flex-wrap: wrap;

@@ -1,7 +1,7 @@
 .pdp-gallery {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: 16px;
 }
 
 /* ---------- 대표 이미지 ---------- */
@@ -31,23 +31,23 @@
   pointer-events: none;
 }
 .pdp-gallery__nav--prev {
-  left: var(--spacing-6);
+  left: 24px;
 }
 .pdp-gallery__nav--next {
-  right: var(--spacing-6);
+  right: 24px;
 }
 
 .pdp-gallery__zoom {
   position: absolute;
-  right: var(--spacing-6);
-  bottom: var(--spacing-6);
+  right: 24px;
+  bottom: 24px;
   border-radius: var(--radius-element);
 }
 
 /* ---------- 썸네일 ---------- */
 .pdp-gallery__thumbs {
   display: flex;
-  gap: var(--spacing-4);
+  gap: 16px;
 }
 .pdp-gallery__thumbs > li {
   flex: 1 1 0;
@@ -72,16 +72,16 @@
 /* ---------- Mobile ---------- */
 @media (max-width: 767px) {
   .pdp-gallery__thumbs {
-    gap: var(--spacing-2);
+    gap: 8px;
   }
   .pdp-gallery__nav--prev {
-    left: var(--spacing-3);
+    left: 12px;
   }
   .pdp-gallery__nav--next {
-    right: var(--spacing-3);
+    right: 12px;
   }
   .pdp-gallery__zoom {
-    right: var(--spacing-3);
-    bottom: var(--spacing-3);
+    right: 12px;
+    bottom: 12px;
   }
 }

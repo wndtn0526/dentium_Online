@@ -50,8 +50,8 @@ export function WingBanner() {
 
 /**
  * 우측 윙 — 화면 오른쪽 끝 −16 · Quick Menu (Figma wing 컴포넌트 2861:8670)
- *  - 펼침 288 × 251: 제목 + 접기 버튼(>) · 구분선 · 아이콘 + 라벨
- *  - 접힘  54 × 251: 펼치기 버튼(<) · 구분선 · 아이콘만. 오른쪽 끝선을 기준으로 접힙니다.
+ *  - 펼침 288 × 299: 제목 + 접기 버튼(>) · 구분선 · 아이콘 + 라벨
+ *  - 접힘  54 × 291: 펼치기 버튼(<) · 구분선 · 아이콘만. 오른쪽 끝선을 기준으로 접힙니다.
  * 데스크톱(1024px 이상)에서 노출. 콘텐츠 옆에 자리가 있으면(1888px 이상) 펼침, 없으면 접힘으로 시작하고,
  * 사용자가 누르면 그 화면 구간에서는 사용자가 고른 상태를 유지합니다.
  */
@@ -86,7 +86,7 @@ export function WingQuickMenu() {
             {wingMenus.map((m) => (
               <li key={m.id}>
                 <a href="#" className="wing-menu__item t-body">
-                  <img src={m.icon} alt="" width={16} height={16} />
+                  <img src={m.icon} alt="" width={20} height={20} />
                   <span className={collapsed ? 'sr-only' : undefined}>{m.label}</span>
                 </a>
               </li>

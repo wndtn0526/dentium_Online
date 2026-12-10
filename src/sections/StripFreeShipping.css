@@ -1,12 +1,12 @@
-/* 160 = 32 + 제목 2줄 64 + 8 + 설명 24 + 32 */
+/* 120 = 24 + 제목 36 + 8 + 설명 28 + 24 */
 .strip-shipping {
   background: var(--yellow-border);
 }
 .strip-shipping__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2);
-  padding-block: 32px;
+  gap: 8px;
+  padding-block: 24px;
 }
 .strip-shipping__title { color: var(--yellow-text); }
 .strip-shipping__desc { color: var(--yellow-icon); }

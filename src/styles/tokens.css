@@ -92,13 +92,17 @@
   --syntax-function: #00458c;
 
   /* ---------- Spacing ---------- */
+  --spacing-0: 0px;
   --spacing-half: 2px;
-  --spacing-1: 4px;
-  --spacing-2: 8px;
-  --spacing-3: 12px;
-  --spacing-4: 16px;
-  --spacing-5: 20px;
-  --spacing-6: 24px;
+  --spacing-1: 5px;
+  --spacing-1-half: 7px;
+  --spacing-2: 10px;
+  --spacing-3: 14px;
+  --spacing-4: 20px;
+  --spacing-5: 24px;
+  --spacing-6: 28px;
+  --spacing-8: 38px;
+  --spacing-12: 58px;
 
   /* ---------- Radius ---------- */
   --radius-inner: 6px;
@@ -109,9 +113,9 @@
   --radius-full: 9999px;
 
   /* ---------- Size ---------- */
-  --element-small: 28px;
-  --element-medium: 32px;
-  --element-large: 36px;
+  --element-small: 34px;
+  --element-medium: 38px;
+  --element-large: 44px;
   --border-width: 1px;
 
   /* ---------- Effects / Elevation ---------- */
@@ -122,9 +126,23 @@
   --font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
     'Noto Sans KR', 'Malgun Gothic', sans-serif;
   --letter-spacing: -0.005em; /* Figma letterSpacing -0.5% */
-  --font-size-sm: 12px;
-  --font-size-base: 14px;
-  --line-height-body: 20px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 17px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 29px;
+  --font-size-3xl: 35px;
+  --font-size-4xl: 42px;
+  --font-size-5xl: 50px;
+  --line-height-supporting: 20px; /* Supporting · H5 · H6 */
+  --line-height-body: 24px; /* Body · Label · H4 */
+  --line-height-large: 28px; /* Large · H3 */
+  --line-height-h2: 32px;
+  --line-height-h1: 36px;
+  --line-height-display3: 44px;
+  --line-height-display2: 52px;
+  --line-height-display1: 60px;
 
   /* ---------- Layout Grid ----------
    * Desktop (1024 이상)  12컬럼 · 콘텐츠 최대 1280 · 컬럼 92 · 거터 16 (Figma 기준)

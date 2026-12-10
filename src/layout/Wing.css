@@ -4,7 +4,7 @@
  *    태블릿·모바일은 콘텐츠를 가리므로 숨깁니다. */
 .wing {
   position: absolute;
-  top: 520px; /* Figma y 712 − 헤더 192 */
+  top: 543.5px; /* Figma y 712 − 헤더 168.5 */
   bottom: 0;
   z-index: 40;
   width: 288px;
@@ -13,11 +13,11 @@
   pointer-events: none;
 }
 .wing--start {
-  left: var(--spacing-4);
+  left: 16px;
   display: none;
 }
 .wing--end {
-  right: var(--spacing-4);
+  right: 16px;
 }
 @media (min-width: 1888px) {
   .wing--start { display: flex; }
@@ -40,12 +40,15 @@
  * (y 712보다 위로는 올라가지 않습니다) */
 .wing--start .wing__sticky {
   margin-top: auto;
-  bottom: var(--spacing-6);
+  bottom: 24px;
 }
-/* 우측 퀵메뉴: 화면 세로 중앙 정렬 — 카드 높이(펼침·접힘 모두 251)만큼 빼서 중앙에 고정 */
+/* 우측 퀵메뉴: 화면 세로 중앙 정렬 — 카드 높이(펼침 299 · 접힘 291)만큼 빼서 중앙에 고정 */
 .wing--end .wing__sticky {
-  --wing-menu-height: 251px;
+  --wing-menu-height: 299px;
   top: calc((100vh - var(--wing-menu-height)) / 2);
+}
+.wing--end .wing__sticky:has(.is-collapsed) {
+  --wing-menu-height: 291px;
 }
 
 /* ---------- CT 배너 ---------- */
@@ -89,7 +92,7 @@
 .wing-banner__pager {
   display: flex;
   align-items: center;
-  padding: 1px var(--spacing-1);
+  padding: 1px 4px;
   border: var(--border-width) solid var(--border-emphasized);
   border-radius: var(--radius-inner);
 }
@@ -99,7 +102,7 @@
 .wing-banner__count {
   display: flex;
   align-items: center;
-  gap: var(--spacing-2);
+  gap: 8px;
   padding-bottom: 1px;
 }
 .wing-banner__total {
@@ -113,14 +116,14 @@
 }
 
 /* ---------- Quick Menu ---------- */
-/* 테두리 1 + 패딩 8 → 콘텐츠 270 (Figma 자식 x 9) · 높이 251 */
+/* 테두리 1 + 패딩 8 → 콘텐츠 270 (Figma 자식 x 9) · 높이 펼침 299 · 접힘 291 */
 .wing-menu {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-2);
+  gap: 8px;
   width: 100%;
-  padding: var(--spacing-2);
+  padding: 8px;
   border: var(--border-width) solid var(--border-default);
   border-radius: var(--icon-box-radius);
   background: var(--core-background-surface);
@@ -130,21 +133,22 @@
   width: 54px;
 }
 
-/* 헤더 36: SideNavSection 제목(py 4 + 4, px 8) + 32 토글 버튼 */
+/* 헤더 44: SideNavSection(위아래 Spacing/1) 제목(py 5 · px 10) + 32 토글 버튼 · 접힘은 36 */
 .wing-menu__head {
   display: flex;
   align-items: center;
-  gap: var(--spacing-2);
+  gap: 8px;
   align-self: stretch;
-  height: 36px;
+  height: 44px;
 }
 .is-collapsed .wing-menu__head {
   justify-content: center;
+  height: 36px;
 }
 .wing-menu__title {
   flex: 1;
   min-width: 0;
-  padding-inline: var(--spacing-2);
+  padding-inline: 10px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -153,25 +157,26 @@
 .wing-menu__toggle {
   display: inline-flex;
   flex-shrink: 0;
-  padding: var(--spacing-2);
+  padding: 8px;
 }
 
 /* 구분선: 좌우 8 안쪽 (펼침 254 · 접힘 20) */
 .wing-menu__divider {
   align-self: stretch;
   height: 1px;
-  margin-inline: var(--spacing-2);
+  margin-inline: 8px;
   background: var(--unbound-progress-track);
 }
 
 .wing-menu__list {
   align-self: stretch;
 }
+/* SideNavItem · lg — h Element/Large · px · gap Spacing/2 · 아이콘 20 */
 .wing-menu__item {
   display: flex;
   align-items: center;
   gap: var(--spacing-2);
-  height: 36px;
+  height: var(--element-large);
   padding-inline: var(--spacing-2);
   border-radius: var(--radius-element);
   color: var(--text-primary);

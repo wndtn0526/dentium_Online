@@ -16,7 +16,7 @@ export function StripPackage() {
           </h2>
           <p className="t-large strip-package__desc">선수금으로 결제하면 주문할 때마다 패키지 단가가 적용돼요.</p>
         </div>
-        <a href="#" className="strip-package__cta t-large">
+        <a href="#" className="strip-package__cta t-h3">
           패키지 상담 신청하기
         </a>
       </div>

@@ -12,36 +12,35 @@
   font-weight: 700;
   color: var(--unbound-highlight-yellow);
 }
+/* Figma Paragraph 위 여백 = Spacing/6 */
 .stats__desc {
   padding-top: var(--spacing-6);
   color: var(--core-accent-muted);
-}
-@media (min-width: 1024px) {
-  .stats__desc { min-height: 108px; } /* Figma 고정 높이 */
 }
 
 .stats__cards {
   display: flex;
   justify-content: flex-end;
-  gap: var(--spacing-4);
+  gap: 16px;
 }
 .stats__card {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-2);
+  gap: var(--spacing-2); /* Card Content 간격 */
   width: var(--col-2);
-  /* Figma 테두리는 안쪽(inside) — 바깥 기준 20px 위치에 내용이 오도록 보정 */
+  /* Card · Padding=spacious(Spacing/5). Figma 테두리는 안쪽(inside)이라 테두리 두께만큼 빼서 보정 */
   padding: calc(var(--spacing-5) - var(--border-width));
   border: var(--border-width) solid var(--border-emphasized);
   border-radius: var(--radius-container);
   background: var(--surface-card);
   text-align: center;
 }
+/* Display2 + Bold 오버라이드 */
 .stats__value {
-  font-size: 35px;
-  line-height: 44px;
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-display2);
   font-weight: 700;
   color: var(--primary-700);
 }

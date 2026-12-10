@@ -2,10 +2,10 @@ import './Breadcrumbs.css';
 
 /**
  * 브라이트몰 Library — Breadcrumbs / BreadcrumbItem
- *  - Link    : 14 Regular · Text/Accent
- *  - Current : 14 SemiBold · Text/Primary (마지막 항목)
+ *  - Link    : Body (17 Regular) · Text/Accent
+ *  - Current : Label (17 SemiBold) · Text/Primary (마지막 항목)
  *  - 구분자 Slash "/" : Text/Secondary · 첫 항목에는 없음
- *  - Menu Chevron(16) : 같은 단계의 다른 카테고리가 있다는 표시
+ *  - Menu Chevron(20) : 같은 단계의 다른 카테고리가 있다는 표시
  *  Hovered 베리언트는 Rest와 모양이 같아 별도 스타일이 없습니다.
  */
 export type Crumb = { label: string; href?: string; menu?: boolean };
@@ -21,8 +21,8 @@ export function Breadcrumbs({ items, className = '' }: { items: Crumb[]; classNa
             <img
               src={current ? 'assets/product/breadcrumb-chevron-current.svg' : 'assets/product/breadcrumb-chevron.svg'}
               alt=""
-              width={16}
-              height={16}
+              width={20}
+              height={20}
             />
           );
           return (

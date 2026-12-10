@@ -19,26 +19,27 @@
   max-width: none;
 }
 
-/* 160 = 32 + 문구(64 + 8 + 24) + 32, 버튼은 세로 중앙 */
+/* 높이 160 · 문구(72 + 8 + 28)와 버튼(60)은 세로 중앙 */
 .strip-package__inner {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-6);
-  padding-block: 32px;
+  gap: 24px;
+  min-height: 160px;
+  padding-block: 16px;
 }
 .strip-package__text {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2);
+  gap: 8px;
 }
 .strip-package__title { color: var(--text-on-dark); }
 .strip-package__desc { color: var(--core-accent-muted); }
 
 .strip-package__cta {
   flex-shrink: 0;
-  padding: var(--spacing-4) 32px;
+  padding: 16px 32px;
   border-radius: var(--radius-page);
   background: var(--core-background-surface);
   color: var(--syntax-function);
