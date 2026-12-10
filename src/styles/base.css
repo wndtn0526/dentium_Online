@@ -14,6 +14,20 @@ body {
   padding: 0;
 }
 
+/* 네이티브 페이지 스크롤바 숨김 — 대신 PageScrollbar가 콘텐츠 위에 떠서 그려집니다.
+ * 스크롤바가 폭을 차지하지 않으므로 LNB가 스크롤을 잠가도 콘텐츠가 밀리지 않습니다.
+ * scrollbar-width는 상속되지 않아 LNB 목록 등 내부 스크롤 영역에는 영향이 없습니다.
+ * 터치 기기는 네이티브 스크롤바가 원래 콘텐츠 위에 겹쳐 뜨므로 그대로 둡니다. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Figma letterSpacing −0.5%는 글자마다 자기 크기 기준입니다.
  * body에 한 번만 em으로 주면 16px 기준 값(−0.08px)이 모든 글자에 상속되므로, 요소마다 계산합니다. */
 *,

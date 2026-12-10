@@ -3,6 +3,7 @@ import { Header } from './layout/Header';
 import { CategoryDrawer } from './layout/CategoryDrawer';
 import { WingBanner, WingQuickMenu } from './layout/Wing';
 import { Footer } from './layout/Footer';
+import { PageScrollbar } from './layout/PageScrollbar';
 import { Hero } from './sections/Hero';
 import { QuickMenu } from './sections/QuickMenu';
 import { BannerGrid } from './sections/BannerGrid';
@@ -43,6 +44,7 @@ export default function App() {
         <CustomerCenter />
       </main>
       <Footer />
+      <PageScrollbar />
       <CategoryDrawer open={categoryOpen} onClose={closeCategory} />
 
       {showGrid && (

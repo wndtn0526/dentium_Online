@@ -42,7 +42,6 @@
 }
 .rail__veil > span {
   backdrop-filter: blur(var(--r));
-  -webkit-backdrop-filter: blur(var(--r));
   -webkit-mask-image: linear-gradient(var(--veil-dir), transparent var(--from), #000 var(--to));
   mask-image: linear-gradient(var(--veil-dir), transparent var(--from), #000 var(--to));
 }

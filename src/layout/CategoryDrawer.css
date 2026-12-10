@@ -18,7 +18,6 @@
   width: 100%;
   background: var(--core-overlay);
   backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
   opacity: 0;
   cursor: default;
   transition: opacity 0.3s ease-out;
