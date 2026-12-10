@@ -7,15 +7,17 @@ import { AlarmPopover } from './AlarmPopover';
 import './Header.css';
 
 type HeaderProps = {
+  /** 상품 상세 등 서브 페이지의 GNB(112 = 위 32 · 아래 16) */
+  compact?: boolean;
   categoryOpen: boolean;
   onCategoryClick: () => void;
 };
 
 /**
- * 헤더 = GNB 영역(136) + Header 영역(56)
+ * 헤더 = GNB 영역(메인 136 · 서브 112) + Header 영역(56)
  * 로고 · 아이콘 박스 상태는 "메뉴 상태와 같은 속성" — Hover: Overlay Hover / Pressed: Overlay Pressed
  */
-export function Header({ categoryOpen, onCategoryClick }: HeaderProps) {
+export function Header({ compact = false, categoryOpen, onCategoryClick }: HeaderProps) {
   const alarmRef = useRef<HTMLDivElement>(null);
   const [alarmOpen, setAlarmOpen] = useState(false);
   const closeAlarm = useCallback(() => setAlarmOpen(false), []);
@@ -23,7 +25,7 @@ export function Header({ categoryOpen, onCategoryClick }: HeaderProps) {
 
   return (
     <header className="site-header">
-      <div className="gnb">
+      <div className={`gnb${compact ? ' gnb--compact' : ''}`}>
         <div className="gnb__inner container">
           <div className="gnb__left">
             <a className="gnb__logo" href="./" aria-label="덴티움몰 홈">

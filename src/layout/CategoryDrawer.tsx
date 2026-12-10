@@ -233,7 +233,7 @@ function Depth3Columns({ item, id, inline = false }: { item: Depth2; id?: string
           <ul>
             {d3.children!.map((d4) => (
               <li key={d4.id}>
-                <a href="#" className="side-nav-item side-nav-item--d4 t-body">
+                <a href={d4.href ?? '#'} className="side-nav-item side-nav-item--d4 t-body">
                   <span className="side-nav-item__label">{d4.label}</span>
                 </a>
               </li>

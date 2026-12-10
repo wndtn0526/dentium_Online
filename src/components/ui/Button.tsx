@@ -3,26 +3,32 @@ import './Button.css';
 
 /**
  * XDS Button — 브라이트몰 Library "Button" (183:266)
- * 메인 페이지에서는 Ghost 변형만 사용합니다.
- * 상태(Default / Hover / Pressed)는 CSS 의사 클래스로 표현합니다.
- *  - Hover   → Core/Overlay Hover   (185:280)
- *  - Pressed → Core/Overlay Pressed (185:282) — 누르고 있는 동안만 유지, 떼면 Default
+ *  Variant : Ghost · Secondary · Primary
+ *  Size    : LG(36) · MD(32)
+ *  State   : Rest / Hover / Pressed / Disabled / Focused — CSS 의사 클래스와 props 로 표현합니다.
+ *   - Hover    → 기본 채우기 위에 Core/Overlay Hover
+ *   - Pressed  → 기본 채우기 위에 Core/Overlay Pressed (누르고 있는 동안만, 떼면 Rest)
+ *   - Disabled → 불투명도 50%
+ *   - Focused  → 2px Core/Accent 테두리. 규격 선택처럼 "선택됨" 표시에 씁니다(selected).
  */
 type ButtonProps = ComponentPropsWithRef<'button'> & {
-  variant?: 'ghost';
-  size?: 'md';
+  variant?: 'ghost' | 'secondary' | 'primary';
+  size?: 'lg' | 'md';
   icon?: ReactNode;
   iconOnly?: boolean;
   /** 외부 상태(예: 패널 열림)에 의해 Pressed 모양을 유지해야 할 때 */
   active?: boolean;
+  /** Focused 베리언트 — 선택된 옵션 */
+  selected?: boolean;
 };
 
 export function Button({
   variant = 'ghost',
-  size = 'md',
+  size = 'lg',
   icon,
   iconOnly = false,
   active = false,
+  selected = false,
   className = '',
   children,
   type = 'button',
@@ -34,6 +40,7 @@ export function Button({
     `xds-button--${size}`,
     iconOnly ? 'xds-button--icon-only' : '',
     active ? 'is-active' : '',
+    selected ? 'is-selected' : '',
     className,
   ]
     .filter(Boolean)

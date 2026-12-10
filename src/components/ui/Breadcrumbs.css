@@ -1,0 +1,25 @@
+.ds-breadcrumbs__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+.ds-breadcrumbs__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding-block: var(--spacing-half);
+  white-space: nowrap;
+}
+.ds-breadcrumbs__sep {
+  color: var(--text-secondary);
+}
+.ds-breadcrumbs__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: var(--text-accent);
+}
+.ds-breadcrumbs__link--current {
+  color: var(--text-primary);
+}

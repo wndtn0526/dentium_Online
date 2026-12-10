@@ -25,6 +25,7 @@
   --core-background-muted: #f1f1f1;
   --core-accent: #262626;
   --core-accent-muted: #f1f1f1;
+  --core-on-accent: #ffffff;
   --core-neutral: #0000000f;
   --core-overlay: #00000080;
   --core-overlay-hover: #0000000d;
@@ -71,6 +72,7 @@
   --orange-text: #6e3500;
   --green-background: #c5e5c0;
   --green-icon: #0c5700;
+  --green-text: #0c5700;
   --teal-background: #a5e3d6;
   --teal-icon: #005348;
   --teal-text: #005348;

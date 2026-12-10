@@ -11,7 +11,9 @@
  * [샘플] 그 외 2 · 3 · 4Depth 는 화면 확인용 샘플입니다. 실제 카테고리 API 로 교체하세요.
  */
 
-export type Depth4 = { id: string; label: string };
+import { productHref } from '../router';
+
+export type Depth4 = { id: string; label: string; /** 상세 화면이 있는 항목 */ href?: string };
 export type Depth3 = { id: string; label: string; children?: Depth4[] };
 /**
  * 2Depth — 3Depth(children) 또는, 중간 Depth 가 없으면 4Depth(items)를 바로 가집니다.
@@ -40,7 +42,8 @@ export const categories: Depth1[] = [
         label: 'SuperLine Ⅱ',
         // 중간(3)Depth 없이 4Depth 로 바로 이동 (Figma panelContent 2848:13976)
         panelTitle: 'SUPERLINE Ⅱ',
-        items: leaf('sl', implantParts),
+        // Fixture → 상품 상세(Figma 2800:6687)
+        items: leaf('sl', implantParts).map((d4) => (d4.label === 'Fixture' ? { ...d4, href: productHref('superline-2-fixture') } : d4)),
       },
       {
         id: 'implantium',

@@ -15,7 +15,11 @@ export type Product = {
   /** 이미지가 없으면 스켈레톤 썸네일로 표시 */
   image?: string;
   price: Price;
+  /** 상세 화면이 있는 상품 */
+  href?: string;
 };
+
+import { productHref } from '../router';
 
 const P = 'assets/products';
 
@@ -72,7 +76,7 @@ export const implantBrands: ImplantBrand[] = [
     gradient: ['var(--primary-700)', 'var(--unbound-superline-end)'],
     products: [
       { id: 'sl-keeper', name: 'Implant Keeper (Flat Type)', image: `${P}/sl-implant-keeper.png`, price: { final: '104,500원' } },
-      { id: 'sl-fixture', name: 'Fixture', image: `${P}/sl-fixture.png`, price: { original: '138,000원', discount: '16%', final: '115,920원' } },
+      { id: 'sl-fixture', name: 'Fixture', image: `${P}/sl-fixture.png`, price: { original: '138,000원', discount: '16%', final: '115,920원' }, href: productHref('superline-2-fixture') },
       { id: 'sl-magnetic', name: 'Magnetic Assay (Flat Type)', image: `${P}/sl-magnetic-assay.png`, price: { final: '85,500원' } },
       { id: 'sl-angle', name: 'Angle Screw Abutment', image: `${P}/sl-angle-screw-abutment.png`, price: { final: '108,000원' } },
       { id: 'sl-cylinder', name: 'Metal Cylinder', image: `${P}/sl-metal-cylinder.png`, price: { final: '45,000원' } },

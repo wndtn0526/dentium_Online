@@ -1,0 +1,272 @@
+import { useState } from 'react';
+import type { ProductDetail } from '../../data/productDetail';
+import { itemCode, salePrice, specLabel, won } from '../../data/productDetail';
+import { Button } from '../../components/ui/Button';
+import { Token } from '../../components/ui/Token';
+import { Divider } from '../../components/ui/Divider';
+import './ProductInfo.css';
+
+type Item = { diameter: string; length: string; qty: number };
+
+const MAX_QTY = 999;
+const chevronDown = <img src="assets/product/chevron-down-12.svg" alt="" width={12} height={12} />;
+
+/**
+ * 상품 정보 · 규격 선택 · 선택 상품 · 예상결제금액 (오른쪽 616)
+ *  - 규격 버튼: Secondary · LG — 선택된 값은 Focused 베리언트(2px Core/Accent 테두리)
+ *  - Diameter와 Length가 모두 정해지면 그 조합을 선택 상품에 담습니다(이미 담긴 조합은 그대로).
+ *  - 장바구니: Secondary · LG / 구매하기: Primary · LG — 담긴 상품이 없으면 Disabled
+ */
+export function ProductInfo({ product }: { product: ProductDetail }) {
+  const { diameters, lengths, defaultDiameter, defaultLength } = product.options;
+  const sale = salePrice(product);
+  const discount = product.listPrice - sale;
+
+  const [diameter, setDiameter] = useState<string | null>(defaultDiameter);
+  const [length, setLength] = useState<string | null>(defaultLength);
+  const [items, setItems] = useState<Item[]>([{ diameter: defaultDiameter, length: defaultLength, qty: 1 }]);
+
+  const add = (d: string, l: string) =>
+    setItems((prev) => (prev.some((i) => i.diameter === d && i.length === l) ? prev : [...prev, { diameter: d, length: l, qty: 1 }]));
+  const pickDiameter = (d: string) => {
+    setDiameter(d);
+    if (length) add(d, length);
+  };
+  const pickLength = (l: string) => {
+    setLength(l);
+    if (diameter) add(diameter, l);
+  };
+  const setQty = (target: Item, qty: number) =>
+    setItems((prev) => prev.map((i) => (i === target ? { ...i, qty: Math.min(MAX_QTY, Math.max(1, qty)) } : i)));
+  const remove = (target: Item) => setItems((prev) => prev.filter((i) => i !== target));
+
+  const totalQty = items.reduce((sum, i) => sum + i.qty, 0);
+
+  return (
+    <div className="pdp-info">
+      {/* ---------- 상품 요약 · 제품정보 · 규격 선택 ---------- */}
+      <div className="pdp-info__top">
+        <div className="pdp-info__head">
+          <div className="pdp-info__title-group">
+            <div className="pdp-info__row">
+              <Token tone="green" size="md">
+                {product.brand}
+              </Token>
+              <div className="pdp-info__actions">
+                <button type="button" className="pdp-info__icon-btn" aria-label="공유하기">
+                  <img src="assets/product/share-2.svg" alt="" width={20} height={20} />
+                </button>
+                <button type="button" className="pdp-info__icon-btn" aria-label="관심 상품">
+                  <img src="assets/product/heart.svg" alt="" width={20} height={20} />
+                </button>
+              </div>
+            </div>
+            <div className="pdp-info__row">
+              <h1 className="pdp-info__name t-h1">{product.name}</h1>
+              <Button size="md" icon={<img src="assets/product/download.svg" alt="" width={16} height={16} />}>
+                쿠폰받기
+              </Button>
+            </div>
+          </div>
+
+          <div className="pdp-price">
+            <s className="pdp-price__list t-h2">
+              <span className="sr-only">정가 </span>
+              {won(product.listPrice)}
+            </s>
+            <div className="pdp-price__row">
+              <p className="pdp-price__sale">
+                <span className="pdp-price__rate t-h1">{product.discountRate}%</span>
+                <span className="sr-only"> 할인 판매가 </span>
+                <strong className="t-h1">{sale.toLocaleString('ko-KR')}</strong>
+                <span className="pdp-price__unit t-label">원</span>
+              </p>
+              <Token tone="default" size="md" endIcon={chevronDown}>
+                {product.promotion}
+              </Token>
+            </div>
+          </div>
+        </div>
+
+        <section className="pdp-info__section" aria-labelledby="pdp-info-title">
+          <h2 id="pdp-info-title" className="pdp-info__heading t-h3">
+            제품정보
+          </h2>
+          <dl className="pdp-info__list">
+            {product.info.map((r) => (
+              <div key={r.label} className="pdp-info__item">
+                <dt className="pdp-info__label t-label">{r.label}</dt>
+                <dd className="pdp-info__value t-body">{r.value}</dd>
+              </div>
+            ))}
+            <div className="pdp-info__item">
+              <dt className="pdp-info__label t-label">보험코드</dt>
+              <dd className="pdp-info__value">
+                <Token tone="default" size="sm" endIcon={chevronDown}>
+                  보험코드 조회하기
+                </Token>
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <Divider />
+
+        <section className="pdp-info__section" aria-labelledby="pdp-spec-title">
+          <h2 id="pdp-spec-title" className="pdp-info__heading t-h3">
+            규격 선택
+          </h2>
+          <div className="pdp-spec">
+            <div className="pdp-spec__row" role="group" aria-labelledby="pdp-spec-diameter">
+              <p id="pdp-spec-diameter" className="pdp-spec__label t-label">
+                Diameter(Ø)
+              </p>
+              <div className="pdp-spec__options">
+                {diameters.map((d) => (
+                  <Button key={d} variant="secondary" selected={d === diameter} aria-pressed={d === diameter} onClick={() => pickDiameter(d)}>
+                    Ø {d}
+                  </Button>
+                ))}
+              </div>
+            </div>
+            <div className="pdp-spec__row" role="group" aria-labelledby="pdp-spec-length">
+              <p id="pdp-spec-length" className="pdp-spec__label t-label">
+                Length(mm)
+              </p>
+              <div className="pdp-spec__options">
+                {lengths.map((l) => (
+                  <Button key={l} variant="secondary" selected={l === length} aria-pressed={l === length} onClick={() => pickLength(l)}>
+                    {l}mm
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* ---------- 선택 상품 ---------- */}
+      <section className="pdp-selected" aria-labelledby="pdp-selected-title">
+        <h2 id="pdp-selected-title" className="pdp-info__heading t-h3">
+          선택 상품
+        </h2>
+
+        <div className="sel-table" role="table" aria-labelledby="pdp-selected-title">
+          <div className="sel-table__row sel-table__row--head" role="row">
+            <span className="sel-table__cell t-h5" role="columnheader">
+              품목코드
+            </span>
+            <span className="sel-table__cell sel-table__cell--spec t-h5" role="columnheader">
+              규격
+            </span>
+            <span className="sel-table__cell t-h5" role="columnheader">
+              수량
+            </span>
+            <span className="sel-table__cell sel-table__cell--price t-h5" role="columnheader">
+              가격
+            </span>
+            <span className="sel-table__cell t-h5" role="columnheader">
+              삭제
+            </span>
+          </div>
+
+          {items.length > 0 ? (
+            items.map((it) => {
+              const spec = specLabel(it.diameter, it.length);
+              return (
+                <div key={`${it.diameter}-${it.length}`} className="sel-table__row" role="row">
+                  <span className="sel-table__cell sel-table__cell--code t-supporting" role="cell">
+                    {itemCode(it.diameter, it.length)}
+                    {/* 모바일: 규격 칸을 접고 품목코드 아래에 표시 */}
+                    <span className="sel-table__spec-inline" aria-hidden>
+                      {spec}
+                    </span>
+                  </span>
+                  <span className="sel-table__cell sel-table__cell--spec t-supporting" role="cell">
+                    {spec}
+                  </span>
+                  <span className="sel-table__cell sel-table__cell--qty t-supporting" role="cell">
+                    <button
+                      type="button"
+                      className="sel-table__icon-btn"
+                      aria-label={`${spec} 수량 줄이기`}
+                      disabled={it.qty <= 1}
+                      onClick={() => setQty(it, it.qty - 1)}
+                    >
+                      <img src="assets/product/minus.svg" alt="" width={12} height={12} />
+                    </button>
+                    <span className="sel-table__qty" aria-live="polite">
+                      <span className="sr-only">수량 </span>
+                      {it.qty}
+                    </span>
+                    <button
+                      type="button"
+                      className="sel-table__icon-btn"
+                      aria-label={`${spec} 수량 늘리기`}
+                      disabled={it.qty >= MAX_QTY}
+                      onClick={() => setQty(it, it.qty + 1)}
+                    >
+                      <img src="assets/product/plus.svg" alt="" width={12} height={12} />
+                    </button>
+                  </span>
+                  <span className="sel-table__cell sel-table__cell--price t-supporting" role="cell">
+                    {won(sale * it.qty)}
+                  </span>
+                  <span className="sel-table__cell sel-table__cell--del" role="cell">
+                    <button type="button" className="sel-table__icon-btn" aria-label={`${spec} 삭제`} onClick={() => remove(it)}>
+                      <img src="assets/product/x.svg" alt="" width={16} height={16} />
+                    </button>
+                  </span>
+                </div>
+              );
+            })
+          ) : (
+            <div className="sel-table__row sel-table__row--empty" role="row">
+              <span className="sel-table__cell t-supporting" role="cell">
+                규격을 선택하면 여기에 담겨요.
+              </span>
+            </div>
+          )}
+        </div>
+
+        <dl className="pdp-totals">
+          <div className="pdp-totals__row">
+            <dt className="pdp-info__label t-label">총 제품 금액</dt>
+            <dd className="pdp-info__value t-body">{won(product.listPrice * totalQty)}</dd>
+          </div>
+          <div className="pdp-totals__row">
+            <dt className="pdp-info__label t-label">총 할인 금액</dt>
+            <dd className="pdp-info__value t-body">
+              {totalQty > 0 ? '-' : ''}
+              {won(discount * totalQty)}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      {/* ---------- 예상결제금액 ---------- */}
+      <section className="pdp-checkout" aria-labelledby="pdp-checkout-title">
+        <div className="pdp-checkout__sum">
+          <h2 id="pdp-checkout-title" className="pdp-checkout__title t-h1">
+            예상결제금액
+          </h2>
+          <p className="pdp-checkout__amount">
+            <span className="pdp-checkout__qty t-label">총 수량 {totalQty}개</span>
+            <span className="pdp-checkout__price">
+              <strong className="t-h1">{(sale * totalQty).toLocaleString('ko-KR')}</strong>
+              <span className="pdp-checkout__unit t-label">원</span>
+            </span>
+          </p>
+        </div>
+        <div className="pdp-checkout__actions">
+          <Button variant="secondary" disabled={totalQty === 0}>
+            장바구니
+          </Button>
+          <Button variant="primary" disabled={totalQty === 0}>
+            구매하기
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
+}

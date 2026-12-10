@@ -1,0 +1,114 @@
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.history__muted {
+  color: var(--text-secondary);
+}
+
+/* ---------- 머리: 달 이동 + 요약 ---------- */
+.history__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+.history__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+/* Figma 인스턴스 크기(24) — Ghost · MD · Icon Only */
+.history__nav.xds-button--icon-only {
+  width: 24px;
+  height: 24px;
+}
+.history__nav .xds-button__icon,
+.history__nav .xds-button__icon img {
+  width: 12px;
+  height: 12px;
+}
+.history__month {
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.history__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  white-space: nowrap;
+}
+.history__summary .t-h5 {
+  color: var(--text-primary);
+}
+
+/* ---------- 월 표 ---------- */
+.history__table-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-container);
+}
+/* 테두리는 안쪽(Figma stroke inside) — 레이아웃 크기에 영향을 주지 않습니다. */
+.history__table-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.history__scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.history__scroll::-webkit-scrollbar {
+  display: none;
+}
+.history__table {
+  width: 100%;
+  min-width: 480px; /* 한 칸 40 — 더 좁으면 가로로 스크롤 */
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+/* TableHeaderCell · Compact */
+.history__table th {
+  height: 28px;
+  padding: var(--spacing-1) var(--spacing-2);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.history__th {
+  display: flex;
+  justify-content: center; /* 배지가 칸보다 넓어도 가운데 기준으로 */
+}
+.history__table th .ds-badge {
+  font-weight: 600;
+}
+/* TableCell · Balanced */
+.history__table td {
+  height: 36px;
+  padding: var(--spacing-2) var(--spacing-3);
+  background: var(--core-background-surface);
+  color: var(--text-primary);
+}
+.history__table td.is-empty {
+  color: var(--text-disabled);
+}
+
+/* ---------- 바닥 ---------- */
+.history__foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  padding-inline: var(--spacing-2);
+}
+.history__all {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}

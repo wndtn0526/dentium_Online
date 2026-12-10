@@ -1,48 +1,30 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Header } from './layout/Header';
 import { CategoryDrawer } from './layout/CategoryDrawer';
-import { WingBanner, WingQuickMenu } from './layout/Wing';
 import { Footer } from './layout/Footer';
 import { PageScrollbar } from './layout/PageScrollbar';
-import { Hero } from './sections/Hero';
-import { QuickMenu } from './sections/QuickMenu';
-import { BannerGrid } from './sections/BannerGrid';
-import { StripFreeShipping } from './sections/StripFreeShipping';
-import { PopularProducts } from './sections/PopularProducts';
-import { ImplantBrands } from './sections/ImplantBrands';
-import { StripPackage } from './sections/StripPackage';
-import { MonthlySeminar } from './sections/MonthlySeminar';
-import { MondaySeminar } from './sections/MondaySeminar';
-import { CategoryProducts } from './sections/CategoryProducts';
-import { Stats } from './sections/Stats';
-import { CustomerCenter } from './sections/CustomerCenter';
+import { HomePage } from './pages/HomePage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
+import { productDetails } from './data/productDetail';
+import { useRoute } from './router';
 
 /** 개발용: URL 에 ?grid 를 붙이면 12컬럼 그리드 오버레이 */
 const showGrid = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('grid');
 
 export default function App() {
+  const route = useRoute();
   const [categoryOpen, setCategoryOpen] = useState(false);
   const closeCategory = useCallback(() => setCategoryOpen(false), []);
 
+  // 페이지를 옮기면 LNB를 닫습니다.
+  useEffect(() => setCategoryOpen(false), [route]);
+
+  const product = route.name === 'product' ? productDetails[route.slug] : undefined;
+
   return (
     <>
-      <Header categoryOpen={categoryOpen} onCategoryClick={() => setCategoryOpen((v) => !v)} />
-      <main className="page-main">
-        <WingBanner />
-        <WingQuickMenu />
-        <Hero />
-        <QuickMenu />
-        <BannerGrid />
-        <StripFreeShipping />
-        <PopularProducts />
-        <ImplantBrands />
-        <StripPackage />
-        <MonthlySeminar />
-        <MondaySeminar />
-        <CategoryProducts />
-        <Stats />
-        <CustomerCenter />
-      </main>
+      <Header compact={!!product} categoryOpen={categoryOpen} onCategoryClick={() => setCategoryOpen((v) => !v)} />
+      {product ? <ProductDetailPage product={product} /> : <HomePage />}
       <Footer />
       <PageScrollbar />
       <CategoryDrawer open={categoryOpen} onClose={closeCategory} />

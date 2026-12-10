@@ -2,10 +2,16 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
+  gap: var(--spacing-1);
   height: 20px;
   padding-inline: var(--spacing-2);
   border-radius: var(--radius-inner);
   white-space: nowrap;
 }
+.ds-token--md { height: 24px; }
+.ds-token > img { flex-shrink: 0; }
+
+.ds-token--default { background: var(--core-neutral); color: var(--text-primary); }
+.ds-token--green { background: var(--green-background); color: var(--green-text); }
 .ds-token--orange { background: var(--orange-background); color: var(--orange-text); }
 .ds-token--blue { background: var(--blue-background); color: var(--blue-text); }

@@ -9,13 +9,21 @@
   transition: background-color 0.12s ease;
 }
 
-.xds-button--md {
+/* ---------- Size ---------- */
+.xds-button--lg {
   height: var(--element-large);
   padding-inline: var(--spacing-3);
 }
-
-.xds-button--icon-only.xds-button--md {
+.xds-button--md {
+  height: var(--element-medium);
+  padding-inline: var(--spacing-3);
+}
+.xds-button--icon-only.xds-button--lg {
   width: var(--element-large);
+  padding: 0;
+}
+.xds-button--icon-only.xds-button--md {
+  width: var(--element-medium);
   padding: 0;
 }
 
@@ -35,14 +43,36 @@
   text-overflow: ellipsis;
 }
 
-/* Ghost — Default: 투명 / Hover: Overlay Hover / Pressed: Overlay Pressed */
+/* ---------- Variant (Rest) ---------- */
+/* Ghost — 채우기 없음 */
 .xds-button--ghost {
-  background: transparent;
+  background-color: transparent;
 }
-.xds-button--ghost:hover {
-  background: var(--core-overlay-hover);
+/* Secondary — Core/Neutral */
+.xds-button--secondary {
+  background-color: var(--core-neutral);
 }
-.xds-button--ghost:active,
-.xds-button--ghost.is-active {
-  background: var(--core-overlay-pressed);
+/* Primary — Core/Accent · 글자 Core/On Accent */
+.xds-button--primary {
+  background-color: var(--core-accent);
+  color: var(--core-on-accent);
+}
+
+/* ---------- State ---------- */
+/* Hover / Pressed — 기본 채우기 위에 오버레이를 한 겹 더 깝니다(Figma 채우기 순서와 같음). */
+.xds-button:not(:disabled):hover {
+  background-image: linear-gradient(var(--core-overlay-hover), var(--core-overlay-hover));
+}
+.xds-button:not(:disabled):active,
+.xds-button.is-active {
+  background-image: linear-gradient(var(--core-overlay-pressed), var(--core-overlay-pressed));
+}
+/* Disabled — 50% */
+.xds-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+/* Focused — 2px Core/Accent 테두리(바깥쪽, Figma stroke outside) */
+.xds-button.is-selected {
+  box-shadow: 0 0 0 2px var(--core-accent);
 }

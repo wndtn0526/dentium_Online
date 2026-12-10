@@ -26,6 +26,12 @@
   min-width: 0;
   padding-top: 3.5px;
 }
+/* 서브 페이지 GNB 112 = 위 32 + 아이콘 박스 64 + 아래 16 (Figma 2800:5210) */
+@media (min-width: 1024px) {
+  .gnb--compact .gnb__inner {
+    padding-block: 32px var(--spacing-4);
+  }
+}
 
 /* 메뉴(Ghost Button)와 같은 상태 속성 */
 .state-overlay {

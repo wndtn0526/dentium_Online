@@ -16,9 +16,9 @@ type Props = {
 };
 
 export function ProductCard({ product, layout = 'vertical', rank, borderedThumb = false }: Props) {
-  const { name, image, price } = product;
+  const { name, image, price, href = '#' } = product;
   return (
-    <a href="#" className={`product-card product-card--${layout}`}>
+    <a href={href} className={`product-card product-card--${layout}`}>
       <div className="product-card__media">
         <Thumbnail src={image} alt="" variant={image ? 'image' : 'skeleton'} bordered={borderedThumb} className="product-card__thumb" />
         {rank !== undefined && (

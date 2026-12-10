@@ -1,0 +1,295 @@
+/* 섹션 사이 40 · 섹션 안 24 — Figma "right"(2801:6733) */
+.pdp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+.pdp-info__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+.pdp-info__heading {
+  color: var(--core-accent);
+}
+
+/* ---------- 상품 요약 ---------- */
+.pdp-info__head {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.pdp-info__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.pdp-info__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-2) var(--spacing-4);
+}
+.pdp-info__name {
+  min-width: 0;
+  color: var(--core-accent);
+}
+.pdp-info__actions {
+  display: flex;
+  gap: var(--spacing-2);
+}
+/* Figma "Button · share / heart" — 상태 베리언트가 없는 24 아이콘 버튼 */
+.pdp-info__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-element);
+}
+
+/* 가격 */
+.pdp-price {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.pdp-price__list {
+  color: var(--text-secondary);
+}
+.pdp-price__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+.pdp-price__sale {
+  display: flex;
+  align-items: flex-end;
+  color: var(--core-accent);
+  white-space: nowrap;
+}
+.pdp-price__rate {
+  color: var(--text-secondary);
+}
+.pdp-price__unit {
+  padding-bottom: 3px;
+}
+
+/* ---------- 제품정보 · 합계 (라벨 92 = 한 컬럼) ---------- */
+.pdp-info__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+.pdp-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.pdp-info__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+}
+.pdp-info__label {
+  flex-shrink: 0;
+  width: 92px;
+  color: var(--text-secondary);
+}
+.pdp-info__value {
+  color: var(--core-accent);
+}
+.pdp-info__value .ds-token {
+  vertical-align: top;
+}
+
+/* ---------- 규격 선택 ---------- */
+.pdp-spec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.pdp-spec__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+}
+/* 버튼(36) 첫 줄의 세로 중앙 — 버튼이 여러 줄로 넘어가도 라벨은 첫 줄에 맞춥니다. */
+.pdp-spec__label {
+  flex-shrink: 0;
+  width: 92px;
+  padding-block: var(--spacing-2);
+  color: var(--text-primary);
+}
+.pdp-spec__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+/* ---------- 선택 상품 ---------- */
+.pdp-selected {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+/* Table — 열 180 · 180 · 94 · 나머지 · 48 (좁아지면 앞의 두 열이 줄어듭니다) */
+.sel-table {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-container);
+}
+.sel-table::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.sel-table__row {
+  display: grid;
+  grid-template-columns: minmax(0, 180px) minmax(0, 180px) 94px minmax(max-content, 1fr) 48px;
+}
+.sel-table__cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-width: 0;
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--core-background-surface);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+/* TableHeaderCell · Balanced */
+.sel-table__row--head .sel-table__cell {
+  padding: var(--spacing-2) var(--spacing-3);
+  background: var(--core-background-muted);
+  box-shadow: inset 0 calc(var(--border-width) * -1) 0 var(--border-default);
+  color: var(--text-secondary);
+}
+.sel-table__cell--price {
+  justify-content: flex-end;
+}
+/* TableCell · Hovered */
+.sel-table__row:not(.sel-table__row--head, .sel-table__row--empty):hover > .sel-table__cell {
+  background: var(--core-overlay-hover);
+}
+.sel-table__row--empty .sel-table__cell {
+  grid-column: 1 / -1;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.sel-table__cell--qty {
+  gap: var(--spacing-4);
+}
+.sel-table__qty {
+  min-width: 1ch;
+  text-align: center;
+}
+.sel-table__icon-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: var(--radius-inner);
+}
+.sel-table__icon-btn:disabled {
+  cursor: default;
+}
+.sel-table__spec-inline {
+  display: none;
+}
+
+/* 합계 */
+.pdp-totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.pdp-totals__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+}
+.pdp-totals .pdp-info__label {
+  width: auto;
+}
+
+/* ---------- 예상결제금액 ---------- */
+.pdp-checkout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+.pdp-checkout__sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+.pdp-checkout__title {
+  color: var(--core-accent);
+}
+.pdp-checkout__amount {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-2);
+  white-space: nowrap;
+}
+.pdp-checkout__qty {
+  padding-bottom: 3px;
+  color: var(--text-secondary);
+}
+.pdp-checkout__price {
+  display: flex;
+  align-items: flex-end;
+  color: var(--core-accent);
+}
+/* Figma: "원" 칸 폭 21 */
+.pdp-checkout__unit {
+  min-width: 21px;
+  padding-bottom: 3px;
+}
+.pdp-checkout__actions {
+  display: flex;
+  gap: var(--spacing-2);
+}
+.pdp-checkout__actions > .xds-button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .pdp-info__row {
+    flex-wrap: wrap;
+  }
+  /* 규격 칸을 접고 품목코드 아래에 규격을 표시합니다. */
+  .sel-table__row {
+    grid-template-columns: minmax(0, 1fr) 94px minmax(max-content, auto) 40px;
+  }
+  .sel-table__cell--spec {
+    display: none;
+  }
+  .sel-table__cell--code {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .sel-table__spec-inline {
+    display: block;
+    color: var(--text-secondary);
+  }
+  .sel-table__cell {
+    padding-inline: var(--spacing-3);
+  }
+  .sel-table__cell--del {
+    padding-inline: var(--spacing-3);
+  }
+}
