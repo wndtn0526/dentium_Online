@@ -117,3 +117,60 @@
   gap: var(--spacing-1);
   color: var(--text-on-dark);
 }
+
+/* ---------- 콘텐츠가 1280보다 좁으면 정보 줄을 화면 폭에서 줄바꿈 ---------- */
+@media (max-width: 1327px) {
+  .footer__company {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .footer__row,
+  .footer__cs .footer__row {
+    flex-wrap: wrap;
+    gap: var(--spacing-1) var(--spacing-4);
+    white-space: normal;
+  }
+  .footer__pair {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Tablet: 회사 정보 아래 고객센터 ---------- */
+@media (max-width: 1023px) {
+  .footer__main {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .footer__company {
+    flex: none;
+    gap: 40px;
+  }
+  .footer__cs {
+    align-self: stretch;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .footer {
+    padding-bottom: 56px;
+  }
+  .footer__inner {
+    gap: 40px;
+  }
+  .footer__top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-4);
+  }
+  .footer__links {
+    flex-wrap: wrap;
+    gap: var(--spacing-2) var(--spacing-4);
+  }
+  .footer__pay {
+    flex-wrap: wrap;
+  }
+  .footer__pair {
+    white-space: normal;
+  }
+}

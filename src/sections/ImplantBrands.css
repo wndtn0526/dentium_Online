@@ -1,8 +1,11 @@
 .brands {
   overflow: clip; /* 우측으로 넘치는 카드 · 오버레이를 섹션 경계에서 자름 */
-  height: 1020px;
-  padding-top: 56px;
+  padding-block: 56px;
   background: var(--surface-card);
+}
+/* 콘텐츠 1280에서는 Figma 프레임 높이 그대로 */
+@media (min-width: 1328px) {
+  .brands { height: 1020px; }
 }
 .brands__inner {
   display: flex;
@@ -29,10 +32,13 @@
   flex-direction: column;
   color: var(--text-on-dark);
 }
-/* 설명은 한 줄(헤더 136 고정). 웹 Pretendard 가 Figma 보다 ~0.4% 넓게 그려져 SUPERLINE 문구가 1px 넘치므로 줄바꿈을 막습니다. */
 .brands__desc {
-  white-space: nowrap;
   color: var(--core-accent-muted);
+}
+/* 콘텐츠 1280에서 설명은 한 줄(헤더 136). 웹 Pretendard 가 Figma 보다 ~0.4% 넓게 그려져 SUPERLINE 문구가 1px 넘치므로 줄바꿈을 막습니다.
+ * 그보다 좁으면 열 폭이 줄어드니 줄바꿈을 허용합니다. */
+@media (min-width: 1328px) {
+  .brands__desc { white-space: nowrap; }
 }
 
 .brands__list {

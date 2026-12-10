@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { MEDIA, useMediaQuery } from '../../hooks/useMediaQuery';
 import './CarouselRail.css';
+
+/** 버튼 대신 손가락으로 밀어서 넘기는 조건: 태블릿 이하 또는 터치 기기 */
+const SWIPE_QUERY = `${MEDIA.tablet}, ${MEDIA.touch}`;
 
 /**
  * 우측으로 넘치는 카드 레일
@@ -7,6 +11,7 @@ import './CarouselRail.css';
  *  - 콘텐츠 우측 끝부터: blur(50) + 흰색 그라데이션 오버레이
  *  - 다음 버튼(53 스퀘어클)은 콘텐츠 우측 끝선 중앙에 위치
  *  - 스크롤 후에는 좌측에도 같은 오버레이 + 이전 버튼(좌우 반전)
+ * 태블릿 이하·터치 기기에서는 버튼과 오버레이 없이 화면 끝까지 가로 스크롤(카드 단위 스냅)합니다.
  */
 type Props = {
   children: ReactNode;
@@ -34,6 +39,7 @@ export function CarouselRail({ children, gap = 16, buttonCenter, label }: Props)
   const viewRef = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState(0);
   const [max, setMax] = useState(0);
+  const swipe = useMediaQuery(SWIPE_QUERY);
 
   const measure = useCallback(() => {
     const track = trackRef.current;
@@ -63,6 +69,18 @@ export function CarouselRail({ children, gap = 16, buttonCenter, label }: Props)
   const go = (dir: 1 | -1) => setOffset((o) => Math.max(0, Math.min(max, o + dir * step())));
 
   const style = { '--rail-gap': `${gap}px`, ...(buttonCenter !== undefined && { '--rail-button-y': `${buttonCenter}px` }) } as CSSProperties;
+
+  if (swipe) {
+    return (
+      <div className="rail rail--swipe" style={style} role="region" aria-roledescription="carousel" aria-label={label}>
+        <div className="rail__view" ref={viewRef} tabIndex={0}>
+          <div className="rail__track" ref={trackRef}>
+            {children}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="rail" style={style} role="region" aria-roledescription="carousel" aria-label={label}>

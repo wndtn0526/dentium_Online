@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { wingBanners, wingMenus } from '../data/wing';
 import { Badge } from '../components/ui/Badge';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import './Wing.css';
 
+/** 콘텐츠(1280) 옆에 윙(288 + 여백 16)이 들어가는 화면 폭 — Wing.css와 같은 값 */
+const WING_ROOM = '(min-width: 1888px)';
+
 /**
- * 좌측 윙 — 콘텐츠(1280) 왼쪽 끝 −16 · 288 × 342 · CT 배너 (Figma Overlay 1142:30940)
+ * 좌측 윙 — 화면 왼쪽 끝 +16 · 288 × 342 · CT 배너 (Figma Overlay 1142:30940)
  * 뷰포트 1888px 이상에서 노출
  */
 export function WingBanner() {
@@ -45,13 +49,16 @@ export function WingBanner() {
 }
 
 /**
- * 우측 윙 — 콘텐츠(1280) 오른쪽 끝 +16 · Quick Menu (Figma wing 1142:30924 / 접힘 2858:8637)
+ * 우측 윙 — 화면 오른쪽 끝 −16 · Quick Menu (Figma wing 컴포넌트 2861:8670)
  *  - 펼침 288 × 251: 제목 + 접기 버튼(>) · 구분선 · 아이콘 + 라벨
  *  - 접힘  54 × 251: 펼치기 버튼(<) · 구분선 · 아이콘만. 오른쪽 끝선을 기준으로 접힙니다.
- * 뷰포트 1888px 이상에서 노출
+ * 데스크톱(1024px 이상)에서 노출. 콘텐츠 옆에 자리가 있으면(1888px 이상) 펼침, 없으면 접힘으로 시작하고,
+ * 사용자가 누르면 그 화면 구간에서는 사용자가 고른 상태를 유지합니다.
  */
 export function WingQuickMenu() {
-  const [collapsed, setCollapsed] = useState(false);
+  const roomy = useMediaQuery(WING_ROOM);
+  const [choice, setChoice] = useState<{ roomy: boolean; collapsed: boolean } | null>(null);
+  const collapsed = choice && choice.roomy === roomy ? choice.collapsed : !roomy;
 
   return (
     <aside className="wing wing--end" aria-label="퀵 메뉴">
@@ -64,7 +71,7 @@ export function WingQuickMenu() {
               className="wing-menu__toggle"
               aria-expanded={!collapsed}
               aria-label={collapsed ? '퀵 메뉴 펼치기' : '퀵 메뉴 접기'}
-              onClick={() => setCollapsed((v) => !v)}
+              onClick={() => setChoice({ roomy, collapsed: !collapsed })}
             >
               <img
                 src={collapsed ? 'assets/icons/chevron-left.svg' : 'assets/icons/chevron-right.svg'}

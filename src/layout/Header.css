@@ -7,19 +7,23 @@
 
 /* ---------- GNB 영역 (136) ---------- */
 .gnb {
-  height: 136px;
   background: var(--core-background-surface);
 }
+/* 높이 136 = 위아래 36 + 아이콘 박스 64 */
 .gnb__inner {
+  position: relative;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  gap: var(--spacing-6);
   padding-block: 36px;
 }
 .gnb__left {
   display: flex;
+  flex: 1;
   align-items: flex-start;
   gap: var(--spacing-6);
+  min-width: 0;
   padding-top: 3.5px;
 }
 
@@ -47,6 +51,7 @@
 
 .gnb__utils {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: var(--spacing-4);
 }
@@ -72,9 +77,56 @@
   height: 56px;
   background: var(--core-background-surface);
 }
+/* 메뉴가 화면보다 길면 가로로 스크롤합니다(태블릿·모바일). */
 .header-menu__inner {
   display: flex;
   align-items: center;
   gap: var(--spacing-2);
   height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.header-menu__inner::-webkit-scrollbar {
+  display: none;
+}
+.header-menu__inner > * {
+  flex-shrink: 0;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1023px) {
+  .gnb__inner {
+    padding-block: var(--spacing-6);
+  }
+}
+
+/* ---------- Mobile: 1줄 로고 + 아이콘 · 2줄 검색 ---------- */
+@media (max-width: 767px) {
+  .gnb__inner {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: var(--spacing-3);
+    padding-block: var(--spacing-3) var(--spacing-4);
+  }
+  .gnb__left {
+    display: contents;
+  }
+  .gnb__logo {
+    min-width: 0;
+  }
+  .gnb__logo img {
+    max-width: 100%;
+    height: auto;
+  }
+  .gnb__utils {
+    gap: 0;
+  }
+  .gnb .search {
+    order: 1;
+    flex-basis: 100%;
+  }
+  /* 알림 팝오버는 GNB 전체 폭 기준으로 펼칩니다 */
+  .gnb__alarm {
+    position: static;
+  }
 }

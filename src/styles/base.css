@@ -37,7 +37,9 @@ body {
 }
 
 body {
-  min-width: var(--grid-width);
+  min-width: 320px;
+  word-break: keep-all; /* 한글은 단어(어절) 단위로 줄바꿈 */
+  overflow-wrap: break-word;
   font-family: var(--font-family);
   color: var(--text-primary);
   background: var(--core-background-surface);
@@ -123,7 +125,7 @@ img {
 .t-supporting { font-size: 12px; line-height: 20px; font-weight: 400; }
 
 /* ==========================================================================
-   Layout Grid — 콘텐츠 1280px · 12 columns · column 92px · gutter 16px
+   Layout Grid — Desktop 12 · Tablet 8 · Mobile 4 columns (tokens.css 참고)
    ========================================================================== */
 .container {
   width: var(--grid-width);
@@ -136,6 +138,10 @@ img {
   column-gap: var(--grid-gutter);
 }
 
+/* 12컬럼 기준 span. 태블릿(8)·모바일(4)에서는 비율에 맞춰 바꿉니다.
+ *   Desktop 12 : 2 · 3 · 4 · 6 · 8 · 10 · 12
+ *   Tablet   8 : 2 · 4 · 8 · 8 · 8 ·  8 ·  8   (3컬럼 → 절반, 4컬럼 이상 → 한 줄)
+ *   Mobile   4 : 2 · 2 · 4 · 4 · 4 ·  4 ·  4 */
 .col-span-2 { grid-column: span 2; }
 .col-span-3 { grid-column: span 3; }
 .col-span-4 { grid-column: span 4; }
@@ -144,7 +150,21 @@ img {
 .col-span-10 { grid-column: span 10; }
 .col-span-12 { grid-column: span 12; }
 
-/* N컬럼 폭 = N × 92 + (N − 1) × 16 */
+@media (max-width: 1023px) {
+  .grid { row-gap: var(--grid-gutter); }
+  .col-span-3 { grid-column: span 4; }
+  .col-span-4,
+  .col-span-6,
+  .col-span-8,
+  .col-span-10,
+  .col-span-12 { grid-column: 1 / -1; }
+}
+
+@media (max-width: 767px) {
+  .col-span-3 { grid-column: span 2; }
+}
+
+/* N컬럼 폭 = N × 컬럼 + (N − 1) × 거터  (괄호 안은 콘텐츠 1280 기준) */
 :root {
   --col-2: calc(var(--grid-column) * 2 + var(--grid-gutter) * 1); /* 200 */
   --col-3: calc(var(--grid-column) * 3 + var(--grid-gutter) * 2); /* 308 */
@@ -152,7 +172,7 @@ img {
   --col-6: calc(var(--grid-column) * 6 + var(--grid-gutter) * 5); /* 632 */
   --col-8: calc(var(--grid-column) * 8 + var(--grid-gutter) * 7); /* 848 */
   --col-10: calc(var(--grid-column) * 10 + var(--grid-gutter) * 9); /* 1064 */
-  /* 콘텐츠 영역 우측 끝에서 뷰포트 끝까지의 거리 */
+  /* 콘텐츠 영역 끝에서 뷰포트 끝까지의 거리 */
   --content-edge: calc((100vw - var(--grid-width)) / 2);
 }
 

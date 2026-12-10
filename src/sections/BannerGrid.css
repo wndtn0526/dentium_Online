@@ -7,6 +7,13 @@
   flex-direction: column;
   gap: var(--spacing-4);
 }
+/* 12컬럼 [3 · 3 · 6] / [6 · 3 · 3] → 태블릿 [4 · 4 | 8] · 모바일 [2 · 2 | 4] (base.css col-span) */
 .banner-grid__item {
   height: 260px;
+}
+@media (max-width: 1023px) {
+  .banner-grid__item { height: 200px; }
+}
+@media (max-width: 767px) {
+  .banner-grid__item { height: 140px; }
 }

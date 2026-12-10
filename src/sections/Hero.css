@@ -1,28 +1,35 @@
-/* 히어로 · 382 · 흰 배경 · py 8 · gap 24 */
+/* 히어로 · 흰 배경 · py 8 · gap 24 (Figma 382 = 8 + 306 + 24 + 36 + 8)
+ * 배너(2:1)는 Desktop·Tablet에서 2장을 화면 중앙에, Mobile에서 1장을 콘텐츠 폭으로 보여 줍니다.
+ * 배너 폭 = min(612, (콘텐츠 폭 − 간격 12) / 2) — 콘텐츠 1280에서 612 × 306 */
 .hero {
+  --hero-gap: 12px;
+  --hero-slide-w: min(612px, (var(--grid-width) - var(--hero-gap)) / 2);
+  --hero-slide-h: calc(var(--hero-slide-w) / 2);
+  --hero-anchor: calc(var(--hero-slide-w) + var(--hero-gap) / 2); /* 기준 슬라이드 왼쪽 끝 ~ 화면 중앙 */
   display: flex;
   flex-direction: column;
   gap: var(--spacing-6);
-  height: 382px;
   padding-block: var(--spacing-2);
   background: var(--core-background-surface);
 }
 
 .hero__stage {
   position: relative;
-  height: 306px;
+  height: var(--hero-slide-h);
   overflow: hidden;
+  touch-action: pan-y; /* 가로 스와이프는 배너 넘김 */
 }
 
-/* 기준 위치(rel 0): 화면 중앙에서 왼쪽으로 612 + 6 */
+/* 기준 위치(rel 0): 화면 중앙에서 왼쪽으로 배너 폭 + 6. --rel 만큼 (배너 + 간격) 단위로 이동 */
 .hero__slide {
   position: absolute;
   top: 0;
-  left: calc(50% - 612px - 6px);
-  width: 612px;
-  height: 306px;
+  left: calc(50% - var(--hero-anchor));
+  width: var(--hero-slide-w);
+  height: var(--hero-slide-h);
   overflow: hidden;
   border-radius: 8px;
+  transform: translateX(calc(var(--rel) * (var(--hero-slide-w) + var(--hero-gap))));
   transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .hero__img {
@@ -50,7 +57,8 @@
 
 .hero__progress {
   position: relative;
-  width: 1032px;
+  flex: 1;
+  max-width: 1032px;
   height: 2px;
   background: var(--unbound-progress-track);
 }
@@ -63,6 +71,7 @@
 
 .hero__control-group {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: var(--spacing-2);
 }
@@ -104,6 +113,22 @@
   padding: 10px;
   border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-full);
+}
+
+@media (max-width: 1023px) {
+  .hero__controls {
+    gap: var(--spacing-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    --hero-slide-w: var(--grid-width);
+    --hero-anchor: calc(var(--hero-slide-w) / 2);
+  }
+  .hero__controls {
+    gap: var(--spacing-4);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,8 +1,10 @@
 .seminar {
-  min-height: 1068px; /* Figma 1068 — 탭 전환 시 높이 고정 */
-  padding-bottom: 56px;
-  padding-top: 56px;
+  padding-block: 56px;
   background: var(--surface-card);
+}
+/* 콘텐츠 1280: Figma 1068 — 탭 전환 시 높이 고정 */
+@media (min-width: 1328px) {
+  .seminar { min-height: 1068px; }
 }
 .seminar__inner {
   display: flex;
@@ -19,6 +21,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--spacing-4);
+}
+/* 탭이 화면보다 길면 가로 스크롤 */
+.seminar__bar > .ds-tabs {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seminar__bar > .ds-tabs::-webkit-scrollbar {
+  display: none;
+}
+.seminar__bar > :not(.ds-tabs) {
+  flex-shrink: 0;
 }
 
 /* 2컬럼 띠배너 + 10컬럼 목록 (gap = 거터 16) */
@@ -112,11 +127,12 @@
   padding: var(--spacing-1);
   border-radius: var(--radius-container);
 }
+/* 408 × 272 (3:2). 좁은 화면에서는 카드 폭의 절반까지 줄어듭니다. */
 .seminar-card__poster {
   position: relative;
   flex-shrink: 0;
-  width: 408px;
-  height: 272px;
+  width: min(408px, 50%);
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: var(--radius-element);
 }
@@ -182,4 +198,48 @@
   min-height: 280px;
   padding: var(--spacing-4);
   color: var(--text-disabled);
+}
+
+/* ---------- Tablet: 띠배너를 목록 위 가로형으로 ---------- */
+@media (max-width: 1023px) {
+  .seminar__body {
+    grid-template-columns: 100%;
+    row-gap: var(--spacing-4);
+  }
+  .seminar-banner {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: var(--spacing-6);
+    min-height: 0;
+    padding: var(--spacing-6);
+  }
+  /* 세로형 크롭(left −94.69% · 285%) 대신 영역을 덮도록 */
+  .seminar-banner__bg img {
+    left: 0;
+    width: 100%;
+    object-fit: cover;
+  }
+}
+
+/* ---------- Mobile: 카드는 포스터 위 · 정보 아래 ---------- */
+@media (max-width: 767px) {
+  .seminar-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--spacing-4);
+  }
+  .seminar-card {
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+  .seminar-card__poster {
+    width: 100%;
+  }
+  .seminar-card__info {
+    flex: none;
+    align-self: stretch;
+  }
+  .seminar-card__title-row {
+    flex-wrap: wrap;
+  }
 }

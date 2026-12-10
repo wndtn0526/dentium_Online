@@ -13,9 +13,11 @@
   color: var(--unbound-highlight-yellow);
 }
 .stats__desc {
-  min-height: 108px; /* Figma 고정 높이 */
   padding-top: var(--spacing-6);
   color: var(--core-accent-muted);
+}
+@media (min-width: 1024px) {
+  .stats__desc { min-height: 108px; } /* Figma 고정 높이 */
 }
 
 .stats__cards {
@@ -24,6 +26,7 @@
   gap: var(--spacing-4);
 }
 .stats__card {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -44,3 +47,33 @@
 }
 .stats__label { color: var(--text-primary); }
 .stats__sub { color: var(--text-secondary); }
+
+/* ---------- Tablet: 문구 아래 카드 3개를 같은 폭으로 ---------- */
+@media (max-width: 1023px) {
+  .stats {
+    padding-block: 80px;
+  }
+  .stats__inner {
+    row-gap: 40px;
+  }
+  .stats__cards {
+    justify-content: flex-start;
+  }
+  .stats__card {
+    flex: 1 1 0;
+    width: auto;
+  }
+}
+
+/* ---------- Mobile: 카드 세로로 · 문구 줄바꿈은 화면 폭에 맡김 ---------- */
+@media (max-width: 767px) {
+  .stats {
+    padding-block: 56px;
+  }
+  .stats__cards {
+    flex-direction: column;
+  }
+  .stats__desc br {
+    display: none;
+  }
+}

@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { heroBanners } from '../data/home';
+import { MEDIA, useMediaQuery } from '../hooks/useMediaQuery';
 import './Hero.css';
 
-const SLIDE_W = 612;
-const GAP = 12;
-const UNIT = SLIDE_W + GAP;
 const INTERVAL = 5000;
+/** 이 거리(px) 이상 가로로 밀면 배너를 넘깁니다(터치) */
+const SWIPE = 40;
 
 /**
- * 히어로 · 풀폭 캐러셀 — 612 × 306 배너 2장이 화면 중앙에 오도록 배치(1920 기준 track x = −282)
+ * 히어로 · 풀폭 캐러셀 — 배너 2장이 화면 중앙에 오도록 배치(1920 기준 612 × 306, track x = −282)
+ * 모바일에서는 1장씩 보여 줍니다. 배너 크기·위치는 Hero.css의 --hero-* 변수로 계산합니다.
  * 무한 루프를 위해 배너 목록을 2벌 렌더링하고, 화면 밖에서 반대편으로 넘어가는 슬라이드는 transition 없이 이동합니다.
  */
 export function Hero() {
@@ -19,6 +20,8 @@ export function Hero() {
   const [cursor, setCursor] = useState(1); // 0 … n-1
   const [playing, setPlaying] = useState(true);
   const prevRel = useRef<number[]>([]);
+  const touchX = useRef<number | null>(null);
+  const single = useMediaQuery(MEDIA.mobile);
 
   const index = cursor % total;
 
@@ -36,20 +39,28 @@ export function Hero() {
     prevRel.current = rels;
   });
 
+  const visible = (rel: number) => rel === 0 || (!single && rel === 1);
+
   return (
     <section className="hero" aria-roledescription="carousel" aria-label="메인 배너">
-      <div className="hero__stage">
+      <div
+        className="hero__stage"
+        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) >= SWIPE) go(dx < 0 ? 1 : -1);
+        }}
+      >
         {slides.map((s, p) => (
           <a
             key={`${s.id}-${p}`}
             href="#"
             className="hero__slide"
-            aria-hidden={rels[p] < 0 || rels[p] > 1}
-            tabIndex={rels[p] === 0 || rels[p] === 1 ? 0 : -1}
-            style={{
-              transform: `translateX(${rels[p] * UNIT}px)`,
-              transition: jumps[p] ? 'none' : undefined,
-            }}
+            aria-hidden={!visible(rels[p])}
+            tabIndex={visible(rels[p]) ? 0 : -1}
+            style={{ '--rel': rels[p], transition: jumps[p] ? 'none' : undefined } as CSSProperties}
           >
             <img src={s.image} alt={s.alt} className={s.id === 'hb-1' ? 'hero__img hero__img--offset' : 'hero__img'} />
           </a>

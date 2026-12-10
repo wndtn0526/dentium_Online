@@ -26,17 +26,18 @@
   opacity: 1;
 }
 
+/* 320. 좁은 화면에서는 오른쪽에 딤 56을 남겨 닫을 곳을 둡니다. */
 .lnb__drawer {
   position: absolute;
   top: 0;
   left: 0;
   display: flex;
   flex-direction: column;
-  width: 320px;
+  width: min(320px, 100vw - 56px);
   height: 100%;
   background: var(--core-background-surface);
   border-right: var(--border-width) solid var(--border-default);
-  transform: translateX(-320px);
+  transform: translateX(-100%);
   transition: transform 0.3s ease-out;
 }
 .lnb.is-open .lnb__drawer {
@@ -178,6 +179,36 @@
   align-items: flex-start;
   gap: var(--spacing-4);
 }
+
+/* 가장 넓은 패널(880 = 3Depth 3열 + 프로모션 카드)이 Drawer 옆에 다 들어가지 않는 화면(1216px 미만, 마우스 사용)에서는
+ * 프로모션 카드를 숨겨 3·4Depth 목록을 온전히 보여 줍니다(최대 616). 데이터가 더 늘어나도 화면 밖으로 나가지 않도록 가로 스크롤을 둡니다. */
+.lnb-panel {
+  max-width: calc(100vw - 320px - var(--spacing-4));
+  overflow-x: auto;
+}
+@media (max-width: 1215px) {
+  .lnb-panel .lnb-featured {
+    display: none;
+  }
+}
+
+/* 태블릿 이하 · 터치: Drawer 안에서 2Depth 아래로 펼침. 3Depth 제목이 2Depth 라벨(32)과 같은 선에서 시작합니다. */
+.lnb-panel__columns--inline {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--spacing-2);
+  padding: var(--spacing-1) 0 var(--spacing-2) var(--spacing-6);
+}
+.lnb-panel__columns--inline .lnb-panel__col {
+  width: auto;
+}
+.lnb-panel__columns--inline .lnb-panel__col--singles {
+  gap: 0;
+}
+.lnb-panel__columns--inline .side-nav-item--d4 {
+  padding-left: var(--spacing-5);
+}
 .lnb-panel__col {
   display: flex;
   flex-direction: column;
@@ -242,4 +273,9 @@
   .lnb__drawer,
   .lnb__dim { transition: none; }
   .lnb-panel { animation: none; }
+}
+
+/* 아코디언 2Depth는 펼침 여부를 항상 보여 줍니다 */
+button.side-nav-item--d2 .side-nav-item__expand {
+  visibility: visible;
 }

@@ -40,6 +40,8 @@
   position: absolute;
   inset: 0;
 }
+/* backdrop-filter는 표준 속성만 씁니다. -webkit- 버전을 함께 적으면 빌드(CSS 압축)에서 표준 속성이 빠져
+ * Chrome에서 블러가 사라집니다. 접두사는 빌드 도구가 자동으로 붙입니다. */
 .rail__veil > span {
   backdrop-filter: blur(var(--r));
   -webkit-mask-image: linear-gradient(var(--veil-dir), transparent var(--from), #000 var(--to));
@@ -82,14 +84,37 @@
   max-width: none;
   pointer-events: none;
 }
+/* 버튼 중심은 콘텐츠 끝선. 화면 여백이 버튼 반폭보다 좁으면(1328px 미만) 화면 끝에서 8 안쪽까지 당깁니다. */
+.rail__btn {
+  --rail-btn-shift: min(0px, var(--content-edge) - 26.5px - var(--spacing-2));
+}
 .rail__btn--next {
-  left: 100%;
+  left: calc(100% + var(--rail-btn-shift));
 }
 .rail__btn--prev {
-  left: 0;
+  left: calc(0px - var(--rail-btn-shift));
 }
 .rail__btn--prev img {
   transform: scaleX(-1);
+}
+
+/* ---------- 스와이프 모드 (태블릿 이하 · 터치 기기) ----------
+ * 뷰를 화면 끝까지 넓히고 같은 폭만큼 안쪽 여백을 줘서, 첫 카드는 그리드 시작선에 맞고 스크롤하면 화면 끝까지 흐릅니다. */
+.rail--swipe .rail__view {
+  width: auto;
+  margin-inline: calc(var(--content-edge) * -1);
+  padding-inline: var(--content-edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--content-edge);
+  scrollbar-width: none;
+}
+.rail--swipe .rail__view::-webkit-scrollbar {
+  display: none;
+}
+.rail--swipe .rail__track > * {
+  scroll-snap-align: start;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,8 +1,11 @@
 .monday {
   overflow: clip; /* 우측으로 넘치는 카드 · 오버레이를 섹션 경계에서 자름 */
-  height: 1089px;
-  padding-top: 56px;
+  padding-block: 56px;
   background: var(--background-wash-on-web);
+}
+/* 콘텐츠 1280에서는 Figma 프레임 높이 그대로 */
+@media (min-width: 1328px) {
+  .monday { height: 1089px; }
 }
 .monday__inner {
   display: flex;
@@ -25,12 +28,13 @@
   gap: var(--spacing-4);
   min-width: 0;
 }
+/* 848 × 477 (16:9) */
 .monday__player {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 477px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-container);
@@ -90,7 +94,8 @@
 }
 .monday__meta {
   display: flex;
-  gap: var(--spacing-6);
+  flex-wrap: wrap;
+  gap: var(--spacing-1) var(--spacing-6);
 }
 .monday__meta > div {
   display: flex;
@@ -140,12 +145,13 @@
   width: var(--col-3);
   flex-shrink: 0;
 }
+/* 308 × 173 */
 .video-card__thumb {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  height: 173px;
+  aspect-ratio: 308 / 173;
   padding: var(--spacing-2);
   overflow: hidden;
   border: var(--border-width) solid var(--border-default);
@@ -174,3 +180,22 @@
   -webkit-line-clamp: 2;
 }
 .video-card__date { color: var(--text-secondary); }
+
+/* ---------- Tablet: 영상 아래 관련 상품(상품 2열) ---------- */
+@media (max-width: 1023px) {
+  .monday__feature {
+    row-gap: var(--spacing-6);
+  }
+  .monday__products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-2) var(--grid-gutter);
+  }
+}
+
+/* ---------- Mobile: 상품 1열 ---------- */
+@media (max-width: 767px) {
+  .monday__products {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -35,3 +35,34 @@
   line-height: 17px;
   color: var(--text-secondary);
 }
+
+/* ---------- Tablet: 문구 아래 카드 2개를 같은 폭으로 ---------- */
+@media (max-width: 1023px) {
+  .support__inner {
+    row-gap: var(--spacing-6);
+  }
+  .support__cards {
+    justify-content: flex-start;
+  }
+  .support__cards > li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .support__card {
+    width: auto;
+    height: 100%;
+  }
+}
+
+/* ---------- Mobile: 카드 세로로 ---------- */
+@media (max-width: 767px) {
+  .support {
+    padding-block: 56px;
+  }
+  .support__cards {
+    flex-direction: column;
+  }
+  .support__value {
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,7 +1,8 @@
 /* 검색바 — 560 × 57 영역을 차지하고, 펼침 시 같은 테두리 박스 안에서 아래로 확장(레이아웃은 밀지 않음) */
 .search {
   position: relative;
-  width: 560px;
+  flex: 0 1 560px;
+  min-width: 0;
   height: 57px;
   z-index: 20;
 }
@@ -10,7 +11,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 560px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
@@ -141,7 +142,7 @@
 .search__chips {
   display: flex;
   gap: var(--spacing-1);
-  width: 504px;
+  width: calc(100% - 24px); /* 다음 버튼 24 */
   overflow: hidden;
   white-space: nowrap;
 }
@@ -162,7 +163,7 @@
 .search__chips-fade {
   position: absolute;
   top: 0;
-  left: 467px;
+  right: 24px;
   width: 37px;
   height: 24px;
   background: linear-gradient(to right, transparent, var(--core-background-surface));
@@ -171,7 +172,7 @@
 .search__chips-next {
   position: absolute;
   top: 0;
-  left: 504px;
+  right: 0;
   width: 24px;
   height: 24px;
 }

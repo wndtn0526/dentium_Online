@@ -1,13 +1,24 @@
+/* 9개 메뉴를 가운데 정렬. 화면보다 길면(태블릿·모바일) 가로로 스크롤합니다. */
 .quick-menu {
   height: 114px;
   padding-block: var(--spacing-1);
+  overflow-x: auto;
+  scrollbar-width: none;
   border-bottom: var(--border-width) solid var(--border-default);
   background: var(--core-background-surface);
 }
+.quick-menu::-webkit-scrollbar {
+  display: none;
+}
 .quick-menu__list {
   display: flex;
-  justify-content: center;
   gap: var(--spacing-4);
+  width: max-content;
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+.quick-menu__list > li {
+  flex-shrink: 0;
 }
 .quick-menu__item {
   display: flex;

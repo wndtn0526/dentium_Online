@@ -1,8 +1,11 @@
 .popular {
   overflow: clip; /* 우측으로 넘치는 카드 · 오버레이를 섹션 경계에서 자름 */
-  height: 488px;
-  padding-top: 56px;
+  padding-block: 56px;
   background: var(--background-wash-on-web);
+}
+/* 콘텐츠 1280에서는 Figma 프레임 높이 그대로 */
+@media (min-width: 1328px) {
+  .popular { height: 488px; }
 }
 .popular__inner {
   display: flex;

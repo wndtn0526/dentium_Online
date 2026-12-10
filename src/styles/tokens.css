@@ -124,11 +124,19 @@
   --font-size-base: 14px;
   --line-height-body: 20px;
 
-  /* ---------- Layout Grid (콘텐츠 1280 · 12컬럼 · 컬럼 92 · 거터 16) ---------- */
-  --grid-width: 1280px;
+  /* ---------- Layout Grid ----------
+   * Desktop (1024 이상)  12컬럼 · 콘텐츠 최대 1280 · 컬럼 92 · 거터 16 (Figma 기준)
+   * Tablet  (768–1023)    8컬럼 · 좌우 여백 24 · 거터 16
+   * Mobile  (767 이하)     4컬럼 · 좌우 여백 16 · 거터 16
+   * 콘텐츠 폭 = min(1280, 화면 폭 − 좌우 여백). 컬럼 폭은 콘텐츠 폭에서 거터를 빼고 나눈 값이라
+   * 화면 폭 1328 이상에서는 1280 · 컬럼 92로 Figma와 같고, 그보다 좁으면 그리드 비율 그대로 줄어듭니다.
+   * 브레이크포인트 값은 아래 @media와 각 컴포넌트 CSS에서 같은 숫자(1023 / 767)를 씁니다. */
+  --grid-max-width: 1280px;
+  --grid-margin: 24px;
   --grid-columns: 12;
-  --grid-column: 92px;
   --grid-gutter: 16px;
+  --grid-width: min(var(--grid-max-width), 100vw - var(--grid-margin) * 2);
+  --grid-column: calc((var(--grid-width) - var(--grid-gutter) * (var(--grid-columns) - 1)) / var(--grid-columns));
 
   /* ==========================================================================
      Figma 원본에서 변수에 바인딩되지 않고 raw 값으로 지정된 항목들입니다.
@@ -143,3 +151,17 @@
   --unbound-package-start: #0074e2; /* 패키지 결제 띠배너 그라데이션 시작 (끝은 Secondary Blue/700과 동일 값) */
   --unbound-rail-fade: #ffffff80; /* 캐러셀 우측 블러 영역 그라데이션 */
 }
+
+@media (max-width: 1023px) {
+  :root {
+    --grid-columns: 8;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --grid-columns: 4;
+    --grid-margin: 16px;
+  }
+}
+

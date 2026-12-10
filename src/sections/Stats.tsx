@@ -13,9 +13,9 @@ export function Stats() {
             가치를 더하는 <strong>덴티움 임플란트</strong>
           </h2>
           <p className="t-large-regular stats__desc">
-            2002년 출시 이후 꾸준히 사용되어 온 IMPLANTIUM은 10년 장기 생존률
+            2002년 출시 이후 꾸준히 사용되어 온 IMPLANTIUM은 10년 장기 생존률{' '}
             <br />
-            연구 논문이 SCI급 국제학술지 IJPRD에 게재되며
+            연구 논문이 SCI급 국제학술지 IJPRD에 게재되며{' '}
             <br />
             장기 임상 안정성을 인정받았습니다.
           </p>

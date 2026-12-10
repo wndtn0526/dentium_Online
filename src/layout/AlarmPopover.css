@@ -14,6 +14,15 @@
   text-align: left;
 }
 
+/* 모바일: GNB 폭에 맞춰 아이콘 줄 바로 아래 (위 여백 12 + 아이콘 박스 64 + 8) */
+@media (max-width: 767px) {
+  .alarm {
+    top: calc(var(--spacing-3) + 64px + var(--spacing-2));
+    right: 0;
+    width: auto;
+  }
+}
+
 .alarm__head {
   display: flex;
   align-items: center;
