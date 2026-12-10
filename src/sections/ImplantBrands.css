@@ -1,0 +1,45 @@
+.brands {
+  overflow: clip; /* 우측으로 넘치는 카드 · 오버레이를 섹션 경계에서 자름 */
+  height: 1020px;
+  padding-top: 56px;
+  background: var(--surface-card);
+}
+.brands__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.brands__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  width: var(--col-4);
+}
+
+.brands__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-6);
+  border-radius: var(--radius-container);
+}
+.brands__title {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-on-dark);
+}
+/* 설명은 한 줄(헤더 136 고정). 웹 Pretendard 가 Figma 보다 ~0.4% 넓게 그려져 SUPERLINE 문구가 1px 넘치므로 줄바꿈을 막습니다. */
+.brands__desc {
+  white-space: nowrap;
+  color: var(--core-accent-muted);
+}
+
+.brands__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.brands__list .product-card {
+  width: var(--col-4);
+}

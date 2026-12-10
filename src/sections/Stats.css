@@ -1,0 +1,46 @@
+.stats {
+  padding-block: 120px;
+  background: var(--primary-900);
+}
+.stats__inner {
+  align-items: center;
+}
+.stats__title {
+  color: var(--surface-card);
+}
+.stats__title strong {
+  font-weight: 700;
+  color: var(--unbound-highlight-yellow);
+}
+.stats__desc {
+  min-height: 108px; /* Figma 고정 높이 */
+  padding-top: var(--spacing-6);
+  color: var(--core-accent-muted);
+}
+
+.stats__cards {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+}
+.stats__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  width: var(--col-2);
+  /* Figma 테두리는 안쪽(inside) — 바깥 기준 20px 위치에 내용이 오도록 보정 */
+  padding: calc(var(--spacing-5) - var(--border-width));
+  border: var(--border-width) solid var(--border-emphasized);
+  border-radius: var(--radius-container);
+  background: var(--surface-card);
+  text-align: center;
+}
+.stats__value {
+  font-size: 35px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--primary-700);
+}
+.stats__label { color: var(--text-primary); }
+.stats__sub { color: var(--text-secondary); }

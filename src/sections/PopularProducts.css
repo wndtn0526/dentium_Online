@@ -1,0 +1,11 @@
+.popular {
+  overflow: clip; /* 우측으로 넘치는 카드 · 오버레이를 섹션 경계에서 자름 */
+  height: 488px;
+  padding-top: 56px;
+  background: var(--background-wash-on-web);
+}
+.popular__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}

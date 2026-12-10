@@ -1,0 +1,12 @@
+.strip-shipping {
+  height: 160px;
+  background: var(--yellow-border);
+}
+.strip-shipping__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding-top: 32px;
+}
+.strip-shipping__title { color: var(--yellow-text); }
+.strip-shipping__desc { color: var(--yellow-icon); }

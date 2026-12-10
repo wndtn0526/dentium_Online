@@ -1,0 +1,48 @@
+.xds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  border-radius: var(--radius-element);
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: background-color 0.12s ease;
+}
+
+.xds-button--md {
+  height: var(--element-large);
+  padding-inline: var(--spacing-3);
+}
+
+.xds-button--icon-only.xds-button--md {
+  width: var(--element-large);
+  padding: 0;
+}
+
+.xds-button__icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+}
+
+.xds-button__icon img {
+  width: 16px;
+  height: 16px;
+}
+
+.xds-button__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Ghost — Default: 투명 / Hover: Overlay Hover / Pressed: Overlay Pressed */
+.xds-button--ghost {
+  background: transparent;
+}
+.xds-button--ghost:hover {
+  background: var(--core-overlay-hover);
+}
+.xds-button--ghost:active,
+.xds-button--ghost.is-active {
+  background: var(--core-overlay-pressed);
+}

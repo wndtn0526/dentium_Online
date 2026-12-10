@@ -1,0 +1,145 @@
+/* ==========================================================================
+   브라이트몰 Library — Design Tokens
+   Figma 변수 이름을 그대로 CSS 변수로 옮겼습니다.
+   (예: "Text/Primary" → --text-primary, "Core/Background Surface" → --core-background-surface)
+   값을 바꿀 때는 Figma 라이브러리를 먼저 수정하고 여기에 동기화하세요.
+   ========================================================================== */
+
+:root {
+  /* ---------- Color / Primary ---------- */
+  --primary-300: #d2e06d;
+  --primary-500: #94a006;
+  --primary-700: #5a6205;
+  --primary-900: #323703;
+
+  /* ---------- Color / Secondary Blue ---------- */
+  --secondary-blue-300: #9dc2ff;
+  --secondary-blue-400: #6c9ef1;
+  --secondary-blue-500: #417ada;
+  --secondary-blue-600: #1d59bb;
+  --secondary-blue-700: #003c96;
+  --secondary-blue-900: #00225d;
+
+  /* ---------- Color / Core ---------- */
+  --core-background-surface: #ffffff;
+  --core-background-muted: #f1f1f1;
+  --core-accent: #262626;
+  --core-accent-muted: #f1f1f1;
+  --core-neutral: #0000000f;
+  --core-overlay: #00000080;
+  --core-overlay-hover: #0000000d;
+  --core-overlay-pressed: #0000001a;
+
+  /* ---------- Color / Background · Surface ---------- */
+  --background-wash-on-web: #f1f4f7;
+  --surface-card: #ffffff;
+
+  /* ---------- Color / Text ---------- */
+  --text-primary: #171717;
+  --text-secondary: #737373;
+  --text-accent: #262626;
+  --text-disabled: #a3a3a3;
+  --text-on-dark: #ffffff;
+  --text-on-light: #171717;
+
+  /* ---------- Color / Icon ---------- */
+  --icon-primary: #171717;
+  --icon-secondary: #737373;
+  --icon-accent: #262626;
+
+  /* ---------- Color / Border ---------- */
+  --border-default: #00000014;
+  --border-emphasized: #d4d4d4;
+
+  /* ---------- Color / Effects ---------- */
+  --effects-elevation-shadow: #0000001a;
+
+  /* ---------- Color / Palette (Background · Icon · Text · Border) ---------- */
+  --purple-background: #eccef3;
+  --purple-icon: #700084;
+  --yellow-background: #f8da9d;
+  --yellow-icon: #584400;
+  --yellow-text: #584400;
+  --yellow-border: #e4c279;
+  --pink-background: #fccadc;
+  --pink-icon: #83004b;
+  --red-background: #facecb;
+  --red-icon: #89001a;
+  --red-text: #89001a;
+  --orange-background: #fad0b5;
+  --orange-icon: #6e3500;
+  --orange-text: #6e3500;
+  --green-background: #c5e5c0;
+  --green-icon: #0c5700;
+  --teal-background: #a5e3d6;
+  --teal-icon: #005348;
+  --teal-text: #005348;
+  --blue-background: #c4ddfb;
+  --blue-icon: #00458c;
+  --blue-text: #00458c;
+  --cyan-background: #a3e0ef;
+  --cyan-icon: #00505f;
+  --gray-background: #e5e5e5;
+  --gray-text: #262626;
+
+  /* ---------- Color / Component ---------- */
+  --component-badge-info-bg: #0074e2;
+  --component-badge-warning-bg: #ffce2f;
+  --component-badge-on-vivid: #ffffff;
+  --component-progressbar-accent-fill: #0074e2;
+  --syntax-function: #00458c;
+
+  /* ---------- Spacing ---------- */
+  --spacing-half: 2px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+
+  /* ---------- Radius ---------- */
+  --radius-inner: 6px;
+  --radius-element: 10px;
+  --radius-container: 12px;
+  --icon-box-radius: 16px;
+  --radius-page: 28px;
+  --radius-full: 9999px;
+
+  /* ---------- Size ---------- */
+  --element-small: 28px;
+  --element-medium: 32px;
+  --element-large: 36px;
+  --border-width: 1px;
+
+  /* ---------- Effects / Elevation ---------- */
+  --elevation-low: 0 1px 1px 0 var(--effects-elevation-shadow), 0 2px 8px 0 var(--effects-elevation-shadow);
+  --elevation-medium: 0 1px 2px 0 var(--effects-elevation-shadow), 0 2px 12px 0 var(--effects-elevation-shadow);
+
+  /* ---------- Typography ---------- */
+  --font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --letter-spacing: -0.005em; /* Figma letterSpacing -0.5% */
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --line-height-body: 20px;
+
+  /* ---------- Layout Grid (콘텐츠 1280 · 12컬럼 · 컬럼 92 · 거터 16) ---------- */
+  --grid-width: 1280px;
+  --grid-columns: 12;
+  --grid-column: 92px;
+  --grid-gutter: 16px;
+
+  /* ==========================================================================
+     Figma 원본에서 변수에 바인딩되지 않고 raw 값으로 지정된 항목들입니다.
+     디자인 시스템에 해당 토큰이 생기면 위 변수로 교체해 주세요.
+     ========================================================================== */
+  --unbound-progress-track: #dee2e6; /* 히어로 진행 바(전체) · 윙 구분선 */
+  --unbound-progress-fill: #868e96; /* 히어로 진행 바(현재) */
+  --unbound-highlight-yellow: #ffd54a; /* 임플란트 통계 섹션 강조 문구 */
+  --unbound-media-badge: #000000b8; /* 영상 길이 배지 */
+  --unbound-media-dim: #00000029; /* 영상 썸네일 딤 */
+  --unbound-superline-end: #357200; /* SUPERLINE Ⅱ 카드 그라데이션 끝 */
+  --unbound-package-start: #0074e2; /* 패키지 결제 띠배너 그라데이션 시작 (끝은 Secondary Blue/700과 동일 값) */
+  --unbound-rail-fade: #ffffff80; /* 캐러셀 우측 블러 영역 그라데이션 */
+}

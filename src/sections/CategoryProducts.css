@@ -1,0 +1,26 @@
+.shelves {
+  background: var(--core-background-surface);
+}
+.shelf {
+  overflow: clip; /* 우측으로 넘치는 카드 · 오버레이를 카테고리 경계에서 자름 */
+  padding-block: 40px;
+}
+.shelf__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.shelf__section-title,
+.shelf__title {
+  color: var(--text-primary);
+}
+.shelf__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+.shelf__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

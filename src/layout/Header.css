@@ -1,0 +1,80 @@
+.site-header {
+  position: relative;
+  z-index: 50;
+  /* Figma drop-shadow: 0 2 6 · 0 1 1 (Effects/Elevation Shadow) */
+  box-shadow: 0 2px 6px var(--effects-elevation-shadow), 0 1px 1px var(--effects-elevation-shadow);
+}
+
+/* ---------- GNB 영역 (136) ---------- */
+.gnb {
+  height: 136px;
+  background: var(--core-background-surface);
+}
+.gnb__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-block: 36px;
+}
+.gnb__left {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-6);
+  padding-top: 3.5px;
+}
+
+/* 메뉴(Ghost Button)와 같은 상태 속성 */
+.state-overlay {
+  background-color: var(--core-background-surface);
+}
+.state-overlay:hover {
+  background-image: linear-gradient(var(--core-overlay-hover), var(--core-overlay-hover));
+}
+.state-overlay:active,
+.state-overlay.is-active {
+  background-image: linear-gradient(var(--core-overlay-pressed), var(--core-overlay-pressed));
+}
+
+/* 로고: 호버·프레스 상태 없이 클릭 영역만 (로고 + 좌우 8 · 높이 56). 레이아웃 위치는 유지 */
+.gnb__logo {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding-inline: var(--spacing-2);
+  margin-inline: calc(var(--spacing-2) * -1);
+  border-radius: var(--radius-element);
+}
+
+.gnb__utils {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+.gnb__alarm {
+  position: relative;
+}
+
+.icon-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-half);
+  width: 64px;
+  height: 64px;
+  border-radius: var(--icon-box-radius);
+  color: var(--text-accent);
+  white-space: nowrap;
+}
+
+/* ---------- Header 영역 (56) ---------- */
+.header-menu {
+  height: 56px;
+  background: var(--core-background-surface);
+}
+.header-menu__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  height: 100%;
+}

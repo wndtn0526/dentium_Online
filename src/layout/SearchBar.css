@@ -1,0 +1,205 @@
+/* 검색바 — 560 × 57 영역을 차지하고, 펼침 시 같은 테두리 박스 안에서 아래로 확장(레이아웃은 밀지 않음) */
+.search {
+  position: relative;
+  width: 560px;
+  height: 57px;
+  z-index: 20;
+}
+
+.search__box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  /* Figma 테두리는 안쪽(inside) 3px — 바깥 기준 16px 위치에 내용이 오도록 보정 */
+  --search-stroke: 3px;
+  padding: calc(var(--spacing-4) - var(--search-stroke));
+  padding-bottom: calc(var(--spacing-4) - var(--search-stroke) + 1px); /* Figma spacer 1px */
+  background: var(--core-background-surface);
+  border: var(--search-stroke) solid var(--primary-500);
+  border-radius: 20px;
+}
+
+.search__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  height: 24px;
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+}
+.search__input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+/* 검색도구 — Figma 합성 아이콘을 배경으로 두고 위에 실제 버튼 영역을 얹습니다. */
+.search__tools {
+  position: relative;
+  flex-shrink: 0;
+  height: 24px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.search__tools--default { width: 80px; background-image: url('/assets/header/search-tools.svg'); }
+.search__tools--open { width: 80px; background-image: url('/assets/header/search-tools-open.svg'); }
+.search__tools--typing { width: 112px; background-image: url('/assets/header/search-tools-typing.svg'); }
+
+.search__tool {
+  position: absolute;
+  top: 0;
+  height: 24px;
+  border-radius: var(--radius-inner);
+}
+.search__tool:hover { background: var(--core-overlay-hover); }
+.search__tool:active { background: var(--core-overlay-pressed); }
+
+.search__tools--default .search__tool--toggle,
+.search__tools--open .search__tool--toggle { left: 0; width: 24px; }
+.search__tools--default .search__tool--submit,
+.search__tools--open .search__tool--submit { left: 56px; width: 24px; }
+
+.search__tools--typing .search__tool--clear { left: 0; top: 4px; width: 16px; height: 16px; border-radius: var(--radius-full); }
+.search__tools--typing .search__tool--toggle { left: 32px; width: 24px; }
+.search__tools--typing .search__tool--submit { left: 88px; width: 24px; }
+
+/* ---------- Panel ---------- */
+.search__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.search__recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.search__label {
+  color: var(--text-secondary);
+}
+
+.search__empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
+  color: var(--text-disabled);
+  text-align: center;
+}
+
+.search__empty {
+  padding: var(--spacing-2);
+  color: var(--text-disabled);
+}
+
+.search__suggestions {
+  display: flex;
+  flex-direction: column;
+}
+
+.search__suggest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--spacing-2);
+  border-radius: var(--radius-container);
+  color: var(--text-primary);
+  text-align: left;
+}
+.search__suggest:hover,
+.search__suggest.is-active {
+  background: var(--background-wash-on-web);
+}
+.search__suggest-main {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+/* 프로모션 칩 — 높이 24, 우측 페이드 + 스퀘어클 화살표 */
+.search__promos {
+  position: relative;
+  height: 24px;
+}
+.search__chips {
+  display: flex;
+  gap: var(--spacing-1);
+  width: 504px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.search__chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: 3px 9px;
+  background: var(--surface-card);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-full);
+}
+.search__chip-label--yellow { color: var(--yellow-text); }
+.search__chip-label--teal { color: var(--teal-text); }
+.search__chip-text { color: var(--text-secondary); }
+
+.search__chips-fade {
+  position: absolute;
+  top: 0;
+  left: 467px;
+  width: 37px;
+  height: 24px;
+  background: linear-gradient(to right, transparent, var(--core-background-surface));
+  pointer-events: none;
+}
+.search__chips-next {
+  position: absolute;
+  top: 0;
+  left: 504px;
+  width: 24px;
+  height: 24px;
+}
+.search__chips-next-bg {
+  /* 그림자 포함 SVG — Figma inset(-18.89% -22.67% -26.44% -22.67%) */
+  position: absolute;
+  top: -18.89%;
+  left: -22.67%;
+  width: 145.34%;
+  height: 145.33%;
+  max-width: none;
+}
+.search__chips-next-icon {
+  position: absolute;
+  top: 3.53px;
+  left: 4.53px;
+}
+
+.search__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+.search__footer-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+}
+.search__footer-row button:hover {
+  color: var(--text-primary);
+}

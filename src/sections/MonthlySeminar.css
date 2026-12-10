@@ -1,0 +1,185 @@
+.seminar {
+  min-height: 1068px; /* Figma 1068 — 탭 전환 시 높이 고정 */
+  padding-bottom: 56px;
+  padding-top: 56px;
+  background: var(--surface-card);
+}
+.seminar__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+.seminar__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.seminar__title { color: var(--text-primary); }
+.seminar__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 2컬럼 띠배너 + 10컬럼 목록 (gap = 거터 16) */
+.seminar__body {
+  display: grid;
+  grid-template-columns: var(--col-2) var(--col-10);
+  column-gap: var(--grid-gutter);
+  align-items: stretch;
+}
+
+/* ---------- 세로 띠배너 · 덴티움 세미나 ---------- */
+.seminar-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  padding: var(--spacing-4);
+  overflow: hidden;
+  border-radius: var(--radius-container);
+  background: var(--secondary-blue-900);
+  color: var(--text-on-dark);
+}
+.seminar-banner__bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+}
+.seminar-banner__bg img {
+  position: absolute;
+  top: 0;
+  left: -94.69%;
+  width: 285.23%;
+  height: 100%;
+  max-width: none;
+}
+.seminar-banner__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--secondary-blue-900) 0%,
+    color-mix(in srgb, var(--secondary-blue-700) 40%, transparent) 25%,
+    color-mix(in srgb, var(--secondary-blue-700) 0%, transparent) 49.83%,
+    color-mix(in srgb, var(--secondary-blue-700) 40%, transparent) 74.52%,
+    var(--secondary-blue-900) 100%
+  );
+}
+.seminar-banner__copy,
+.seminar-banner__kinds {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.seminar-banner__copy { gap: var(--spacing-2); }
+.seminar-banner__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+}
+.seminar-banner__kinds { gap: var(--spacing-4); }
+.seminar-banner__kind {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+}
+.seminar-banner__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+.seminar-banner__kind-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-half);
+}
+
+/* ---------- 세미나 카드 ---------- */
+.seminar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.seminar-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-5);
+  padding: var(--spacing-1);
+  border-radius: var(--radius-container);
+}
+.seminar-card__poster {
+  position: relative;
+  flex-shrink: 0;
+  width: 408px;
+  height: 272px;
+  overflow: hidden;
+  border-radius: var(--radius-element);
+}
+.seminar-card__poster img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  max-width: none;
+}
+.seminar-card__poster.is-bordered::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: inherit;
+}
+
+.seminar-card__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+.seminar-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.seminar-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+.seminar-card__title { color: var(--text-primary); }
+.seminar-card__summary { color: var(--text-accent); }
+
+.seminar-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.seminar-card__detail {
+  display: flex;
+  gap: var(--spacing-2);
+}
+.seminar-card__detail dt {
+  flex-shrink: 0;
+  width: 60px;
+  color: var(--text-secondary);
+}
+.seminar-card__detail dd {
+  color: var(--text-accent);
+}
+
+/* 빈 상태 — EmptyState 패턴 */
+.seminar__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  min-height: 280px;
+  padding: var(--spacing-4);
+  color: var(--text-disabled);
+}

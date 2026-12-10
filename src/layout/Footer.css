@@ -1,0 +1,119 @@
+.footer {
+  padding: var(--spacing-6) 0 80px;
+  background: var(--core-accent);
+  color: var(--text-secondary);
+}
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.footer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer__links {
+  display: flex;
+  gap: var(--spacing-4);
+}
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+.footer__sns {
+  display: flex;
+  padding: var(--spacing-1);
+  border-radius: var(--radius-full);
+}
+.footer__sns + .footer__sns {
+  margin-left: var(--spacing-1); /* 아이콘 사이 gap 8 */
+}
+.footer__family {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-half) var(--spacing-2);
+  color: var(--text-on-dark);
+}
+
+.footer__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+}
+.footer__company {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+.footer__company-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.footer__brand address {
+  font-style: normal;
+}
+.footer__name {
+  color: var(--text-on-dark);
+}
+
+.footer__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.footer__row {
+  display: flex;
+  gap: var(--spacing-4);
+  white-space: nowrap;
+}
+.footer__pair {
+  display: flex;
+  gap: var(--spacing-1);
+}
+
+.footer__cs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  min-width: 0;
+}
+.footer__cs .footer__row {
+  gap: var(--spacing-6);
+}
+.footer__pay {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+/* Toss Payments 로고 — 165 × 20 박스 안 크롭 (Figma 값) */
+.footer__toss {
+  position: relative;
+  width: 165px;
+  height: 20px;
+  overflow: hidden;
+}
+.footer__toss img {
+  position: absolute;
+  top: -120.25%;
+  left: -12.4%;
+  width: 124.76%;
+  height: 341.25%;
+  max-width: none;
+}
+.footer__tel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  color: var(--text-on-dark);
+}
