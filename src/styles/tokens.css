@@ -150,6 +150,7 @@
   --unbound-superline-end: #357200; /* SUPERLINE Ⅱ 카드 그라데이션 끝 */
   --unbound-package-start: #0074e2; /* 패키지 결제 띠배너 그라데이션 시작 (끝은 Secondary Blue/700과 동일 값) */
   --unbound-rail-fade: #ffffff80; /* 캐러셀 우측 블러 영역 그라데이션 */
+  --unbound-quick-menu-bg: #f8f8f8; /* 퀵 메뉴 아이콘 박스 배경 */
 }
 
 @media (max-width: 1023px) {

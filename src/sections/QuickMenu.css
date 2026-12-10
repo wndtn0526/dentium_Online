@@ -30,28 +30,21 @@
   border-radius: 25px;
 }
 .quick-menu__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
   width: 60px;
   height: 60px;
+  overflow: hidden;
   border-radius: 15px;
+  background: var(--unbound-quick-menu-bg);
 }
+/* 같은 아이콘을 겹쳐 그립니다(QuickMenu.tsx 참고) */
 .quick-menu__icon img {
-  width: 30px;
-  height: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 .quick-menu__label {
   color: var(--text-secondary);
   white-space: nowrap;
 }
 
-.quick-menu__icon--purple { background: var(--purple-background); }
-.quick-menu__icon--yellow { background: var(--yellow-background); }
-.quick-menu__icon--pink { background: var(--pink-background); }
-.quick-menu__icon--red { background: var(--red-background); }
-.quick-menu__icon--orange { background: var(--orange-background); }
-.quick-menu__icon--green { background: var(--green-background); }
-.quick-menu__icon--teal { background: var(--teal-background); }
-.quick-menu__icon--blue { background: var(--blue-background); }
-.quick-menu__icon--cyan { background: var(--cyan-background); }

@@ -7,16 +7,17 @@ export const heroBanners = [
   { id: 'hb-4', image: 'assets/hero/banner-4.png', alt: '브라이트몰이 더 다양해집니다 — 외부 상품 판매 START' },
 ];
 
+/** 퀵 메뉴 — 아이콘은 Figma icon/* (60 × 60, 컬러 SVG) */
 export const quickMenus = [
-  { id: 'seminar', label: '세미나 신청', icon: 'assets/quick/send.svg', tone: 'purple' },
-  { id: 'product', label: '상품 입점', icon: 'assets/quick/package-2.svg', tone: 'yellow' },
-  { id: 'partner', label: '협력업체 입점', icon: 'assets/quick/handshake.svg', tone: 'pink' },
-  { id: 'event', label: '이벤트', icon: 'assets/quick/gift.svg', tone: 'red' },
-  { id: 'notice', label: '공지사항', icon: 'assets/quick/megaphone.svg', tone: 'orange' },
-  { id: 'guide', label: 'Digtal Guide', icon: 'assets/quick/cloud-download.svg', tone: 'green' },
-  { id: 'library', label: '라이브러리', icon: 'assets/quick/book-open.svg', tone: 'teal' },
-  { id: 'ifu', label: 'IFU 사용설명서', icon: 'assets/quick/book-search.svg', tone: 'blue' },
-  { id: 'catalog', label: '카탈로그', icon: 'assets/quick/folder-open.svg', tone: 'cyan' },
+  { id: 'seminar', label: '세미나 신청', icon: 'assets/quick/seminar.svg' },
+  { id: 'product', label: '상품 입점', icon: 'assets/quick/product.svg' },
+  { id: 'partner', label: '협력업체 입점', icon: 'assets/quick/partner.svg' },
+  { id: 'event', label: '이벤트', icon: 'assets/quick/event.svg' },
+  { id: 'notice', label: '공지사항', icon: 'assets/quick/notice.svg' },
+  { id: 'guide', label: 'Digtal Guide', icon: 'assets/quick/digital-guide.svg' },
+  { id: 'library', label: '라이브러리', icon: 'assets/quick/library.svg' },
+  { id: 'ifu', label: 'IFU 사용설명서', icon: 'assets/quick/ifu.svg' },
+  { id: 'catalog', label: '카탈로그', icon: 'assets/quick/catalog.svg' },
 ] as const;
 
 export const headerMenus = ['개원 상담', 'CT 문의', '체어 문의', 'IOS 문의', '인테리어', '세미나 신청'];
