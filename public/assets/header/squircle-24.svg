@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34.88" height="34.88" viewBox="0 0 34.88 34.88" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Squircle" opacity="0.6" filter="url(#filter0_dd_0_142)">
+<path d="M5.44 16.5333C5.44 6.65133 7.558 4.53333 17.44 4.53333C27.322 4.53333 29.44 6.65133 29.44 16.5333C29.44 26.4153 27.322 28.5333 17.44 28.5333C7.558 28.5333 5.44 26.4153 5.44 16.5333Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_dd_0_142" x="0" y="-1.19209e-07" width="34.88" height="34.88" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.453333"/>
+<feGaussianBlur stdDeviation="0.453333"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_142"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.906667"/>
+<feGaussianBlur stdDeviation="2.72"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_142" result="effect2_dropShadow_0_142"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_142" result="shape"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,44 @@
+/* 페이지 오버레이 스크롤바 — 콘텐츠 위에 떠 있어 레이아웃 폭을 차지하지 않습니다.
+ * DS에 스크롤바 컴포넌트·변수가 없어 중립 색 토큰을 씁니다.
+ * z-index는 헤더(50) 위, LNB(100) 아래 — LNB가 열리면 딤이 함께 덮습니다. */
+.page-scrollbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  z-index: 90;
+  touch-action: none;
+  user-select: none;
+}
+
+.page-scrollbar[hidden] {
+  display: none;
+}
+
+/* 터치 기기는 네이티브 오버레이 스크롤바를 씁니다(base.css) */
+@media not ((hover: hover) and (pointer: fine)) {
+  .page-scrollbar {
+    display: none;
+  }
+}
+
+.page-scrollbar__thumb {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 6px;
+  border-radius: var(--radius-full);
+  background: var(--border-emphasized);
+  transition:
+    width 0.15s ease,
+    right 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.page-scrollbar:hover .page-scrollbar__thumb,
+.page-scrollbar--dragging .page-scrollbar__thumb {
+  right: 2px;
+  width: 8px;
+  background: var(--text-disabled);
+}

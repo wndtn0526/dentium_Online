@@ -1,0 +1,14 @@
+.popular {
+  overflow: clip; /* 화면 끝까지 밀어 넘기는 레일(태블릿 이하)을 섹션 경계에서 자름 */
+  padding-block: 56px;
+  background: var(--background-wash-on-web);
+}
+/* 콘텐츠 1280에서는 Figma 프레임 높이 그대로 */
+@media (min-width: 1328px) {
+  .popular { height: 488px; }
+}
+.popular__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

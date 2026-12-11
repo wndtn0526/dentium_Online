@@ -1,0 +1,27 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="76.9412" height="76.9412" viewBox="0 0 76.9412 76.9412" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#236;&#138;&#164;&#236;&#191;&#188;&#237;&#129;&#180;">
+<g id="Squircle" opacity="0.3" filter="url(#filter0_dd_0_48)">
+<path d="M12 36.4706C12 14.6721 16.6721 10 38.4706 10C60.2691 10 64.9412 14.6721 64.9412 36.4706C64.9412 58.2691 60.2691 62.9412 38.4706 62.9412C16.6721 62.9412 12 58.2691 12 36.4706Z" fill="white"/>
+</g>
+<path id="Squircle_2" opacity="0.6" d="M12 36.4706C12 14.6721 16.6721 10 38.4706 10C60.2691 10 64.9412 14.6721 64.9412 36.4706C64.9412 58.2691 60.2691 62.9412 38.4706 62.9412C16.6721 62.9412 12 58.2691 12 36.4706Z" fill="black" fill-opacity="0.0588235"/>
+<g id="icon/chevron-right">
+<path id="Vector" d="M35.9265 43.0883L42.5441 36.4706L35.9265 29.853" stroke-width="2.20588" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_dd_0_48" x="0" y="0" width="76.9412" height="76.9412" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_48"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="6"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_48" result="effect2_dropShadow_0_48"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_48" result="shape"/>
+</filter>
+</defs>
+</svg>

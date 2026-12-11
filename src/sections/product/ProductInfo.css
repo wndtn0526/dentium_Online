@@ -1,0 +1,309 @@
+/* 블록 사이 40 · 위 묶음(요약 · 제품정보 · 구분선 · 규격 선택) 사이 32 · 블록 안 제목과 내용 사이 32 — Figma "right" (724) */
+.pdp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+.pdp-info__top {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.pdp-info__heading {
+  color: var(--core-accent);
+}
+
+/* ---------- 상품 요약 ---------- */
+.pdp-info__head {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.pdp-info__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pdp-info__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.pdp-info__name {
+  min-width: 0;
+  color: var(--core-accent);
+}
+.pdp-info__actions {
+  display: flex;
+  gap: 8px;
+}
+/* Figma "Button · share / heart" — 상태 베리언트가 없는 24 아이콘 버튼 */
+.pdp-info__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-element);
+}
+
+/* 가격 */
+.pdp-price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pdp-price__list {
+  color: var(--text-secondary);
+}
+.pdp-price__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.pdp-price__sale {
+  display: flex;
+  align-items: flex-end;
+  color: var(--core-accent);
+  white-space: nowrap;
+}
+.pdp-price__rate {
+  color: var(--text-secondary);
+}
+.pdp-price__unit {
+  padding-bottom: 3px;
+}
+
+/* ---------- 제품정보 (라벨 140 · Body · Text/Secondary) ---------- */
+.pdp-info__section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.pdp-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pdp-info__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.pdp-info__label {
+  flex-shrink: 0;
+  width: 140px;
+  color: var(--text-secondary);
+}
+.pdp-info__value {
+  color: var(--core-accent);
+}
+.pdp-info__value--muted {
+  color: var(--text-secondary);
+}
+
+/* ---------- 규격 선택 ---------- */
+.pdp-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pdp-spec__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+/* 버튼(SM 34) 첫 줄의 세로 중앙 — 버튼이 여러 줄로 넘어가도 라벨은 첫 줄에 맞춥니다. */
+.pdp-spec__label {
+  flex-shrink: 0;
+  width: 140px;
+  padding-block: 5px;
+  color: var(--text-secondary);
+}
+.pdp-spec__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* ---------- 선택 상품 ---------- */
+.pdp-selected {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Table — 품목코드 120 · 보험코드 100 · 규격(나머지 = 154) · 수량 94 · 가격 100 · 삭제 48 */
+/* 칸 폭은 표 전체에서 정하고 각 행은 subgrid로 받습니다 (max-content 칸이 행마다 달라지지 않게). */
+.sel-table {
+  position: relative;
+  display: grid;
+  grid-template-columns: 120px 100px minmax(0, 1fr) 94px minmax(max-content, 100px) 48px;
+  overflow: hidden;
+  border-radius: var(--radius-container);
+}
+.sel-table::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.sel-table__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+/* TableCell · Spacious (Spacing/3 · Spacing/4) */
+.sel-table__cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--core-background-surface);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+/* TableHeaderCell · Balanced (Spacing/2 · Spacing/3) */
+.sel-table__row--head .sel-table__cell {
+  padding: var(--spacing-2) var(--spacing-3);
+  background: var(--core-background-muted);
+  box-shadow: inset 0 calc(var(--border-width) * -1) 0 var(--border-default);
+  color: var(--text-secondary);
+}
+/* TableCell · Hovered */
+.sel-table__row:not(.sel-table__row--head, .sel-table__row--empty):hover > .sel-table__cell {
+  background: var(--core-overlay-hover);
+}
+.sel-table__row--empty .sel-table__cell {
+  grid-column: 1 / -1;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.sel-table__cell--qty {
+  gap: 16px;
+}
+.sel-table__qty {
+  min-width: 1ch;
+  text-align: center;
+}
+.sel-table__icon-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: var(--radius-inner);
+}
+.sel-table__icon-btn:disabled {
+  cursor: default;
+}
+.sel-table__spec-inline {
+  display: none;
+}
+
+/* 합계 — H3 · 라벨은 Regular */
+.pdp-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pdp-totals__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pdp-totals__label {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* ---------- 예상결제금액 ---------- */
+.pdp-checkout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.pdp-checkout__sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pdp-checkout__title {
+  color: var(--core-accent);
+}
+.pdp-checkout__amount {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  white-space: nowrap;
+}
+.pdp-checkout__qty {
+  padding-bottom: 3px;
+  color: var(--text-secondary);
+}
+.pdp-checkout__price {
+  display: flex;
+  align-items: flex-end;
+  color: var(--core-accent);
+}
+/* Figma: "원" 칸 폭 21 */
+.pdp-checkout__unit {
+  min-width: 21px;
+  padding-bottom: 3px;
+}
+.pdp-checkout__actions {
+  display: flex;
+  gap: 8px;
+}
+.pdp-checkout__actions > .xds-button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .pdp-info__row {
+    flex-wrap: wrap;
+  }
+  /* 라벨(140) 옆에 버튼을 두면 한 줄에 두세 개만 들어가 라벨을 버튼 위로 올립니다. */
+  .pdp-spec {
+    gap: 16px;
+  }
+  .pdp-spec__row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pdp-spec__label {
+    width: auto;
+    padding-block: 0;
+  }
+  /* 보험코드 · 규격 칸을 접고 품목코드 아래에 규격을 표시합니다. */
+  .sel-table {
+    grid-template-columns: minmax(0, 1fr) 94px max-content 52px;
+  }
+  .sel-table__cell--ins,
+  .sel-table__cell--spec {
+    display: none;
+  }
+  .sel-table__cell--code {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .sel-table__spec-inline {
+    display: block;
+    color: var(--text-secondary);
+  }
+  .sel-table__cell,
+  .sel-table__row--head .sel-table__cell {
+    padding-inline: 12px;
+  }
+}

@@ -1,0 +1,73 @@
+.rail {
+  position: relative;
+  --rail-button-y: 50%;
+}
+
+/* 뷰: 콘텐츠 폭(1280) — 끝선 밖의 카드는 가로로만 잘라냅니다(세로는 그림자 등이 보이도록 그대로). */
+.rail__view {
+  width: 100%;
+  overflow-x: clip;
+}
+.rail__track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rail-gap);
+  width: max-content;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 53 스퀘어클 버튼 (그림자 포함 SVG 76.94) — 콘텐츠 끝선 중앙 */
+.rail__btn {
+  position: absolute;
+  top: var(--rail-button-y);
+  z-index: 2;
+  width: 53px;
+  height: 53px;
+  transform: translate(-50%, -50%);
+  border-radius: 16px;
+}
+.rail__btn img {
+  position: absolute;
+  top: -18.87%;
+  left: -22.64%;
+  width: 145.17%;
+  height: 145.17%;
+  max-width: none;
+  pointer-events: none;
+}
+/* 버튼 중심은 콘텐츠 끝선. 화면 여백이 버튼 반폭보다 좁으면(1328px 미만) 화면 끝에서 8 안쪽까지 당깁니다. */
+.rail__btn {
+  --rail-btn-shift: min(0px, var(--content-edge) - 26.5px - 8px);
+}
+.rail__btn--next {
+  left: calc(100% + var(--rail-btn-shift));
+}
+.rail__btn--prev {
+  left: calc(0px - var(--rail-btn-shift));
+}
+.rail__btn--prev img {
+  transform: scaleX(-1);
+}
+
+/* ---------- 스와이프 모드 (태블릿 이하 · 터치 기기) ----------
+ * 뷰를 화면 끝까지 넓히고 같은 폭만큼 안쪽 여백을 줘서, 첫 카드는 그리드 시작선에 맞고 스크롤하면 화면 끝까지 흐릅니다. */
+.rail--swipe .rail__view {
+  width: auto;
+  margin-inline: calc(var(--content-edge) * -1);
+  padding-inline: var(--content-edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--content-edge);
+  scrollbar-width: none;
+}
+.rail--swipe .rail__view::-webkit-scrollbar {
+  display: none;
+}
+.rail--swipe .rail__track > * {
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail__track { transition: none; }
+}

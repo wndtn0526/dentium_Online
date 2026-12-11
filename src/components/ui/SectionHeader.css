@@ -1,0 +1,16 @@
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.section-header__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-header__title {
+  color: var(--text-primary);
+}
+.section-header__desc {
+  color: var(--text-secondary);
+}

@@ -1,0 +1,15 @@
+.ds-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1);
+  height: 24px;
+  padding-inline: var(--spacing-2);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+.ds-badge--info { background: var(--component-badge-info-bg); color: var(--component-badge-on-vivid); }
+.ds-badge--warning { background: var(--component-badge-warning-bg); color: var(--text-on-light); }
+.ds-badge--gray { background: var(--gray-background); color: var(--gray-text); }
+.ds-badge--blue { background: var(--blue-background); color: var(--blue-text); }

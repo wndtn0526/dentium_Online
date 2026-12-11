@@ -1,0 +1,289 @@
+/* ==========================================================================
+   LNB · Drawer (320) + 딤 · 블러 + 3·4Depth 패널
+   ========================================================================== */
+.lnb {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+.lnb.is-open {
+  pointer-events: auto;
+}
+
+/* 딤 — Core/Overlay + blur 4 */
+.lnb__dim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: var(--core-overlay);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  cursor: default;
+  transition: opacity 0.3s ease-out;
+}
+.lnb.is-open .lnb__dim {
+  opacity: 1;
+}
+
+/* 320. 좁은 화면에서는 오른쪽에 딤 56을 남겨 닫을 곳을 둡니다. */
+.lnb__drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(320px, 100vw - 56px);
+  height: 100%;
+  background: var(--core-background-surface);
+  border-right: var(--border-width) solid var(--border-default);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-out;
+}
+.lnb.is-open .lnb__drawer {
+  transform: translateX(0);
+}
+
+/* ---------- Header (82 = 12 + 아바타 58 + 12) ---------- */
+.lnb__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: 82px;
+  padding: 12px 8px 12px 12px;
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.lnb__profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lnb__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px; /* Avatar · Medium */
+  height: 58px;
+  border-radius: var(--radius-full);
+  background: var(--core-neutral);
+  color: var(--text-secondary);
+  font-size: 19px;
+  font-weight: 500;
+}
+.lnb__who {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+.lnb__name {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.lnb__clinic {
+  color: var(--text-secondary);
+}
+
+/* ---------- Children ---------- */
+.lnb__children {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 닫기: Button LG Icon Only(44) · 아이콘 칸 20 안에 16 글리프(icon-legacy/glyph close) */
+.lnb__close .xds-button__icon img {
+  width: 16px;
+  height: 16px;
+  margin: 2px;
+}
+
+/* SideNavSection (위아래 Spacing/1) — Header (px 8 · py 4) */
+.side-nav-section {
+  padding: var(--spacing-1) 0;
+}
+.side-nav-section > * {
+  padding-inline: 8px;
+}
+.side-nav-section__title {
+  padding-top: 4px;
+  color: var(--core-accent);
+}
+.side-nav-section__subtitle {
+  padding-bottom: 4px;
+  color: var(--text-secondary);
+}
+
+/* SideNavItem · lg — h Element/Large · px · gap Spacing/2 · radius Element */
+.side-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  width: 100%;
+  height: var(--element-large);
+  padding-inline: var(--spacing-2);
+  border-radius: var(--radius-element);
+  color: var(--text-primary);
+  text-align: left;
+}
+.side-nav-item:hover {
+  background: var(--primary-300); /* SideNavItem 호버 베리언트 */
+}
+.side-nav-item__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.side-nav-item__indent {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+.side-nav-item__expand {
+  visibility: hidden;
+}
+
+/* 2Depth 호버 표시 — Primary/300 + chevron-right (패널이 열려 있는 동안 유지) */
+.side-nav-item--d2.is-active {
+  background: var(--primary-300);
+}
+.side-nav-item--d2.is-active .side-nav-item__expand,
+.side-nav-item--d2:hover .side-nav-item__expand {
+  visibility: visible;
+}
+
+/* ---------- 3 · 4Depth 패널 ---------- */
+/* 패널 영역: 2Depth 행 끝(312)부터 시작해 8px 브리지 후 Drawer 우측(320)에 패널 */
+.lnb-panel-area {
+  position: fixed; /* Drawer(transform) 기준 */
+  left: calc(320px - 8px);
+  padding-left: 8px;
+  z-index: 1;
+}
+/* panelContent — 패딩 Spacing/4 · 목록과 프로모션 카드 사이 Spacing/6 */
+.lnb-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-6);
+  padding: var(--spacing-4);
+  background: var(--surface-card);
+  border-radius: var(--radius-container);
+  box-shadow: var(--elevation-medium);
+  animation: lnb-panel-in 0.16s ease-out;
+}
+@keyframes lnb-panel-in {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.lnb-panel__columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* 가장 넓은 패널(892 = 패딩 20 + 3Depth 3열 584 + 28 + 프로모션 카드 240 + 20)이 Drawer 옆에 다 들어가지 않는 화면
+ * (1228px 미만, 마우스 사용)에서는 프로모션 카드를 숨겨 3·4Depth 목록을 온전히 보여 줍니다(최대 624). 데이터가 더 늘어나도 화면 밖으로 나가지 않도록 가로 스크롤을 둡니다. */
+.lnb-panel {
+  max-width: calc(100vw - 320px - 16px);
+  overflow-x: auto;
+}
+@media (max-width: 1227px) {
+  .lnb-panel .lnb-featured {
+    display: none;
+  }
+}
+
+/* 태블릿 이하 · 터치: Drawer 안에서 2Depth 아래로 펼침. 3Depth 제목이 2Depth 라벨(32)과 같은 선에서 시작합니다. */
+.lnb-panel__columns--inline {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  padding: 4px 0 8px 24px;
+}
+.lnb-panel__columns--inline .lnb-panel__col {
+  width: auto;
+}
+.lnb-panel__columns--inline .lnb-panel__col--singles {
+  gap: 0;
+}
+.lnb-panel__columns--inline .side-nav-item--d4 {
+  padding-left: 20px;
+}
+.lnb-panel__col {
+  display: flex;
+  flex-direction: column;
+  width: 184px;
+}
+/* 4Depth 가 없는 3Depth — 세로 나열(gap 24) */
+.lnb-panel__col--singles {
+  gap: 24px;
+}
+
+/* SideNavItemSelected — 3Depth (Label) · h Element/Medium · px Spacing/2 */
+.side-nav-item-selected {
+  display: flex;
+  align-items: center;
+  height: var(--element-medium);
+  padding-inline: var(--spacing-2);
+  border-radius: var(--radius-element);
+  color: var(--text-primary);
+}
+.side-nav-item-selected:hover {
+  background: var(--core-overlay-hover);
+}
+.side-nav-item-selected:active {
+  background: var(--core-overlay-pressed);
+}
+
+/* SideNavItem · md — 4Depth (h Element/Medium · Text/Accent) / 호버 Primary/300 */
+.side-nav-item--d4 {
+  height: var(--element-medium);
+  color: var(--text-accent);
+}
+
+/* featured */
+.lnb-featured {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 240px;
+  overflow: hidden;
+  border-radius: var(--radius-container);
+  background: var(--core-background-muted);
+}
+.lnb-featured__image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 144px;
+  border-radius: var(--radius-container);
+  background: var(--core-neutral);
+}
+.lnb-featured__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
+}
+.lnb-featured__eyebrow { color: var(--text-primary); }
+.lnb-featured__title { color: var(--text-secondary); }
+.lnb-featured__cta { color: var(--text-disabled); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lnb__drawer,
+  .lnb__dim { transition: none; }
+  .lnb-panel { animation: none; }
+}
+
+/* 아코디언 2Depth는 펼침 여부를 항상 보여 줍니다 */
+button.side-nav-item--d2 .side-nav-item__expand {
+  visibility: visible;
+}

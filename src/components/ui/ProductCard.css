@@ -1,0 +1,91 @@
+.product-card {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: var(--spacing-1);
+  overflow: hidden;
+  border-radius: var(--radius-container);
+}
+
+.product-card__media {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.product-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.product-card__name {
+  color: var(--text-primary);
+}
+
+.product-card__price {
+  display: flex;
+  flex-direction: column;
+}
+.product-card__original {
+  color: var(--text-secondary);
+  text-decoration-skip-ink: none;
+}
+.product-card__sale {
+  display: flex;
+  gap: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.product-card__discount {
+  color: var(--red-text);
+}
+.product-card__final {
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+/* ---------- vertical (200) ---------- */
+.product-card--vertical {
+  width: var(--col-2);
+  gap: var(--spacing-2);
+}
+.product-card--vertical .product-card__media {
+  /* Figma: 192 콘텐츠 안에 200 썸네일을 가운데 정렬 → 카드 좌우 끝까지 */
+  margin-inline: calc(var(--spacing-1) * -1);
+}
+.product-card--vertical .product-card__thumb {
+  width: var(--col-2);
+  height: var(--col-2);
+}
+
+/* ---------- horizontal (썸네일 120) ---------- */
+/* 썸네일 · 정보 사이와 정보 안 간격은 Figma에서 변수 없이 8 */
+.product-card--horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+}
+.product-card--horizontal .product-card__thumb {
+  width: 120px;
+  height: 120px;
+}
+.product-card--horizontal .product-card__info {
+  flex: 1;
+  gap: 8px;
+}
+
+/* ---------- 순위 배지 (44 스퀘어클) ---------- */
+.product-card__rank {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--text-on-dark);
+}

@@ -1,0 +1,12 @@
+/* 120 = 24 + 제목 36 + 8 + 설명 28 + 24 */
+.strip-shipping {
+  background: var(--yellow-border);
+}
+.strip-shipping__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: 24px;
+}
+.strip-shipping__title { color: var(--yellow-text); }
+.strip-shipping__desc { color: var(--yellow-icon); }

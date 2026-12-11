@@ -1,0 +1,26 @@
+.shelves {
+  background: var(--core-background-surface);
+}
+.shelf {
+  overflow: clip; /* 화면 끝까지 밀어 넘기는 레일(태블릿 이하)을 카테고리 경계에서 자름 */
+  padding-block: 40px;
+}
+.shelf__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.shelf__section-title,
+.shelf__title {
+  color: var(--text-primary);
+}
+.shelf__group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.shelf__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

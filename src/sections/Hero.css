@@ -1,0 +1,137 @@
+/* 히어로 · 흰 배경 · py 8 · gap 24 (Figma 382 = 8 + 306 + 24 + 36 + 8)
+ * 배너(2:1)는 Desktop·Tablet에서 2장을 화면 중앙에, Mobile에서 1장을 콘텐츠 폭으로 보여 줍니다.
+ * 배너 폭 = min(612, (콘텐츠 폭 − 간격 12) / 2) — 콘텐츠 1280에서 612 × 306 */
+.hero {
+  --hero-gap: 12px;
+  --hero-slide-w: min(612px, (var(--grid-width) - var(--hero-gap)) / 2);
+  --hero-slide-h: calc(var(--hero-slide-w) / 2);
+  --hero-anchor: calc(var(--hero-slide-w) + var(--hero-gap) / 2); /* 기준 슬라이드 왼쪽 끝 ~ 화면 중앙 */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 8px;
+  background: var(--core-background-surface);
+}
+
+.hero__stage {
+  position: relative;
+  height: var(--hero-slide-h);
+  overflow: hidden;
+  touch-action: pan-y; /* 가로 스와이프는 배너 넘김 */
+}
+
+/* 기준 위치(rel 0): 화면 중앙에서 왼쪽으로 배너 폭 + 6. --rel 만큼 (배너 + 간격) 단위로 이동 */
+.hero__slide {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--hero-anchor));
+  width: var(--hero-slide-w);
+  height: var(--hero-slide-h);
+  overflow: hidden;
+  border-radius: 8px;
+  transform: translateX(calc(var(--rel) * (var(--hero-slide-w) + var(--hero-gap))));
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Figma: banner-1 은 left −1.35% · top −2.29% · 102.29% 크롭 */
+.hero__img--offset {
+  position: absolute;
+  top: -2.29%;
+  left: -1.35%;
+  width: 102.29%;
+  height: 102.29%;
+  max-width: none;
+}
+
+.hero__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  height: 36px;
+}
+
+.hero__progress {
+  position: relative;
+  flex: 1;
+  max-width: 1032px;
+  height: 2px;
+  background: var(--unbound-progress-track);
+}
+.hero__progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--unbound-progress-fill);
+  transition: width 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.hero__control-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero__pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 108px;
+  height: 36px;
+  padding: 4px 8px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 14px;
+}
+.hero__pager button {
+  display: inline-flex;
+}
+.hero__count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.hero__current { color: var(--text-primary); }
+.hero__total { color: var(--text-secondary); }
+.hero__divider {
+  width: 8px;
+  height: 1.2px;
+  transform: rotate(90deg);
+  margin-inline: -4px; /* 회전 후 폭 0 */
+}
+
+.hero__round {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 10px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 1023px) {
+  .hero__controls {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    --hero-slide-w: var(--grid-width);
+    --hero-anchor: calc(var(--hero-slide-w) / 2);
+  }
+  .hero__controls {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__slide,
+  .hero__progress-fill { transition: none; }
+}

@@ -1,0 +1,87 @@
+.pdp-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- 대표 이미지 ---------- */
+.pdp-gallery__main {
+  position: relative;
+}
+.pdp-gallery__image {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+/* 스쿼클 53 — SVG에 그림자 여백이 포함되어 있어(76.94) 위치를 그만큼 당깁니다. */
+.pdp-gallery__nav {
+  position: absolute;
+  top: 50%;
+  width: 53px;
+  height: 53px;
+  border-radius: var(--radius-container);
+  transform: translateY(-50%);
+}
+.pdp-gallery__nav img {
+  position: absolute;
+  top: -10px;
+  left: -12px;
+  width: 76.94px;
+  height: 76.94px;
+  pointer-events: none;
+}
+.pdp-gallery__nav--prev {
+  left: 24px;
+}
+.pdp-gallery__nav--next {
+  right: 24px;
+}
+
+.pdp-gallery__zoom {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  border-radius: var(--radius-element);
+}
+
+/* ---------- 썸네일 ---------- */
+.pdp-gallery__thumbs {
+  display: flex;
+  gap: 16px;
+}
+.pdp-gallery__thumbs > li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.pdp-gallery__thumb {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-element);
+}
+.pdp-gallery__thumb .ds-thumb {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.pdp-gallery__thumb.is-selected {
+  box-shadow: var(--elevation-medium);
+}
+.pdp-gallery__thumb.is-selected .ds-thumb::after {
+  border-color: var(--primary-500);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .pdp-gallery__thumbs {
+    gap: 8px;
+  }
+  .pdp-gallery__nav--prev {
+    left: 12px;
+  }
+  .pdp-gallery__nav--next {
+    right: 12px;
+  }
+  .pdp-gallery__zoom {
+    right: 12px;
+    bottom: 12px;
+  }
+}

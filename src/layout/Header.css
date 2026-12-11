@@ -1,0 +1,131 @@
+.site-header {
+  position: relative;
+  z-index: 50;
+  /* Figma drop-shadow: 0 2 6 · 0 1 1 (Effects/Elevation Shadow) */
+  box-shadow: 0 2px 6px var(--effects-elevation-shadow), 0 1px 1px var(--effects-elevation-shadow);
+}
+
+/* ---------- GNB 영역 (112.5) ---------- */
+.gnb {
+  background: var(--core-background-surface);
+}
+/* 높이 112.5 = 위 32 + 검색 영역 64.5(위 3.5 + 검색바 61) + 아래 16 — 메인 · 서브 페이지 공통 */
+.gnb__inner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 32px 16px;
+}
+.gnb__left {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+  padding-top: 3.5px;
+}
+/* 메뉴(Ghost Button)와 같은 상태 속성 */
+.state-overlay {
+  background-color: var(--core-background-surface);
+}
+.state-overlay:hover {
+  background-image: linear-gradient(var(--core-overlay-hover), var(--core-overlay-hover));
+}
+.state-overlay:active,
+.state-overlay.is-active {
+  background-image: linear-gradient(var(--core-overlay-pressed), var(--core-overlay-pressed));
+}
+
+/* 로고: 호버·프레스 상태 없이 클릭 영역만 (로고 + 좌우 8 · 높이 56). 레이아웃 위치는 유지 */
+.gnb__logo {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding-inline: 8px;
+  margin-inline: calc(8px * -1);
+  border-radius: var(--radius-element);
+}
+
+.gnb__utils {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 16px;
+}
+.gnb__alarm {
+  position: relative;
+}
+
+.icon-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--icon-box-radius);
+  color: var(--text-accent);
+  white-space: nowrap;
+}
+
+/* ---------- Header 영역 (56) ---------- */
+.header-menu {
+  height: 56px;
+  background: var(--core-background-surface);
+}
+/* 메뉴가 화면보다 길면 가로로 스크롤합니다(태블릿·모바일). */
+.header-menu__inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.header-menu__inner::-webkit-scrollbar {
+  display: none;
+}
+.header-menu__inner > * {
+  flex-shrink: 0;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1023px) {
+  .gnb__inner {
+    padding-block: 24px;
+  }
+}
+
+/* ---------- Mobile: 1줄 로고 + 아이콘 · 2줄 검색 ---------- */
+@media (max-width: 767px) {
+  .gnb__inner {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 12px;
+    padding-block: 12px 16px;
+  }
+  .gnb__left {
+    display: contents;
+  }
+  .gnb__logo {
+    min-width: 0;
+  }
+  .gnb__logo img {
+    max-width: 100%;
+    height: auto;
+  }
+  .gnb__utils {
+    gap: 0;
+  }
+  .gnb .search {
+    order: 1;
+    flex-basis: 100%;
+  }
+  /* 알림 팝오버는 GNB 전체 폭 기준으로 펼칩니다 */
+  .gnb__alarm {
+    position: static;
+  }
+}
