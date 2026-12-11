@@ -8,7 +8,8 @@ import './Wing.css';
 const WING_ROOM = '(min-width: 1888px)';
 
 /**
- * 좌측 윙 — 화면 왼쪽 끝 +16 · 288 × 342 · CT 배너 (Figma Overlay 1142:30940)
+ * 좌측 윙 — 화면 왼쪽 끝 +16 · 288 × 342 · CT 배너 (Figma Overlay 2946:40428)
+ *  문구: Badge(Info) · 제목 Label(17) · 설명 H6(12) — 사이 2
  * 뷰포트 1888px 이상에서 노출
  */
 export function WingBanner() {
@@ -25,8 +26,8 @@ export function WingBanner() {
           <div className="wing-banner__scrim">
             <a href="#" className="wing-banner__text">
               <Badge tone="info">{banner.badge}</Badge>
-              <span className="t-large wing-banner__title">{banner.title}</span>
-              <span className="t-supporting">{banner.desc}</span>
+              <span className="t-label wing-banner__title">{banner.title}</span>
+              <span className="t-h6">{banner.desc}</span>
             </a>
             <div className="wing-banner__pager">
               <button type="button" aria-label="이전 배너" onClick={() => go(-1)}>

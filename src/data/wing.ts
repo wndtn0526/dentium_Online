@@ -1,4 +1,4 @@
-/** 윙 데이터 — 좌측 CT 배너(Figma Overlay 1142:30940) · 우측 퀵메뉴(Figma wing 컴포넌트 2861:8670) 문구 */
+/** 윙 데이터 — 좌측 CT 배너(Figma Overlay 2946:40428) · 우측 퀵메뉴(Figma wing 컴포넌트 2861:8670) 문구 */
 
 /** CT 배너 — Figma 페이저는 02 | 05 지만 이미지는 1장뿐이라 페이저는 데이터 개수로 표시합니다. 배너가 추가되면 여기에 넣으세요. */
 export const wingBanners = [
