@@ -5,10 +5,10 @@ import { Badge } from '../../components/ui/Badge';
 import './PurchaseHistory.css';
 
 /**
- * 이전 구매내역 · B안 (월 칸 한 줄)
+ * 이전 구매내역 · B안 (월 칸 한 줄) — 테두리 없는 12칸
  *  - 이전 · 다음 달: Ghost Button(Icon Only) — 이력이 없는 달 밖으로는 Disabled
- *  - 선택한 달: 머리 칸에 Badge(Neutral · Pill)
- *  - 구매 없는 달은 "-" (Text/Disabled)
+ *  - 선택한 달: 머리 칸에 Badge(Blue · Pill)
+ *  - 달 이름: Supporting · Text/Secondary / 구매 수: H5 · Text/Primary (구매 없는 달은 "-")
  */
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
@@ -76,37 +76,35 @@ export function PurchaseHistory({ data }: { data: History }) {
         )}
       </div>
 
-      <div className="history__table-box">
-        <div className="history__scroll" ref={scrollRef}>
-          <table className="history__table">
-            <caption className="sr-only">{cursor.year}년 월별 구매 수</caption>
-            <thead>
-              <tr>
-                {MONTHS.map((m) => (
-                  <th key={m} scope="col" className="t-h5" aria-current={m === cursor.month ? 'date' : undefined}>
-                    <span className="history__th">{m === cursor.month ? <Badge tone="gray">{m}월</Badge> : `${m}월`}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                {counts.map((c, i) =>
-                  c ? (
-                    <td key={i} className="t-h5">
-                      {c}
-                    </td>
-                  ) : (
-                    <td key={i} className="t-h5 is-empty">
-                      <span aria-hidden>-</span>
-                      <span className="sr-only">없음</span>
-                    </td>
-                  ),
-                )}
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div className="history__scroll" ref={scrollRef}>
+        <table className="history__table">
+          <caption className="sr-only">{cursor.year}년 월별 구매 수</caption>
+          <thead>
+            <tr>
+              {MONTHS.map((m) => (
+                <th key={m} scope="col" className="t-supporting" aria-current={m === cursor.month ? 'date' : undefined}>
+                  <span className="history__th">{m === cursor.month ? <Badge tone="blue">{m}월</Badge> : `${m}월`}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              {counts.map((c, i) =>
+                c ? (
+                  <td key={i} className="t-h5">
+                    {c}
+                  </td>
+                ) : (
+                  <td key={i} className="t-h5 is-empty">
+                    <span aria-hidden>-</span>
+                    <span className="sr-only">없음</span>
+                  </td>
+                ),
+              )}
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div className="history__foot">

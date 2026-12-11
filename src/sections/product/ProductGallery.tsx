@@ -4,7 +4,7 @@ import { Thumbnail } from '../../components/ui/Thumbnail';
 import './ProductGallery.css';
 
 /**
- * 상품 이미지 — 대표 이미지(632) + 썸네일 5개
+ * 상품 이미지 — 대표 이미지(5컬럼 524) + 썸네일 5개(각 92)
  *  - 이전 · 다음: 스쿼클 버튼(이미지 세로 중앙, 좌우 24)
  *  - 확대: 우하단 24 · 32px 아이콘
  *  - 선택된 썸네일: Primary/500 테두리 + Elevation/Medium (Figma "Thumbnail · 선택")

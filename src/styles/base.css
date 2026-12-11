@@ -169,6 +169,7 @@ img {
   --col-2: calc(var(--grid-column) * 2 + var(--grid-gutter) * 1); /* 200 */
   --col-3: calc(var(--grid-column) * 3 + var(--grid-gutter) * 2); /* 308 */
   --col-4: calc(var(--grid-column) * 4 + var(--grid-gutter) * 3); /* 416 */
+  --col-5: calc(var(--grid-column) * 5 + var(--grid-gutter) * 4); /* 524 */
   --col-6: calc(var(--grid-column) * 6 + var(--grid-gutter) * 5); /* 632 */
   --col-8: calc(var(--grid-column) * 8 + var(--grid-gutter) * 7); /* 848 */
   --col-10: calc(var(--grid-column) * 10 + var(--grid-gutter) * 9); /* 1064 */

@@ -1,5 +1,6 @@
+/* 위 16 · 아래 24 (Figma 값) */
 .banner-grid {
-  padding-block: 24px;
+  padding-block: 16px 24px;
   background: var(--core-background-surface);
 }
 .banner-grid__rows {
@@ -7,13 +8,29 @@
   flex-direction: column;
   gap: 16px;
 }
-/* 12컬럼 [3 · 3 · 6] / [6 · 3 · 3] → 태블릿 [4 · 4 | 8] · 모바일 [2 · 2 | 4] (base.css col-span) */
+/* 12컬럼 [3 · 3 · 6] / [6 · 3 · 3] → 태블릿은 같은 배치를 8컬럼 [2 · 2 · 4]로 줄이고, 모바일은 [2 · 2 | 4]로 쌓습니다.
+   높이는 배너 이미지 비율(308 × 260)로 정합니다 — 1280 콘텐츠에서 Figma와 같은 260,
+   좁아지면 함께 줄어 배너 글자가 잘리지 않습니다. 넓은 배너(632 × 260)는 같은 줄 높이를 따릅니다. */
+.banner-grid__link {
+  display: block;
+}
 .banner-grid__item {
-  height: 260px;
+  aspect-ratio: 308 / 260;
 }
-@media (max-width: 1023px) {
-  .banner-grid__item { height: 200px; }
+.banner-grid__item--wide {
+  aspect-ratio: auto;
+  height: 100%;
+  contain: size; /* 이미지 원본 비율이 줄 높이를 늘리지 않게 — 줄 높이는 308 × 260 배너가 정합니다 */
 }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .banner-grid__link.col-span-3 { grid-column: span 2; }
+  .banner-grid__link.col-span-6 { grid-column: span 4; }
+}
+/* 모바일 — 넓은 배너가 한 줄을 혼자 차지하므로 자기 비율을 씁니다. */
 @media (max-width: 767px) {
-  .banner-grid__item { height: 140px; }
+  .banner-grid__item--wide {
+    aspect-ratio: 632 / 260;
+    height: auto;
+    contain: none;
+  }
 }

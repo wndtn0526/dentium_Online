@@ -8,6 +8,8 @@
   position: absolute;
   inset: 0;
   opacity: 0.1;
+  /* Figma: 이미지 채우기 Linear Burn 10%. CSS에는 linear-burn이 없어 가장 가까운 multiply로 대체 */
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 .strip-package__texture img {

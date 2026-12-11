@@ -12,8 +12,9 @@ const MAX_QTY = 999;
 const chevronDown = <img src="assets/product/chevron-down-12.svg" alt="" width={12} height={12} />;
 
 /**
- * 상품 정보 · 규격 선택 · 선택 상품 · 예상결제금액 (오른쪽 616)
- *  - 규격 버튼: Secondary · MD · 라벨 H5 — 선택된 값은 Focused 베리언트(2px Core/Accent 테두리)
+ * 상품 정보 · 규격 선택 · 선택 상품 · 예상결제금액 (오른쪽 724)
+ *  - 규격 버튼: Secondary · SM · 라벨 H5 — 선택된 값은 Focused 베리언트(2px Core/Accent 테두리)
+ *  - 선택 상품 가격 칸은 정가 × 수량 — 합계의 "총 제품 금액"과 같은 기준
  *  - Diameter와 Length가 모두 정해지면 그 조합을 선택 상품에 담습니다(이미 담긴 조합은 그대로).
  *  - 장바구니: Secondary · LG / 구매하기: Primary · LG — 담긴 상품이 없으면 Disabled
  */
@@ -70,7 +71,7 @@ export function ProductInfo({ product }: { product: ProductDetail }) {
           </div>
 
           <div className="pdp-price">
-            <s className="pdp-price__list t-h2">
+            <s className="pdp-price__list t-h4">
               <span className="sr-only">정가 </span>
               {won(product.listPrice)}
             </s>
@@ -95,7 +96,7 @@ export function ProductInfo({ product }: { product: ProductDetail }) {
           <dl className="pdp-info__list">
             {product.info.map((r) => (
               <div key={r.label} className="pdp-info__item">
-                <dt className="pdp-info__label t-label">{r.label}</dt>
+                <dt className="pdp-info__label t-body">{r.label}</dt>
                 <dd className="pdp-info__value t-body">{r.value}</dd>
               </div>
             ))}
@@ -104,30 +105,30 @@ export function ProductInfo({ product }: { product: ProductDetail }) {
 
         <Divider />
 
-        <section className="pdp-info__section pdp-info__section--spec" aria-labelledby="pdp-spec-title">
+        <section className="pdp-info__section" aria-labelledby="pdp-spec-title">
           <h2 id="pdp-spec-title" className="pdp-info__heading t-h3">
             규격 선택
           </h2>
           <div className="pdp-spec">
             <div className="pdp-spec__row" role="group" aria-labelledby="pdp-spec-diameter">
-              <p id="pdp-spec-diameter" className="pdp-spec__label t-label">
+              <p id="pdp-spec-diameter" className="pdp-spec__label t-body">
                 Diameter(Ø)
               </p>
               <div className="pdp-spec__options">
                 {diameters.map((d) => (
-                  <Button key={d} variant="secondary" size="md" textStyle="t-h5" selected={d === diameter} aria-pressed={d === diameter} onClick={() => pickDiameter(d)}>
+                  <Button key={d} variant="secondary" size="sm" textStyle="t-h5" selected={d === diameter} aria-pressed={d === diameter} onClick={() => pickDiameter(d)}>
                     Ø {d}
                   </Button>
                 ))}
               </div>
             </div>
             <div className="pdp-spec__row" role="group" aria-labelledby="pdp-spec-length">
-              <p id="pdp-spec-length" className="pdp-spec__label t-label">
+              <p id="pdp-spec-length" className="pdp-spec__label t-body">
                 Length(mm)
               </p>
               <div className="pdp-spec__options">
                 {lengths.map((l) => (
-                  <Button key={l} variant="secondary" size="md" textStyle="t-h5" selected={l === length} aria-pressed={l === length} onClick={() => pickLength(l)}>
+                  <Button key={l} variant="secondary" size="sm" textStyle="t-h5" selected={l === length} aria-pressed={l === length} onClick={() => pickLength(l)}>
                     {l}mm
                   </Button>
                 ))}
@@ -208,7 +209,7 @@ export function ProductInfo({ product }: { product: ProductDetail }) {
                     </button>
                   </span>
                   <span className="sel-table__cell t-supporting" role="cell">
-                    {won(sale * it.qty)}
+                    {won(product.listPrice * it.qty)}
                   </span>
                   <span className="sel-table__cell sel-table__cell--del" role="cell">
                     <button type="button" className="sel-table__icon-btn" aria-label={`${spec} 삭제`} onClick={() => remove(it)}>

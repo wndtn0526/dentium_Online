@@ -58,28 +58,15 @@
   background: var(--secondary-blue-900);
   color: var(--text-on-dark);
 }
-.seminar-banner__bg {
-  position: absolute;
-  inset: 0;
-  opacity: 0.5;
-}
-.seminar-banner__bg img {
-  position: absolute;
-  top: 0;
-  left: -94.69%;
-  width: 285.23%;
-  height: 100%;
-  max-width: none;
-}
+/* 배경 그라데이션 — Blue/900 → Blue/700 (25~75%) → Blue/900, 불투명 (Figma 갱신: 배경 사진은 가려져 쓰지 않음) */
 .seminar-banner__scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
     var(--secondary-blue-900) 0%,
-    color-mix(in srgb, var(--secondary-blue-700) 40%, transparent) 25%,
-    color-mix(in srgb, var(--secondary-blue-700) 0%, transparent) 49.83%,
-    color-mix(in srgb, var(--secondary-blue-700) 40%, transparent) 74.52%,
+    var(--secondary-blue-700) 25%,
+    var(--secondary-blue-700) 75%,
     var(--secondary-blue-900) 100%
   );
 }

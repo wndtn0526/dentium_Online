@@ -62,6 +62,7 @@ export const superlineFixture: ProductDetail = {
   info: [
     { label: '판매단위', value: '1ea' },
     { label: '배송비', value: '무료배송' },
+    { label: '보험코드', value: 'L7502414' }, // 기본 규격(Ø 3.6/08mm)의 보험코드 — Figma 값
   ],
   options: {
     diameters: ['3.6', '4.0', '4.5', '5.0', '6.0', '7.0'],
@@ -72,7 +73,7 @@ export const superlineFixture: ProductDetail = {
   purchaseHistory: {
     latest: { year: 2026, month: 12 },
     counts: {
-      2026: [null, 3, null, 2, 3, 4, 8, null, 5, null, 8, 4],
+      2026: [null, 3, null, 2, 3, 4, 8, null, 5, null, 8, 3],
       // [샘플]
       2025: [2, null, 4, 1, null, 6, 3, 2, null, 5, 7, 3],
     },

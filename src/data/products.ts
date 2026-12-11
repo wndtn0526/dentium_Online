@@ -70,7 +70,7 @@ const levelProducts = (prefix: string): Product[] => [
 export const implantBrands: ImplantBrand[] = [
   {
     id: 'superline',
-    name: 'SUPERLINE Ⅱ',
+    name: 'SuperLine Ⅱ',
     tagline: '정교함이 만든 단순함',
     description: '이중 나사산 테이퍼 바디와 하나의 연결 구조로 만든 임플란트 시스템',
     gradient: ['var(--primary-700)', 'var(--unbound-superline-end)'],
@@ -99,7 +99,7 @@ export const implantBrands: ImplantBrand[] = [
   },
   {
     id: 'bright',
-    name: 'BRIGHT IMPLANT',
+    name: 'Bright Implant',
     tagline: '짧고 좁게, 그러나 단단하게',
     description: '골이 부족한 부위까지 고려한 Short&Narrow TL · BL 임플란트',
     gradient: ['var(--secondary-blue-500)', 'var(--component-progressbar-accent-fill)'],
@@ -107,7 +107,7 @@ export const implantBrands: ImplantBrand[] = [
   },
   {
     id: 'sts',
-    name: 'STS IMPLANT',
+    name: 'STS Implant',
     tagline: 'Simple, Trust, Strong',
     description: '다양한 제품에 사용 가능한 호환성이 좋은 임플란트 시스템',
     gradient: ['var(--secondary-blue-400)', 'var(--secondary-blue-300)'],
@@ -118,7 +118,7 @@ export const implantBrands: ImplantBrand[] = [
   // 하위 상품을 묶었습니다. 문구 · 가격은 임의 값입니다.
   {
     id: 'tissue-level',
-    name: 'TISSUE LEVEL',
+    name: 'Tissue Level',
     tagline: '잇몸 높이에서 완성하는 보철',
     description: 'Tissue Level 픽스처를 위한 디지털 · 임시 보철 컴포넌트',
     gradient: ['var(--pink-icon)', 'var(--orange-icon)'],
@@ -132,7 +132,7 @@ export const implantBrands: ImplantBrand[] = [
   },
   {
     id: 'bone-level',
-    name: 'BONE LEVEL',
+    name: 'Bone Level',
     tagline: '골 높이 식립을 위한 보철 라인업',
     description: 'Bone Level 픽스처와 맞물리는 어버트먼트 · 오버덴처 부품',
     gradient: ['var(--secondary-blue-700)', 'var(--cyan-icon)'],
@@ -146,7 +146,7 @@ export const implantBrands: ImplantBrand[] = [
   },
   {
     id: 'kit-instrument',
-    name: 'KIT & INSTRUMENT',
+    name: 'Kit & Instrument',
     tagline: '정확한 식립을 위한 수술 도구',
     description: '린데만 드릴 키트부터 토크 렌치까지, 식립에 필요한 기구',
     gradient: ['var(--teal-icon)', 'var(--green-icon)'],
@@ -160,7 +160,7 @@ export const implantBrands: ImplantBrand[] = [
   },
   {
     id: 'ti-blank',
-    name: 'TI-BLANK',
+    name: 'Ti-Blank',
     tagline: '원하는 형태로 가공하는 티타늄 블랭크',
     description: 'Tissue · Bone Level과 SuperLine 호환 커스텀 어버트먼트 소재',
     gradient: ['var(--primary-900)', 'var(--yellow-icon)'],

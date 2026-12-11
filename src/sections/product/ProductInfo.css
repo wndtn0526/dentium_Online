@@ -1,4 +1,4 @@
-/* 블록 사이 40 · 위 묶음(요약 · 제품정보 · 구분선 · 규격 선택) 사이 32 — Figma "right" */
+/* 블록 사이 40 · 위 묶음(요약 · 제품정보 · 구분선 · 규격 선택) 사이 32 · 블록 안 제목과 내용 사이 32 — Figma "right" (724) */
 .pdp-info {
   display: flex;
   flex-direction: column;
@@ -18,7 +18,7 @@
 .pdp-info__head {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 32px;
 }
 .pdp-info__title-group {
   display: flex;
@@ -62,7 +62,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 .pdp-price__sale {
   display: flex;
@@ -77,14 +77,11 @@
   padding-bottom: 3px;
 }
 
-/* ---------- 제품정보 (라벨 110) ---------- */
+/* ---------- 제품정보 (라벨 140 · Body · Text/Secondary) ---------- */
 .pdp-info__section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-.pdp-info__section--spec {
-  gap: 24px;
+  gap: 32px;
 }
 .pdp-info__list {
   display: flex;
@@ -98,7 +95,7 @@
 }
 .pdp-info__label {
   flex-shrink: 0;
-  width: 110px;
+  width: 140px;
   color: var(--text-secondary);
 }
 .pdp-info__value {
@@ -109,19 +106,19 @@
 .pdp-spec {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 .pdp-spec__row {
   display: flex;
   align-items: flex-start;
   gap: 16px;
 }
-/* 버튼(MD 38) 첫 줄의 세로 중앙 — 버튼이 여러 줄로 넘어가도 라벨은 첫 줄에 맞춥니다. */
+/* 버튼(SM 34) 첫 줄의 세로 중앙 — 버튼이 여러 줄로 넘어가도 라벨은 첫 줄에 맞춥니다. */
 .pdp-spec__label {
   flex-shrink: 0;
-  width: 110px;
-  padding-block: 7px;
-  color: var(--text-primary);
+  width: 140px;
+  padding-block: 5px;
+  color: var(--text-secondary);
 }
 .pdp-spec__options {
   display: flex;
@@ -134,7 +131,7 @@
 .pdp-selected {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
 }
 
 /* Table — 품목코드 120 · 보험코드 100 · 규격(나머지 = 154) · 수량 94 · 가격 100 · 삭제 48 */
@@ -272,6 +269,18 @@
 @media (max-width: 767px) {
   .pdp-info__row {
     flex-wrap: wrap;
+  }
+  /* 라벨(140) 옆에 버튼을 두면 한 줄에 두세 개만 들어가 라벨을 버튼 위로 올립니다. */
+  .pdp-spec {
+    gap: 16px;
+  }
+  .pdp-spec__row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pdp-spec__label {
+    width: auto;
+    padding-block: 0;
   }
   /* 보험코드 · 규격 칸을 접고 품목코드 아래에 규격을 표시합니다. */
   .sel-table {

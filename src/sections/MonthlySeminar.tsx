@@ -25,9 +25,6 @@ export function MonthlySeminar() {
 
         <div className="seminar__body">
           <a href="#" className="seminar-banner">
-            <span className="seminar-banner__bg" aria-hidden>
-              <img src="assets/seminar/side-banner-bg.png" alt="" loading="lazy" />
-            </span>
             <span className="seminar-banner__scrim" aria-hidden />
             <span className="seminar-banner__copy">
               <span className="seminar-banner__heading">

@@ -5,11 +5,14 @@ import { Divider } from '../components/ui/Divider';
 import { ProductGallery } from '../sections/product/ProductGallery';
 import { PurchaseHistory } from '../sections/product/PurchaseHistory';
 import { ProductInfo } from '../sections/product/ProductInfo';
+import { RelatedProducts } from '../sections/product/RelatedProducts';
+import { popularProducts } from '../data/products';
 import './ProductDetailPage.css';
 
 /**
  * 상품 상세 — Figma 2800:6687
- *  데스크톱: 왼쪽 6컬럼(632) 이미지 · 구매내역 / 오른쪽(616) 상품 정보 — 두 영역 사이 32(거터 × 2)
+ *  데스크톱: 왼쪽 5컬럼(524) 이미지 · 구분선 · 구매내역 / 오른쪽(724) 상품 정보 — 두 영역 사이 32(거터 × 2)
+ *  끝 구분선 아래 "같이 사면 좋은 제품" (Figma 샘플과 같은 인기 제품 1~6위)
  *  태블릿 · 모바일: 이미지 → 상품 정보 → 구매내역 순으로 한 줄씩 쌓습니다.
  */
 export function ProductDetailPage({ product }: { product: ProductDetail }) {
@@ -33,10 +36,12 @@ export function ProductDetailPage({ product }: { product: ProductDetail }) {
           <ProductInfo product={product} />
         </div>
         <div className="pdp__history">
+          <Divider />
           <PurchaseHistory data={product.purchaseHistory} />
         </div>
       </div>
       <Divider className="pdp__end" />
+      <RelatedProducts products={popularProducts.slice(0, 6)} />
     </main>
   );
 }

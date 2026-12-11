@@ -46,6 +46,11 @@
 }
 .stats__label { color: var(--text-primary); }
 .stats__sub { color: var(--text-secondary); }
+/* 1280 콘텐츠: Figma 카드는 높이 168 고정이고 "환자 74명 · IJPRD 게재"(158)가 콘텐츠 폭 152보다 깁니다.
+   줄바꿈하지 않고 좌우 여백으로 살짝 넘겨 카드 높이를 Figma와 맞춥니다 (카드 밖으로는 나가지 않음). */
+@media (min-width: 1328px) {
+  .stats__sub { white-space: nowrap; }
+}
 
 /* ---------- Tablet: 문구 아래 카드 3개를 같은 폭으로 ---------- */
 @media (max-width: 1023px) {
