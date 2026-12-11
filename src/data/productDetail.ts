@@ -1,10 +1,12 @@
 import type { Crumb } from '../components/ui/Breadcrumbs';
 
 /**
- * 상품 상세 — Figma 상품 상세(2800:6687) 기준 데이터
+ * 상품 상세 — Figma 상품 상세(2946:33704) 기준 데이터
  *
  * [Figma 그대로] 상품명 · 브랜드 토큰 · 이미지 · 판매단위 · 배송비 · 규격(Diameter · Length) · 할인율 10%
- *               · 기본 선택(Ø 3.6 / 08mm) · 품목코드 NTI382007B · 보험코드 L7502414 · 2026년 월별 구매 수 · 최근 구매일
+ *               · 2026년 월별 구매 수 · 최근 구매일
+ *               · 품목코드 NTI382007B · 보험코드 L7502414 (이전 Figma 2800:6687의 Ø 3.6 / 08mm 값)
+ *               처음에는 아무 규격도 고르지 않은 상태로 열립니다.
  * [정리]  Figma는 정가와 판매가가 모두 138,000원인 자리표시 값이라, 정가 138,000원에 10%를 적용해
  *         판매가 124,200원으로 계산합니다. 수량을 바꾸면 합계가 함께 바뀝니다.
  * [샘플]  Ø 3.6 / 08mm 외 규격의 품목코드 · 보험코드, 2025년 구매 이력은 화면 확인용 샘플입니다.
@@ -24,12 +26,11 @@ export type ProductDetail = {
   discountRate: number;
   /** 가격 옆 프로모션 토큰 */
   promotion: string;
+  /** 고정 정보 — 보험코드는 규격을 고른 뒤 ProductInfo가 덧붙입니다. */
   info: { label: string; value: string }[];
   options: {
     diameters: string[];
     lengths: string[];
-    defaultDiameter: string;
-    defaultLength: string;
   };
   purchaseHistory: PurchaseHistory;
 };
@@ -62,13 +63,10 @@ export const superlineFixture: ProductDetail = {
   info: [
     { label: '판매단위', value: '1ea' },
     { label: '배송비', value: '무료배송' },
-    { label: '보험코드', value: 'L7502414' }, // 기본 규격(Ø 3.6/08mm)의 보험코드 — Figma 값
   ],
   options: {
     diameters: ['3.6', '4.0', '4.5', '5.0', '6.0', '7.0'],
     lengths: ['07', '07B', '08', '10', '12', '14'],
-    defaultDiameter: '3.6',
-    defaultLength: '08',
   },
   purchaseHistory: {
     latest: { year: 2026, month: 12 },

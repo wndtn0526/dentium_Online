@@ -101,6 +101,9 @@
 .pdp-info__value {
   color: var(--core-accent);
 }
+.pdp-info__value--muted {
+  color: var(--text-secondary);
+}
 
 /* ---------- 규격 선택 ---------- */
 .pdp-spec {

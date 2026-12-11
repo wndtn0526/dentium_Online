@@ -14,18 +14,20 @@ const chevronDown = <img src="assets/product/chevron-down-12.svg" alt="" width={
 /**
  * 상품 정보 · 규격 선택 · 선택 상품 · 예상결제금액 (오른쪽 724)
  *  - 규격 버튼: Secondary · SM · 라벨 H5 — 선택된 값은 Focused 베리언트(2px Core/Accent 테두리)
+ *  - 처음에는 아무 규격도 고르지 않은 상태(Figma 2946:33704) — Length는 Diameter를 고르기 전까지 Disabled,
+ *    제품정보의 보험코드는 안내 문구, 선택 상품은 빈 상태, 금액은 모두 0원
  *  - 선택 상품 가격 칸은 정가 × 수량 — 합계의 "총 제품 금액"과 같은 기준
  *  - Diameter와 Length가 모두 정해지면 그 조합을 선택 상품에 담습니다(이미 담긴 조합은 그대로).
- *  - 장바구니: Secondary · LG / 구매하기: Primary · LG — 담긴 상품이 없으면 Disabled
+ *  - 장바구니: Secondary · LG / 구매하기: Primary · LG — Figma처럼 담긴 상품이 없어도 기본 상태
  */
 export function ProductInfo({ product }: { product: ProductDetail }) {
-  const { diameters, lengths, defaultDiameter, defaultLength } = product.options;
+  const { diameters, lengths } = product.options;
   const sale = salePrice(product);
   const discount = product.listPrice - sale;
 
-  const [diameter, setDiameter] = useState<string | null>(defaultDiameter);
-  const [length, setLength] = useState<string | null>(defaultLength);
-  const [items, setItems] = useState<Item[]>([{ diameter: defaultDiameter, length: defaultLength, qty: 1 }]);
+  const [diameter, setDiameter] = useState<string | null>(null);
+  const [length, setLength] = useState<string | null>(null);
+  const [items, setItems] = useState<Item[]>([]);
 
   const add = (d: string, l: string) =>
     setItems((prev) => (prev.some((i) => i.diameter === d && i.length === l) ? prev : [...prev, { diameter: d, length: l, qty: 1 }]));
@@ -100,6 +102,15 @@ export function ProductInfo({ product }: { product: ProductDetail }) {
                 <dd className="pdp-info__value t-body">{r.value}</dd>
               </div>
             ))}
+            {/* 보험코드는 규격마다 달라 Diameter · Length를 모두 고른 뒤에 표시합니다. */}
+            <div className="pdp-info__item">
+              <dt className="pdp-info__label t-body">보험코드</dt>
+              {diameter && length ? (
+                <dd className="pdp-info__value t-body">{insuranceCode(diameter, length)}</dd>
+              ) : (
+                <dd className="pdp-info__value pdp-info__value--muted t-body">규격을 고르면 표시됩니다.</dd>
+              )}
+            </div>
           </dl>
         </section>
 
@@ -128,7 +139,16 @@ export function ProductInfo({ product }: { product: ProductDetail }) {
               </p>
               <div className="pdp-spec__options">
                 {lengths.map((l) => (
-                  <Button key={l} variant="secondary" size="sm" textStyle="t-h5" selected={l === length} aria-pressed={l === length} onClick={() => pickLength(l)}>
+                  <Button
+                    key={l}
+                    variant="secondary"
+                    size="sm"
+                    textStyle="t-h5"
+                    selected={l === length}
+                    aria-pressed={l === length}
+                    disabled={!diameter}
+                    onClick={() => pickLength(l)}
+                  >
                     {l}mm
                   </Button>
                 ))}
@@ -222,7 +242,7 @@ export function ProductInfo({ product }: { product: ProductDetail }) {
           ) : (
             <div className="sel-table__row sel-table__row--empty" role="row">
               <span className="sel-table__cell t-supporting" role="cell">
-                규격을 선택하면 여기에 담겨요.
+                선택된 제품이 없어요.
               </span>
             </div>
           )}
@@ -258,12 +278,8 @@ export function ProductInfo({ product }: { product: ProductDetail }) {
           </p>
         </div>
         <div className="pdp-checkout__actions">
-          <Button variant="secondary" disabled={totalQty === 0}>
-            장바구니
-          </Button>
-          <Button variant="primary" disabled={totalQty === 0}>
-            구매하기
-          </Button>
+          <Button variant="secondary">장바구니</Button>
+          <Button variant="primary">구매하기</Button>
         </div>
       </section>
     </div>

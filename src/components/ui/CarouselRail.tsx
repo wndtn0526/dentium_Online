@@ -6,12 +6,11 @@ import './CarouselRail.css';
 const SWIPE_QUERY = `${MEDIA.tablet}, ${MEDIA.touch}`;
 
 /**
- * 우측으로 넘치는 카드 레일
- *  - 카드는 콘텐츠(1280) 우측 끝을 넘어 뷰포트 끝까지 노출
- *  - 콘텐츠 우측 끝부터: blur(50) + 흰색 그라데이션 오버레이
+ * 카드 레일 (Figma 메인 2946:37938)
+ *  - 카드는 콘텐츠(1280) 안에서만 보이고 끝선에서 잘립니다 — 바깥 블러 · 그라데이션 없음
  *  - 다음 버튼(53 스퀘어클)은 콘텐츠 우측 끝선 중앙에 위치
- *  - 스크롤 후에는 좌측에도 같은 오버레이 + 이전 버튼(좌우 반전)
- * 태블릿 이하·터치 기기에서는 버튼과 오버레이 없이 화면 끝까지 가로 스크롤(카드 단위 스냅)합니다.
+ *  - 스크롤 후에는 좌측 끝선에 이전 버튼(좌우 반전)
+ * 태블릿 이하·터치 기기에서는 버튼 없이 화면 끝까지 가로 스크롤(카드 단위 스냅)합니다.
  */
 type Props = {
   children: ReactNode;
@@ -20,19 +19,6 @@ type Props = {
   buttonCenter?: number;
   label: string;
 };
-
-/** 블러 단계 수 — CarouselRail.css의 .rail__veil > span:nth-child(n)과 짝을 이룹니다. */
-const VEIL_STEPS = 6;
-
-function Veil({ side }: { side: 'start' | 'end' }) {
-  return (
-    <div className={`rail__veil rail__veil--${side}`} aria-hidden>
-      {Array.from({ length: VEIL_STEPS }, (_, i) => (
-        <span key={i} />
-      ))}
-    </div>
-  );
-}
 
 export function CarouselRail({ children, gap = 16, buttonCenter, label }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -89,9 +75,6 @@ export function CarouselRail({ children, gap = 16, buttonCenter, label }: Props)
           {children}
         </div>
       </div>
-
-      {offset > 0 && <Veil side="start" />}
-      <Veil side="end" />
 
       {offset > 0 && (
         <button type="button" className="rail__btn rail__btn--prev" aria-label="이전" onClick={() => go(-1)}>

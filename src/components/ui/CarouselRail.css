@@ -3,9 +3,10 @@
   --rail-button-y: 50%;
 }
 
-/* 뷰: 콘텐츠 폭(1280) 기준. 넘치는 카드는 body(overflow-x: hidden)까지 그대로 노출 */
+/* 뷰: 콘텐츠 폭(1280) — 끝선 밖의 카드는 가로로만 잘라냅니다(세로는 그림자 등이 보이도록 그대로). */
 .rail__view {
   width: 100%;
+  overflow-x: clip;
 }
 .rail__track {
   display: flex;
@@ -13,56 +14,6 @@
   gap: var(--rail-gap);
   width: max-content;
   transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-/* 콘텐츠 바깥 영역 오버레이 (Figma "deem") — background blur 50 + Rail Fade 그라데이션
- * Figma의 배경 블러 세기는 채우기 알파를 따라갑니다. 알파가 콘텐츠 끝선 0 → 뷰포트 끝 0.5로 커지므로
- * 블러도 끝선에서 0으로 시작해 바깥으로 갈수록 세지고, 경계선이 생기지 않습니다.
- * (Figma 렌더와 비교 측정: CSS blur 반경 ≈ 12.5px × t, t = 끝선에서의 거리 / 램프 길이)
- * CSS의 backdrop-filter는 요소 전체에 같은 반경으로 걸려 끝선에 경계가 생기므로,
- * 반경을 단계별로 키운 블러 레이어(span)를 겹치고 각 레이어를 마스크로 서서히 켜서 점진적 블러를 만듭니다.
- *  - 뒤 레이어는 앞 레이어의 결과를 다시 흐리므로 누적 반경 = √(Σ rₖ²).
- *    누적 반경이 위치 --to에서 12.5px × --to가 되도록 rₖ를 정했습니다.
- *  - 흰 그라데이션(::after)은 블러 위에 얹어 Figma와 같은 순서(블러 → 채우기)로 합성합니다.
- * 램프 길이 = 콘텐츠 끝선 ~ 뷰포트 끝 (1920 기준 320px = Figma deem 1068px의 30% 구간).
- * 섹션 높이 전체를 덮도록 위아래로 늘리고, 섹션(overflow: clip)에서 잘라냅니다. */
-.rail__veil {
-  --veil-dir: to right; /* 콘텐츠 끝선 → 바깥 */
-  position: absolute;
-  top: -100vh;
-  bottom: -100vh;
-  width: var(--content-edge);
-  pointer-events: none;
-  z-index: 1;
-}
-.rail__veil > span,
-.rail__veil::after {
-  position: absolute;
-  inset: 0;
-}
-/* backdrop-filter는 표준 속성만 씁니다. -webkit- 버전을 함께 적으면 빌드(CSS 압축)에서 표준 속성이 빠져
- * Chrome에서 블러가 사라집니다. 접두사는 빌드 도구가 자동으로 붙입니다. */
-.rail__veil > span {
-  backdrop-filter: blur(var(--r));
-  -webkit-mask-image: linear-gradient(var(--veil-dir), transparent var(--from), #000 var(--to));
-  mask-image: linear-gradient(var(--veil-dir), transparent var(--from), #000 var(--to));
-}
-.rail__veil > span:nth-child(1) { --r: 0.78px; --from: 0%;    --to: 6.25%; }
-.rail__veil > span:nth-child(2) { --r: 1.35px; --from: 6.25%; --to: 12.5%; }
-.rail__veil > span:nth-child(3) { --r: 2.71px; --from: 12.5%; --to: 25%; }
-.rail__veil > span:nth-child(4) { --r: 5.41px; --from: 25%;   --to: 50%; }
-.rail__veil > span:nth-child(5) { --r: 6.99px; --from: 50%;   --to: 75%; }
-.rail__veil > span:nth-child(6) { --r: 8.27px; --from: 75%;   --to: 100%; }
-.rail__veil::after {
-  content: '';
-  background: linear-gradient(var(--veil-dir), transparent, var(--unbound-rail-fade));
-}
-.rail__veil--end {
-  left: 100%;
-}
-.rail__veil--start {
-  --veil-dir: to left;
-  right: 100%;
 }
 
 /* 53 스퀘어클 버튼 (그림자 포함 SVG 76.94) — 콘텐츠 끝선 중앙 */

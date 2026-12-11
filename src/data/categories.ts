@@ -42,7 +42,7 @@ export const categories: Depth1[] = [
         label: 'SuperLine Ⅱ',
         // 중간(3)Depth 없이 4Depth 로 바로 이동 (Figma panelContent 2848:13976)
         panelTitle: 'SUPERLINE Ⅱ',
-        // Fixture → 상품 상세(Figma 2800:6687)
+        // Fixture → 상품 상세(Figma 2946:33704)
         items: leaf('sl', implantParts).map((d4) => (d4.label === 'Fixture' ? { ...d4, href: productHref('superline-2-fixture') } : d4)),
       },
       {

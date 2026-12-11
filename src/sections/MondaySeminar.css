@@ -1,5 +1,5 @@
 .monday {
-  overflow: clip; /* 우측으로 넘치는 카드 · 오버레이를 섹션 경계에서 자름 */
+  overflow: clip; /* 화면 끝까지 밀어 넘기는 레일(태블릿 이하)을 섹션 경계에서 자름 */
   padding-block: 56px;
   background: var(--background-wash-on-web);
 }
