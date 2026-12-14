@@ -77,6 +77,51 @@
 .search__tools--typing .search__tool--toggle { left: 32px; width: 24px; }
 .search__tools--typing .search__tool--submit { left: 88px; width: 24px; }
 
+/* 헤더 · 스크롤 중(3049:22679) — 검색 아이콘 24만 */
+.search__tools--compact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.search__tools--compact .search__tool {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.search__tools--compact .search__tool--submit { width: 24px; }
+.search__tools--compact .search__tool--clear { width: 24px; }
+
+/* ---------- Pad · Mobile ----------
+ * 입력 줄 24(H3 17/24) — Tablet: 안쪽 여백 16 → 57 · Mobile(767 이하): 위아래 12 → 49
+ * 스크롤 중 헤더: 위아래 8 → 41 */
+@media (max-width: 1023px) {
+  .search {
+    flex-basis: auto;
+    flex-grow: 1;
+    height: 57px;
+  }
+  .search__row,
+  .search__input {
+    height: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .search {
+    height: 49px;
+  }
+  .search__box {
+    padding-block: calc(12px - var(--search-stroke)) calc(12px - var(--search-stroke) + 1px);
+  }
+}
+.search.search--compact {
+  flex: 1 1 auto;
+  height: 41px;
+}
+.search--compact .search__box {
+  padding-block: calc(8px - var(--search-stroke)) calc(8px - var(--search-stroke) + 1px);
+}
+
 /* ---------- Panel ---------- */
 .search__panel {
   display: flex;

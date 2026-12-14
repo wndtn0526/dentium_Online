@@ -12,3 +12,21 @@
   flex-direction: column;
   gap: 24px;
 }
+
+/* Tablet · Foldable 펼침: 위아래 40 · 타이틀과 카드 사이 20 / Mobile: 32 · 16 */
+@media (max-width: 1023px) {
+  .popular {
+    padding-block: 40px;
+  }
+  .popular__inner {
+    gap: 20px;
+  }
+}
+@media (max-width: 599px) {
+  .popular {
+    padding-block: 32px;
+  }
+  .popular__inner {
+    gap: 16px;
+  }
+}

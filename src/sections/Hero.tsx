@@ -89,7 +89,7 @@ export function Hero() {
               <img src="assets/icons/chevron-right.svg" alt="" width={16} height={16} />
             </button>
           </div>
-          <a className="hero__round" href="#events" aria-label="배너 전체보기">
+          <a className="hero__round hero__round--grid" href="#events" aria-label="배너 전체보기">
             <img src="assets/icons/grid-2x2.svg" alt="" width={16} height={16} />
           </a>
           <button

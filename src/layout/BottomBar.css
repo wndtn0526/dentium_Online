@@ -1,0 +1,71 @@
+/* 하단바 — 태블릿 이하에서만 화면 아래에 고정. 탭 60 + Safe Area
+ * Figma는 아이폰 홈 인디케이터 자리 34를 그려 두었고, 코드는 기기의 safe-area 값(env)을 씁니다. */
+.bottom-bar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    display: block;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--core-background-surface);
+    border-top: var(--border-width) solid var(--border-default);
+  }
+
+  /* 하단바 자리(Figma 3049:20427) — 페이지 끝에서 고정된 하단바가 푸터를 가리지 않도록. 채우기는 푸터와 같은 Core/Accent */
+  .bottom-bar-spacer {
+    display: block;
+    height: calc(60px + env(safe-area-inset-bottom, 0px));
+    background: var(--core-accent);
+  }
+}
+
+.bottom-bar-spacer {
+  display: none;
+}
+
+.bottom-bar__tabs {
+  display: flex;
+  height: 60px;
+}
+.bottom-bar__tabs > li {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+/* 탭: 위 10 · 아래 4 · 간격 2 · 아이콘 24 + 라벨(Supporting 12/20, 선택은 H5 Primary/700) */
+.bottom-bar__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  padding: 10px 0 4px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.bottom-bar__tab.is-selected {
+  color: var(--primary-700);
+}
+
+.bottom-bar__icon {
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+
+/* 최근 본 — Thumbnail 24, 원형, 테두리 Border/Default */
+.bottom-bar__thumb {
+  width: 24px;
+  height: 24px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 12px;
+  object-fit: cover;
+}

@@ -1,12 +1,19 @@
 .rail {
   position: relative;
   --rail-button-y: 50%;
+  --rail-gap: var(--rail-gap-base);
+}
+/* Pad · Mobile: 카드 간격 12 (Figma Tablet · Mobile 프레임 공통) */
+@media (max-width: 1023px) {
+  .rail {
+    --rail-gap: 12px;
+  }
 }
 
-/* 뷰: 콘텐츠 폭(1280) — 끝선 밖의 카드는 가로로만 잘라냅니다(세로는 그림자 등이 보이도록 그대로). */
+/* 뷰: 콘텐츠 폭(1280). 끝선 밖의 카드는 화면 끝까지 그대로 보이고(블러 · 그라데이션 없음),
+ * 화면 밖으로 나가는 부분은 각 섹션의 overflow: clip이 잘라냅니다. */
 .rail__view {
   width: 100%;
-  overflow-x: clip;
 }
 .rail__track {
   display: flex;

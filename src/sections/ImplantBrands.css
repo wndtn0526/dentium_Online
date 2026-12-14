@@ -53,3 +53,44 @@
 .brands__list .product-card {
   width: var(--col-4);
 }
+
+/* ---------- Tablet · Foldable 펼침 (Figma 3003:7502): 위아래 40 · 열 416 · 열 간격 12 ----------
+ * 헤더 카드 안쪽 20 · 상품 카드(가로형 Pad · Mobile 416 × 88) 간격 12 */
+@media (max-width: 1023px) {
+  .brands {
+    padding-block: 40px;
+  }
+  .brands__inner {
+    gap: 20px;
+  }
+  .brands__col {
+    width: 416px;
+  }
+  .brands__head {
+    padding: 20px;
+  }
+  .brands__list {
+    gap: 12px;
+  }
+  .brands__list .product-card {
+    width: 100%;
+  }
+}
+/* Mobile: 위아래 32 · 헤더 카드 안쪽 16 */
+@media (max-width: 599px) {
+  .brands {
+    padding-block: 32px;
+  }
+  .brands__inner {
+    gap: 16px;
+  }
+  .brands__head {
+    padding: 16px;
+  }
+}
+/* Mobile 375: 열 280 (Figma ProductCard 설명 — 가로형은 416, 모바일 375만 280) */
+@media (max-width: 465px) {
+  .brands__col {
+    width: 280px;
+  }
+}

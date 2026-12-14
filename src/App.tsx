@@ -3,6 +3,8 @@ import { Header } from './layout/Header';
 import { CategoryDrawer } from './layout/CategoryDrawer';
 import { Footer } from './layout/Footer';
 import { PageScrollbar } from './layout/PageScrollbar';
+import { StickyHeader } from './layout/StickyHeader';
+import { BottomBar, BottomBarSpacer } from './layout/BottomBar';
 import { HomePage } from './pages/HomePage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { productDetails } from './data/productDetail';
@@ -26,6 +28,9 @@ export default function App() {
       <Header categoryOpen={categoryOpen} onCategoryClick={() => setCategoryOpen((v) => !v)} />
       {product ? <ProductDetailPage product={product} /> : <HomePage />}
       <Footer />
+      <BottomBarSpacer />
+      <StickyHeader />
+      <BottomBar current={route.name === 'home' ? 'home' : undefined} />
       <PageScrollbar />
       <CategoryDrawer open={categoryOpen} onClose={closeCategory} />
 

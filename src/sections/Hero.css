@@ -115,19 +115,35 @@
   border-radius: var(--radius-full);
 }
 
+/* Tablet · Foldable 펼침 (Figma 3003:7502): 배너 2장(354 × 177 @768)이 콘텐츠 폭에 맞고 양옆으로 이웃 배너가 살짝 보임
+ * 배너와 컨트롤 사이 16 · 컨트롤 간격 16 */
 @media (max-width: 1023px) {
-  .hero__controls {
-    gap: 24px;
-  }
-}
-
-@media (max-width: 767px) {
   .hero {
-    --hero-slide-w: var(--grid-width);
-    --hero-anchor: calc(var(--hero-slide-w) / 2);
+    gap: 16px;
   }
   .hero__controls {
     gap: 16px;
+  }
+}
+
+/* Mobile (Figma 3003:9438): 배너 1장을 콘텐츠 폭으로(343 × 172 @375) · 컨트롤은 진행 바 + 페이저 + 일시정지 */
+@media (max-width: 599px) {
+  .hero {
+    --hero-slide-w: var(--grid-width);
+    --hero-anchor: calc(var(--hero-slide-w) / 2);
+    gap: 12px;
+  }
+  /* 이웃 배너는 보이지 않게 콘텐츠 폭에서 자릅니다 */
+  .hero__stage {
+    width: var(--grid-width);
+    margin-inline: auto;
+    border-radius: 8px;
+  }
+  .hero__controls {
+    gap: 12px;
+  }
+  .hero__round--grid {
+    display: none;
   }
 }
 

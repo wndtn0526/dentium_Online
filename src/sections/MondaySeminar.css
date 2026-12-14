@@ -181,21 +181,66 @@
 }
 .video-card__date { color: var(--text-secondary); }
 
-/* ---------- Tablet: 영상 아래 관련 상품(상품 2열) ---------- */
+/* ---------- Tablet · Foldable 펼침 (Figma 3003:7502) ----------
+ * 위아래 40 · 제목과 본문 20 · 본문(영상 + 제품 / 지난 세미나) 32
+ * 영상 아래 관련 상품: 파란 박스(안쪽 20) + 가로형 상품 2열(간격 12) · 지난 세미나 카드(썸네일과 글 사이 12) */
 @media (max-width: 1023px) {
+  .monday {
+    padding-block: 40px;
+  }
+  .monday__inner {
+    gap: 20px;
+  }
+  .monday__body {
+    gap: 32px;
+  }
   .monday__feature {
-    row-gap: 24px;
+    row-gap: 16px;
+  }
+  .monday__promo {
+    padding: 20px;
   }
   .monday__products {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px var(--grid-gutter);
+    gap: 12px;
+  }
+  /* 카드 폭은 콘텐츠 폭에 비례 — 768: 293 · 626: 237 (2장 + 다음 카드 일부) */
+  .video-card {
+    width: calc(var(--grid-width) * 0.407);
   }
 }
 
-/* ---------- Mobile: 상품 1열 ---------- */
-@media (max-width: 767px) {
+/* ---------- Mobile (Figma 3003:9438) ----------
+ * 위아래 32 · 제목과 본문 16 · 본문 24 · 재생 버튼 56 · 길이 배지 오른쪽 아래 8
+ * 파란 박스 안쪽 16 · 상품 1열 · 지난 세미나 카드(썸네일과 글 사이 8) */
+@media (max-width: 599px) {
+  .monday {
+    padding-block: 32px;
+  }
+  .monday__inner {
+    gap: 16px;
+  }
+  .monday__body {
+    gap: 24px;
+  }
+  .monday__play {
+    width: 56px;
+    height: 56px;
+  }
+  .monday__duration {
+    right: 8px;
+    bottom: 8px;
+  }
+  .monday__promo {
+    padding: 16px;
+  }
   .monday__products {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* 466: 323 · 375: 254 (1장 + 다음 카드 일부) */
+  .video-card {
+    gap: 8px;
+    width: calc(var(--grid-width) * 0.742);
   }
 }

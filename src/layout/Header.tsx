@@ -13,14 +13,11 @@ type HeaderProps = {
 
 /**
  * 헤더 = GNB 영역(112.5) + Header 영역(56)
+ *  - Tablet(768–1023): GNB 92 = 로고 · 검색 · 아이콘 박스(64, 라벨) 한 줄
+ *  - Foldable 펼침 · Mobile(767 이하): GNB 133 = [로고 · 아이콘 36(라벨 없음)] / 검색 두 줄
  * 로고 · 아이콘 박스 상태는 "메뉴 상태와 같은 속성" — Hover: Overlay Hover / Pressed: Overlay Pressed
  */
 export function Header({ categoryOpen, onCategoryClick }: HeaderProps) {
-  const alarmRef = useRef<HTMLDivElement>(null);
-  const [alarmOpen, setAlarmOpen] = useState(false);
-  const closeAlarm = useCallback(() => setAlarmOpen(false), []);
-  useDismiss(alarmRef, alarmOpen, closeAlarm);
-
   return (
     <header className="site-header">
       <div className="gnb">
@@ -32,29 +29,7 @@ export function Header({ categoryOpen, onCategoryClick }: HeaderProps) {
             <SearchBar />
           </div>
 
-          <nav className="gnb__utils" aria-label="내 메뉴">
-            <div className="gnb__alarm" ref={alarmRef}>
-              <button
-                type="button"
-                className={`icon-box state-overlay ${alarmOpen ? 'is-active' : ''}`}
-                aria-haspopup="dialog"
-                aria-expanded={alarmOpen}
-                onClick={() => setAlarmOpen((v) => !v)}
-              >
-                <img src="assets/icons/bell.svg" alt="" width={24} height={24} />
-                <span className="t-h6">알림</span>
-              </button>
-              {alarmOpen && <AlarmPopover onClose={closeAlarm} />}
-            </div>
-            <a className="icon-box state-overlay" href="#cart">
-              <img src="assets/icons/shopping-cart.svg" alt="" width={24} height={24} />
-              <span className="t-h6">장바구니</span>
-            </a>
-            <a className="icon-box state-overlay" href="#mypage">
-              <img src="assets/icons/user-round.svg" alt="" width={24} height={24} />
-              <span className="t-h6">마이페이지</span>
-            </a>
-          </nav>
+          <HeaderUtils />
         </div>
       </div>
 
@@ -76,5 +51,39 @@ export function Header({ categoryOpen, onCategoryClick }: HeaderProps) {
         </nav>
       </div>
     </header>
+  );
+}
+
+/** 알림 · 장바구니 · 마이페이지 아이콘 박스 — GNB와 헤더 · 스크롤 중이 함께 씁니다. */
+export function HeaderUtils() {
+  const alarmRef = useRef<HTMLDivElement>(null);
+  const [alarmOpen, setAlarmOpen] = useState(false);
+  const closeAlarm = useCallback(() => setAlarmOpen(false), []);
+  useDismiss(alarmRef, alarmOpen, closeAlarm);
+
+  return (
+    <nav className="gnb__utils" aria-label="내 메뉴">
+      <div className="gnb__alarm" ref={alarmRef}>
+        <button
+          type="button"
+          className={`icon-box state-overlay ${alarmOpen ? 'is-active' : ''}`}
+          aria-haspopup="dialog"
+          aria-expanded={alarmOpen}
+          onClick={() => setAlarmOpen((v) => !v)}
+        >
+          <img src="assets/icons/bell.svg" alt="" width={24} height={24} />
+          <span className="icon-box__label t-h6">알림</span>
+        </button>
+        {alarmOpen && <AlarmPopover onClose={closeAlarm} />}
+      </div>
+      <a className="icon-box state-overlay" href="#cart">
+        <img src="assets/icons/shopping-cart.svg" alt="" width={24} height={24} />
+        <span className="icon-box__label t-h6">장바구니</span>
+      </a>
+      <a className="icon-box state-overlay" href="#mypage">
+        <img src="assets/icons/user-round.svg" alt="" width={24} height={24} />
+        <span className="icon-box__label t-h6">마이페이지</span>
+      </a>
+    </nav>
   );
 }

@@ -1,4 +1,4 @@
-/* 9개 메뉴를 가운데 정렬. 화면보다 길면(태블릿·모바일) 가로로 스크롤합니다. */
+/* 9개 메뉴를 가운데 정렬 (Desktop) */
 /* 높이 137 = 위아래 4 + 메뉴 128 + 아래 테두리 1 */
 .quick-menu {
   height: 137px;
@@ -50,3 +50,70 @@
   white-space: nowrap;
 }
 
+
+/* ---------- Tablet · Foldable 펼침 (Figma 3003:7502) ----------
+ * 9개가 콘텐츠 폭을 똑같이 나눠 한 줄(768에서 80씩) · 위아래 8
+ * 메뉴: 위아래 4 · 좌우 2 · 간격 6 / 아이콘 박스 56(r10.5) 안에 42 아이콘 / 라벨은 2줄까지 줄바꿈 */
+@media (max-width: 1023px) {
+  .quick-menu {
+    height: auto;
+    padding-block: 8px;
+    overflow: visible;
+  }
+  .quick-menu__list {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 0;
+    width: var(--grid-width);
+    padding-inline: 0;
+  }
+  .quick-menu__item {
+    gap: 6px;
+    width: auto;
+    padding: 4px 2px;
+  }
+  .quick-menu__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 10.5px;
+  }
+  .quick-menu__icon img {
+    top: 7px;
+    left: 7px;
+    width: 42px;
+    height: 42px;
+  }
+  .quick-menu__label {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ---------- Mobile (Figma 3003:9438) ----------
+ * 한 줄에 5개(375에서 68.6씩) · 줄 간격 12 · 위아래 12
+ * 아이콘 박스 48(r9) 안에 36 아이콘 */
+@media (max-width: 599px) {
+  .quick-menu {
+    padding-block: 12px;
+  }
+  .quick-menu__list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+  .quick-menu__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 9px;
+  }
+  .quick-menu__icon img {
+    top: 6px;
+    left: 6px;
+    width: 36px;
+    height: 36px;
+  }
+  /* Figma 라벨 폭 65 고정 — 466에서도 "협력업체 / 입점"처럼 줄바꿈 */
+  .quick-menu__label {
+    max-width: 65px;
+  }
+}

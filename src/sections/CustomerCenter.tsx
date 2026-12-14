@@ -8,7 +8,8 @@ export function CustomerCenter() {
       <div className="container grid support__inner">
         <div className="col-span-6 support__text">
           <h2 id="support-title" className="t-display3 support__title">
-            궁금한 점은 고객센터로 문의하세요
+            궁금한 점은 고객센터로 <br className="support__br-mobile" />
+            문의하세요
           </h2>
           <p className="t-body support__desc">로그인·회원가입 · 주문 관련 문의를 도와드립니다.</p>
         </div>

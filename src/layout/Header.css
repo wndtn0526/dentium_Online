@@ -92,40 +92,66 @@
   flex-shrink: 0;
 }
 
-/* ---------- Tablet ---------- */
+/* ---------- Tablet (Figma 3003:7502 GNB 92 = 위 16 + 아이콘 박스 64 + 아래 12) ---------- */
 @media (max-width: 1023px) {
   .gnb__inner {
-    padding-block: 24px;
+    gap: 16px;
+    padding-block: 16px 12px;
+  }
+  .gnb__left {
+    gap: 16px;
+  }
+  .gnb__logo {
+    flex-shrink: 0;
+    width: 128px;
+    padding-inline: 0;
+    margin-inline: 0;
   }
 }
 
-/* ---------- Mobile: 1줄 로고 + 아이콘 · 2줄 검색 ---------- */
+/* ---------- Foldable 펼침 · Mobile (Figma 3003:9438 GNB 133 = 8 + 상단 바 56 + 8 + 검색 49 + 12)
+ * 1줄: 로고 · 아이콘 36(라벨 없음, 간격 4) / 2줄: 검색(전체 폭) ---------- */
 @media (max-width: 767px) {
   .gnb__inner {
     flex-wrap: wrap;
     align-items: center;
-    row-gap: 12px;
-    padding-block: 12px 16px;
+    row-gap: 8px;
+    padding-block: 8px 12px;
   }
   .gnb__left {
     display: contents;
   }
   .gnb__logo {
-    min-width: 0;
-  }
-  .gnb__logo img {
-    max-width: 100%;
-    height: auto;
+    height: 56px;
   }
   .gnb__utils {
-    gap: 0;
+    gap: 4px;
+  }
+  .gnb .icon-box {
+    width: 36px;
+    height: 36px;
+  }
+  .gnb .icon-box__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
   .gnb .search {
     order: 1;
     flex-basis: 100%;
   }
-  /* 알림 팝오버는 GNB 전체 폭 기준으로 펼칩니다 */
-  .gnb__alarm {
+  /* 알림 팝오버는 GNB 전체 폭 기준으로, 상단 바(8 + 56) 바로 아래에 펼칩니다 */
+  .gnb .gnb__alarm {
     position: static;
+  }
+}
+
+/* 메뉴 줄 — Ghost LG(Pad 36) · Tablet 간격 8 / Foldable 펼침 · Mobile 간격 0 (Figma Header_Menu) */
+@media (max-width: 767px) {
+  .header-menu__inner {
+    gap: 0;
   }
 }

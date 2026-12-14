@@ -5,7 +5,10 @@ import { Tabs } from '../components/ui/Tabs';
 import { MoreLink } from '../components/ui/MoreLink';
 import './MonthlySeminar.css';
 
-/** 이 달의 세미나 — 탭(전체 / 본사 / 지역) + 세로 띠배너(2컬럼) + 세미나 카드 목록(10컬럼) */
+/**
+ * 이 달의 세미나 — 탭(전체 / 본사 / 지역) + 세로 띠배너(2컬럼) + 세미나 카드 목록(10컬럼)
+ * Pad · Mobile(Figma 3003:7502 · 3003:9438): 띠배너 없이 세로형 카드(280)를 가로로 밀어 넘깁니다.
+ */
 export function MonthlySeminar() {
   const [tab, setTab] = useState<string>('all');
   const list = seminars.filter((s) => tab === 'all' || s.type === tab);
@@ -14,12 +17,21 @@ export function MonthlySeminar() {
     <section className="seminar" aria-labelledby="seminar-title">
       <div className="container seminar__inner">
         <header className="seminar__head">
-          <h2 id="seminar-title" className="t-h1 seminar__title">
-            이 달의 세미나
-          </h2>
+          {/* Pad · Mobile: 제목 줄 오른쪽에 "전체보기", 아래에 소개 문구 (Figma 3003:7502) */}
+          <div className="seminar__title-row">
+            <h2 id="seminar-title" className="t-h1 seminar__title">
+              이 달의 세미나
+            </h2>
+            <span className="seminar__more seminar__more--compact">
+              <MoreLink />
+            </span>
+          </div>
+          <p className="seminar__intro t-large-regular">덴티움 임상 세미나를 한곳에서 만나보세요.</p>
           <div className="seminar__bar">
             <Tabs label="세미나 구분" idPrefix="seminar" tabs={seminarTabs} value={tab} onChange={setTab} />
-            <MoreLink />
+            <span className="seminar__more seminar__more--wide">
+              <MoreLink />
+            </span>
           </div>
         </header>
 
@@ -89,7 +101,7 @@ export function MonthlySeminar() {
                     </span>
                     <dl className="seminar-card__details t-body">
                       {s.details.map((d) => (
-                        <div key={d.label} className="seminar-card__detail">
+                        <div key={d.label} className={`seminar-card__detail ${d.label === '일시' ? 'seminar-card__detail--wrap' : ''} ${d.label === '정원' ? 'seminar-card__detail--wide-only' : ''}`}>
                           <dt>{d.label}</dt>
                           <dd title={d.value}>{d.value}</dd>
                         </div>

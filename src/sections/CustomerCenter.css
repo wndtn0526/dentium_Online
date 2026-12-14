@@ -53,13 +53,18 @@
   color: var(--text-secondary);
 }
 
-/* ---------- Tablet: 문구 아래 카드 2개를 같은 폭으로 ---------- */
+/* ---------- Tablet · Foldable 펼침 (Figma 3003:8977) ----------
+ * 위아래 48 · 문구 아래 카드 2개(같은 폭, 간격 12) · 문구와 카드 24 */
 @media (max-width: 1023px) {
+  .support {
+    padding-block: 48px;
+  }
   .support__inner {
     row-gap: 24px;
   }
   .support__cards {
     justify-content: flex-start;
+    gap: 12px;
   }
   .support__cards > li {
     flex: 1 1 0;
@@ -71,10 +76,21 @@
   }
 }
 
-/* ---------- Mobile: 카드 세로로 ---------- */
-@media (max-width: 767px) {
+/* 모바일 제목은 두 줄(궁금한 점은 고객센터로 / 문의하세요) */
+.support__br-mobile {
+  display: none;
+}
+
+/* ---------- Mobile (Figma 3003:10913): 위아래 40 · 카드 세로 · 문구와 카드 20 ---------- */
+@media (max-width: 599px) {
+  .support__br-mobile {
+    display: inline;
+  }
   .support {
-    padding-block: 56px;
+    padding-block: 40px;
+  }
+  .support__inner {
+    row-gap: 20px;
   }
   .support__cards {
     flex-direction: column;

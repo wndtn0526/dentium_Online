@@ -137,42 +137,59 @@
   }
 }
 
-/* ---------- Tablet: 회사 정보 아래 고객센터 ---------- */
+/* ---------- Tablet · Foldable 펼침 (Figma 3005:21374) ----------
+ * 위 24 · 아래 48 · 링크 줄과 본문 32 · 회사 정보 아래 고객센터(간격 32) · 회사 정보 안 24 · 고객센터 안 24 */
 @media (max-width: 1023px) {
+  .footer {
+    padding-bottom: 48px;
+  }
+  .footer__inner {
+    gap: 32px;
+  }
   .footer__main {
     flex-direction: column;
-    gap: 40px;
+    gap: 32px;
   }
   .footer__company {
     flex: none;
-    gap: 40px;
+    gap: 32px;
   }
   .footer__cs {
     align-self: stretch;
   }
 }
 
-/* ---------- Mobile ---------- */
-@media (max-width: 767px) {
+/* ---------- Mobile (Figma 3005:21464) ----------
+ * 위 24 · 아래 40 · 링크 / SNS 두 줄(간격 12) · 본문 간격 24 · 회사 정보 안 16 · 고객센터 안 16 · 정보 줄 항목 간격 12 */
+@media (max-width: 599px) {
   .footer {
-    padding-bottom: 56px;
+    padding-bottom: 40px;
   }
   .footer__inner {
-    gap: 40px;
+    gap: 24px;
   }
   .footer__top {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 12px;
   }
   .footer__links {
     flex-wrap: wrap;
-    gap: 8px 16px;
+    gap: 0 16px;
+  }
+  .footer__main,
+  .footer__company {
+    gap: 24px;
+  }
+  .footer__company-info,
+  .footer__cs {
+    gap: 16px;
+  }
+  .footer__row,
+  .footer__cs .footer__row {
+    gap: 4px 12px;
   }
   .footer__pay {
     flex-wrap: wrap;
-  }
-  .footer__pair {
-    white-space: normal;
   }
 }

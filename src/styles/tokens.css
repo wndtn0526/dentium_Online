@@ -135,7 +135,8 @@
   --font-size-3xl: 35px;
   --font-size-4xl: 42px;
   --font-size-5xl: 50px;
-  --line-height-supporting: 20px; /* Supporting · H5 · H6 */
+  --line-height-supporting: 20px; /* Supporting · H5 */
+  --line-height-h6: 20px;
   --line-height-body: 24px; /* Body · Label · H4 */
   --line-height-large: 28px; /* Large · H3 */
   --line-height-h2: 32px;
@@ -145,12 +146,14 @@
   --line-height-display1: 60px;
 
   /* ---------- Layout Grid ----------
-   * Desktop (1024 이상)  12컬럼 · 콘텐츠 최대 1280 · 컬럼 92 · 거터 16 (Figma 기준)
-   * Tablet  (768–1023)    8컬럼 · 좌우 여백 24 · 거터 16
-   * Mobile  (767 이하)     4컬럼 · 좌우 여백 16 · 거터 16
+   * Figma 프레임(3003:7501) 기준 브레이크포인트
+   *   Desktop  (1024 이상)  12컬럼 · 콘텐츠 최대 1280 · 컬럼 92 · 거터 16          — 1920 프레임
+   *   Tablet   (768–1023)    8컬럼 · 좌우 여백 24 · 거터 16                        — Tablet 768
+   *   Foldable (600–767)     8컬럼 · 좌우 여백 20 · 거터 16 · 헤더만 모바일 배치     — Foldable 펼침 626
+   *   Mobile   (599 이하)     4컬럼 · 좌우 여백 16 · 거터 16                        — Foldable 접음 466 · Mobile 375
    * 콘텐츠 폭 = min(1280, 화면 폭 − 좌우 여백). 컬럼 폭은 콘텐츠 폭에서 거터를 빼고 나눈 값이라
    * 화면 폭 1328 이상에서는 1280 · 컬럼 92로 Figma와 같고, 그보다 좁으면 그리드 비율 그대로 줄어듭니다.
-   * 브레이크포인트 값은 아래 @media와 각 컴포넌트 CSS에서 같은 숫자(1023 / 767)를 씁니다. */
+   * 브레이크포인트 값은 아래 @media와 각 컴포넌트 CSS에서 같은 숫자(1023 / 767 / 599)를 씁니다. */
   --grid-max-width: 1280px;
   --grid-margin: 24px;
   --grid-columns: 12;
@@ -168,17 +171,62 @@
   --unbound-media-badge: #000000b8; /* 영상 길이 배지 */
   --unbound-media-dim: #00000029; /* 영상 썸네일 딤 */
   --unbound-superline-end: #357200; /* SUPERLINE Ⅱ 카드 그라데이션 끝 */
+  --unbound-shipping-end: #598620; /* 무료배송 띠배너 그라데이션 끝 (시작은 Primary/500) */
   --unbound-package-start: #0074e2; /* 패키지 결제 띠배너 그라데이션 시작 (끝은 Secondary Blue/700과 동일 값) */
   --unbound-quick-menu-bg: #f8f8f8; /* 퀵 메뉴 아이콘 박스 배경 */
 }
 
+/* ==========================================================================
+   Pad · Mobile 모드 (1023 이하)
+   디자인 시스템의 Spacing · Typography · Size 컬렉션은 "PC"와 "Pad · Mobile" 두 모드를 가지며,
+   Figma의 태블릿 · 폴더블 · 모바일 프레임은 모두 "Pad · Mobile" 모드를 씁니다.
+   ========================================================================== */
 @media (max-width: 1023px) {
   :root {
     --grid-columns: 8;
+
+    /* Spacing */
+    --spacing-1: 4px;
+    --spacing-1-half: 6px;
+    --spacing-2: 8px;
+    --spacing-3: 12px;
+    --spacing-4: 16px;
+    --spacing-5: 20px;
+    --spacing-6: 24px;
+    --spacing-8: 32px;
+    --spacing-12: 48px;
+
+    /* Size */
+    --element-small: 28px;
+    --element-medium: 32px;
+    --element-large: 36px;
+
+    /* Typography */
+    --font-size-xs: 10px;
+    --font-size-sm: 12px;
+    --font-size-base: 14px;
+    --font-size-lg: 17px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 24px;
+    --font-size-3xl: 29px;
+    --font-size-4xl: 35px;
+    --line-height-h6: 16px;
+    --line-height-body: 20px;
+    --line-height-large: 24px;
+    --line-height-h2: 28px;
+    --line-height-h1: 32px;
+    --line-height-display3: 36px;
+    --line-height-display2: 44px;
   }
 }
 
 @media (max-width: 767px) {
+  :root {
+    --grid-margin: 20px;
+  }
+}
+
+@media (max-width: 599px) {
   :root {
     --grid-columns: 4;
     --grid-margin: 16px;

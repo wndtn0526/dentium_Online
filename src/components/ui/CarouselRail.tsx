@@ -7,7 +7,7 @@ const SWIPE_QUERY = `${MEDIA.tablet}, ${MEDIA.touch}`;
 
 /**
  * 카드 레일 (Figma 메인 2946:37938)
- *  - 카드는 콘텐츠(1280) 안에서만 보이고 끝선에서 잘립니다 — 바깥 블러 · 그라데이션 없음
+ *  - 콘텐츠(1280) 끝선 밖의 카드도 화면 끝까지 그대로 보입니다 — 블러 · 그라데이션 없음
  *  - 다음 버튼(53 스퀘어클)은 콘텐츠 우측 끝선 중앙에 위치
  *  - 스크롤 후에는 좌측 끝선에 이전 버튼(좌우 반전)
  * 태블릿 이하·터치 기기에서는 버튼 없이 화면 끝까지 가로 스크롤(카드 단위 스냅)합니다.
@@ -54,7 +54,7 @@ export function CarouselRail({ children, gap = 16, buttonCenter, label }: Props)
 
   const go = (dir: 1 | -1) => setOffset((o) => Math.max(0, Math.min(max, o + dir * step())));
 
-  const style = { '--rail-gap': `${gap}px`, ...(buttonCenter !== undefined && { '--rail-button-y': `${buttonCenter}px` }) } as CSSProperties;
+  const style = { '--rail-gap-base': `${gap}px`, ...(buttonCenter !== undefined && { '--rail-button-y': `${buttonCenter}px` }) } as CSSProperties;
 
   if (swipe) {
     return (

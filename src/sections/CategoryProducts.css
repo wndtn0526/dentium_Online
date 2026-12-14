@@ -24,3 +24,36 @@
   align-items: center;
   justify-content: space-between;
 }
+
+/* ---------- Tablet · Foldable 펼침 (Figma 3003:7502) ----------
+ * 첫 카테고리 위 40 · 아래 24, 나머지 위아래 24 · 섹션 제목과 첫 카테고리 32 · 카테고리 제목과 카드 16 */
+@media (max-width: 1023px) {
+  .shelf {
+    padding-block: 24px;
+  }
+  .shelf--first {
+    padding-top: 40px;
+  }
+  .shelf__inner {
+    gap: 32px;
+  }
+  .shelf__group {
+    gap: 16px;
+  }
+}
+
+/* ---------- Mobile (Figma 3003:9438): 첫 카테고리 위 32 · 아래 20, 나머지 20 · 간격 24 / 12 ---------- */
+@media (max-width: 599px) {
+  .shelf {
+    padding-block: 20px;
+  }
+  .shelf--first {
+    padding-top: 32px;
+  }
+  .shelf__inner {
+    gap: 24px;
+  }
+  .shelf__group {
+    gap: 12px;
+  }
+}

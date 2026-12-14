@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing-1);
-  height: 24px;
+  height: var(--spacing-5); /* Figma: 높이 = Spacing/5 (PC 24 · Pad 20) */
   padding-inline: var(--spacing-2);
   border-radius: var(--radius-full);
   white-space: nowrap;

@@ -90,8 +90,8 @@ export const implantBrands: ImplantBrand[] = [
     gradient: ['var(--purple-icon)', 'var(--red-icon)'],
     products: [
       { id: 'im-fixture', name: 'Fixture', image: `${P}/im-fixture.png`, price: { original: '110,000원', discount: '16%', final: '92,400원~' } },
-      // 아래 4개 상품은 Figma에서도 이미지 없이 스켈레톤 썸네일입니다.
-      { id: 'im-dual', name: 'Dual Abutment', price: { final: '60,000원' } },
+      { id: 'im-dual', name: 'Dual Abutment', image: `${P}/im-dual.jpg`, price: { final: '60,000원' } },
+      // 아래 3개 상품은 Figma에서도 이미지 없이 스켈레톤 썸네일입니다.
       { id: 'im-angled', name: 'Angled Abutment (15°/25°)', price: { final: '108,000원' } },
       { id: 'im-coping', name: 'Impression Coping (Transfer)', price: { final: '33,000원~' } },
       { id: 'im-socket', name: 'Female Socket', price: { final: '35,000원' } },
@@ -108,8 +108,9 @@ export const implantBrands: ImplantBrand[] = [
   {
     id: 'sts',
     name: 'STS Implant',
-    tagline: 'Simple, Trust, Strong',
-    description: '다양한 제품에 사용 가능한 호환성이 좋은 임플란트 시스템',
+    // Figma 2946:37938 문구 그대로 (Bright Implant와 같은 문구)
+    tagline: '짧고 좁게, 그러나 단단하게',
+    description: '골이 부족한 부위까지 고려한 Short&Narrow TL · BL 임플란트',
     gradient: ['var(--secondary-blue-400)', 'var(--secondary-blue-300)'],
     products: levelProducts('sts'),
   },

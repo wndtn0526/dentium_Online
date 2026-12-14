@@ -89,3 +89,58 @@
   background-size: 100% 100%;
   color: var(--text-on-dark);
 }
+
+/* 이름은 최대 2줄, 넘치면 말줄임 (Figma ProductCard 설명) */
+.product-card__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* ---------- Size = Pad · Mobile (Figma 3046:31681 · 3046:31682) ----------
+ * 카드 안 Typography · Spacing은 Pad · Mobile 모드(tokens.css @media)가 그대로 적용됩니다.
+ *  - 세로형: 가로 스크롤 줄에서 150 · 썸네일은 안쪽 여백 4 안에 정사각형(테두리 Border/Default) · 순위 배지 24 (8, 8)
+ *  - 가로형: 썸네일 80(테두리) · 정보 간격 4 */
+@media (max-width: 1023px) {
+  .product-card--vertical {
+    width: 150px;
+  }
+  .product-card--vertical .product-card__media {
+    margin-inline: 0;
+  }
+  .product-card--vertical .product-card__thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .product-card .ds-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--border-width) solid var(--border-default);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .product-card__sale {
+    gap: var(--spacing-1-half);
+  }
+
+  /* 순위 배지 — 44 프레임 SVG의 가운데 24 스퀘어클만 보이도록 확대 */
+  .product-card__rank {
+    top: 8px;
+    left: 8px;
+    width: 24px;
+    height: 24px;
+    background-size: calc(44 / 24 * 100%) calc(44 / 24 * 100%);
+    background-position: center;
+  }
+
+  .product-card--horizontal .product-card__thumb {
+    width: 80px;
+    height: 80px;
+  }
+  .product-card--horizontal .product-card__info {
+    gap: var(--spacing-1);
+  }
+}

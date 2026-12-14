@@ -117,7 +117,7 @@ img {
 .t-h3 { font-size: var(--font-size-lg); line-height: var(--line-height-large); font-weight: 600; }
 .t-h4 { font-size: var(--font-size-base); line-height: var(--line-height-body); font-weight: 600; }
 .t-h5 { font-size: var(--font-size-sm); line-height: var(--line-height-supporting); font-weight: 600; }
-.t-h6 { font-size: var(--font-size-xs); line-height: var(--line-height-supporting); font-weight: 600; }
+.t-h6 { font-size: var(--font-size-xs); line-height: var(--line-height-h6); font-weight: 600; }
 .t-large { font-size: var(--font-size-lg); line-height: var(--line-height-large); font-weight: 600; }
 .t-large-regular { font-size: var(--font-size-lg); line-height: var(--line-height-large); font-weight: 400; }
 .t-label { font-size: var(--font-size-base); line-height: var(--line-height-body); font-weight: 600; }
@@ -141,7 +141,7 @@ img {
 /* 12컬럼 기준 span. 태블릿(8)·모바일(4)에서는 비율에 맞춰 바꿉니다.
  *   Desktop 12 : 2 · 3 · 4 · 6 · 8 · 10 · 12
  *   Tablet   8 : 2 · 4 · 8 · 8 · 8 ·  8 ·  8   (3컬럼 → 절반, 4컬럼 이상 → 한 줄)
- *   Mobile   4 : 2 · 2 · 4 · 4 · 4 ·  4 ·  4 */
+ *   Mobile   4 : 2 · 2 · 4 · 4 · 4 ·  4 ·  4   (599 이하) */
 .col-span-2 { grid-column: span 2; }
 .col-span-3 { grid-column: span 3; }
 .col-span-4 { grid-column: span 4; }
@@ -160,7 +160,7 @@ img {
   .col-span-12 { grid-column: 1 / -1; }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 599px) {
   .col-span-3 { grid-column: span 2; }
 }
 

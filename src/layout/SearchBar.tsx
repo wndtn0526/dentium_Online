@@ -9,8 +9,16 @@ import './SearchBar.css';
  *  - Default  : placeholder + [chevron-down | search]
  *  - Pressed  : 드롭다운 펼침(최근 검색어 · 프로모션 칩 · 자동저장 끄기 / 닫기) + chevron-up
  *  - Typing   : 입력 텍스트 + [clear | chevron-up | search] + 추천 검색어 목록(호버 시 Wash 배경)
+ * compact(헤더 · 스크롤 중): 검색 아이콘만 두고, 드롭다운 토글은 없습니다(입력창을 누르면 같은 패널이 펼쳐짐).
  */
-export function SearchBar() {
+type SearchBarProps = {
+  /** 입력 요소 id — 한 화면에 검색바가 둘(GNB · 스크롤 중 헤더) 있을 때 구분합니다. */
+  id?: string;
+  /** 헤더 · 스크롤 중(56) 안의 검색바: 높이 41 · 검색 아이콘만 */
+  compact?: boolean;
+};
+
+export function SearchBar({ id = 'gnb-search', compact = false }: SearchBarProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
@@ -69,14 +77,14 @@ export function SearchBar() {
   const tools = typing ? 'typing' : open ? 'open' : 'default';
 
   return (
-    <div className="search" ref={rootRef}>
+    <div className={`search ${compact ? 'search--compact' : ''}`} ref={rootRef}>
       <form className={`search__box ${open ? 'is-open' : ''}`} role="search" onSubmit={onSubmit}>
         <div className="search__row">
-          <label className="sr-only" htmlFor="gnb-search">
+          <label className="sr-only" htmlFor={id}>
             상품 검색
           </label>
           <input
-            id="gnb-search"
+            id={id}
             ref={inputRef}
             className="search__input t-h3"
             type="text"
@@ -85,8 +93,8 @@ export function SearchBar() {
             value={query}
             role="combobox"
             aria-expanded={open}
-            aria-controls="gnb-search-panel"
-            aria-activedescendant={activeIndex >= 0 ? `gnb-suggest-${activeIndex}` : undefined}
+            aria-controls={`${id}-panel`}
+            aria-activedescendant={activeIndex >= 0 ? `${id}-suggest-${activeIndex}` : undefined}
             onChange={(e) => {
               setQuery(e.target.value);
               setActiveIndex(-1);
@@ -96,38 +104,59 @@ export function SearchBar() {
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
           />
-          <div className={`search__tools search__tools--${tools}`}>
-            {typing && (
+          {compact ? (
+            <div className="search__tools search__tools--compact">
+              {typing && (
+                <button
+                  type="button"
+                  className="search__tool search__tool--clear"
+                  aria-label="검색어 지우기"
+                  onClick={() => {
+                    setQuery('');
+                    inputRef.current?.focus();
+                  }}
+                >
+                  <img src="assets/icons/close.svg" alt="" width={16} height={16} />
+                </button>
+              )}
+              <button type="submit" className="search__tool search__tool--submit" aria-label="검색">
+                <img src="assets/icons/search-primary.svg" alt="" width={24} height={24} />
+              </button>
+            </div>
+          ) : (
+            <div className={`search__tools search__tools--${tools}`}>
+              {typing && (
+                <button
+                  type="button"
+                  className="search__tool search__tool--clear"
+                  aria-label="검색어 지우기"
+                  onClick={() => {
+                    setQuery('');
+                    inputRef.current?.focus();
+                  }}
+                />
+              )}
               <button
                 type="button"
-                className="search__tool search__tool--clear"
-                aria-label="검색어 지우기"
-                onClick={() => {
-                  setQuery('');
-                  inputRef.current?.focus();
-                }}
+                className="search__tool search__tool--toggle"
+                aria-label={open ? '검색 패널 닫기' : '검색 패널 열기'}
+                aria-expanded={open}
+                onClick={() => (open ? close() : setOpen(true))}
               />
-            )}
-            <button
-              type="button"
-              className="search__tool search__tool--toggle"
-              aria-label={open ? '검색 패널 닫기' : '검색 패널 열기'}
-              aria-expanded={open}
-              onClick={() => (open ? close() : setOpen(true))}
-            />
-            <button type="submit" className="search__tool search__tool--submit" aria-label="검색" />
-          </div>
+              <button type="submit" className="search__tool search__tool--submit" aria-label="검색" />
+            </div>
+          )}
         </div>
 
         {open && (
-          <div className="search__panel" id="gnb-search-panel">
+          <div className="search__panel" id={`${id}-panel`}>
             <Divider tone="emphasized" />
 
             {typing ? (
               <ul className="search__suggestions" role="listbox" aria-label="추천 검색어">
                 {suggestions.length === 0 && <li className="search__empty t-label">추천 검색어가 없습니다.</li>}
                 {suggestions.map((s, i) => (
-                  <li key={s} id={`gnb-suggest-${i}`} role="option" aria-selected={i === activeIndex}>
+                  <li key={s} id={`${id}-suggest-${i}`} role="option" aria-selected={i === activeIndex}>
                     <button
                       type="button"
                       className={`search__suggest ${i === activeIndex ? 'is-active' : ''}`}
