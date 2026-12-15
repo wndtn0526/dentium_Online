@@ -3,6 +3,9 @@
   padding-block: 56px;
   background: var(--background-wash-on-web);
 }
+.popular--surface {
+  background: var(--core-background-surface);
+}
 /* 콘텐츠 1280에서는 Figma 프레임 높이 그대로 */
 @media (min-width: 1328px) {
   .popular { height: 488px; }

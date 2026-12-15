@@ -108,8 +108,8 @@ const rows: Row[] = [
   ['Hex Driver', `${P}/hex-driver.jpg`, { final: '27,500원' }, 'im-inst'],
   // 임플란트 > Bright Implant > Tissue Level
   ['Tissue Level Fixture', `${P}/tissue-level-fixture.jpg`, fixture, 'br-tl-0', { popularity: 1 }],
-  ['Digital Abutment', `${P}/digital-abutment-1.png`, { final: '6,600원' }, 'br-tl-1', { popularity: 3 }],
-  ['Ti-Base', `${P}/ti-base-1.png`, { final: '6,600원~' }, 'br-tl-1', { popularity: 5 }],
+  ['Digital Abutment', `${P}/digital-abutment-1.jpg`, { final: '6,600원' }, 'br-tl-1', { popularity: 3 }],
+  ['Ti-Base', `${P}/ti-base-1.jpg`, { final: '6,600원~' }, 'br-tl-1', { popularity: 5 }],
   ['GBR Healing Abutment', `${P}/gbr-healing-abutment.jpg`, { original: '14,300원', discount: '15%', final: '12,100원' }, 'br-tl-1'],
   ['Scan Comfort Cap', `${P}/scan-comfort-cap.jpg`, { final: '5,500원' }, 'br-tl-2', { popularity: 8 }],
   ['Impression Coping Pick-up Type', `${P}/tl-impression-pickup.jpg`, { final: '13,200원' }, 'br-tl-2'],
@@ -117,8 +117,8 @@ const rows: Row[] = [
   ['Screw Metal Link', `${P}/screw-metal-link.jpg`, { final: '8,800원~' }, 'br-tl-2', { popularity: 10 }],
   // 임플란트 > Bright Implant > Bone Level
   ['Bone Level Fixture', `${P}/bone-level-fixture.jpg`, fixture, 'br-bl-0', { popularity: 2 }],
-  ['Digital Abutment', `${P}/digital-abutment-2.png`, { final: '6,600원' }, 'br-bl-1', { popularity: 4 }],
-  ['Ti-Base', `${P}/ti-base-2.png`, { final: '6,600원~' }, 'br-bl-1', { popularity: 6 }],
+  ['Digital Abutment', `${P}/digital-abutment-2.jpg`, { final: '6,600원' }, 'br-bl-1', { popularity: 4 }],
+  ['Ti-Base', `${P}/ti-base-2.jpg`, { final: '6,600원~' }, 'br-bl-1', { popularity: 6 }],
   ['Healing Abutment', `${P}/healing-abutment.jpg`, { final: '9,900원' }, 'br-bl-1'],
   ['Positioner Abutment', `${P}/bl-positioner-abutment.jpg`, { final: '44,000원' }, 'br-bl-1'],
   ['Angled Screw Abutment', `${P}/bl-angled-screw-abutment.jpg`, { original: '120,000원', discount: '10%', final: '108,000원' }, 'br-bl-1'],

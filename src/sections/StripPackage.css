@@ -5,96 +5,104 @@
   color: var(--text-on-dark);
 }
 
+.strip-package__headline {
+  color: var(--text-on-dark);
+}
+
+.strip-package__gift,
+.strip-package__coupon {
+  position: absolute;
+  object-fit: cover;
+  pointer-events: none;
+}
+
 /* ---------- Desktop: 높이 96 · 위 24 + 문구 블록 52(가운데) · 쿠폰 299 × 131 (콘텐츠 끝에서 7 안쪽, 위 −8.5) ---------- */
-.strip-package__wide {
+.strip-package__inner {
   position: relative;
   display: flex;
   align-items: center;
   height: 96px;
   padding-block: 24px 20px;
 }
+.strip-package__gift {
+  display: none;
+}
 .strip-package__coupon {
-  position: absolute;
   top: -8.5px;
   right: 7px;
   width: 299px;
   height: 131px;
-  object-fit: cover;
-  pointer-events: none;
-}
-.strip-package__compact {
-  display: none;
 }
 
-/* ---------- Tablet · Mobile (이전 디자인) ---------- */
+/* ---------- Tablet (768): 문구 두 줄(H2 + H3) 세로 가운데 · 선물상자 200 × 85 · 쿠폰 120 × 53 ---------- */
 @media (max-width: 1023px) {
-  .strip-package__wide {
-    display: none;
+  /* 이미지는 화면 오른쪽 끝을 기준으로 놓습니다. */
+  .strip-package__inner {
+    position: static;
+    padding-block: 0;
   }
-  .strip-package__compact {
+  .strip-package__line {
     display: block;
   }
+  .strip-package__line--1 {
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-h2);
+  }
+  .strip-package__line--2 {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-large);
+  }
+  .strip-package__gift {
+    display: block;
+    top: 6px;
+    right: 24px;
+    width: 200px;
+    height: 85px;
+  }
+  .strip-package__coupon {
+    top: 22px;
+    right: 4px;
+    width: 120px;
+    height: 53px;
+  }
 }
 
-.strip-package__texture {
-  position: absolute;
-  inset: 0;
-  opacity: 0.1;
-  /* Figma: 이미지 채우기 Linear Burn 10%. CSS에는 linear-burn이 없어 가장 가까운 multiply로 대체 */
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-.strip-package__texture img {
-  position: absolute;
-  top: -344.33%;
-  left: 0;
-  width: 100%;
-  height: 615.38%;
-  max-width: none;
-}
-
-/* Tablet · Foldable 펼침: 위아래 40 · 문구(제목 64 + 8 + 설명) 왼쪽 · 버튼 오른쪽 (세로 중앙) */
-.strip-package__inner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-block: 40px;
-}
-.strip-package__text {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.strip-package__title { color: var(--text-on-dark); }
-.strip-package__desc { color: var(--core-accent-muted); }
-
-/* 버튼 — 위아래 16 · 좌우 32 · r28 · 흰 배경 · Syntax/Function */
-.strip-package__cta {
-  flex-shrink: 0;
-  padding: 16px 32px;
-  border-radius: var(--radius-page);
-  background: var(--core-background-surface);
-  color: var(--syntax-function);
+/* ---------- Foldable 펼침 (626): 문구 H3 + H4 · 선물상자 135 × 57 ---------- */
+@media (max-width: 767px) {
+  .strip-package__line--1 {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-large);
+  }
+  .strip-package__line--2 {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-body);
+  }
+  .strip-package__gift {
+    top: 20px;
+    right: 20px;
+    width: 135px;
+    height: 57px;
+  }
 }
 
-/* Mobile: 위아래 32 · 문구 아래에 버튼(간격 20, 위아래 12 · 좌우 24) */
+/* ---------- Foldable 접음 (466): 선물상자 150 × 64 ---------- */
 @media (max-width: 599px) {
-  .strip-package__inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-    padding-block: 32px;
-  }
-  .strip-package__cta {
-    padding: 12px 24px;
+  .strip-package__gift {
+    top: 16px;
+    right: 12px;
+    width: 150px;
+    height: 64px;
   }
 }
 
-/* Mobile 375 프레임에는 설명 문구가 없습니다 — 폴더블 접음(466)보다 좁으면 숨깁니다. */
+/* ---------- Mobile (375): 선물상자 없이 쿠폰만 96 × 42 ---------- */
 @media (max-width: 465px) {
-  .strip-package__desc {
+  .strip-package__gift {
     display: none;
+  }
+  .strip-package__coupon {
+    top: 27px;
+    width: 96px;
+    height: 42px;
   }
 }

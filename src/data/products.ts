@@ -32,10 +32,10 @@ const fixturePrice: Price = { original: '30,800원', discount: '16%', final: '25
 export const popularProducts: Product[] = [
   { id: 'pop-1', name: 'Tissue Level Fixture', image: `${P}/tissue-level-fixture.jpg`, price: fixturePrice },
   { id: 'pop-2', name: 'Bone Level Fixture', image: `${P}/bone-level-fixture.jpg`, price: fixturePrice },
-  { id: 'pop-3', name: 'Digital Abutment', image: `${P}/digital-abutment-1.png`, price: { final: '6,600원' } },
-  { id: 'pop-4', name: 'Digital Abutment', image: `${P}/digital-abutment-2.png`, price: { final: '6,600원' } },
-  { id: 'pop-5', name: 'Ti-Base', image: `${P}/ti-base-1.png`, price: { final: '6,600원~' } },
-  { id: 'pop-6', name: 'Ti-base', image: `${P}/ti-base-2.png`, price: { final: '6,600원~' } },
+  { id: 'pop-3', name: 'Digital Abutment', image: `${P}/digital-abutment-1.jpg`, price: { final: '6,600원' } },
+  { id: 'pop-4', name: 'Digital Abutment', image: `${P}/digital-abutment-2.jpg`, price: { final: '6,600원' } },
+  { id: 'pop-5', name: 'Ti-Base', image: `${P}/ti-base-1.jpg`, price: { final: '6,600원~' } },
+  { id: 'pop-6', name: 'Ti-base', image: `${P}/ti-base-2.jpg`, price: { final: '6,600원~' } },
   // ↓ 샘플
   { id: 'pop-7', name: 'Aoralscan Elite Wireless', image: `${P}/aoralscan-elite.jpg`, price: { final: '24,900,000원' } },
   { id: 'pop-8', name: 'Scan Comfort Cap', image: `${P}/scan-comfort-cap.jpg`, price: { final: '5,500원' } },
@@ -47,6 +47,30 @@ export const popularProducts: Product[] = [
   { id: 'pop-14', name: 'Bright Bond Universal', image: `${P}/bright-bond-universal.png`, price: { final: '54,000원' } },
   { id: 'pop-15', name: 'SONIQ Electric Toothbrush', image: `${P}/soniq-toothbrush.jpg`, price: { original: '99,000원', discount: '10%', final: '89,100원' } },
   { id: 'pop-16', name: 'bright 3-Layer', image: `${P}/bright-3-layer.jpg`, price: { final: '165,000원~' } },
+];
+
+/** MD 추천 제품 — Figma 3105:11692 (상품명 · 가격 · 이미지 그대로) */
+export const mdPicks: Product[] = [
+  { id: 'md-1', name: 'OSTEON™ 3 Collagen', image: `${P}/osteon-3-collagen.png`, price: { final: '27,500원~' } },
+  { id: 'md-2', name: 'Osteon™ Xeno collagen', image: `${P}/osteon-xeno-collagen.png`, price: { final: '53,000원~' } },
+  { id: 'md-3', name: 'bright Implant Care', image: `${P}/bright-implant-care.jpg`, price: { final: '89,000원' } },
+  { id: 'md-4', name: 'Bright High Flow', image: `${P}/bright-high-flow.png`, price: { final: '17,000원' } },
+  { id: 'md-5', name: 'rainbow™ High Shine', image: `${P}/rainbow-high-shine.jpg`, price: { final: '69,000원~' } },
+  { id: 'md-6', name: '바이오가이드 30mm x 40mm', image: `${P}/bio-gide.jpg`, price: { final: '370,000원' } },
+  { id: 'md-7', name: '임프린트 4 슈퍼 퀵 헤비 리필 (#71493)', image: `${P}/imprint4.jpg`, price: { final: '82,000원' } },
+  { id: 'md-8', name: '옵티본드 유니버셜 #36519 (8세대)', image: `${P}/optibond.jpg`, price: { final: '100,000원' } },
+];
+
+/** 덴티움몰 신상품 — Figma 3105:11848 ("Multy-Layer"는 제품 표기대로 "Multi-Layer"로 고침) */
+export const newArrivals: Product[] = [
+  { id: 'new-1', name: '브라이트 피디알엔주 (PDRN 3ml)/10바이알', image: `${P}/pdrn.jpg`, price: { final: '57,000원' } },
+  { id: 'new-2', name: 'Elite Wireless (IOS+Cart+Notebook)', image: `${P}/elite-wireless.jpg`, price: { final: '200,000원~' } },
+  { id: 'new-3', name: '델리킷 헤비바디 패스트 (50ml x 10카트리지)', image: `${P}/delicate-heavy.jpg`, price: { final: '59,000원' } },
+  { id: 'new-4', name: 'Sinavero NAD+ Toner Mist', image: `${P}/sinavero.jpg`, price: { final: '14,000원' } },
+  { id: 'new-5', name: 'bright Motor Driver', image: `${P}/motor-driver.jpg`, price: { final: '2,100,000원' } },
+  { id: 'new-6', name: 'rainbow™ Shade', image: `${P}/rainbow-shade.jpg`, price: { final: '60,000원~' } },
+  { id: 'new-7', name: 'rainbow™ Multi-Layer(6-Layer)', image: `${P}/rainbow-multilayer.jpg`, price: { final: '79,800원~' } },
+  { id: 'new-8', name: 'rainbow™ Coloring Liquid', image: `${P}/rainbow-coloring.jpg`, price: { final: '33,000원' } },
 ];
 
 export type ImplantBrand = {
@@ -124,8 +148,8 @@ export const implantBrands: ImplantBrand[] = [
     description: 'Tissue Level 픽스처를 위한 디지털 · 임시 보철 컴포넌트',
     gradient: ['var(--pink-icon)', 'var(--orange-icon)'],
     products: [
-      { id: 'tl-digital', name: 'Digital Abutment', image: `${P}/digital-abutment-1.png`, price: { final: '6,600원' } },
-      { id: 'tl-tibase', name: 'Ti-Base', image: `${P}/ti-base-1.png`, price: { final: '6,600원~' } },
+      { id: 'tl-digital', name: 'Digital Abutment', image: `${P}/digital-abutment-1.jpg`, price: { final: '6,600원' } },
+      { id: 'tl-tibase', name: 'Ti-Base', image: `${P}/ti-base-1.jpg`, price: { final: '6,600원~' } },
       { id: 'tl-scan', name: 'Scan Comfort Cap', image: `${P}/scan-comfort-cap.jpg`, price: { final: '5,500원' } },
       { id: 'tl-pickup', name: 'Impression Coping Pick-up Type', image: `${P}/tl-impression-pickup.jpg`, price: { final: '13,200원' } },
       { id: 'tl-gbr', name: 'GBR Healing Abutment', image: `${P}/gbr-healing-abutment.jpg`, price: { original: '14,300원', discount: '15%', final: '12,100원' } },
