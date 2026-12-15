@@ -1,6 +1,7 @@
 /* 하단바 — 태블릿 이하에서만 화면 아래에 고정. 탭 60 + Safe Area
  * Figma는 아이폰 홈 인디케이터 자리 34를 그려 두었고, 코드는 기기의 safe-area 값(env)을 씁니다. */
-.bottom-bar {
+.bottom-bar,
+.bottom-bar-spacer {
   display: none;
 }
 
@@ -23,10 +24,6 @@
     height: calc(60px + env(safe-area-inset-bottom, 0px));
     background: var(--core-accent);
   }
-}
-
-.bottom-bar-spacer {
-  display: none;
 }
 
 .bottom-bar__tabs {

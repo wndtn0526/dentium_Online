@@ -132,8 +132,24 @@ img {
   margin-inline: auto;
 }
 
-/* 페이지 영역 — 가로 넘침만 자르고(스크롤 컨테이너가 아니어서 sticky는 그대로) 세로는 그대로 둡니다. */
+/* 푸터 하단 고정 — 내용이 화면보다 짧은 페이지에서도 푸터(와 모바일 하단바 자리)가 화면 맨 아래에 붙도록
+ * 앱 루트를 화면 높이 이상의 세로 흐름으로 두고, 페이지 영역이 남는 높이를 채웁니다.
+ * 내용이 화면보다 길면 지금과 같습니다. 고정(fixed) 요소들은 흐름에서 빠져 있어 영향이 없습니다. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@supports (min-height: 100dvh) {
+  #root {
+    min-height: 100dvh; /* 모바일 주소창이 보일 때의 실제 화면 높이 */
+  }
+}
+
+/* 페이지 영역 — 가로 넘침만 자르고(스크롤 컨테이너가 아니어서 sticky는 그대로) 세로는 남는 높이를 채웁니다. */
 .page-clip {
+  flex: 1 0 auto;
   overflow-x: clip;
 }
 
