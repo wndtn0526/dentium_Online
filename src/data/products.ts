@@ -134,7 +134,7 @@ export const implantBrands: ImplantBrand[] = [
     name: 'STS Implant',
     tagline: 'Strong, Trust, Simple',
     description: '쓰던 그대로 익숙하게, 단단하고 믿을 수 있는 임플란트 시스템',
-    gradient: ['var(--secondary-blue-400)', 'var(--secondary-blue-300)'],
+    gradient: ['var(--unbound-sts-start)', 'var(--unbound-sts-end)'],
     products: levelProducts('sts', 'STS Fixture'),
   },
   // ---------- 이하 4열은 롤링을 채우기 위한 샘플 ----------
@@ -186,7 +186,7 @@ export const implantBrands: ImplantBrand[] = [
     id: 'ti-blank',
     name: 'Ti-Blank',
     tagline: '원하는 형태로 가공하는 티타늄 블랭크',
-    description: 'Tissue · Bone Level과 SuperLine 호환 커스텀 어버트먼트 소재',
+    description: 'Tissue · Bone Level과 SuperLine 호환 어버트먼트 소재',
     gradient: ['var(--primary-900)', 'var(--yellow-icon)'],
     // 참고 사이트의 Ti-Blank 상품은 4개입니다.
     products: [

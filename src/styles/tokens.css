@@ -187,6 +187,8 @@
   --unbound-media-badge: #000000b8; /* 영상 길이 배지 */
   --unbound-media-dim: #00000029; /* 영상 썸네일 딤 */
   --unbound-superline-end: #357200; /* SUPERLINE Ⅱ 카드 그라데이션 끝 */
+  --unbound-sts-start: #d9480f; /* STS Implant 헤더 카드 그라데이션 (Figma 3061:11539, 변수 연결 없음) */
+  --unbound-sts-end: #f76707;
   --unbound-shipping-end: #598620; /* 띠배너 · 덴티움몰 안내(초록) 그라데이션 끝 (시작은 Primary/500) */
   --unbound-package-start: #0074e2; /* 패키지 결제 띠배너 그라데이션 시작 (끝은 Secondary Blue/700과 동일 값) */
   --unbound-quick-menu-bg: #f8f8f8; /* 퀵 메뉴 아이콘 박스 배경 */

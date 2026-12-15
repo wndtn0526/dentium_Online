@@ -37,9 +37,9 @@ export function ImplantBrands() {
               >
                 <span className="brands__title">
                   <span className="t-h2">{b.name}</span>
-                  <span className="t-h5">{b.tagline}</span>
+                  <span className="t-h4">{b.tagline}</span>
                 </span>
-                <span className="brands__desc t-supporting">{b.description}</span>
+                <span className="brands__desc t-h5">{b.description}</span>
               </a>
               <div className="brands__list">
                 {b.products.map((p) => (
