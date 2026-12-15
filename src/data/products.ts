@@ -30,8 +30,8 @@ const fixturePrice: Price = { original: '30,800원', discount: '16%', final: '25
  * 상품명·이미지는 bright.dentium.com 의 인기/카테고리 상품을 참고했고, 가격은 임의 값입니다.
  */
 export const popularProducts: Product[] = [
-  { id: 'pop-1', name: 'Tissue Level Fixture', image: `${P}/tissue-level-fixture.png`, price: fixturePrice },
-  { id: 'pop-2', name: 'Bone Level Fixture', image: `${P}/bone-level-fixture.png`, price: fixturePrice },
+  { id: 'pop-1', name: 'Tissue Level Fixture', image: `${P}/tissue-level-fixture.jpg`, price: fixturePrice },
+  { id: 'pop-2', name: 'Bone Level Fixture', image: `${P}/bone-level-fixture.jpg`, price: fixturePrice },
   { id: 'pop-3', name: 'Digital Abutment', image: `${P}/digital-abutment-1.png`, price: { final: '6,600원' } },
   { id: 'pop-4', name: 'Digital Abutment', image: `${P}/digital-abutment-2.png`, price: { final: '6,600원' } },
   { id: 'pop-5', name: 'Ti-Base', image: `${P}/ti-base-1.png`, price: { final: '6,600원~' } },
@@ -39,7 +39,7 @@ export const popularProducts: Product[] = [
   // ↓ 샘플
   { id: 'pop-7', name: 'Aoralscan Elite Wireless', image: `${P}/aoralscan-elite.jpg`, price: { final: '24,900,000원' } },
   { id: 'pop-8', name: 'Scan Comfort Cap', image: `${P}/scan-comfort-cap.jpg`, price: { final: '5,500원' } },
-  { id: 'pop-9', name: 'Screw Metal Link', image: `${P}/screw-metal-link.png`, price: { final: '8,800원~' } },
+  { id: 'pop-9', name: 'Screw Metal Link', image: `${P}/screw-metal-link.jpg`, price: { final: '8,800원~' } },
   { id: 'pop-10', name: 'OSTEON™ 3 Collagen', image: `${P}/osteon-3-collagen.png`, price: { final: '25,000원~' } },
   { id: 'pop-11', name: 'Osteon Xeno™', image: `${P}/osteon-xeno.png`, price: { final: '19,000원~' } },
   { id: 'pop-12', name: 'Collagen Membrane Hard', image: `${P}/collagen-membrane-hard.png`, price: { final: '38,000원~' } },
@@ -60,11 +60,11 @@ export type ImplantBrand = {
 };
 
 const levelProducts = (prefix: string): Product[] => [
-  { id: `${prefix}-tl`, name: 'Tissue Level Fixture', image: `${P}/tissue-level-fixture.png`, price: fixturePrice },
-  { id: `${prefix}-bl`, name: 'Bone Level Fixture', image: `${P}/bone-level-fixture.png`, price: fixturePrice },
-  { id: `${prefix}-lab`, name: 'Lab Analog', image: `${P}/lab-analog.png`, price: { final: '6,600원' } },
-  { id: `${prefix}-sml`, name: 'Screw Metal Link', image: `${P}/screw-metal-link.png`, price: { final: '8,800원~' } },
-  { id: `${prefix}-ha`, name: 'Healing Abutment', image: `${P}/healing-abutment.png`, price: { final: '9,900원' } },
+  { id: `${prefix}-tl`, name: 'Tissue Level Fixture', image: `${P}/tissue-level-fixture.jpg`, price: fixturePrice },
+  { id: `${prefix}-bl`, name: 'Bone Level Fixture', image: `${P}/bone-level-fixture.jpg`, price: fixturePrice },
+  { id: `${prefix}-lab`, name: 'Lab Analog', image: `${P}/lab-analog.jpg`, price: { final: '6,600원' } },
+  { id: `${prefix}-sml`, name: 'Screw Metal Link', image: `${P}/screw-metal-link.jpg`, price: { final: '8,800원~' } },
+  { id: `${prefix}-ha`, name: 'Healing Abutment', image: `${P}/healing-abutment.jpg`, price: { final: '9,900원' } },
 ];
 
 export const implantBrands: ImplantBrand[] = [
@@ -190,7 +190,7 @@ export const categoryShelves: CategoryShelf[] = [
       ...popularProducts.slice(0, 6).map((p) => ({ ...p, id: `cat-${p.id}` })),
       // ↓ 샘플
       { id: 'im-7', name: 'Scan Comfort Cap', image: `${P}/scan-comfort-cap.jpg`, price: { final: '5,500원' } },
-      { id: 'im-8', name: 'Screw Metal Link', image: `${P}/screw-metal-link.png`, price: { final: '8,800원~' } },
+      { id: 'im-8', name: 'Screw Metal Link', image: `${P}/screw-metal-link.jpg`, price: { final: '8,800원~' } },
       { id: 'im-9', name: 'Dual Cylinder', image: `${P}/dual-cylinder.jpg`, price: { final: '22,000원' } },
       { id: 'im-11', name: 'Ti-Retaining Screw', image: `${P}/ti-retaining-screw.jpg`, price: { final: '5,500원' } },
       { id: 'im-12', name: 'GBR Healing Abutment', image: `${P}/gbr-healing-abutment.jpg`, price: { final: '12,100원' } },
