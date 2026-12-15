@@ -315,7 +315,8 @@
   color: var(--primary-700);
 }
 
-/* ---------- 쿠폰 (받은 쿠폰) ---------- */
+/* ---------- 쿠폰 (받은 쿠폰) — Figma 2985:9058 · 적용 2987:9296
+ * 카드 패딩 16 · 간격 16 · 글줄 간격 8은 Figma에서도 변수에 연결되지 않은 값이라 px로 둡니다. ---------- */
 .pdp-coupons {
   display: flex;
   flex-direction: column;
@@ -324,15 +325,15 @@
 .pdp-coupons__list {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: 16px;
 }
 .pdp-coupon {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-4);
+  gap: 16px;
   min-height: 86px;
-  padding: var(--spacing-4);
+  padding: 16px;
   border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-container);
 }
@@ -342,27 +343,27 @@
 .pdp-coupon__text {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
+  gap: 8px;
   min-width: 0;
 }
 .pdp-coupon__title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-2);
+  gap: 8px;
   color: var(--core-accent);
 }
 .pdp-coupon__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--spacing-2);
+  gap: 0 8px;
   color: var(--text-secondary);
 }
 .pdp-coupon__end {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: 16px;
 }
 .pdp-coupon__amount {
   color: var(--primary-700);

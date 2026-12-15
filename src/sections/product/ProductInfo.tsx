@@ -369,8 +369,8 @@ export function ProductInfo({ product, scenario }: { product: ProductDetail; sce
                     {isApplied && <strong className="pdp-coupon__amount t-h4">-{won(couponOff)}</strong>}
                     <Button
                       variant="secondary"
-                      size="sm"
-                      textStyle="t-h6"
+                      size="md"
+                      textStyle="t-h5"
                       selected={isApplied}
                       disabled={!isApplied && !eligible}
                       aria-pressed={isApplied}

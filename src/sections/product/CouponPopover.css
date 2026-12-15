@@ -1,4 +1,5 @@
-/* 쿠폰받기 Popover — Figma 2785:7553 */
+/* 쿠폰받기 Popover — Figma 2785:7553 (2985:8241 · 받음 2985:8268 · 실패 2985:8329)
+ * 바깥 패딩 · 머리와 목록 사이 24는 Spacing 5. 그 밖의 간격(8 · 16 · 12)은 Figma에서도 변수에 연결되지 않은 값이라 px로 둡니다. */
 .coupon-pop {
   position: absolute;
   top: calc(100% + 10px);
@@ -18,13 +19,13 @@
 .coupon-pop__head {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
+  gap: 8px;
 }
 .coupon-pop__title-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-2);
+  gap: 8px;
 }
 .coupon-pop__title {
   color: var(--core-accent);
@@ -36,13 +37,15 @@
 .coupon-pop__foot {
   color: var(--text-secondary);
 }
+/* 안내 문구는 Figma에서 쿠폰 목록과 같은 묶음(간격 16) 안에 있습니다 — 팝업 간격 24에서 8을 당깁니다. */
 .coupon-pop__foot {
-  padding-inline: var(--spacing-2);
+  margin-top: -8px;
+  padding-inline: 8px;
 }
 .coupon-pop__list {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: 16px;
 }
 .coupon-pop__item {
   border-radius: var(--radius-container);
@@ -58,8 +61,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-4);
-  padding: var(--spacing-4);
+  gap: 16px;
+  padding: 16px;
   border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-container);
   background: var(--core-background-surface);
@@ -86,15 +89,20 @@
 .coupon-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--spacing-2);
-  margin-top: var(--spacing-1);
+  gap: 0 8px;
+  margin-top: 8px;
   color: var(--text-secondary);
 }
+/* 받음 · 실패 안내 — 패딩 12 · 아이콘 칸 20(아이콘 16) */
 .coupon-pop__status {
   display: flex;
   align-items: center;
-  gap: var(--spacing-1);
-  padding: var(--spacing-3);
+  padding: 12px;
+}
+.coupon-pop__status > svg {
+  box-sizing: content-box;
+  flex-shrink: 0;
+  padding: 2px;
 }
 .coupon-pop__item.is-success .coupon-pop__status {
   color: var(--green-text);

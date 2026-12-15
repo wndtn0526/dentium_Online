@@ -13,7 +13,7 @@ export type CouponState = 'none' | 'error' | 'success' | 'received';
  *  480 · Core/Background Surface · Border/Default · Elevation/High · radius Page(28) · 패딩 24 · 간격 24
  *  - 머리: "쿠폰 받기" H3 · 닫기 IconButton 28 · 상품명 Body Text/Secondary
  *  - 쿠폰 카드: Border/Default · radius 12 · 패딩 16 — 할인율 H3 Primary/600 · 이름 H3 · 조건 Supporting
- *    버튼 Secondary · SM "쿠폰받기", 받은 쿠폰은 Disabled "받기완료"
+ *    버튼 Secondary · MD(38) · H5 "쿠폰받기", 받은 쿠폰은 Disabled "받기완료"
  *  - 받음: 바깥 Component/Input Ring/Success · 카드 Status/Success 테두리 + 링 · "쿠폰을 받았어요."
  *  - 실패: 바깥 Status/Error Muted · 카드 Status/Error 테두리 + 링 · "쿠폰을 받지 못했어요. 다시 시도해주세요."
  */
@@ -60,7 +60,7 @@ export function CouponPopover({
                     <span>{c.until}까지</span>
                   </p>
                 </div>
-                <Button variant="secondary" size="sm" textStyle="t-h6" disabled={got} onClick={() => onReceive(c.id)}>
+                <Button variant="secondary" size="md" textStyle="t-h5" disabled={got} onClick={() => onReceive(c.id)}>
                   {got ? '받기완료' : '쿠폰받기'}
                 </Button>
               </div>
