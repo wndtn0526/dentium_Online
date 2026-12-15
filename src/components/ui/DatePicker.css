@@ -1,0 +1,143 @@
+/* 기간 입력 — DateInput · md (Figma 1013:25426 · 294 × 38) */
+.date-input {
+  position: relative;
+}
+.date-input__field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  width: 294px;
+  height: var(--element-medium);
+  padding: 5px var(--spacing-2);
+  border: var(--border-width) solid var(--border-emphasized);
+  border-radius: var(--radius-element);
+  background: var(--core-background-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+/* Hover · Focused 베리언트 — 안쪽 3px 링(Effect Style Input Ring/Hover · Focus) */
+@media (hover: hover) {
+  .date-input__field:hover:not(.is-focused) {
+    box-shadow: var(--input-ring-hover);
+  }
+}
+.date-input__field.is-focused,
+.date-input__field:focus-visible {
+  outline: none;
+  border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+}
+.date-input__value {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-width: 0;
+  white-space: nowrap;
+}
+.date-input__value .is-placeholder {
+  color: var(--text-secondary);
+}
+
+/* Date Picker Popover — Figma 1016:29304 · 칸 아래 8 · 왼쪽 맞춤 */
+.date-picker {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  width: 294px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+  background: var(--core-background-surface);
+  box-shadow: var(--elevation-medium);
+}
+
+/* Calendar — 패딩 14 · 간격 10 (Figma에서도 변수에 연결되지 않은 값). 테두리는 팝오버 안쪽선이라 패딩에서 뺍니다. */
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: calc(14px - var(--border-width));
+}
+.calendar__header {
+  display: grid;
+  grid-template-columns: var(--element-small) minmax(0, 1fr) var(--element-small);
+  align-items: center;
+  height: var(--element-small);
+}
+.calendar__month {
+  color: var(--text-primary);
+  text-align: center;
+}
+.calendar__weekdays,
+.calendar__week {
+  display: grid;
+  grid-template-columns: repeat(7, 38px);
+}
+.calendar__weekdays {
+  height: 20px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.calendar__weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.calendar__week {
+  height: 38px;
+}
+
+/* .CalendarDay — 칸 38 · 패딩 2 · 안쪽 원 34(radius 17) */
+.calendar-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.calendar-day__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: var(--border-width) solid transparent;
+  border-radius: 17px;
+}
+.calendar-day:focus-visible {
+  outline: none;
+}
+.calendar-day:focus-visible .calendar-day__circle {
+  outline: 2px solid var(--core-accent);
+  outline-offset: 0;
+}
+.calendar-day--today .calendar-day__circle {
+  border-color: var(--border-emphasized);
+}
+.calendar-day--selected .calendar-day__circle,
+.calendar-day--range-start .calendar-day__circle,
+.calendar-day--range-end .calendar-day__circle {
+  background: var(--core-accent);
+  color: var(--core-on-accent);
+}
+.calendar-day--in-range,
+.calendar-day--range-start,
+.calendar-day--range-end {
+  background: var(--core-accent-muted);
+}
+.calendar-day--range-start {
+  border-radius: 16px 0 0 16px;
+}
+.calendar-day--range-end {
+  border-radius: 0 16px 16px 0;
+}
+.calendar-day--outside {
+  opacity: 0.5;
+  color: var(--text-secondary);
+}

@@ -99,6 +99,8 @@
   --component-badge-success-bg: #198100;
   --component-input-ring-success: #1981004d;
   --component-input-ring-error: #e33f4a4d;
+  --component-input-ring-hover: #d4d4d44d;
+  --component-input-ring-focus: #f1f1f1;
   --component-progressbar-accent-fill: #0074e2;
   --syntax-function: #00458c;
 
@@ -136,6 +138,9 @@
   /* Effect Style "Input Ring/Success · Error" — 안쪽 3px 링 */
   --input-ring-success: inset 0 0 0 3px var(--component-input-ring-success);
   --input-ring-error: inset 0 0 0 3px var(--component-input-ring-error);
+  /* Effect Style "Input Ring/Hover · Focus" — DateInput 등 입력칸 Hover · Focused 베리언트 */
+  --input-ring-hover: inset 0 0 0 3px var(--component-input-ring-hover);
+  --input-ring-focus: inset 0 0 0 3px var(--component-input-ring-focus);
 
   /* ---------- Typography ---------- */
   --font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',

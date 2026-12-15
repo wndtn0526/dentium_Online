@@ -82,80 +82,6 @@
   text-align: center;
 }
 
-/* DateInput · md */
-.date-range {
-  position: relative;
-}
-.date-range__field {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-2);
-  width: 336px;
-  height: var(--element-medium);
-  padding: 5px var(--spacing-2);
-  border: var(--border-width) solid var(--border-emphasized);
-  border-radius: var(--radius-element);
-  background: var(--core-background-surface);
-  color: var(--icon-secondary);
-  cursor: pointer;
-}
-.date-range__field.is-focused {
-  border-color: var(--core-accent);
-}
-.date-range__field.is-error {
-  border-color: var(--status-error);
-}
-.date-range__value {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-.date-range__value.is-placeholder {
-  color: var(--text-secondary);
-}
-.date-range__panel {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-3);
-  width: 336px;
-}
-.date-range__inputs {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: var(--spacing-2) var(--spacing-3);
-}
-.date-range__label {
-  color: var(--text-secondary);
-}
-.date-range__input {
-  height: var(--element-medium);
-  padding: 5px var(--spacing-2);
-  border: var(--border-width) solid var(--border-emphasized);
-  border-radius: var(--radius-element);
-  background: var(--core-background-surface);
-  color: var(--text-primary);
-}
-.date-range__input:focus {
-  outline: none;
-  border-color: var(--core-accent);
-}
-.date-range__error {
-  color: var(--status-error);
-}
-.date-range__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--spacing-2);
-}
-
 @media (max-width: 1023px) {
   .events {
     padding-block: 40px 56px;
@@ -182,11 +108,6 @@
   }
   .events__tools {
     margin-left: auto;
-  }
-  .date-range,
-  .date-range__field,
-  .date-range__panel {
-    width: 100%;
   }
   .events__grid {
     grid-template-columns: minmax(0, 1fr);
