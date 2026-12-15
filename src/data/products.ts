@@ -83,9 +83,9 @@ export type ImplantBrand = {
   products: Product[];
 };
 
-/** 브랜드 열 카드에는 할인 표시가 없습니다(Figma 2946:37938). STS 열은 첫 상품만 STS Fixture(이미지는 Tissue Level Fixture와 같음). */
-const levelProducts = (prefix: string, firstName = 'Tissue Level Fixture'): Product[] => [
-  { id: `${prefix}-tl`, name: firstName, image: `${P}/tissue-level-fixture.jpg`, price: { final: '30,800원' } },
+/** 브랜드 열 카드에는 할인 표시가 없습니다(Figma 2946:37938). */
+const levelProducts = (prefix: string): Product[] => [
+  { id: `${prefix}-tl`, name: 'Tissue Level Fixture', image: `${P}/tissue-level-fixture.jpg`, price: { final: '30,800원' } },
   { id: `${prefix}-bl`, name: 'Bone Level Fixture', image: `${P}/bone-level-fixture.jpg`, price: { final: '30,800원' } },
   { id: `${prefix}-lab`, name: 'Lab Analog', image: `${P}/lab-analog.jpg`, price: { final: '6,600원' } },
   { id: `${prefix}-sml`, name: 'Screw Metal Link', image: `${P}/screw-metal-link.jpg`, price: { final: '8,800원~' } },
@@ -129,13 +129,20 @@ export const implantBrands: ImplantBrand[] = [
     gradient: ['var(--secondary-blue-500)', 'var(--component-progressbar-accent-fill)'],
     products: levelProducts('bright'),
   },
+  // STS Implant 자리(Figma 2946:39229 4열)를 덴티움 골이식재 OSTEON™으로 대체 — 문구는 임의 값, 상품 · 가격은 카탈로그와 같음
   {
-    id: 'sts',
-    name: 'STS Implant',
-    tagline: 'Strong, Trust, Simple',
-    description: '쓰던 그대로 익숙하게, 단단하고 믿을 수 있는 임플란트 시스템',
-    gradient: ['var(--unbound-sts-start)', 'var(--unbound-sts-end)'],
-    products: levelProducts('sts', 'STS Fixture'),
+    id: 'osteon',
+    name: 'OSTEON™',
+    tagline: '임플란트를 받쳐 주는 단단한 기반',
+    description: '식립 부위의 골 결손을 채우는 합성골 · 이종골 · 콜라겐 골이식재',
+    gradient: ['var(--unbound-osteon-start)', 'var(--unbound-osteon-end)'],
+    products: [
+      { id: 'os-3', name: 'OSTEON™ 3', image: `${P}/osteon-3.jpg`, price: { final: '23,000원~' } },
+      { id: 'os-3c', name: 'OSTEON™ 3 Collagen', image: `${P}/osteon-3-collagen.png`, price: { final: '25,000원~' } },
+      { id: 'os-xeno', name: 'OSTEON™ Xeno', image: `${P}/osteon-xeno.png`, price: { final: '19,000원~' } },
+      { id: 'os-xeno-c', name: 'OSTEON™ Xeno Collagen', image: `${P}/osteon-xeno-collagen.png`, price: { final: '32,000원~' } },
+      { id: 'os-graft', name: 'Collagen Graft x1D', image: `${P}/collagen-graft-x1d.png`, price: { final: '21,000원~' } },
+    ],
   },
   // ---------- 이하 4열은 롤링을 채우기 위한 샘플 ----------
   // bright.dentium.com 「브라이트 임플란트」의 2Depth(Tissue Level · Bone Level · Kit & Instrument · Ti-Blank)
