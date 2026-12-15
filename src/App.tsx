@@ -42,7 +42,7 @@ export default function App() {
       />
       {/* 화면 끝까지 흐르는 캐러셀 · 버튼 그림자가 가로 스크롤을 만들지 않게 페이지 영역을 가로로만 자릅니다. */}
       <div className="page-clip">
-        <Page route={route} />
+        <Page key={route.visit} route={route} />
       </div>
       <Footer />
       <BottomBarSpacer />

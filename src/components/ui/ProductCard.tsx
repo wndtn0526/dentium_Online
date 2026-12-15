@@ -1,5 +1,6 @@
 import type { Product } from '../../data/products';
 import { Thumbnail } from './Thumbnail';
+import { demoProductHref } from '../../router';
 import './ProductCard.css';
 
 /**
@@ -18,7 +19,8 @@ type Props = {
 };
 
 export function ProductCard({ product, layout = 'vertical', rank, borderedThumb = false }: Props) {
-  const { name, image, price, href = '#' } = product;
+  // 목업: 상세 시안이 하나뿐이라 모든 상품 카드는 SuperLine Ⅱ Fixture 상세로 갑니다.
+  const { name, image, price, href = demoProductHref } = product;
   return (
     <a href={href} className={`product-card product-card--${layout}`}>
       <div className="product-card__media">

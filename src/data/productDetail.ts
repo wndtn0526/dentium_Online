@@ -1,4 +1,4 @@
-import { categoryHref } from '../router';
+import { demoProductHref } from '../router';
 
 /**
  * 상품 상세 — Figma 상품 상세(2946:33704) 기준 데이터
@@ -96,7 +96,7 @@ export const superlineFixture: ProductDetail = {
     name: 'Fixture',
     price: '110,000원~',
     image: 'assets/products/im-fixture.png',
-    href: categoryHref('im-fx'),
+    href: demoProductHref, // 목업: 모든 상품은 SuperLine Ⅱ Fixture 상세로
   },
 };
 
