@@ -120,6 +120,19 @@
 }
 .search--compact .search__box {
   padding-block: calc(8px - var(--search-stroke)) calc(8px - var(--search-stroke) + 1px);
+  border-radius: var(--radius-container); /* 헤더 · 스크롤 중 검색창 12 (Figma 3081:14392) */
+  container-type: inline-size;
+}
+/* 입력 줄 간격 8 (Figma 3081:14394 "Frame 120") */
+.search--compact .search__row {
+  gap: 8px;
+}
+/* 모바일 기본 상태(375에서 폭 215)처럼 좁으면 Figma는 안내 문구를 다 보여 주고 검색 아이콘을 오른쪽 여백으로 8 밀어냅니다.
+ * 같은 모습으로 — 안내 문구 157 + 간격 8 + 아이콘 24 + 여백이 안 들어가는 폭에서만 */
+@container (max-width: 221px) {
+  .search--compact .search__row {
+    margin-right: -8px;
+  }
 }
 
 /* ---------- Panel ---------- */

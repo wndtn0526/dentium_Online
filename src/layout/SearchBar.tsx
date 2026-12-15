@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type FormEvent, type Ref } from 'react';
 import { searchKeywords, searchPromotions } from '../data/header';
 import { Divider } from '../components/ui/Divider';
 import { useDismiss } from '../hooks/useDismiss';
@@ -10,15 +10,24 @@ import './SearchBar.css';
  *  - Pressed  : 드롭다운 펼침(최근 검색어 · 프로모션 칩 · 자동저장 끄기 / 닫기) + chevron-up
  *  - Typing   : 입력 텍스트 + [clear | chevron-up | search] + 추천 검색어 목록(호버 시 Wash 배경)
  * compact(헤더 · 스크롤 중): 검색 아이콘만 두고, 드롭다운 토글은 없습니다(입력창을 누르면 같은 패널이 펼쳐짐).
+ *   글자를 넣으면 지우기(원형 ×, 24)가 검색 아이콘 왼쪽에 나옵니다 (Figma 3081:14425 "입력 중").
  */
+export type SearchBarHandle = {
+  /** 검색어를 지우고 패널을 닫습니다 — 헤더 · 스크롤 중의 뒤로(‹) */
+  reset: () => void;
+};
+
 type SearchBarProps = {
   /** 입력 요소 id — 한 화면에 검색바가 둘(GNB · 스크롤 중 헤더) 있을 때 구분합니다. */
   id?: string;
   /** 헤더 · 스크롤 중(56) 안의 검색바: 높이 41 · 검색 아이콘만 */
   compact?: boolean;
+  /** 패널이 열리고 닫힐 때 — 모바일 스크롤 중 헤더가 검색창을 넓힐 때 씁니다. */
+  onOpenChange?: (open: boolean) => void;
+  ref?: Ref<SearchBarHandle>;
 };
 
-export function SearchBar({ id = 'gnb-search', compact = false }: SearchBarProps) {
+export function SearchBar({ id = 'gnb-search', compact = false, onOpenChange, ref }: SearchBarProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
@@ -33,6 +42,19 @@ export function SearchBar({ id = 'gnb-search', compact = false }: SearchBarProps
     setActiveIndex(-1);
   }, []);
   useDismiss(rootRef, open, close);
+
+  useEffect(() => onOpenChange?.(open), [open, onOpenChange]);
+  useImperativeHandle(
+    ref,
+    () => ({
+      reset: () => {
+        setQuery('');
+        close();
+        inputRef.current?.blur();
+      },
+    }),
+    [close],
+  );
 
   const typing = query.trim().length > 0;
   const suggestions = useMemo(() => {
@@ -116,7 +138,7 @@ export function SearchBar({ id = 'gnb-search', compact = false }: SearchBarProps
                     inputRef.current?.focus();
                   }}
                 >
-                  <img src="assets/icons/close.svg" alt="" width={16} height={16} />
+                  <img src="assets/icons/circle-x.svg" alt="" width={24} height={24} />
                 </button>
               )}
               <button type="submit" className="search__tool search__tool--submit" aria-label="검색">

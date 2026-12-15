@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Header } from './layout/Header';
 import { CategoryDrawer } from './layout/CategoryDrawer';
 import { Footer } from './layout/Footer';
@@ -9,6 +9,8 @@ import { HomePage } from './pages/HomePage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { productDetails } from './data/productDetail';
 import { useRoute } from './router';
+import { MEDIA, useMediaQuery } from './hooks/useMediaQuery';
+import { useHeaderScroll } from './hooks/useHeaderScroll';
 
 /** 개발용: URL 에 ?grid 를 붙이면 12컬럼 그리드 오버레이 */
 const showGrid = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('grid');
@@ -23,13 +25,23 @@ export default function App() {
 
   const product = route.name === 'product' ? productDetails[route.slug] : undefined;
 
+  // 태블릿 이하: 스크롤하면 한 줄 헤더, 위로 살짝 올리면 전체 헤더 (Figma 3049:20205)
+  const tablet = useMediaQuery(MEDIA.tablet);
+  const headerSlotRef = useRef<HTMLDivElement>(null);
+  const headerMode = useHeaderScroll(tablet, headerSlotRef);
+
   return (
     <>
-      <Header categoryOpen={categoryOpen} onCategoryClick={() => setCategoryOpen((v) => !v)} />
+      <Header
+        slotRef={headerSlotRef}
+        pinned={headerMode === 'full'}
+        categoryOpen={categoryOpen}
+        onCategoryClick={() => setCategoryOpen((v) => !v)}
+      />
       {product ? <ProductDetailPage product={product} /> : <HomePage />}
       <Footer />
       <BottomBarSpacer />
-      <StickyHeader />
+      <StickyHeader shown={headerMode === 'compact'} />
       <BottomBar current={route.name === 'home' ? 'home' : undefined} />
       <PageScrollbar />
       <CategoryDrawer open={categoryOpen} onClose={closeCategory} />

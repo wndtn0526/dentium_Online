@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { Button } from '../components/ui/Button';
 import { headerMenus } from '../data/home';
 import { useDismiss } from '../hooks/useDismiss';
@@ -7,6 +7,10 @@ import { AlarmPopover } from './AlarmPopover';
 import './Header.css';
 
 type HeaderProps = {
+  /** 헤더 자리 — 전체 헤더를 화면 위에 고정해도 본문이 올라오지 않도록 높이를 잡아 둡니다. */
+  slotRef?: RefObject<HTMLDivElement | null>;
+  /** 태블릿 이하에서 스크롤 중 위로 올렸을 때: 전체 헤더를 화면 위에 고정 */
+  pinned?: boolean;
   categoryOpen: boolean;
   onCategoryClick: () => void;
 };
@@ -15,42 +19,57 @@ type HeaderProps = {
  * 헤더 = GNB 영역(112.5) + Header 영역(56)
  *  - Tablet(768–1023): GNB 92 = 로고 · 검색 · 아이콘 박스(64, 라벨) 한 줄
  *  - Foldable 펼침 · Mobile(767 이하): GNB 133 = [로고 · 아이콘 36(라벨 없음)] / 검색 두 줄
+ * 태블릿 이하에서 스크롤 중 위로 올리면 전체 헤더가 화면 위에 고정됩니다(pinned) — useHeaderScroll
  * 로고 · 아이콘 박스 상태는 "메뉴 상태와 같은 속성" — Hover: Overlay Hover / Pressed: Overlay Pressed
  */
-export function Header({ categoryOpen, onCategoryClick }: HeaderProps) {
+export function Header({ slotRef, pinned = false, categoryOpen, onCategoryClick }: HeaderProps) {
+  const headerRef = useRef<HTMLElement>(null);
+
+  // 헤더 높이를 자리(slot)에 적어 둡니다 — 폭에 따라 168.5 / 148 / 189 …
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    const slot = header?.parentElement;
+    if (!header || !slot) return;
+    const ro = new ResizeObserver(() => slot.style.setProperty('--site-header-h', `${header.getBoundingClientRect().height}px`));
+    ro.observe(header);
+    return () => ro.disconnect();
+  }, []);
+
   return (
-    <header className="site-header">
-      <div className="gnb">
-        <div className="gnb__inner container">
-          <div className="gnb__left">
-            <a className="gnb__logo" href="./" aria-label="덴티움몰 홈">
-              <img src="assets/header/logo.svg" alt="Dentium" width={127.551} height={24.34} />
-            </a>
-            <SearchBar />
+    <div className="site-header-slot" ref={slotRef}>
+      <header ref={headerRef} className={`site-header ${pinned ? 'is-pinned' : ''}`}>
+        <div className="gnb">
+          <div className="gnb__inner container">
+            <div className="gnb__left">
+              <a className="gnb__logo" href="./" aria-label="덴티움몰 홈">
+                <img src="assets/header/logo.svg" alt="Dentium" width={127.551} height={24.34} />
+              </a>
+              <SearchBar />
+            </div>
+
+            <HeaderUtils />
           </div>
-
-          <HeaderUtils />
         </div>
-      </div>
 
-      <div className="header-menu">
-        <nav className="header-menu__inner container" aria-label="주요 메뉴">
-          <Button
-            icon={<img src="assets/header/icon-menu.svg" alt="" width={20} height={20} />}
-            active={categoryOpen}
-            aria-haspopup="dialog"
-            aria-expanded={categoryOpen}
-            aria-controls="category-drawer"
-            onClick={onCategoryClick}
-          >
-            카테고리
-          </Button>
-          {headerMenus.map((m) => (
-            <Button key={m}>{m}</Button>
-          ))}
-        </nav>
-      </div>
-    </header>
+        <div className="header-menu">
+          <nav className="header-menu__inner container" aria-label="주요 메뉴">
+            <Button
+              icon={<img src="assets/header/icon-menu.svg" alt="" width={20} height={20} />}
+              active={categoryOpen}
+              aria-haspopup="dialog"
+              aria-expanded={categoryOpen}
+              aria-controls="category-drawer"
+              onClick={onCategoryClick}
+            >
+              카테고리
+            </Button>
+            {headerMenus.map((m) => (
+              <Button key={m}>{m}</Button>
+            ))}
+          </nav>
+        </div>
+      </header>
+    </div>
   );
 }
 
