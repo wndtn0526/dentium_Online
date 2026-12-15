@@ -1,4 +1,4 @@
-import type { Crumb } from '../components/ui/Breadcrumbs';
+import { categoryHref } from '../router';
 
 /**
  * 상품 상세 — Figma 상품 상세(2946:33704) 기준 데이터
@@ -18,7 +18,8 @@ export type ProductDetail = {
   slug: string;
   name: string;
   brand: string;
-  breadcrumbs: Crumb[];
+  /** 카테고리(4Depth) — 브레드크럼은 이 경로로 만듭니다. */
+  categoryId: string;
   images: ProductImage[];
   /** 정가(원) */
   listPrice: number;
@@ -33,6 +34,20 @@ export type ProductDetail = {
     lengths: string[];
   };
   purchaseHistory: PurchaseHistory;
+  /** 쿠폰받기 Popover의 쿠폰 (Figma 2785:7553) */
+  coupons: Coupon[];
+  /** 품절일 때 보여 줄 대체상품 */
+  substitute: { brand: string; name: string; price: string; image: string; href: string };
+};
+
+export type Coupon = {
+  id: string;
+  /** 할인율(%) — 판매가 합계에 적용 */
+  rate: number;
+  name: string;
+  /** 최소 구매 금액(판매가 합계, 원) */
+  minAmount?: number;
+  until: string;
 };
 
 export type PurchaseHistory = {
@@ -49,12 +64,7 @@ export const superlineFixture: ProductDetail = {
   slug: 'superline-2-fixture',
   name: 'SuperLine Ⅱ Fixture',
   brand: 'SuperLine Ⅱ',
-  breadcrumbs: [
-    { label: '덴티움몰', href: './' },
-    { label: '임플란트', menu: true },
-    { label: 'SuperLine Ⅱ', menu: true },
-    { label: 'Fixture' },
-  ],
+  categoryId: 'sl-0',
   // Figma의 썸네일 5장은 모두 같은 이미지입니다.
   images: Array.from({ length: 5 }, (_, i) => ({ src: IMG, alt: `SuperLine Ⅱ Fixture 이미지 ${i + 1}` })),
   listPrice: 138000,
@@ -76,6 +86,17 @@ export const superlineFixture: ProductDetail = {
       2025: [2, null, 4, 1, null, 6, 3, 2, null, 5, 7, 3],
     },
     lastPurchase: '2026. 12. 10',
+  },
+  coupons: [
+    { id: 'cp-new', rate: 10, name: '신제품 출시 기념 쿠폰', until: '2026. 12. 31' },
+    { id: 'cp-bulk', rate: 5, name: '대량 구매 감사 쿠폰', minAmount: 300000, until: '2026. 12. 31' },
+  ],
+  substitute: {
+    brand: 'IMPLANTIUM Ⅱ',
+    name: 'Fixture',
+    price: '110,000원~',
+    image: 'assets/products/im-fixture.png',
+    href: categoryHref('im-fx'),
   },
 };
 
@@ -104,3 +125,45 @@ export function insuranceCode(diameter: string, length: string) {
 export const specLabel = (diameter: string, length: string) => `Ø ${diameter}/${length}mm`;
 
 export const won = (n: number) => `${n.toLocaleString('ko-KR')}원`;
+
+/** 쿠폰 할인 금액 — 판매가 합계 × 할인율 (원 단위 반올림) */
+export const couponDiscount = (c: Coupon, saleTotal: number) => Math.round((saleTotal * c.rate) / 100);
+export const couponEligible = (c: Coupon, saleTotal: number) => saleTotal > 0 && saleTotal >= (c.minAmount ?? 0);
+
+export type Order = { date: string; orderNo: string; insurance: string; item: string; spec: string; qty: number; amount: number };
+
+/**
+ * 이전 구매이력 모달의 주문 행 — [샘플] 그 달의 구매 수만큼 규격 · 날짜를 나눠 만듭니다.
+ * 구매금액 = 정가 × 수량 (Figma 합계 "총 8개 1,104,000원" = 8 × 138,000원과 같은 기준)
+ */
+export function monthOrders(p: ProductDetail, year: number, month: number): Order[] {
+  const count = p.purchaseHistory.counts[year]?.[month - 1];
+  if (!count) return [];
+  const { diameters, lengths } = p.options;
+  const orders: Order[] = [];
+  let left = count;
+  let i = 0;
+  while (left > 0) {
+    const qty = i === 0 ? Math.min(left, Math.max(1, Math.ceil(count / 2))) : Math.min(left, 2);
+    // Figma 첫 행은 Ø 3.6/08mm
+    const d = i === 0 ? '3.6' : diameters[(month + i) % diameters.length];
+    const l = i === 0 ? '08' : lengths[(month * 2 + i) % lengths.length];
+    // 마지막 달은 최근 구매일보다 늦지 않게, 아래로 갈수록 이전 주문
+    const latest = p.purchaseHistory.latest;
+    const base = year === latest.year && month === latest.month ? parseInt(p.purchaseHistory.lastPurchase.split('.')[2], 10) : 27 - (month % 4);
+    const day = Math.max(1, base - i * 4);
+    const date = `${year}. ${String(month).padStart(2, '0')}. ${String(day).padStart(2, '0')}`;
+    orders.push({
+      date,
+      orderNo: `${String(year).slice(2)}${String(month).padStart(2, '0')}${String(day).padStart(2, '0')}${String(1024 + month * 37 + i * 211).slice(-4)}`,
+      insurance: insuranceCode(d, l),
+      item: itemCode(d, l),
+      spec: specLabel(d, l),
+      qty,
+      amount: p.listPrice * qty,
+    });
+    left -= qty;
+    i += 1;
+  }
+  return orders;
+}

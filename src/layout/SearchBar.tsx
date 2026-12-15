@@ -2,6 +2,7 @@ import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState,
 import { searchKeywords, searchPromotions } from '../data/header';
 import { Divider } from '../components/ui/Divider';
 import { useDismiss } from '../hooks/useDismiss';
+import { navigate, searchHref, useSearchQuery } from '../router';
 import './SearchBar.css';
 
 /**
@@ -31,11 +32,19 @@ export function SearchBar({ id = 'gnb-search', compact = false, onOpenChange, re
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
+  // 통합검색 결과 주소의 검색어를 입력창에 남겨 둡니다(다른 페이지로 옮기면 비움).
+  const routeQ = useSearchQuery();
   const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(routeQ ?? '');
   const [recent, setRecent] = useState<string[]>([]);
   const [autoSave, setAutoSave] = useState(true);
   const [activeIndex, setActiveIndex] = useState(-1);
+
+  const [syncedQ, setSyncedQ] = useState(routeQ);
+  if (routeQ !== syncedQ) {
+    setSyncedQ(routeQ);
+    setQuery(routeQ ?? '');
+  }
 
   const close = useCallback(() => {
     setOpen(false);
@@ -70,6 +79,7 @@ export function SearchBar({ id = 'gnb-search', compact = false, onOpenChange, re
     setQuery(k);
     close();
     inputRef.current?.blur();
+    navigate(searchHref(k));
   };
 
   const onSubmit = (e: FormEvent) => {

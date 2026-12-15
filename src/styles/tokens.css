@@ -7,8 +7,10 @@
 
 :root {
   /* ---------- Color / Primary ---------- */
+  --primary-50: #f9fcea;
   --primary-300: #d2e06d;
   --primary-500: #94a006;
+  --primary-600: #737d00;
   --primary-700: #5a6205;
   --primary-900: #323703;
 
@@ -54,6 +56,12 @@
 
   /* ---------- Color / Effects ---------- */
   --effects-elevation-shadow: #0000001a;
+  --effects-elevation-shadow-strong: #0000001a;
+
+  /* ---------- Color / Status ---------- */
+  --status-success: #007004;
+  --status-error: #a50c25;
+  --status-error-muted: #facecb;
 
   /* ---------- Color / Palette (Background · Icon · Text · Border) ---------- */
   --purple-background: #eccef3;
@@ -88,6 +96,9 @@
   --component-badge-info-bg: #0074e2;
   --component-badge-warning-bg: #ffce2f;
   --component-badge-on-vivid: #ffffff;
+  --component-badge-success-bg: #198100;
+  --component-input-ring-success: #1981004d;
+  --component-input-ring-error: #e33f4a4d;
   --component-progressbar-accent-fill: #0074e2;
   --syntax-function: #00458c;
 
@@ -121,6 +132,10 @@
   /* ---------- Effects / Elevation ---------- */
   --elevation-low: 0 1px 1px 0 var(--effects-elevation-shadow), 0 2px 8px 0 var(--effects-elevation-shadow);
   --elevation-medium: 0 1px 2px 0 var(--effects-elevation-shadow), 0 2px 12px 0 var(--effects-elevation-shadow);
+  --elevation-high: 0 2px 2px 0 var(--effects-elevation-shadow), 0 8px 24px 0 var(--effects-elevation-shadow-strong);
+  /* Effect Style "Input Ring/Success · Error" — 안쪽 3px 링 */
+  --input-ring-success: inset 0 0 0 3px var(--component-input-ring-success);
+  --input-ring-error: inset 0 0 0 3px var(--component-input-ring-error);
 
   /* ---------- Typography ---------- */
   --font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
@@ -148,9 +163,10 @@
   /* ---------- Layout Grid ----------
    * Figma 프레임(3003:7501) 기준 브레이크포인트
    *   Desktop  (1024 이상)  12컬럼 · 콘텐츠 최대 1280 · 컬럼 92 · 거터 16          — 1920 프레임
-   *   Tablet   (768–1023)    8컬럼 · 좌우 여백 24 · 거터 16                        — Tablet 768
-   *   Foldable (600–767)     8컬럼 · 좌우 여백 20 · 거터 16 · 헤더만 모바일 배치     — Foldable 펼침 626
-   *   Mobile   (599 이하)     4컬럼 · 좌우 여백 16 · 거터 16                        — Foldable 접음 466 · Mobile 375
+   *   Tablet   (768–1023)   12컬럼 · 좌우 여백 24 · 거터 12                        — Tablet 768
+   *   Foldable (600–767)    12컬럼 · 좌우 여백 20 · 거터 12 · 헤더만 모바일 배치     — Foldable 펼침 626
+   *   Mobile   (599 이하)     4컬럼 · 좌우 여백 16 · 거터 12                        — Foldable 접음 466 · Mobile 375
+   *   (Pad · Mobile 값은 Figma "상품 카드 기준 메모" 3045:9432의 기기별 배치)
    * 콘텐츠 폭 = min(1280, 화면 폭 − 좌우 여백). 컬럼 폭은 콘텐츠 폭에서 거터를 빼고 나눈 값이라
    * 화면 폭 1328 이상에서는 1280 · 컬럼 92로 Figma와 같고, 그보다 좁으면 그리드 비율 그대로 줄어듭니다.
    * 브레이크포인트 값은 아래 @media와 각 컴포넌트 CSS에서 같은 숫자(1023 / 767 / 599)를 씁니다. */
@@ -183,7 +199,9 @@
    ========================================================================== */
 @media (max-width: 1023px) {
   :root {
-    --grid-columns: 8;
+    /* Pad · Mobile 그리드 (Figma 상품 카드 기준 메모 3045:9432): 태블릿 · 폴더블 12컬럼 · 거터 12 */
+    --grid-columns: 12;
+    --grid-gutter: 12px;
 
     /* Spacing */
     --spacing-1: 4px;
@@ -228,6 +246,7 @@
 
 @media (max-width: 599px) {
   :root {
+    /* 모바일 · 폴더블 접음: 4컬럼 · 거터 12 */
     --grid-columns: 4;
     --grid-margin: 16px;
   }

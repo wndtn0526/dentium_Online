@@ -4,9 +4,9 @@ import './Token.css';
 /**
  * 브라이트몰 Library — Token
  *  Size : SM(h20) · MD(h24) — px8 · radius Inner · 12/20 Regular
- *  Color: Default(Core/Neutral) · Green · Orange · Blue
+ *  Color: Default(Core/Neutral) · Green · Orange · Blue · Red
  */
-export type TokenTone = 'default' | 'green' | 'orange' | 'blue';
+export type TokenTone = 'default' | 'green' | 'orange' | 'blue' | 'red';
 
 type TokenProps = {
   tone?: TokenTone;

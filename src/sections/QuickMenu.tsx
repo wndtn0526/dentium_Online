@@ -1,4 +1,5 @@
 import { quickMenus } from '../data/home';
+import { eventsHref } from '../router';
 import './QuickMenu.css';
 
 /**
@@ -15,7 +16,7 @@ export function QuickMenu() {
       <ul className="quick-menu__list">
         {quickMenus.map((m) => (
           <li key={m.id}>
-            <a href="#" className="quick-menu__item">
+            <a href={m.id === 'event' ? eventsHref : '#'} className="quick-menu__item">
               <span className="quick-menu__icon">
                 {Array.from({ length: SEAM_LAYERS }, (_, i) => (
                   <img key={i} src={m.icon} alt="" width={60} height={60} />

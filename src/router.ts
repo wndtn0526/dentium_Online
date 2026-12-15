@@ -2,21 +2,44 @@ import { useEffect, useState } from 'react';
 
 /**
  * 해시 라우터 — GitHub Pages(정적 호스팅)에서도 새로고침 없이 동작하도록 `#/` 경로를 씁니다.
- *  - #/product/<slug> : 상품 상세
- *  - 그 외(해시 없음 · #/)  : 메인
+ *  - #/product/<slug>[?soldout|?pkg=none] : 상품 상세 (쿼리는 Figma 시나리오 확인용 상태)
+ *  - #/category/<id>                      : 상품 목록 (LNB · 브레드크럼 카테고리)
+ *  - #/search/<검색어>                     : 통합검색 결과
+ *  - #/events                              : 이벤트 전체보기
+ *  - 그 외(해시 없음 · #/)                  : 메인
  * `#cart` 처럼 `#/` 로 시작하지 않는 해시는 페이지 이동이 아니므로 현재 페이지를 유지합니다.
  */
-export type Route = { name: 'home' } | { name: 'product'; slug: string };
+export type Route =
+  | { name: 'home' }
+  | { name: 'product'; slug: string; params: URLSearchParams }
+  | { name: 'category'; id: string }
+  | { name: 'search'; q: string }
+  | { name: 'events' };
 
-const PRODUCT_PREFIX = '#/product/';
+const PRODUCT = '#/product/';
+const CATEGORY = '#/category/';
+const SEARCH = '#/search/';
+const EVENTS = '#/events';
 
-export const productHref = (slug: string) => `${PRODUCT_PREFIX}${encodeURIComponent(slug)}`;
+export const productHref = (slug: string) => `${PRODUCT}${encodeURIComponent(slug)}`;
+export const categoryHref = (id: string) => `${CATEGORY}${encodeURIComponent(id)}`;
+export const searchHref = (q: string) => `${SEARCH}${encodeURIComponent(q.trim())}`;
+export const eventsHref = EVENTS;
 
 function parse(hash: string): Route | null {
-  if (hash.startsWith(PRODUCT_PREFIX)) {
-    const slug = decodeURIComponent(hash.slice(PRODUCT_PREFIX.length));
-    return slug ? { name: 'product', slug } : { name: 'home' };
+  const [path, query = ''] = hash.split('?');
+  if (path.startsWith(PRODUCT)) {
+    const slug = decodeURIComponent(path.slice(PRODUCT.length));
+    return slug ? { name: 'product', slug, params: new URLSearchParams(query) } : { name: 'home' };
   }
+  if (path.startsWith(CATEGORY)) {
+    const id = decodeURIComponent(path.slice(CATEGORY.length));
+    return id ? { name: 'category', id } : { name: 'home' };
+  }
+  if (path.startsWith(SEARCH)) {
+    return { name: 'search', q: decodeURIComponent(path.slice(SEARCH.length)) };
+  }
+  if (path === EVENTS) return { name: 'events' };
   if (hash === '' || hash.startsWith('#/')) return { name: 'home' };
   return null;
 }
@@ -47,3 +70,23 @@ export function useRoute(): Route {
 
   return route;
 }
+
+/** 현재 주소가 통합검색이면 그 검색어 — 헤더 검색창에 검색어를 남겨 둘 때 씁니다. */
+export function useSearchQuery(): string | null {
+  const read = () => {
+    const r = parse(window.location.hash);
+    return r && r.name === 'search' ? r.q : null;
+  };
+  const [q, setQ] = useState<string | null>(read);
+  useEffect(() => {
+    const onChange = () => setQ(read());
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+  }, []);
+  return q;
+}
+
+/** 페이지 이동 */
+export const navigate = (href: string) => {
+  window.location.hash = href.startsWith('#') ? href.slice(1) : href;
+};

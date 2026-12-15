@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import type { PurchaseHistory as History } from '../../data/productDetail';
+import { useCallback, useState } from 'react';
+import type { ProductDetail } from '../../data/productDetail';
+import { HistoryModal } from './HistoryModal';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import './PurchaseHistory.css';
@@ -10,14 +11,18 @@ import './PurchaseHistory.css';
  *  - 머리: 연월 Label · 구매 수 H4 · 안내 Body Text/Secondary
  *  - 달 이름 줄 28: Body · Text/Secondary — 선택한 달은 Badge(Blue · Pill, 글자 Body)
  *  - 구매 수 줄 40: Large Text · Text/Primary (구매 없는 달은 "-")
+ *  - 달을 누르면 그 달을 고르고, 구매가 있으면 이전 구매이력 모달(Figma 2946:37386)을 엽니다. "전체 내역 보기"도 같은 모달.
  */
 const HALVES = [
   Array.from({ length: 6 }, (_, i) => i + 1),
   Array.from({ length: 6 }, (_, i) => i + 7),
 ];
 
-export function PurchaseHistory({ data }: { data: History }) {
+export function PurchaseHistory({ product }: { product: ProductDetail }) {
+  const data = product.purchaseHistory;
   const [cursor, setCursor] = useState(data.latest);
+  const [modal, setModal] = useState(false);
+  const closeModal = useCallback(() => setModal(false), []);
   const years = Object.keys(data.counts).map(Number);
   const first = { year: Math.min(...years), month: 1 };
   const counts = data.counts[cursor.year] ?? Array<number | null>(12).fill(null);
@@ -81,7 +86,17 @@ export function PurchaseHistory({ data }: { data: History }) {
                   className="t-body"
                   aria-current={m === cursor.month ? 'date' : undefined}
                 >
-                  <span className="history__th">{m === cursor.month ? <Badge tone="blue">{m}월</Badge> : `${m}월`}</span>
+                  <button
+                    type="button"
+                    className="history__th"
+                    aria-label={`${cursor.year}년 ${m}월${counts[m - 1] ? ` 구매 ${counts[m - 1]}개 · 주문 목록 보기` : ' 구매 없음'}`}
+                    onClick={() => {
+                      setCursor({ year: cursor.year, month: m });
+                      if (counts[m - 1]) setModal(true);
+                    }}
+                  >
+                    {m === cursor.month ? <Badge tone="blue">{m}월</Badge> : `${m}월`}
+                  </button>
                 </th>
               ))}
             </tr>
@@ -106,11 +121,12 @@ export function PurchaseHistory({ data }: { data: History }) {
 
       <div className="history__foot">
         <p className="t-supporting history__muted">최근 구매 {data.lastPurchase}</p>
-        <a className="history__all t-supporting" href="#">
+        <button type="button" className="history__all t-supporting" aria-haspopup="dialog" onClick={() => setModal(true)}>
           전체 내역 보기
           <img src="assets/product/chevron-right-16.svg" alt="" width={16} height={16} />
-        </a>
+        </button>
       </div>
+      {modal && <HistoryModal product={product} cursor={cursor} canPrev={!atFirst} canNext={!atLatest} onMove={move} onClose={closeModal} />}
     </section>
   );
 }

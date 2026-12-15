@@ -1,0 +1,115 @@
+/* 쿠폰받기 Popover — Figma 2785:7553 */
+.coupon-pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+  width: min(480px, 100%);
+  padding: var(--spacing-5);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-page);
+  background: var(--core-background-surface);
+  box-shadow: var(--elevation-high);
+  text-align: left;
+}
+.coupon-pop__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.coupon-pop__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+.coupon-pop__title {
+  color: var(--core-accent);
+}
+.coupon-pop__title:focus {
+  outline: none;
+}
+.coupon-pop__product,
+.coupon-pop__foot {
+  color: var(--text-secondary);
+}
+.coupon-pop__foot {
+  padding-inline: var(--spacing-2);
+}
+.coupon-pop__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+.coupon-pop__item {
+  border-radius: var(--radius-container);
+}
+.coupon-pop__item.is-success {
+  background: var(--component-input-ring-success);
+}
+.coupon-pop__item.is-error {
+  background: var(--status-error-muted);
+}
+
+.coupon-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+  background: var(--core-background-surface);
+}
+.coupon-pop__item.is-success .coupon-card {
+  border-color: var(--status-success);
+  box-shadow: var(--input-ring-success);
+}
+.coupon-pop__item.is-error .coupon-card {
+  border-color: var(--status-error);
+  box-shadow: var(--input-ring-error);
+}
+.coupon-card__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.coupon-card__rate {
+  color: var(--primary-600);
+}
+.coupon-card__name {
+  color: var(--core-accent);
+}
+.coupon-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-2);
+  margin-top: var(--spacing-1);
+  color: var(--text-secondary);
+}
+.coupon-pop__status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-3);
+}
+.coupon-pop__item.is-success .coupon-pop__status {
+  color: var(--green-text);
+}
+.coupon-pop__item.is-error .coupon-pop__status {
+  color: var(--status-error);
+}
+
+/* IconButton 28 — Figma 닫기 · 이전 / 다음 (radius 7, 변수 연결 없음) */
+.icon-btn-28.xds-button--icon-only {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+.icon-btn-28 .xds-button__icon {
+  width: 18px;
+  height: 18px;
+}

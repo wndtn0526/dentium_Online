@@ -67,6 +67,10 @@
 .history__th {
   display: flex;
   justify-content: center;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 /* 선택한 달 배지 — 글자를 Body로 (Figma 3102:14417) */
 .history__th .ds-badge {

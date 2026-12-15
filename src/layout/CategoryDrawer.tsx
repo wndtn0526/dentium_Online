@@ -3,6 +3,7 @@ import { categories, featuredPromotion, type Depth2, type Depth3 } from '../data
 import { Button } from '../components/ui/Button';
 import { MEDIA, useMediaQuery } from '../hooks/useMediaQuery';
 import './CategoryDrawer.css';
+import { categoryHref } from '../router';
 
 /** 호버로 패널을 띄울 수 없거나 패널이 들어갈 폭이 없는 환경: 태블릿 이하 · 터치 기기 */
 const COMPACT_QUERY = `${MEDIA.tablet}, ${MEDIA.touch}`;
@@ -152,7 +153,7 @@ function Depth2Item({ item, active, onEnter, onLeave }: { item: Depth2; active: 
     <li className="lnb__d2" onMouseEnter={onEnter} onMouseLeave={onLeave}>
       <a
         ref={rowRef}
-        href="#"
+        href={categoryHref(item.id)}
         className={`side-nav-item side-nav-item--d2 ${active ? 'is-active' : ''}`}
         aria-haspopup="true"
         aria-expanded={active}
@@ -228,13 +229,13 @@ function Depth3Columns({ item, id, inline = false }: { item: Depth2; id?: string
     <div id={id} className={`lnb-panel__columns${inline ? ' lnb-panel__columns--inline' : ''}`}>
       {grouped.map((d3) => (
         <div key={d3.id} className="lnb-panel__col">
-          <a href="#" className="side-nav-item-selected t-label">
+          <a href={categoryHref(d3.id)} className="side-nav-item-selected t-label">
             {d3.label}
           </a>
           <ul>
             {d3.children!.map((d4) => (
               <li key={d4.id}>
-                <a href={d4.href ?? '#'} className="side-nav-item side-nav-item--d4 t-body">
+                <a href={d4.href ?? categoryHref(d4.id)} className="side-nav-item side-nav-item--d4 t-body">
                   <span className="side-nav-item__label">{d4.label}</span>
                 </a>
               </li>
@@ -246,7 +247,7 @@ function Depth3Columns({ item, id, inline = false }: { item: Depth2; id?: string
         <ul className="lnb-panel__col lnb-panel__col--singles">
           {singles.map((d3) => (
             <li key={d3.id}>
-              <a href="#" className="side-nav-item-selected t-label">
+              <a href={categoryHref(d3.id)} className="side-nav-item-selected t-label">
                 {d3.label}
               </a>
             </li>

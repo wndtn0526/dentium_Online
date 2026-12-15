@@ -268,6 +268,155 @@
   min-width: 0;
 }
 
+/* ---------- 제목 · 품절 토큰 · 쿠폰받기 (Popover 기준) ---------- */
+.pdp-info__row--name {
+  position: relative;
+}
+.pdp-info__name-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+/* ---------- 패키지가 panelContent (Figma 2946:35972) ---------- */
+.pdp-pkg {
+  position: relative;
+}
+.pdp-pkg__toggle {
+  border: 0;
+  cursor: pointer;
+}
+.pdp-pkg__toggle > img {
+  transition: transform 0.15s ease-out;
+}
+.pdp-pkg__toggle.is-open > img {
+  transform: rotate(180deg);
+}
+.pdp-pkg__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  width: 210px;
+  min-width: 0;
+}
+.pdp-pkg__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  height: var(--element-small);
+  padding-inline: var(--spacing-1);
+  color: var(--text-secondary);
+}
+.pdp-pkg__row--pkg {
+  color: var(--primary-700);
+}
+
+/* ---------- 쿠폰 (받은 쿠폰) ---------- */
+.pdp-coupons {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.pdp-coupons__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+.pdp-coupon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  min-height: 86px;
+  padding: var(--spacing-4);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+}
+.pdp-coupon.is-applied {
+  background: var(--primary-50);
+}
+.pdp-coupon__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+.pdp-coupon__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--core-accent);
+}
+.pdp-coupon__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-2);
+  color: var(--text-secondary);
+}
+.pdp-coupon__end {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+.pdp-coupon__amount {
+  color: var(--primary-700);
+  white-space: nowrap;
+}
+
+/* ---------- 품절 · 대체상품 (Figma 2946:35975) ---------- */
+.pdp-sub {
+  padding: 8px; /* Figma 바깥 8 — 변수 연결 없음 */
+}
+.pdp-sub__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+  padding: var(--spacing-4);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+  background: var(--core-background-surface);
+  box-shadow: var(--elevation-medium);
+}
+.pdp-sub__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.pdp-sub__desc,
+.pdp-sub__brand {
+  color: var(--text-secondary);
+}
+.pdp-sub__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+.pdp-sub__thumb {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-element);
+  object-fit: cover;
+}
+.pdp-sub__text {
+  flex: 1;
+  min-width: 0;
+}
+.pdp-sub__name,
+.pdp-sub__price {
+  color: var(--text-primary);
+}
+.pdp-sub__item > .xds-button {
+  flex-shrink: 0;
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 767px) {
   .pdp-info__row {
@@ -305,5 +454,11 @@
   .sel-table__cell,
   .sel-table__row--head .sel-table__cell {
     padding-inline: 12px;
+  }
+  .pdp-coupon {
+    flex-wrap: wrap;
+  }
+  .pdp-coupon__end {
+    margin-left: auto;
   }
 }

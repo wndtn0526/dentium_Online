@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { heroBanners } from '../data/home';
 import { MEDIA, useMediaQuery } from '../hooks/useMediaQuery';
+import { eventsHref } from '../router';
 import './Hero.css';
 
 const INTERVAL = 5000;
@@ -89,7 +90,7 @@ export function Hero() {
               <img src="assets/icons/chevron-right.svg" alt="" width={16} height={16} />
             </button>
           </div>
-          <a className="hero__round hero__round--grid" href="#events" aria-label="배너 전체보기">
+          <a className="hero__round hero__round--grid" href={eventsHref} aria-label="배너 전체보기">
             <img src="assets/icons/grid-2x2.svg" alt="" width={16} height={16} />
           </a>
           <button

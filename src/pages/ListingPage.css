@@ -1,0 +1,202 @@
+/* ==========================================================================
+   상품 목록 · 통합검색 공통 (Figma 1278:31288 · 2781:7307)
+   본문 위 48 · 아래 56 · 브레드크럼(또는 검색 제목) 아래 16 · 구분선
+   왼쪽 사이드바 200(오른쪽 테두리 Border/Default · 패딩 8) · 간격 24 · 오른쪽 목록(1280 기준 1056)
+   ========================================================================== */
+.listing {
+  --listing-main: calc(var(--grid-width) - 200px - 24px);
+  /* 5열 카드 폭 (간격 4) — 1056 기준 208 */
+  --listing-card: calc((var(--listing-main) - 4px * 4) / 5);
+  padding-block: 48px 56px;
+}
+.listing__crumbs,
+.listing__title {
+  margin-bottom: 16px;
+}
+.listing__accent {
+  font-style: normal;
+  color: var(--primary-700);
+}
+.listing__title .listing__accent {
+  color: var(--primary-500);
+}
+
+.listing__body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: stretch;
+}
+
+/* ---------- 사이드바 (Children) ---------- */
+.listing__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border-right: var(--border-width) solid var(--border-default);
+  background: var(--surface-card);
+}
+.listing__aside-head {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+}
+.listing__aside-head .ds-snav-section {
+  flex: 1;
+  min-width: 0;
+}
+.listing__aside-chevron {
+  display: none;
+}
+/* Divider — 좌우 8 들여서 168 */
+.listing__aside-divider {
+  margin-inline: 8px;
+}
+.listing__aside-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 오른쪽 목록 ---------- */
+.listing__main {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  min-width: 0;
+  padding-top: 16px;
+}
+.listing__section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.listing__heading {
+  color: var(--text-primary);
+}
+.listing__bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.listing__tools {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 32px;
+}
+
+/* 5열 · 간격 4 · 줄 간격 24 */
+.listing__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 4px;
+  row-gap: 24px;
+}
+.listing__grid > li {
+  display: flex;
+  min-width: 0;
+}
+.listing__grid .product-card {
+  flex: 1;
+}
+.listing__empty {
+  padding-block: 80px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* 순위 캐러셀 — 목록 영역(1056) 밖은 잘라내고, 다음 버튼은 썸네일 세로 중앙 · 목록 끝선 */
+.listing__rank .product-card {
+  width: var(--listing-card);
+}
+.listing__rank .rail {
+  --rail-button-y: calc(var(--spacing-1) + var(--listing-card) / 2);
+}
+.listing__rank .rail:not(.rail--swipe) .rail__view {
+  overflow-x: clip;
+}
+
+.listing__pager {
+  display: flex;
+  justify-content: center;
+}
+.listing__pager:empty {
+  display: none;
+}
+
+/* ==========================================================================
+   Tablet · Foldable · Mobile — Figma에 목록 프레임이 없어 상품 카드 메모(3045:9432)의 기기별 배치를 따릅니다.
+   사이드바는 목록 위의 접이식 상자로, 카드는 768 · 626 4열 / 466 · 375 2열 (간격 = 거터 12 · 줄 간격 20)
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .listing {
+    --listing-main: var(--grid-width);
+    padding-block: 40px 56px;
+  }
+  .listing--search {
+    padding-top: 40px;
+  }
+  .listing__body {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+    padding-top: 16px;
+  }
+  .listing__aside {
+    gap: 0;
+    padding: 4px;
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-container);
+  }
+  .listing__aside-head {
+    padding-right: var(--spacing-2);
+    border-radius: var(--radius-element);
+  }
+  .listing__aside-chevron {
+    display: block;
+    flex-shrink: 0;
+    color: var(--icon-secondary);
+  }
+  .listing__aside-divider,
+  .listing__aside-list {
+    display: none;
+  }
+  .listing__aside.is-open .listing__aside-divider {
+    display: block;
+    margin-block: 4px;
+  }
+  .listing__aside.is-open .listing__aside-list {
+    display: flex;
+  }
+  .listing__main {
+    gap: 40px;
+    padding-top: 0;
+  }
+  .listing__bar {
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .listing__tools {
+    gap: 16px;
+  }
+  .listing__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    row-gap: 20px;
+  }
+  /* 가로 스크롤 줄의 세로형 카드 150 */
+  .listing__rank .product-card {
+    width: 150px;
+  }
+}
+
+@media (max-width: 599px) {
+  .listing__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

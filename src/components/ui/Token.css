@@ -14,4 +14,5 @@
 .ds-token--default { background: var(--core-neutral); color: var(--text-primary); }
 .ds-token--green { background: var(--green-background); color: var(--green-text); }
 .ds-token--orange { background: var(--orange-background); color: var(--orange-text); }
+.ds-token--red { background: var(--red-background); color: var(--red-text); }
 .ds-token--blue { background: var(--blue-background); color: var(--blue-text); }

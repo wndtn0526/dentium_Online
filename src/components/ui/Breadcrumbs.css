@@ -23,3 +23,17 @@
 .ds-breadcrumbs__link--current {
   color: var(--text-primary);
 }
+
+/* ---------- 셀렉트 (Menu Chevron) ---------- */
+.ds-breadcrumbs__select {
+  position: relative;
+  display: inline-flex;
+}
+/* 패널: 항목 글자 시작선에 맞춰 왼쪽 −10(패널 패딩), 브레드크럼 아래 14 (Figma 1279:34395) */
+.ds-breadcrumbs__panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -10px;
+  z-index: 40;
+  white-space: normal;
+}

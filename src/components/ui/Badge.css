@@ -10,6 +10,7 @@
   white-space: nowrap;
 }
 .ds-badge--info { background: var(--component-badge-info-bg); color: var(--component-badge-on-vivid); }
+.ds-badge--success { background: var(--component-badge-success-bg); color: var(--component-badge-on-vivid); }
 .ds-badge--warning { background: var(--component-badge-warning-bg); color: var(--text-on-light); }
 .ds-badge--gray { background: var(--gray-background); color: var(--gray-text); }
 .ds-badge--blue { background: var(--blue-background); color: var(--blue-text); }
