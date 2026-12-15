@@ -35,8 +35,13 @@
   min-width: 0;
   white-space: nowrap;
 }
-.date-input__value .is-placeholder {
+.date-input__value .is-placeholder,
+.date-input__value.is-placeholder .date-input__arrow {
   color: var(--text-secondary);
+}
+.date-input__icon {
+  flex-shrink: 0;
+  color: var(--icon-secondary);
 }
 
 /* Date Picker Popover — Figma 1016:29304 · 칸 아래 8 · 왼쪽 맞춤 */

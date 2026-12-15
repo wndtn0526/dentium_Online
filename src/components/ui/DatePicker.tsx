@@ -176,7 +176,8 @@ export function RangeCalendar({
 
 /**
  * 기간 입력 — 브라이트몰 Library "DateInput" · md(38) + Date Picker Popover
- *  - 칸: Border/Emphasized · radius 10 · 패딩 5/10 · Body · calendar 20
+ *  - 칸: Border/Emphasized · radius 10 · 패딩 5/10 · Body · calendar 20(Icon/Secondary)
+ *    자리표시 "시작일 → 종료일"은 화살표까지 Text/Secondary(Figma에서 화살표는 글자의 일부)
  *    State Rest / Hover(Input Ring/Hover) / Focused(Core/Accent 테두리 + Input Ring/Focus)
  *  - 폭은 피커 팝오버(294)와 같습니다 — Figma 메모 "캘린더 셀렉트는 피커 팝오버 폭과 동일하게 맞춥니다."
  *  - 팝오버는 칸 아래 8 · 왼쪽 맞춤(Figma 필터 1013:25419 → 1016:29304)
@@ -213,10 +214,10 @@ export function DateRangeInput({ value, onChange, className = '' }: { value: Dat
       >
         <span className={`date-input__value t-body ${empty ? 'is-placeholder' : ''}`}>
           <span className={value.from ? '' : 'is-placeholder'}>{value.from || '시작일'}</span>
-          <Icon name="arrow-right" size={16} />
+          <Icon name="arrow-right" size={16} className="date-input__arrow" />
           <span className={value.to ? '' : 'is-placeholder'}>{value.to || '종료일'}</span>
         </span>
-        <Icon name="calendar" />
+        <Icon name="calendar" className="date-input__icon" />
       </button>
       {open && (
         <div className="date-picker" role="dialog" aria-label="기간 선택" onKeyDown={(e) => e.key === 'Escape' && closeToField()}>

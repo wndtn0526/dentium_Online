@@ -9,7 +9,7 @@ import './EventsPage.css';
 
 /**
  * 이벤트 전체보기 — Figma 2946:40453
- *  - 제목 H1 · 간격 24 · 도구 줄(아래 8): 상태 Token MD(전체 / 진행 중 / 종료) · DateInput md + Date Picker Popover ·· 검색(Ghost 아이콘) | 정렬
+ *  - 제목 H1 · 간격 24 · 도구 줄(아래 8): 상태 Button Ghost MD(전체 / 진행 중 / 종료, 간격 8 · 고른 상태는 Focused) · 16 · DateInput md + Date Picker Popover ·· 검색(Ghost 아이콘) 8 | 8 정렬
  *    (DateInput 폭은 Figma 메모대로 피커 팝오버 폭 294에 맞춥니다 — 이벤트 프레임은 336)
  *  - 3열 카드(425×213 · Core/Neutral · radius 8 · 간격 2)
  */
@@ -35,15 +35,9 @@ export function EventsPage() {
         <div className="events__filters">
           <div className="events__chips" role="group" aria-label="진행 상태">
             {statusOptions.map((o) => (
-              <button
-                key={o.id}
-                type="button"
-                className={`ds-token ds-token--default ds-token--md t-supporting events__chip ${status === o.id ? 'is-selected' : ''}`}
-                aria-pressed={status === o.id}
-                onClick={() => setStatus(o.id)}
-              >
+              <Button key={o.id} variant="ghost" size="md" selected={status === o.id} aria-pressed={status === o.id} onClick={() => setStatus(o.id)}>
                 {o.label}
-              </button>
+              </Button>
             ))}
           </div>
           <DateRangeInput value={range} onChange={setRange} />
