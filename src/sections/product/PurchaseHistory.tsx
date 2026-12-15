@@ -1,16 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { PurchaseHistory as History } from '../../data/productDetail';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import './PurchaseHistory.css';
 
 /**
- * 이전 구매내역 · B안 (월 칸 한 줄) — 테두리 없는 12칸
+ * 이전 구매내역 · B안 월 칸 한 줄 (Figma 2946:33726) — 테두리 없는 칸, 1~6월 / 7~12월 두 줄(줄 사이 8)
  *  - 이전 · 다음 달: Ghost Button(Icon Only) — 이력이 없는 달 밖으로는 Disabled
- *  - 선택한 달: 머리 칸에 Badge(Blue · Pill)
- *  - 달 이름: Supporting · Text/Secondary / 구매 수: H5 · Text/Primary (구매 없는 달은 "-")
+ *  - 머리: 연월 Label · 구매 수 H4 · 안내 Body Text/Secondary
+ *  - 달 이름 줄 28: Body · Text/Secondary — 선택한 달은 Badge(Blue · Pill, 글자 Body)
+ *  - 구매 수 줄 40: Large Text · Text/Primary (구매 없는 달은 "-")
  */
-const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
+const HALVES = [
+  Array.from({ length: 6 }, (_, i) => i + 1),
+  Array.from({ length: 6 }, (_, i) => i + 7),
+];
 
 export function PurchaseHistory({ data }: { data: History }) {
   const [cursor, setCursor] = useState(data.latest);
@@ -25,18 +29,6 @@ export function PurchaseHistory({ data }: { data: History }) {
       const k = key(c) + step;
       return { year: Math.floor(k / 12), month: (k % 12) + 1 };
     });
-  // 표가 가로로 스크롤되는 좁은 화면: 선택한 달이 보이도록 맞춥니다.
-  const scrollRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const box = scrollRef.current;
-    const th = box?.querySelector<HTMLElement>('th[aria-current]');
-    if (!box || !th) return;
-    const left = th.offsetLeft;
-    const right = left + th.offsetWidth;
-    if (left < box.scrollLeft) box.scrollLeft = left;
-    else if (right > box.scrollLeft + box.clientWidth) box.scrollLeft = right - box.clientWidth;
-  }, [cursor]);
-
   const atFirst = key(cursor) <= key(first);
   const atLatest = key(cursor) >= key(data.latest);
 
@@ -68,44 +60,49 @@ export function PurchaseHistory({ data }: { data: History }) {
         </div>
         {count ? (
           <p className="history__summary">
-            <span className="t-h5">{count}개</span>
-            <span className="t-supporting history__muted">최근 구매 이력이에요.</span>
+            <span className="t-h4">{count}개</span>
+            <span className="t-body history__muted">최근 구매 이력이에요.</span>
           </p>
         ) : (
-          <p className="t-supporting history__muted">이 달에는 구매 이력이 없어요.</p>
+          <p className="t-body history__muted">이 달에는 구매 이력이 없어요.</p>
         )}
       </div>
 
-      <div className="history__scroll" ref={scrollRef}>
-        <table className="history__table">
-          <caption className="sr-only">{cursor.year}년 월별 구매 수</caption>
-          <thead>
+      <table className="history__table">
+        <caption className="sr-only">{cursor.year}년 월별 구매 수</caption>
+        {HALVES.map((months) => (
+          <tbody key={months[0]}>
             <tr>
-              {MONTHS.map((m) => (
-                <th key={m} scope="col" className="t-supporting" aria-current={m === cursor.month ? 'date' : undefined}>
+              {months.map((m) => (
+                <th
+                  key={m}
+                  id={`history-m${m}`}
+                  scope="col"
+                  className="t-body"
+                  aria-current={m === cursor.month ? 'date' : undefined}
+                >
                   <span className="history__th">{m === cursor.month ? <Badge tone="blue">{m}월</Badge> : `${m}월`}</span>
                 </th>
               ))}
             </tr>
-          </thead>
-          <tbody>
             <tr>
-              {counts.map((c, i) =>
-                c ? (
-                  <td key={i} className="t-h5">
+              {months.map((m) => {
+                const c = counts[m - 1];
+                return c ? (
+                  <td key={m} headers={`history-m${m}`} className="t-large">
                     {c}
                   </td>
                 ) : (
-                  <td key={i} className="t-h5 is-empty">
+                  <td key={m} headers={`history-m${m}`} className="t-large is-empty">
                     <span aria-hidden>-</span>
                     <span className="sr-only">없음</span>
                   </td>
-                ),
-              )}
+                );
+              })}
             </tr>
           </tbody>
-        </table>
-      </div>
+        ))}
+      </table>
 
       <div className="history__foot">
         <p className="t-supporting history__muted">최근 구매 {data.lastPurchase}</p>
