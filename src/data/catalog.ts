@@ -97,10 +97,10 @@ const rows: Row[] = [
   // 임플란트 > Implantium Ⅱ
   ['IMPLANTIUM Ⅱ Fixture', `${P}/im-fixture.png`, { original: '110,000원', discount: '16%', final: '92,400원~' }, 'im-fx-0', { popularity: 9 }],
   ['Dual Abutment', `${P}/im-dual.jpg`, { final: '60,000원' }, 'im-pr-0'],
-  ['Angled Abutment (15°/25°)', undefined, { final: '108,000원' }, 'im-pr-0'],
-  ['Impression Coping (Transfer)', undefined, { final: '33,000원~' }, 'im-pr-1'],
+  ['Angled Abutment (15°/25°)', `${P}/im-angled.jpg`, { final: '108,000원' }, 'im-pr-0'],
+  ['Impression Coping (Transfer)', `${P}/im-coping.jpg`, { final: '33,000원~' }, 'im-pr-1'],
   ['Dual Cylinder', `${P}/dual-cylinder.jpg`, { final: '22,000원' }, 'im-pr-1'],
-  ['Female Socket', undefined, { final: '35,000원' }, 'im-pr-2'],
+  ['Female Socket', `${P}/im-socket.jpg`, { final: '35,000원' }, 'im-pr-2'],
   ['Surgical Lindemann Drill Kit', `${P}/lindemann-drill-kit.jpg`, { final: '990,000원' }, 'im-kit'],
   ['Guide Lindemann Drill', `${P}/guide-lindemann-drill.jpg`, { final: '44,000원' }, 'im-inst'],
   ['Depth Gauge', `${P}/depth-gauge.jpg`, { final: '33,000원' }, 'im-inst'],

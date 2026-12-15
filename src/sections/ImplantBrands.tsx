@@ -1,11 +1,12 @@
 import { implantBrands } from '../data/products';
 import { ProductCard } from '../components/ui/ProductCard';
 import { SectionHeader } from '../components/ui/SectionHeader';
-import { CarouselRail } from '../components/ui/CarouselRail';
+import { CarouselRail, RailNav, useRail } from '../components/ui/CarouselRail';
 import './ImplantBrands.css';
 
 /** 10번의 공정 — 브랜드 4열(각 4컬럼 = 416) · 그라데이션 헤더 카드 + 가로형 상품 카드 5개 */
 export function ImplantBrands() {
+  const rail = useRail();
   return (
     <section className="brands" aria-labelledby="brands-title">
       <div className="container brands__inner">
@@ -23,9 +24,10 @@ export function ImplantBrands() {
             </>
           }
           description="원자재부터 멸균까지 10단계 공정, 덴티움은 공정마다 빠짐없이 검사합니다."
+          // Figma 3138:27349: 두 줄 제목의 윗선에 맞춘 이전 / 다음
+          action={<RailNav rail={rail} label="임플란트 브랜드" />}
         />
-        {/* 다음 버튼: 헤더 카드(24 + 제목 32 + 소제목 20 + 16 + 설명 20 + 24 = 136) 세로 중앙 */}
-        <CarouselRail label="임플란트 브랜드" buttonCenter={68}>
+        <CarouselRail label="임플란트 브랜드" nav="none" rail={rail}>
           {implantBrands.map((b) => (
             <div key={b.id} className="brands__col">
               <a

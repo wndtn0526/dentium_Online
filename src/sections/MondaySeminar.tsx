@@ -11,7 +11,7 @@ export function MondaySeminar() {
   return (
     <section className="monday" aria-labelledby="monday-title">
       <div className="container monday__inner">
-        <SectionHeader id="monday-title" title="덴티움 먼데이 세미나" description="매주 월요일, 덴티움 임상 세미나를 영상으로 만나요." />
+        <SectionHeader id="monday-title" title="먼데이 세미나" description="매주 월요일, 덴티움 임상 세미나를 영상으로 만나요." />
 
         <div className="monday__body">
           <div className="grid monday__feature">

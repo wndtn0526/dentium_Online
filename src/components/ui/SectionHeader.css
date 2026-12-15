@@ -8,6 +8,12 @@
   align-items: center;
   justify-content: space-between;
 }
+/* 제목 줄 오른쪽 묶음: 전체보기 + 이전 / 다음 (Figma 3146:27622 — 간격 16 · 세로 가운데) */
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
 .section-header__title {
   color: var(--text-primary);
 }

@@ -118,7 +118,8 @@ export const pastVideos = [
   { id: 'pv-2', title: '평온한 임플란트 임상을 위한 작은 선택들', image: 'assets/monday/past-2.png', duration: '25분', date: '2026. 11. 23' },
   { id: 'pv-3', title: '단단하게 만들어진 뼈! 이를 보호하는 것은 연조직!', image: 'assets/monday/past-3.png', duration: '25분', date: '2026. 11. 16' },
   { id: 'pv-4', title: '심미를 완성하는 파이널 터치 : Monalisa High Elastic Filler', image: 'assets/monday/past-4.png', duration: '26분', date: '2026. 11. 09' },
-  { id: 'pv-5', title: '심미를 완성하는 파이널 터치 : Monalisa High Elastic Filler', image: 'assets/monday/past-4.png', duration: '26분', date: '2026. 11. 09' },
+  // Figma 2946:39516의 다섯 번째 카드는 세 번째 영상과 같습니다.
+  { id: 'pv-5', title: '단단하게 만들어진 뼈! 이를 보호하는 것은 연조직!', image: 'assets/monday/past-3.png', duration: '25분', date: '2026. 11. 16' },
 ];
 
 export const stats = [

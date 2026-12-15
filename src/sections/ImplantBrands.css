@@ -12,6 +12,10 @@
   flex-direction: column;
   gap: 24px;
 }
+/* 이전 / 다음은 두 줄 제목의 윗선에 맞춥니다(Figma 3138:27349 y 56). */
+.brands .section-header__row {
+  align-items: flex-start;
+}
 
 .brands__lead {
   font-weight: 400;

@@ -1,6 +1,7 @@
 /* Figma 프레임: 위 56 · 콘텐츠 · 아래 46 */
+/* Figma 2946:39391: 프레임 1068 고정 · 위 56 + 내용 974(탭 44) → 아래 38 */
 .seminar {
-  padding-block: 56px 46px;
+  padding-block: 56px 38px;
   background: var(--surface-card);
 }
 /* 콘텐츠 1280: Figma 1068 — 탭 전환 시 높이 고정 */

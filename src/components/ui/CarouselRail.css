@@ -77,6 +77,40 @@
   scroll-snap-align: start;
 }
 
+/* ---------- 헤더 이전 / 다음 (Figma 3146:27625) — 36 스퀘어클 · 간격 8 · 아이콘 16 ----------
+ * Figma는 아이콘을 바깥쪽으로 0.5 옮겨 두었습니다(이전 오른쪽 여백 1 · 다음 왼쪽 여백 1). */
+.rail-nav {
+  display: flex;
+  gap: 8px;
+}
+.rail-nav__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--icon-primary);
+}
+.rail-nav__btn--prev { padding-right: 1px; }
+.rail-nav__btn--next { padding-left: 1px; }
+.rail-nav__btn:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+.rail-nav__shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--core-background-surface);
+  stroke: var(--border-default);
+  stroke-width: 1;
+}
+.rail-nav__btn .ds-icon {
+  position: relative;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rail__track { transition: none; }
 }
