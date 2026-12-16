@@ -14,7 +14,7 @@ const rows: Banner[][] = [
   [
     { span: 6, src: `${B}/time-sale.jpg`, alt: '타임 세일 — 특가 종료까지 6일 23시 59분 58초, 거즈 (사과) (2 x 2 inch) 26,000원 → 25,000원' },
     { span: 3, src: `${B}/card-installment.jpg`, alt: '덴티움몰 고객 특별 혜택 카드 무이자' },
-    { span: 3, src: `${B}/notice.jpg`, alt: '브라이트몰 공지사항' },
+    { span: 3, src: `${B}/notice.jpg`, alt: '덴티움몰 공지사항' },
   ],
 ];
 
