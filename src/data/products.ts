@@ -129,13 +129,13 @@ export const implantBrands: ImplantBrand[] = [
     gradient: ['var(--secondary-blue-500)', 'var(--component-progressbar-accent-fill)'],
     products: levelProducts('bright'),
   },
-  // STS Implant 자리(Figma 2946:39229 4열)를 덴티움 골이식재 OSTEON™으로 대체 — 문구는 임의 값, 상품 · 가격은 카탈로그와 같음
+  // STS Implant 자리(Figma 2946:39229 4열)를 리제너레이션(골이식재)으로 대체 — 문구는 임의 값, 상품 · 가격은 카탈로그와 같음
   {
-    id: 'osteon',
-    name: 'OSTEON™',
+    id: 'regeneration',
+    name: 'Regeneration',
     tagline: '임플란트를 받쳐 주는 단단한 기반',
     description: '식립 부위의 골 결손을 채우는 합성골 · 이종골 · 콜라겐 골이식재',
-    gradient: ['var(--unbound-osteon-start)', 'var(--unbound-osteon-end)'],
+    gradient: ['var(--green-icon)', 'var(--component-badge-success-bg)'],
     products: [
       { id: 'os-3', name: 'OSTEON™ 3', image: `${P}/osteon-3.jpg`, price: { final: '23,000원~' } },
       { id: 'os-3c', name: 'OSTEON™ 3 Collagen', image: `${P}/osteon-3-collagen.png`, price: { final: '25,000원~' } },
