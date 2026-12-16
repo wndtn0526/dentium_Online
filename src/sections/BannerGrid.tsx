@@ -7,7 +7,7 @@ type Banner = { span: 3 | 6; src: string; alt: string };
 const B = 'assets/banners';
 const rows: Banner[][] = [
   [
-    { span: 3, src: `${B}/car-lease.jpg`, alt: '치과의사 전용 차량 리스' },
+    { span: 3, src: `${B}/car-lease.jpg`, alt: '치과의사 전용 차량 리스 렌탈' },
     { span: 3, src: `${B}/travel-deal.jpg`, alt: '덴티움몰 고객 전용 여행 특가' },
     { span: 6, src: `${B}/all-in-one-seminar.jpg`, alt: 'All in One 세미나 2026. 12. 12 (토) 15:00 ~ 18:30, 덴티움 지식산업센터 15층 대강당' },
   ],
