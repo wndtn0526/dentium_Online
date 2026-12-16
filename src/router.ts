@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
  *  - #/category/<id>                      : 상품 목록 (LNB · 브레드크럼 카테고리)
  *  - #/search/<검색어>                     : 통합검색 결과
  *  - #/events                              : 이벤트 전체보기
+ *  - #/mypage                              : 마이페이지 첫 화면 · 주문내역
  *  - 그 외(해시 없음 · #/)                  : 메인
  * `#cart` 처럼 `#/` 로 시작하지 않는 해시는 페이지 이동이 아니므로 현재 페이지를 유지합니다.
  */
@@ -14,17 +15,20 @@ export type Route =
   | { name: 'product'; slug: string; params: URLSearchParams }
   | { name: 'category'; id: string }
   | { name: 'search'; q: string }
-  | { name: 'events' };
+  | { name: 'events' }
+  | { name: 'mypage' };
 
 const PRODUCT = '#/product/';
 const CATEGORY = '#/category/';
 const SEARCH = '#/search/';
 const EVENTS = '#/events';
+const MYPAGE = '#/mypage';
 
 export const productHref = (slug: string) => `${PRODUCT}${encodeURIComponent(slug)}`;
 export const categoryHref = (id: string) => `${CATEGORY}${encodeURIComponent(id)}`;
 export const searchHref = (q: string) => `${SEARCH}${encodeURIComponent(q.trim())}`;
 export const eventsHref = EVENTS;
+export const mypageHref = MYPAGE;
 
 /** 목업: 상세 시안은 SuperLine Ⅱ Fixture 하나뿐이라 모든 상품 링크를 이 상세로 보냅니다. */
 export const demoProductHref = productHref('superline-2-fixture');
@@ -43,6 +47,7 @@ function parse(hash: string): Route | null {
     return { name: 'search', q: decodeURIComponent(path.slice(SEARCH.length)) };
   }
   if (path === EVENTS) return { name: 'events' };
+  if (path === MYPAGE) return { name: 'mypage' };
   if (hash === '' || hash.startsWith('#/')) return { name: 'home' };
   return null;
 }

@@ -62,6 +62,19 @@ const paths = {
       <path d="m6 6 12 12" />
     </>
   ),
+  copy: (
+    <>
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </>
+  ),
+  'log-out': (
+    <>
+      <path d="m16 17 5-5-5-5" />
+      <path d="M21 12H9" />
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+    </>
+  ),
   search: (
     <>
       <circle cx="11" cy="11" r="8" />
@@ -72,7 +85,8 @@ const paths = {
 
 export type IconName = keyof typeof paths;
 
-export function Icon({ name, size = 20, className = '' }: { name: IconName; size?: number; className?: string }) {
+/** strokeWidth — 24 그리드 기준 선 굵기. Figma icon/log-out 처럼 선이 가는 아이콘(20에서 1.33 → 24 기준 1.6)에 씁니다. */
+export function Icon({ name, size = 20, strokeWidth = 2, className = '' }: { name: IconName; size?: number; strokeWidth?: number; className?: string }) {
   return (
     <svg
       className={`ds-icon ${className}`.trim()}
@@ -81,7 +95,7 @@ export function Icon({ name, size = 20, className = '' }: { name: IconName; size
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden

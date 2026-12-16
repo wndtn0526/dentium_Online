@@ -2,6 +2,7 @@ import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from '
 import { Button } from '../components/ui/Button';
 import { headerMenus } from '../data/home';
 import { useDismiss } from '../hooks/useDismiss';
+import { mypageHref } from '../router';
 import { SearchBar } from './SearchBar';
 import { AlarmPopover } from './AlarmPopover';
 import './Header.css';
@@ -13,6 +14,8 @@ type HeaderProps = {
   pinned?: boolean;
   categoryOpen: boolean;
   onCategoryClick: () => void;
+  /** Header 영역(카테고리 · 메뉴 줄) — 마이페이지 Figma(MY-01~)는 GNB 영역만 있어 끕니다. */
+  menu?: boolean;
 };
 
 /**
@@ -22,7 +25,7 @@ type HeaderProps = {
  * 태블릿 이하에서 스크롤 중 위로 올리면 전체 헤더가 화면 위에 고정됩니다(pinned) — useHeaderScroll
  * 로고 · 아이콘 박스 상태는 "메뉴 상태와 같은 속성" — Hover: Overlay Hover / Pressed: Overlay Pressed
  */
-export function Header({ slotRef, pinned = false, categoryOpen, onCategoryClick }: HeaderProps) {
+export function Header({ slotRef, pinned = false, categoryOpen, onCategoryClick, menu = true }: HeaderProps) {
   const headerRef = useRef<HTMLElement>(null);
 
   // 헤더 높이를 자리(slot)에 적어 둡니다 — 폭에 따라 168.5 / 148 / 189 …
@@ -51,23 +54,25 @@ export function Header({ slotRef, pinned = false, categoryOpen, onCategoryClick 
           </div>
         </div>
 
-        <div className="header-menu">
-          <nav className="header-menu__inner container" aria-label="주요 메뉴">
-            <Button
-              icon={<img src="assets/header/icon-menu.svg" alt="" width={20} height={20} />}
-              active={categoryOpen}
-              aria-haspopup="dialog"
-              aria-expanded={categoryOpen}
-              aria-controls="category-drawer"
-              onClick={onCategoryClick}
-            >
-              카테고리
-            </Button>
-            {headerMenus.map((m) => (
-              <Button key={m}>{m}</Button>
-            ))}
-          </nav>
-        </div>
+        {menu && (
+          <div className="header-menu">
+            <nav className="header-menu__inner container" aria-label="주요 메뉴">
+              <Button
+                icon={<img src="assets/header/icon-menu.svg" alt="" width={20} height={20} />}
+                active={categoryOpen}
+                aria-haspopup="dialog"
+                aria-expanded={categoryOpen}
+                aria-controls="category-drawer"
+                onClick={onCategoryClick}
+              >
+                카테고리
+              </Button>
+              {headerMenus.map((m) => (
+                <Button key={m}>{m}</Button>
+              ))}
+            </nav>
+          </div>
+        )}
       </header>
     </div>
   );
@@ -99,7 +104,7 @@ export function HeaderUtils() {
         <img src="assets/icons/shopping-cart.svg" alt="" width={24} height={24} />
         <span className="icon-box__label t-h6">장바구니</span>
       </a>
-      <a className="icon-box state-overlay" href="#mypage">
+      <a className="icon-box state-overlay" href={mypageHref}>
         <img src="assets/icons/user-round.svg" alt="" width={24} height={24} />
         <span className="icon-box__label t-h6">마이페이지</span>
       </a>

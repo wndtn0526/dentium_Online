@@ -10,6 +10,7 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { SearchPage } from './pages/SearchPage';
 import { EventsPage } from './pages/EventsPage';
+import { MyPage } from './pages/MyPage';
 import { productDetails } from './data/productDetail';
 import { getCategory } from './data/catalog';
 import { useRoute, type Route } from './router';
@@ -37,6 +38,7 @@ export default function App() {
       <Header
         slotRef={headerSlotRef}
         pinned={headerMode === 'full'}
+        menu={route.name !== 'mypage'}
         categoryOpen={categoryOpen}
         onCategoryClick={() => setCategoryOpen((v) => !v)}
       />
@@ -79,6 +81,8 @@ function Page({ route }: { route: Route }) {
       return <SearchPage q={route.q} />;
     case 'events':
       return <EventsPage />;
+    case 'mypage':
+      return <MyPage />;
     default:
       return <HomePage />;
   }

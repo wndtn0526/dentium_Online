@@ -6,6 +6,7 @@ import './SideNav.css';
  *  Size  : md(h Element/Medium · px Spacing/2) · sm(h Element/Small · px Spacing/1)
  *  State : Default / Hover(Core/Overlay Hover) / Selected(Core/Accent Muted · Text/Accent) / Disabled(Text/Disabled)
  *  tone="brand" — 상품 목록 Figma(1278:31288 등)에서 Selected 채우기를 Primary/300으로 덮어쓴 경우
+ *  tone="blue"  — 마이페이지 사이드 메뉴(1012:12624)에서 현재 메뉴 채우기를 Blue/Background로 덮어쓴 경우(글자 Text/Primary)
  */
 type ItemProps = {
   label: ReactNode;
@@ -13,7 +14,7 @@ type ItemProps = {
   labelStyle?: string;
   size?: 'md' | 'sm';
   selected?: boolean;
-  tone?: 'default' | 'brand';
+  tone?: 'default' | 'brand' | 'blue';
   /** 3Depth 들여쓰기(20) */
   indent?: boolean;
   start?: ReactNode;
@@ -36,7 +37,7 @@ export function SideNavItem({
   disabled,
   ...rest
 }: ItemProps) {
-  const classes = ['ds-snav', `ds-snav--${size}`, tone === 'brand' ? 'ds-snav--brand' : '', selected ? 'is-selected' : '', className]
+  const classes = ['ds-snav', `ds-snav--${size}`, tone !== 'default' ? `ds-snav--${tone}` : '', selected ? 'is-selected' : '', className]
     .filter(Boolean)
     .join(' ');
   const body = (

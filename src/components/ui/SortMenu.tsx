@@ -6,10 +6,22 @@ import { MenuPanel, SideNavItem } from './SideNav';
 import './SortMenu.css';
 
 /**
- * 정렬 — Button Secondary · MD (icon/arrow-up-down + "정렬")
+ * 정렬 — 기본 Button Secondary · MD (icon/arrow-up-down + "정렬"). 마이페이지 주문내역은 Ghost · SM(variant · size).
  * Figma에는 눌렀을 때의 목록이 없어, 브레드크럼 셀렉트와 같은 panelContent에 정렬 기준을 나열합니다.
  */
-export function SortMenu<T extends string>({ options, value, onChange }: { options: readonly { id: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+export function SortMenu<T extends string>({
+  options,
+  value,
+  onChange,
+  variant = 'secondary',
+  size = 'md',
+}: {
+  options: readonly { id: T; label: string }[];
+  value: T;
+  onChange: (v: T) => void;
+  variant?: 'ghost' | 'secondary';
+  size?: 'md' | 'sm';
+}) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
@@ -19,8 +31,8 @@ export function SortMenu<T extends string>({ options, value, onChange }: { optio
   return (
     <div className="sort-menu" ref={rootRef}>
       <Button
-        variant="secondary"
-        size="md"
+        variant={variant}
+        size={size}
         icon={<Icon name="arrow-up-down" />}
         aria-haspopup="true"
         aria-expanded={open}

@@ -8,11 +8,12 @@
   border-radius: var(--radius-inner);
   white-space: nowrap;
 }
-.ds-token--md { height: 28px; }
+.ds-token--md { height: var(--spacing-6); } /* Figma: 높이 = Spacing/6 (PC 28 · Pad 24) */
 .ds-token > img { flex-shrink: 0; }
 
 .ds-token--default { background: var(--core-neutral); color: var(--text-primary); }
 .ds-token--green { background: var(--green-background); color: var(--green-text); }
 .ds-token--orange { background: var(--orange-background); color: var(--orange-text); }
+.ds-token--yellow { background: var(--yellow-background); color: var(--yellow-text); }
 .ds-token--red { background: var(--red-background); color: var(--red-text); }
 .ds-token--blue { background: var(--blue-background); color: var(--blue-text); }

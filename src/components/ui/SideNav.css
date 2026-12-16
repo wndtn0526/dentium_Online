@@ -28,6 +28,12 @@
 .ds-snav--brand.is-selected:hover {
   background-color: var(--primary-300);
 }
+/* 마이페이지 사이드 메뉴: 현재 메뉴 채우기 Blue/Background · 글자 Text/Primary (Figma 인스턴스 덮어쓰기) */
+.ds-snav--blue.is-selected,
+.ds-snav--blue.is-selected:hover {
+  background-color: var(--blue-background);
+  color: var(--text-primary);
+}
 .ds-snav:disabled {
   color: var(--text-disabled);
   cursor: default;
