@@ -1,13 +1,14 @@
 import { useCallback, useRef, useState } from 'react';
 import { useDismiss } from '../../hooks/useDismiss';
 import { Button } from './Button';
+import { DropdownMenu, DropdownMenuItem } from './DropdownMenu';
 import { Icon } from './Icon';
-import { MenuPanel, SideNavItem } from './SideNav';
 import './SortMenu.css';
 
 /**
  * 정렬 — 기본 Button Secondary · MD (icon/arrow-up-down + "정렬"). 마이페이지 주문내역은 Ghost · SM(variant · size).
- * Figma에는 눌렀을 때의 목록이 없어, 브레드크럼 셀렉트와 같은 panelContent에 정렬 기준을 나열합니다.
+ * 누르면 버튼 아래 8에 DropdownMenu(폭 200)가 열립니다 — 필터 동작 기준 3167:27785.
+ * 조건을 하나만 고르는 목록이라, 지금 정렬 기준을 Highlighted로 보여 줍니다.
  */
 export function SortMenu<T extends string>({
   options,
@@ -42,25 +43,21 @@ export function SortMenu<T extends string>({
         정렬
       </Button>
       {open && (
-        <MenuPanel className="sort-menu__panel">
-          <ul aria-label="정렬 기준">
-            {options.map((o) => (
-              <li key={o.id}>
-                <SideNavItem
-                  label={o.label}
-                  labelStyle="t-supporting"
-                  tone="brand"
-                  selected={o.id === value}
-                  aria-pressed={o.id === value}
-                  onClick={() => {
-                    onChange(o.id);
-                    close();
-                  }}
-                />
-              </li>
-            ))}
-          </ul>
-        </MenuPanel>
+        <DropdownMenu className="sort-menu__panel" role="group" aria-label="정렬 기준">
+          {options.map((o) => (
+            <DropdownMenuItem
+              key={o.id}
+              highlighted={o.id === value}
+              aria-pressed={o.id === value}
+              onClick={() => {
+                onChange(o.id);
+                close();
+              }}
+            >
+              {o.label}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenu>
       )}
     </div>
   );

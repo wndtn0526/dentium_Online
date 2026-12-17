@@ -53,6 +53,8 @@ type DayState = 'default' | 'today' | 'selected' | 'in-range' | 'range-start' | 
  *    호버 베리언트는 정의되어 있지 않아 호버 스타일을 넣지 않습니다.
  *  - 범위 고르기: 첫 클릭 = 시작일, 다음 클릭 = 종료일(시작일보다 앞이면 시작일을 다시 고름).
  *    시작일만 고른 상태에서 같은 날을 다시 누르면 선택을 지웁니다.
+ *  - 종료일을 고르는 동안(필터 동작 기준 3167:27785 → 3205:7161): 시작일은 Range Start, 시작일 다음 날부터
+ *    마우스(또는 키보드 포커스)가 놓인 날까지 In Range로 미리 보여 줍니다. 새 베리언트 없이 정의된 상태만 씁니다.
  */
 export function RangeCalendar({
   value,
@@ -70,6 +72,8 @@ export function RangeCalendar({
   const [view, setView] = useState({ y: initial.getFullYear(), m: initial.getMonth() });
   // 키보드로 옮겨 다니는 날짜(로빙 tabindex)
   const [focusKey, setFocusKey] = useState(value.from || today);
+  // 종료일 미리보기 — 시작일만 고른 동안 마우스 · 포커스가 놓인 날
+  const [previewKey, setPreviewKey] = useState<string | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const moveFocus = useRef(false);
 
@@ -89,12 +93,17 @@ export function RangeCalendar({
   const shiftMonth = (n: number) => setView(({ y, m }) => ({ y: m + n < 0 ? y - 1 : m + n > 11 ? y + 1 : y, m: (m + n + 12) % 12 }));
 
   const { from, to } = value;
+  const preview = from && !to && previewKey && previewKey > from ? previewKey : null;
   const stateOf = (k: string): DayState => {
     if (!inView(k)) return 'outside';
     if (from && to && from !== to) {
       if (k === from) return 'range-start';
       if (k === to) return 'range-end';
       if (k > from && k < to) return 'in-range';
+    }
+    if (preview) {
+      if (k === from) return 'range-start';
+      if (k > from && k <= preview) return 'in-range';
     }
     if (k === from || k === to) return 'selected';
     if (k === today) return 'today';
@@ -143,7 +152,7 @@ export function RangeCalendar({
           <span key={w}>{w}</span>
         ))}
       </div>
-      <div className="calendar__weeks" ref={gridRef} role="group" aria-label={`${label} 날짜`}>
+      <div className="calendar__weeks" ref={gridRef} role="group" aria-label={`${label} 날짜`} onPointerLeave={() => setPreviewKey(null)}>
         {weeks.map((week) => (
           <div key={week[0]} className="calendar__week">
             {week.map((k) => {
@@ -162,6 +171,8 @@ export function RangeCalendar({
                   aria-label={`${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일${k === from ? ', 시작일' : ''}${k === to ? ', 종료일' : ''}`}
                   onClick={() => pick(k)}
                   onKeyDown={(e) => onKeyDown(e, k)}
+                  onPointerEnter={() => setPreviewKey(k)}
+                  onFocus={() => setPreviewKey(k)}
                 >
                   <span className="calendar-day__circle t-body">{d.getDate()}</span>
                 </button>

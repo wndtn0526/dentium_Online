@@ -269,26 +269,6 @@
   text-align: center;
 }
 
-/* 필터 토큰 — 값은 14 Bold(변수 연결 없는 굵기) + 오른쪽 4 · chevron-down 16 */
-.filter-token {
-  position: relative;
-}
-.filter-token__end {
-  display: inline-flex;
-  align-items: center;
-}
-.filter-token__value {
-  padding-right: 4px;
-  font-weight: 700;
-}
-.filter-token__panel {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 40;
-  min-width: 160px;
-}
-
 /* GroupHeader — Background/Wash On Web · 위아래 8 · 좌우 12 · 간격 16 (Figma 첫 묶음만 위아래 6) */
 .order-group__head {
   display: flex;

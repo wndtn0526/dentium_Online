@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { DateRangeInput, type DateRangeValue } from '../components/ui/DatePicker';
 import { Divider } from '../components/ui/Divider';
+import { CheckboxFilterToken, SelectFilterToken } from '../components/ui/FilterToken';
 import { Icon } from '../components/ui/Icon';
-import { MenuPanel, SideNavItem } from '../components/ui/SideNav';
+import { SideNavItem } from '../components/ui/SideNav';
 import { SortMenu } from '../components/ui/SortMenu';
 import { Thumbnail } from '../components/ui/Thumbnail';
-import { Token, TokenButton } from '../components/ui/Token';
+import { Token } from '../components/ui/Token';
 import {
   dotDate,
   filterOrders,
@@ -27,7 +28,6 @@ import {
   type Payment,
   type PeriodId,
 } from '../data/mypage';
-import { useDismiss } from '../hooks/useDismiss';
 import { demoProductHref, mypageHref } from '../router';
 import { useDocumentTitle } from './listing';
 import './MyPage.css';
@@ -45,11 +45,11 @@ export function MyPage() {
   const [range, setRange] = useState<DateRangeValue>(() => periodRange('1m'));
   const [draft, setDraft] = useState('');
   const [q, setQ] = useState('');
-  const [status, setStatus] = useState<OrderStatus | 'all'>('all');
-  const [payment, setPayment] = useState<Payment | 'all'>('all');
+  const [statuses, setStatuses] = useState<OrderStatus[]>([]);
+  const [payment, setPayment] = useState<Payment | null>(null);
   const [sort, setSort] = useState<OrderSort>('latest');
 
-  const list = filterOrders({ from: range.from, to: range.to, q, status, payment, sort });
+  const list = filterOrders({ from: range.from, to: range.to, q, statuses, payment, sort });
   const counts = Object.fromEntries(orderStatuses.map((s) => [s.id, orders.filter((o) => o.status === s.id).length])) as Record<OrderStatus, number>;
 
   return (
@@ -69,9 +69,9 @@ export function MyPage() {
                   <button
                     type="button"
                     className="mypage-status__item"
-                    aria-pressed={status === s.id}
+                    aria-pressed={statuses.length === 1 && statuses[0] === s.id}
                     aria-label={`${s.label} ${counts[s.id]}건 — 목록에서 ${s.label}만 보기`}
-                    onClick={() => setStatus((cur) => (cur === s.id ? 'all' : s.id))}
+                    onClick={() => setStatuses((cur) => (cur.length === 1 && cur[0] === s.id ? [] : [s.id]))}
                   >
                     <span className={`mypage-status__count t-h1 ${counts[s.id] === 0 ? 'is-zero' : ''}`}>{counts[s.id]}</span>
                     <span className="mypage-status__label t-body">{s.label}</span>
@@ -117,8 +117,8 @@ export function MyPage() {
             >
               <label className="power-search">
                 <Icon name="search" className="power-search__icon" />
-                <span className="sr-only">주문번호 및 제품명</span>
-                <input type="search" className="t-body" placeholder="주문번호 및 제품명" value={draft} onChange={(e) => setDraft(e.target.value)} />
+                <span className="sr-only">주문번호나 제품명을 검색해주세요</span>
+                <input type="search" className="t-body" placeholder="주문번호나 제품명을 검색해주세요" value={draft} onChange={(e) => setDraft(e.target.value)} />
               </label>
               <Button variant="primary" size="md" type="submit">
                 검색하기
@@ -134,13 +134,14 @@ export function MyPage() {
             <div className="mypage-orders__body">
               <div className="mypage-orders__tools">
                 <div className="mypage-orders__filters">
-                  <FilterToken
+                  {/* 상태는 여러 개를 함께 거는 필터(체크박스 Popover), 결제방식은 하나만 거는 필터(DropdownMenu) */}
+                  <CheckboxFilterToken
                     label="상태"
                     options={orderStatuses.map((s) => ({ id: s.id, label: s.label }))}
-                    value={status}
-                    onChange={setStatus}
+                    value={statuses}
+                    onChange={setStatuses}
                   />
-                  <FilterToken label="결제방식" options={payments} value={payment} onChange={setPayment} />
+                  <SelectFilterToken label="결제방식" options={payments} value={payment} onChange={setPayment} />
                 </div>
                 <SortMenu variant="ghost" size="sm" options={orderSortOptions} value={sort} onChange={setSort} />
               </div>
@@ -233,66 +234,6 @@ function StatusStep({ before, children }: { before: 'chevron' | 'divider' | null
       {before === 'divider' && <span className="mypage-status__divider" aria-hidden />}
       {children}
     </>
-  );
-}
-
-/** 상태 · 결제방식 필터 — Token(Default · MD) + 값(14 Bold) + chevron-down 16, 누르면 panelContent 목록 */
-function FilterToken<T extends string>({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: readonly { id: T; label: string }[];
-  value: T | 'all';
-  onChange: (v: T | 'all') => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const close = useCallback(() => setOpen(false), []);
-  useDismiss(rootRef, open, close);
-  const all = [{ id: 'all' as const, label: '전체' }, ...options];
-  const current = all.find((o) => o.id === value)?.label ?? '전체';
-
-  return (
-    <div className="filter-token" ref={rootRef}>
-      <TokenButton
-        aria-haspopup="true"
-        aria-expanded={open}
-        aria-label={`${label}: ${current}`}
-        onClick={() => setOpen((v) => !v)}
-        endIcon={
-          <span className="filter-token__end">
-            <span className="filter-token__value">{current}</span>
-            <Icon name="chevron-down" size={16} />
-          </span>
-        }
-      >
-        {label}
-      </TokenButton>
-      {open && (
-        <MenuPanel className="filter-token__panel">
-          <ul aria-label={label}>
-            {all.map((o) => (
-              <li key={o.id}>
-                <SideNavItem
-                  label={o.label}
-                  labelStyle="t-supporting"
-                  tone="brand"
-                  selected={o.id === value}
-                  aria-pressed={o.id === value}
-                  onClick={() => {
-                    onChange(o.id);
-                    close();
-                  }}
-                />
-              </li>
-            ))}
-          </ul>
-        </MenuPanel>
-      )}
-    </div>
   );
 }
 

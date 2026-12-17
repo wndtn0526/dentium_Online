@@ -2,10 +2,10 @@
   position: relative;
   flex-shrink: 0;
 }
+/* DropdownMenu 폭 200(최소) — 정렬 버튼은 늘 줄 오른쪽 끝에 있어 오른쪽에 맞춰 엽니다 */
 .sort-menu__panel {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
   z-index: 40;
-  min-width: 160px;
 }

@@ -129,28 +129,27 @@ export function periodRange(id: PeriodId): { from: string; to: string } {
   return { from: toYmd(start), to: toYmd(end) };
 }
 
+/** 정렬 — 필터 동작 기준 3167:27785의 정렬 DropdownMenu */
 export const orderSortOptions = [
-  { id: 'latest', label: '최신순' },
-  { id: 'oldest', label: '오래된순' },
-  { id: 'amount', label: '결제금액 높은순' },
+  { id: 'latest', label: '최근 순' },
+  { id: 'oldest', label: '오래된 순' },
 ] as const;
 export type OrderSort = (typeof orderSortOptions)[number]['id'];
 
 export const orderTotal = (o: Order) => o.items.reduce((sum, it) => sum + it.price, 0);
 
-export function filterOrders(opts: { from: string; to: string; q: string; status: OrderStatus | 'all'; payment: Payment | 'all'; sort: OrderSort }): Order[] {
+/** statuses가 비어 있으면 상태 전체, payment가 null이면 결제방식 전체 */
+export function filterOrders(opts: { from: string; to: string; q: string; statuses: readonly OrderStatus[]; payment: Payment | null; sort: OrderSort }): Order[] {
   const q = opts.q.trim().toLowerCase();
   const list = orders.filter(
     (o) =>
       (!opts.from || o.date >= opts.from) &&
       (!opts.to || o.date <= opts.to) &&
-      (opts.status === 'all' || o.status === opts.status) &&
-      (opts.payment === 'all' || o.payment === opts.payment) &&
+      (opts.statuses.length === 0 || opts.statuses.includes(o.status)) &&
+      (!opts.payment || o.payment === opts.payment) &&
       (!q || o.no.includes(q) || o.items.some((it) => it.name.toLowerCase().includes(q))),
   );
-  return [...list].sort((a, b) =>
-    opts.sort === 'amount' ? orderTotal(b) - orderTotal(a) : opts.sort === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date),
-  );
+  return [...list].sort((a, b) => (opts.sort === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
 }
 
 /** 2026-11-20 → "2026. 11. 20" */
