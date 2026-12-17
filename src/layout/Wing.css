@@ -36,11 +36,11 @@
 .wing__sticky > * {
   pointer-events: auto;
 }
-/* 좌측 CT 배너: 화면 아래 정렬 — 영역 맨 아래에 두고 bottom 기준으로 고정해 화면 하단 24에 붙어 따라옵니다.
+/* 좌측 CT 배너: 화면 세로 중앙 정렬 — 퀵메뉴와 같이 카드 높이(342 = 288 × 304/256)만큼 빼서 중앙에 고정
  * (y 712보다 위로는 올라가지 않습니다) */
 .wing--start .wing__sticky {
-  margin-top: auto;
-  bottom: 24px;
+  --wing-banner-height: 342px;
+  top: calc((100vh - var(--wing-banner-height)) / 2);
 }
 /* 우측 퀵메뉴: 화면 세로 중앙 정렬 — 카드 높이(펼침 299 · 접힘 291)만큼 빼서 중앙에 고정 */
 .wing--end .wing__sticky {
