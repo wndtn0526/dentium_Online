@@ -2,7 +2,14 @@
  * 레이아웃 간격(16 · 24 · 12 · 8 · 4 · 32)은 Figma에서 변수 연결 없이 쓰인 값이라 px 그대로 둡니다.
  * 변수에 연결된 곳(Footer Zone · 컴포넌트 안쪽)만 토큰을 씁니다. */
 
+/* 내용이 화면보다 짧을 때 Body(Wash 배경)가 푸터까지 남는 높이를 채웁니다.
+ * 늘어나는 것은 Body뿐이고 안의 카드 높이는 그대로입니다(그리드는 흐름대로). */
+.page-clip:has(> .mypage) {
+  display: flex;
+  flex-direction: column;
+}
 .mypage {
+  flex: 1 0 auto;
   padding-block: 16px; /* Body 위아래 16 */
   border-top: var(--border-width) solid var(--border-default); /* Body 위 테두리 1 (Figma 안쪽 선) */
   background: var(--background-wash-on-web);
