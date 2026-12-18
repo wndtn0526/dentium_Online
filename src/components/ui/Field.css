@@ -1,0 +1,163 @@
+/* 입력 필드 — Field · Selector · TextArea · Radio (Field.tsx 주석 참고) */
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+.ds-field-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: var(--text-secondary);
+}
+.ds-field-label__status {
+  color: var(--text-secondary);
+}
+
+/* 칸 + 상태 메시지 묶음 — error면 Status/Error Muted 배경 · Radius/Element */
+.ds-field__status {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-element);
+}
+.ds-field__status.is-error {
+  background: var(--status-error-muted);
+}
+.ds-field__message {
+  padding: var(--spacing-2);
+  color: var(--red-text);
+}
+/* 라디오처럼 칸이 없는 항목의 오류 문구 — 배경 없이 */
+.ds-field__message--plain {
+  padding: 0;
+}
+
+.ds-field__control {
+  width: 100%;
+  height: var(--element-medium);
+  padding: var(--spacing-1) var(--spacing-2);
+  border: var(--border-width) solid var(--border-emphasized);
+  border-radius: var(--radius-element);
+  background: var(--core-background-surface);
+  color: var(--text-primary);
+  font: inherit;
+}
+.ds-field__control::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+.ds-field__control:focus {
+  outline: none;
+}
+/* Selector · TextArea focused와 같은 표시 */
+.ds-field__control:focus-visible,
+.ds-select__control:focus,
+.ds-textarea:focus {
+  border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+}
+.ds-field__status.is-error .ds-field__control {
+  border-color: var(--status-error);
+}
+.ds-field__status.is-error .ds-select__control,
+.ds-field__status.is-error .ds-textarea {
+  box-shadow: var(--input-ring-error);
+}
+
+/* Selector — chevron 20 · Icon/Secondary (error: 상태 아이콘) */
+.ds-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ds-select__control {
+  padding-right: calc(var(--spacing-2) * 2 + 20px);
+  appearance: none;
+  cursor: pointer;
+}
+.ds-select__control.is-placeholder {
+  color: var(--text-secondary);
+}
+.ds-select__control option {
+  color: var(--text-primary);
+}
+.ds-select__icon {
+  position: absolute;
+  right: var(--spacing-2);
+  color: var(--icon-secondary);
+  pointer-events: none;
+}
+.ds-select__icon.is-error {
+  color: var(--status-error);
+}
+
+/* TextArea · md — 높이 96 */
+.ds-textarea {
+  height: 96px;
+  resize: vertical;
+}
+
+@media (hover: hover) {
+  .ds-select__control:hover:not(:focus),
+  .ds-textarea:hover:not(:focus) {
+    box-shadow: var(--input-ring-hover);
+  }
+  .ds-field__status.is-error .ds-select__control:hover:not(:focus),
+  .ds-field__status.is-error .ds-textarea:hover:not(:focus) {
+    box-shadow: var(--input-ring-error);
+  }
+}
+
+/* Radio / RadioListItem · md */
+.ds-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+.ds-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding-block: var(--spacing-1);
+  cursor: pointer;
+}
+.ds-radio__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.ds-radio__circle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 1px;
+  border: 1.5px solid var(--border-emphasized);
+  border-radius: var(--radius-full);
+  background: var(--core-background-surface);
+}
+.ds-radio__input:checked + .ds-radio__circle {
+  border-color: var(--core-accent);
+  background: var(--core-accent);
+}
+.ds-radio__input:checked + .ds-radio__circle::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--core-on-accent);
+}
+.ds-radio__input:focus-visible + .ds-radio__circle {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+}
+.ds-radio__label {
+  color: var(--text-primary);
+  white-space: nowrap;
+}

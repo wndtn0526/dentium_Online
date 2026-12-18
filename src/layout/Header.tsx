@@ -2,7 +2,7 @@ import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from '
 import { Button } from '../components/ui/Button';
 import { headerMenus } from '../data/home';
 import { useDismiss } from '../hooks/useDismiss';
-import { mypageHref } from '../router';
+import { demoSeminarId, mypageHref, navigate, seminarHref } from '../router';
 import { SearchBar } from './SearchBar';
 import { AlarmPopover } from './AlarmPopover';
 import './Header.css';
@@ -68,7 +68,10 @@ export function Header({ slotRef, pinned = false, categoryOpen, onCategoryClick,
                 카테고리
               </Button>
               {headerMenus.map((m) => (
-                <Button key={m}>{m}</Button>
+                // 목업: "세미나 신청"만 연결할 화면(세미나 상세)이 있습니다.
+                <Button key={m} onClick={m === '세미나 신청' ? () => navigate(seminarHref(demoSeminarId)) : undefined}>
+                  {m}
+                </Button>
               ))}
             </nav>
           </div>

@@ -11,6 +11,10 @@ import { CategoryPage } from './pages/CategoryPage';
 import { SearchPage } from './pages/SearchPage';
 import { EventsPage } from './pages/EventsPage';
 import { MyPage } from './pages/MyPage';
+import { SeminarDetailPage } from './pages/SeminarDetailPage';
+import { SeminarApplyPage } from './pages/SeminarApplyPage';
+import { SeminarDonePage } from './pages/SeminarDonePage';
+import { seminarDetail } from './data/seminar';
 import { productDetails } from './data/productDetail';
 import { getCategory } from './data/catalog';
 import { useRoute, type Route } from './router';
@@ -83,6 +87,15 @@ function Page({ route }: { route: Route }) {
       return <EventsPage />;
     case 'mypage':
       return <MyPage />;
+    case 'seminar': {
+      // 목업: 세미나 시안은 Sinus X GBR 하나뿐이라 어떤 id든 이 세미나를 보여 줍니다.
+      const seminar = seminarDetail;
+      if (route.step === 'apply') return <SeminarApplyPage seminar={seminar} params={route.params} />;
+      if (route.step === 'done') return <SeminarDonePage seminar={seminar} />;
+      return <SeminarDetailPage seminar={seminar} params={route.params} />;
+    }
+    case 'home':
+      return <HomePage to={route.to} />;
     default:
       return <HomePage />;
   }

@@ -7,28 +7,43 @@ import { useEffect, useState } from 'react';
  *  - #/search/<검색어>                     : 통합검색 결과
  *  - #/events                              : 이벤트 전체보기
  *  - #/mypage                              : 마이페이지 첫 화면 · 주문내역
- *  - 그 외(해시 없음 · #/)                  : 메인
+ *  - #/seminar/<id>[?state=closed|full|applied] : 세미나 상세 (쿼리는 신청 버튼 상태 확인용)
+ *  - #/seminar/<id>/apply[?pay=fail|full|closed] : 세미나 신청 · 결제 (쿼리는 결제 결과 시나리오)
+ *  - #/seminar/<id>/done                    : 세미나 신청 완료
+ *  - 그 외(해시 없음 · #/[?to=섹션 id])     : 메인 (to가 있으면 그 섹션으로 스크롤)
  * `#cart` 처럼 `#/` 로 시작하지 않는 해시는 페이지 이동이 아니므로 현재 페이지를 유지합니다.
  */
 export type Route =
-  | { name: 'home' }
+  | { name: 'home'; to?: string }
   | { name: 'product'; slug: string; params: URLSearchParams }
   | { name: 'category'; id: string }
   | { name: 'search'; q: string }
   | { name: 'events' }
-  | { name: 'mypage' };
+  | { name: 'mypage' }
+  | { name: 'seminar'; id: string; step: SeminarStep; params: URLSearchParams };
+
+export type SeminarStep = 'detail' | 'apply' | 'done';
 
 const PRODUCT = '#/product/';
 const CATEGORY = '#/category/';
 const SEARCH = '#/search/';
 const EVENTS = '#/events';
 const MYPAGE = '#/mypage';
+const SEMINAR = '#/seminar/';
 
 export const productHref = (slug: string) => `${PRODUCT}${encodeURIComponent(slug)}`;
 export const categoryHref = (id: string) => `${CATEGORY}${encodeURIComponent(id)}`;
 export const searchHref = (q: string) => `${SEARCH}${encodeURIComponent(q.trim())}`;
 export const eventsHref = EVENTS;
 export const mypageHref = MYPAGE;
+export const seminarHref = (id: string, step: SeminarStep = 'detail', query = '') =>
+  `${SEMINAR}${encodeURIComponent(id)}${step === 'detail' ? '' : `/${step}`}${query ? `?${query}` : ''}`;
+
+/** 세미나 목록 — 목록 페이지가 없어 메인의 "이 달의 세미나"로 이동합니다(?to=섹션 id). */
+export const seminarListHref = '#/?to=seminar-title';
+
+/** 목업: 세미나 시안은 Sinus X GBR 하나뿐이라 세미나 링크를 모두 이 상세로 보냅니다. */
+export const demoSeminarId = 'sinus-gbr';
 
 /** 목업: 상세 시안은 SuperLine Ⅱ Fixture 하나뿐이라 모든 상품 링크를 이 상세로 보냅니다. */
 export const demoProductHref = productHref('superline-2-fixture');
@@ -48,7 +63,16 @@ function parse(hash: string): Route | null {
   }
   if (path === EVENTS) return { name: 'events' };
   if (path === MYPAGE) return { name: 'mypage' };
-  if (hash === '' || hash.startsWith('#/')) return { name: 'home' };
+  if (path.startsWith(SEMINAR)) {
+    const [rawId, rawStep] = path.slice(SEMINAR.length).split('/');
+    const id = decodeURIComponent(rawId ?? '');
+    const step: SeminarStep = rawStep === 'apply' ? 'apply' : rawStep === 'done' ? 'done' : 'detail';
+    return id ? { name: 'seminar', id, step, params: new URLSearchParams(query) } : { name: 'home' };
+  }
+  if (hash === '' || hash.startsWith('#/')) {
+    const to = new URLSearchParams(query).get('to');
+    return to ? { name: 'home', to } : { name: 'home' };
+  }
   return null;
 }
 
@@ -85,11 +109,26 @@ export function useRoute(): VisitedRoute {
       setRoute((r) => ({ ...next, visit: r.visit + 1 }));
       window.scrollTo({ top: 0, behavior: 'instant' });
     };
+    // 이동 막기(작성 중인 신청서 등) — 다른 페이지로 가는 링크를 누르면 페이지가 확인을 먼저 받습니다.
+    const onGuardClick = (e: MouseEvent) => {
+      if (!guard || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.('a');
+      const raw = a?.getAttribute('href');
+      // 로고(./)는 메인(#/)으로 가는 링크로 봅니다.
+      const href = raw === './' ? '#/' : raw;
+      if (!a || !href || href === '#' || !href.startsWith('#') || a.target) return;
+      if (parse(href) && guard(href)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
     window.addEventListener('hashchange', onChange);
     document.addEventListener('click', onClick);
+    window.addEventListener('click', onGuardClick, true);
     return () => {
       window.removeEventListener('hashchange', onChange);
       document.removeEventListener('click', onClick);
+      window.removeEventListener('click', onGuardClick, true);
     };
   }, []);
 
@@ -111,7 +150,17 @@ export function useSearchQuery(): string | null {
   return q;
 }
 
-/** 페이지 이동 */
-export const navigate = (href: string) => {
+/**
+ * 이동 막기 — 함수가 true를 돌려주면 그 이동을 멈춥니다(페이지가 확인 모달을 띄운 뒤 force로 다시 이동).
+ * 한 번에 하나만 둡니다. 해제는 null.
+ */
+let guard: ((href: string) => boolean) | null = null;
+export const setNavigationGuard = (fn: ((href: string) => boolean) | null) => {
+  guard = fn;
+};
+
+/** 페이지 이동 — force면 이동 막기를 건너뜁니다. */
+export const navigate = (href: string, { force = false }: { force?: boolean } = {}) => {
+  if (!force && guard && guard(href)) return;
   window.location.hash = href.startsWith('#') ? href.slice(1) : href;
 };

@@ -44,3 +44,11 @@
   border-color: var(--border-default);
   background: var(--core-background-muted);
 }
+
+/* CheckboxListItem · sm — 위아래 Spacing/1 · 라벨 Label · Text/Primary (Hovered 베리언트는 Default와 같아 스타일 없음) */
+.ds-checkbox--list {
+  padding-block: var(--spacing-1);
+}
+.ds-checkbox--list .ds-checkbox__label {
+  color: var(--text-primary);
+}

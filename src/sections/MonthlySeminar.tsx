@@ -4,6 +4,7 @@ import { Badge } from '../components/ui/Badge';
 import { Tabs } from '../components/ui/Tabs';
 import { MoreLink } from '../components/ui/MoreLink';
 import './MonthlySeminar.css';
+import { demoSeminarId, seminarHref } from '../router';
 
 /**
  * 이 달의 세미나 — 탭(전체 / 본사 / 지역) + 세로 띠배너(2컬럼) + 세미나 카드 목록(10컬럼)
@@ -36,7 +37,7 @@ export function MonthlySeminar() {
         </header>
 
         <div className="seminar__body">
-          <a href="#" className="seminar-banner">
+          <a href={seminarHref(demoSeminarId)} className="seminar-banner">
             <span className="seminar-banner__photo" aria-hidden />
             <span className="seminar-banner__scrim" aria-hidden />
             <span className="seminar-banner__copy">
@@ -88,7 +89,7 @@ export function MonthlySeminar() {
               </div>
             ) : (
               list.map((s) => (
-                <a key={s.id} href="#" className="seminar-card">
+                <a key={s.id} href={seminarHref(demoSeminarId, 'detail', s.status === '마감' ? 'state=closed' : '')} className="seminar-card">
                   <span className={`seminar-card__poster ${s.bordered ? 'is-bordered' : ''}`}>
                     <img src={s.poster} alt={`${s.title} 포스터`} loading="lazy" style={{ height: s.posterHeight, top: s.posterTop }} />
                   </span>
