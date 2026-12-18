@@ -11,7 +11,7 @@ import { CouponPopover, type CouponState } from './CouponPopover';
 import './ProductInfo.css';
 
 /** Figma 시나리오(2785:7553) — 주소 쿼리로 확인: ?soldout · ?pkg=none · ?couponfail */
-export type PdpScenario = { soldOut: boolean; noPackage: boolean; couponFail: boolean };
+export type PdpScenario = { soldOut: boolean; noHistory?: boolean; noPackage: boolean; couponFail: boolean };
 
 type Item = { diameter: string; length: string; qty: number };
 
@@ -232,7 +232,7 @@ export function ProductInfo({ product, scenario }: { product: ProductDetail; sce
       </div>
 
       {soldOut ? (
-        <Substitute product={product} />
+        <Substitute product={product} noHistory={scenario.noHistory} />
       ) : (
         <>
       {/* ---------- 선택 상품 ---------- */}
@@ -456,9 +456,13 @@ function PackageToken({ label, listPrice, packagePrice }: { label: string; listP
   );
 }
 
-/** 품절 — 대체상품 카드 (Figma 2946:35975): Surface · Border/Default · Elevation/Medium · radius 12 · 패딩 16 · 간격 24 */
-function Substitute({ product }: { product: ProductDetail }) {
-  const sub = product.substitute;
+/**
+ * 품절 — 대체상품 카드 (Figma 2946:35975): Surface · Border/Default · Elevation/Medium · radius 12 · 패딩 16 · 간격 24
+ * 노출 로직(메모 3288:65855): 이전에 구매한 비슷한 제품이 있으면 그 제품, 없으면 같은 카테고리의 관련 제품을 같은 줄 모양으로 나열합니다.
+ */
+function Substitute({ product, noHistory = false }: { product: ProductDetail; noHistory?: boolean }) {
+  const { purchased, related } = product.substitute;
+  const items = !noHistory && purchased ? [purchased] : related;
   return (
     <section className="pdp-sub" aria-labelledby="pdp-sub-title">
       <div className="pdp-sub__card">
@@ -468,17 +472,21 @@ function Substitute({ product }: { product: ProductDetail }) {
           </h2>
           <p className="pdp-sub__desc t-body">품절된 제품 대신 구매할 수 있는 제품이에요.</p>
         </div>
-        <div className="pdp-sub__item">
-          <img className="pdp-sub__thumb" src={sub.image} alt="" width={76} height={76} />
-          <div className="pdp-sub__text">
-            <p className="pdp-sub__brand t-body">{sub.brand}</p>
-            <p className="pdp-sub__name t-label">{sub.name}</p>
-            <p className="pdp-sub__price t-body">{sub.price}</p>
-          </div>
-          <a className="xds-button xds-button--primary xds-button--sm" href={sub.href} aria-label={`${sub.brand} ${sub.name} 제품 보기`}>
-            <span className="xds-button__label t-label">제품 보기</span>
-          </a>
-        </div>
+        <ul className="pdp-sub__items">
+          {items.map((sub) => (
+            <li key={`${sub.brand}-${sub.name}`} className="pdp-sub__item">
+              <img className="pdp-sub__thumb" src={sub.image} alt="" width={76} height={76} />
+              <div className="pdp-sub__text">
+                <p className="pdp-sub__brand t-body">{sub.brand}</p>
+                <p className="pdp-sub__name t-label">{sub.name}</p>
+                <p className="pdp-sub__price t-body">{sub.price}</p>
+              </div>
+              <a className="xds-button xds-button--primary xds-button--sm" href={sub.href} aria-label={`${sub.brand} ${sub.name} 제품 보기`}>
+                <span className="xds-button__label t-label">제품 보기</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

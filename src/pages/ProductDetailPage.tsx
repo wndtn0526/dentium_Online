@@ -15,10 +15,11 @@ import './ProductDetailPage.css';
  *  데스크톱: 왼쪽 5컬럼(524) 이미지 · 구분선 · 구매내역 / 오른쪽(724) 상품 정보 — 두 영역 사이 32(거터 × 2)
  *  끝 구분선 아래 "같이 사면 좋은 제품" (Figma 샘플과 같은 인기 제품 1~6위)
  *  태블릿 · 모바일: 이미지 → 상품 정보 → 구매내역 순으로 한 줄씩 쌓습니다.
- *  Figma 시나리오(2785:7553)는 주소 쿼리로 봅니다: ?soldout(품절) · ?pkg=none(패키지가 없음) · ?couponfail(쿠폰 첫 시도 실패)
+ *  Figma 시나리오(2785:7553)는 주소 쿼리로 봅니다: ?soldout(품절, 이전 구매 제품) · ?soldout=new(품절, 구매 이력 없음) · ?pkg=none(패키지가 없음) · ?couponfail(쿠폰 첫 시도 실패)
  */
 export function ProductDetailPage({ product, params }: { product: ProductDetail; params: URLSearchParams }) {
-  const scenario = { soldOut: params.has('soldout'), noPackage: params.get('pkg') === 'none', couponFail: params.has('couponfail') };
+  // ?soldout=new: 품절 + 이전 구매 이력 없음(대체상품을 같은 카테고리의 관련 제품으로)
+  const scenario = { soldOut: params.has('soldout'), noHistory: params.get('soldout') === 'new', noPackage: params.get('pkg') === 'none', couponFail: params.has('couponfail') };
   // 덴티움몰 / 임플란트 ▾ / SuperLine Ⅱ ▾ / Fixture — 마지막(현재 상품의 카테고리)은 셀렉트 없이 표시
   const crumbs = categoryCrumbs(product.categoryId);
   const last = crumbs[crumbs.length - 1];

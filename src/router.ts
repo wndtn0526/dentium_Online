@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
  *  - #/category/<id>                      : 상품 목록 (LNB · 브레드크럼 카테고리)
  *  - #/search/<검색어>                     : 통합검색 결과
  *  - #/events                              : 이벤트 전체보기
+ *  - #/events/<id>                         : 프로모션 상세
  *  - #/mypage                              : 마이페이지 첫 화면 · 주문내역
  *  - #/seminar/<id>[?state=closed|full|applied] : 세미나 상세 (쿼리는 신청 버튼 상태 확인용)
  *  - #/seminar/<id>/apply[?pay=fail|full|closed] : 세미나 신청 · 결제 (쿼리는 결제 결과 시나리오)
@@ -19,6 +20,7 @@ export type Route =
   | { name: 'category'; id: string }
   | { name: 'search'; q: string }
   | { name: 'events' }
+  | { name: 'promotion'; id: string }
   | { name: 'mypage' }
   | { name: 'seminar'; id: string; step: SeminarStep; params: URLSearchParams };
 
@@ -35,6 +37,9 @@ export const productHref = (slug: string) => `${PRODUCT}${encodeURIComponent(slu
 export const categoryHref = (id: string) => `${CATEGORY}${encodeURIComponent(id)}`;
 export const searchHref = (q: string) => `${SEARCH}${encodeURIComponent(q.trim())}`;
 export const eventsHref = EVENTS;
+export const promotionHref = (id: string) => `${EVENTS}/${encodeURIComponent(id)}`;
+/** 목업: 프로모션 상세 시안은 bright Implant 하나뿐이라 이벤트 링크를 모두 이 상세로 보냅니다. */
+export const demoPromotionHref = promotionHref('ev-bright');
 export const mypageHref = MYPAGE;
 export const seminarHref = (id: string, step: SeminarStep = 'detail', query = '') =>
   `${SEMINAR}${encodeURIComponent(id)}${step === 'detail' ? '' : `/${step}`}${query ? `?${query}` : ''}`;
@@ -62,6 +67,10 @@ function parse(hash: string): Route | null {
     return { name: 'search', q: decodeURIComponent(path.slice(SEARCH.length)) };
   }
   if (path === EVENTS) return { name: 'events' };
+  if (path.startsWith(`${EVENTS}/`)) {
+    const id = decodeURIComponent(path.slice(EVENTS.length + 1));
+    return id ? { name: 'promotion', id } : { name: 'events' };
+  }
   if (path === MYPAGE) return { name: 'mypage' };
   if (path.startsWith(SEMINAR)) {
     const [rawId, rawStep] = path.slice(SEMINAR.length).split('/');

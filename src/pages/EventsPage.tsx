@@ -6,6 +6,7 @@ import { SortMenu } from '../components/ui/SortMenu';
 import { eventSortOptions, filterEvents, formatPeriod, isEnded, statusOptions, type EventSort, type EventStatus } from '../data/events';
 import { useDocumentTitle } from './listing';
 import './EventsPage.css';
+import { demoPromotionHref } from '../router';
 
 /**
  * 이벤트 전체보기 — Figma 2946:40453
@@ -85,7 +86,7 @@ export function EventsPage() {
             const ended = isEnded(e);
             return (
               <li key={e.id}>
-                <a href="#" className={`events__card ${e.fit === 'contain' ? 'events__card--contain' : ''}`} style={e.bg ? { background: e.bg } : undefined} onClick={(ev) => ev.preventDefault()}>
+                <a href={demoPromotionHref} className={`events__card ${e.fit === 'contain' ? 'events__card--contain' : ''}`} style={e.bg ? { background: e.bg } : undefined}>
                   <img src={e.image} alt="" loading="lazy" decoding="async" />
                   <span className="sr-only">
                     {e.title} · {formatPeriod(e)} · {ended ? '종료' : '진행 중'}

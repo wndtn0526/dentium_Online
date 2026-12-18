@@ -14,6 +14,8 @@ import { demoProductHref } from '../router';
 
 export type ProductImage = { src: string; alt: string };
 
+export type SubstituteItem = { brand: string; name: string; price: string; image: string; href: string };
+
 export type ProductDetail = {
   slug: string;
   name: string;
@@ -36,8 +38,11 @@ export type ProductDetail = {
   purchaseHistory: PurchaseHistory;
   /** 쿠폰받기 Popover의 쿠폰 (Figma 2785:7553) */
   coupons: Coupon[];
-  /** 품절일 때 보여 줄 대체상품 */
-  substitute: { brand: string; name: string; price: string; image: string; href: string };
+  /**
+   * 품절일 때 보여 줄 대체상품 — Figma 메모 "대체상품 노출 로직"(3288:65855)
+   *  이전에 구매한 비슷한 제품이 있으면 그 제품(purchased), 없으면 같은 카테고리의 관련 제품(related)
+   */
+  substitute: { purchased: SubstituteItem | null; related: SubstituteItem[] };
 };
 
 export type Coupon = {
@@ -91,12 +96,14 @@ export const superlineFixture: ProductDetail = {
     { id: 'cp-new', rate: 10, name: '신제품 출시 기념 쿠폰', until: '2026. 12. 31' },
     { id: 'cp-bulk', rate: 5, name: '대량 구매 감사 쿠폰', minAmount: 300000, until: '2026. 12. 31' },
   ],
+  // 목업: 모든 상품은 SuperLine Ⅱ Fixture 상세로. 관련 제품(같은 Fixture 카테고리)은 샘플입니다.
   substitute: {
-    brand: 'IMPLANTIUM Ⅱ',
-    name: 'Fixture',
-    price: '110,000원~',
-    image: 'assets/products/im-fixture.png',
-    href: demoProductHref, // 목업: 모든 상품은 SuperLine Ⅱ Fixture 상세로
+    purchased: { brand: 'IMPLANTIUM Ⅱ', name: 'Fixture', price: '110,000원~', image: 'assets/products/im-fixture.png', href: demoProductHref },
+    related: [
+      { brand: 'IMPLANTIUM Ⅱ', name: 'Fixture', price: '110,000원~', image: 'assets/products/im-fixture.png', href: demoProductHref },
+      { brand: 'Bright Implant', name: 'Tissue Level Fixture', price: '30,800원', image: 'assets/products/tissue-level-fixture.jpg', href: demoProductHref },
+      { brand: 'Bright Implant', name: 'Bone Level Fixture', price: '30,800원', image: 'assets/products/bone-level-fixture.jpg', href: demoProductHref },
+    ],
   },
 };
 

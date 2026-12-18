@@ -393,6 +393,15 @@
 .pdp-sub__brand {
   color: var(--text-secondary);
 }
+/* 관련 제품이 여러 개면 같은 줄을 위아래로 — 줄 간격은 썸네일 · 정보 간격과 같은 Spacing/4 */
+.pdp-sub__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .pdp-sub__item {
   display: flex;
   align-items: center;

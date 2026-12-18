@@ -10,6 +10,8 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { SearchPage } from './pages/SearchPage';
 import { EventsPage } from './pages/EventsPage';
+import { PromotionPage } from './pages/PromotionPage';
+import { promotionDetail } from './data/promotion';
 import { MyPage } from './pages/MyPage';
 import { SeminarDetailPage } from './pages/SeminarDetailPage';
 import { SeminarApplyPage } from './pages/SeminarApplyPage';
@@ -85,6 +87,9 @@ function Page({ route }: { route: Route }) {
       return <SearchPage q={route.q} />;
     case 'events':
       return <EventsPage />;
+    case 'promotion':
+      // 목업: 프로모션 상세 시안은 bright Implant 하나뿐이라 어떤 id든 이 프로모션을 보여 줍니다.
+      return <PromotionPage promo={promotionDetail} />;
     case 'mypage':
       return <MyPage />;
     case 'seminar': {

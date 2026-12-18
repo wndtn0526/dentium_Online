@@ -16,9 +16,11 @@ type Props = {
   onChange: (id: string) => void;
   label: string;
   idPrefix: string;
+  /** 개수 배지 — state: 선택 Info · 기본 Gray / neutral: 모두 Neutral (프로모션 상세 3248:14303) */
+  countTone?: 'state' | 'neutral';
 };
 
-export function Tabs({ tabs, value, onChange, label, idPrefix }: Props) {
+export function Tabs({ tabs, value, onChange, label, idPrefix, countTone = 'state' }: Props) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKeyDown = (e: KeyboardEvent, index: number) => {
@@ -52,7 +54,7 @@ export function Tabs({ tabs, value, onChange, label, idPrefix }: Props) {
           >
             <span className="ds-tab__content">
               <span className={selected ? 't-label' : 't-body'}>{tab.label}</span>
-              {tab.count !== undefined && <Badge tone={selected ? 'info' : 'gray'}>{tab.count}</Badge>}
+              {tab.count !== undefined && <Badge tone={selected && countTone === 'state' ? 'info' : 'gray'}>{tab.count}</Badge>}
             </span>
             {selected && <span className="ds-tab__indicator" aria-hidden />}
           </button>

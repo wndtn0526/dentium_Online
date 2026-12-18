@@ -20,7 +20,7 @@ export const events: EventItem[] = [
   { id: 'ev-card', title: '덴티움몰 고객 특별 혜택 카드 무이자', image: 'assets/banners/card-installment.jpg', bg: '#73d2fe', fit: 'contain', start: '2026-12-01', end: '2026-12-31' },
   { id: 'ev-aoralscan', title: 'Aoralscan Elite Wireless 최대 15% 할인', image: 'assets/hero/banner-3.png', start: '2026-12-01', end: '2027-01-31' },
   { id: 'ev-external', title: '브라이트몰이 더 다양해집니다 — 외부 상품 판매 START', image: 'assets/hero/banner-4.png', start: '2026-11-15', end: '2027-02-28' },
-  { id: 'ev-bright', title: '내 임상에 딱 맞는 솔루션, bright Implant', image: 'assets/hero/banner-2.png', start: '2026-11-01', end: '2026-12-31' },
+  { id: 'ev-bright', title: '내 임상에 딱 맞는 솔루션, bright Implant', image: 'assets/hero/banner-2.png', start: '2026-12-01', end: '2026-12-31' }, // 기간: Figma 프로모션 상세 3248:14303
   { id: 'ev-car', title: '치과의사 전용 차량 리스', image: 'assets/banners/car-lease.jpg', bg: '#000c3d', fit: 'contain', start: '2026-11-01', end: '2027-03-31' },
   { id: 'ev-seminar', title: 'All in One 세미나 (2026. 12. 12)', image: 'assets/banners/all-in-one-seminar.jpg', bg: '#0b1903', fit: 'contain', start: '2026-10-01', end: '2026-12-12' },
   { id: 'ev-travel', title: '덴티움몰 고객 전용 여행 특가', image: 'assets/banners/travel-deal.jpg', bg: '#f9ffc1', fit: 'contain', start: '2026-09-01', end: '2026-10-31' },

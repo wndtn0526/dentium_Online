@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { heroBanners } from '../data/home';
 import { MEDIA, useMediaQuery } from '../hooks/useMediaQuery';
-import { eventsHref } from '../router';
+import { demoPromotionHref, eventsHref } from '../router';
 import './Hero.css';
 
 const INTERVAL = 5000;
@@ -57,7 +57,7 @@ export function Hero() {
         {slides.map((s, p) => (
           <a
             key={`${s.id}-${p}`}
-            href="#"
+            href={demoPromotionHref}
             className="hero__slide"
             aria-hidden={!visible(rels[p])}
             tabIndex={visible(rels[p]) ? 0 : -1}
