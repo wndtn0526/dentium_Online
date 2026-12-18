@@ -1,0 +1,498 @@
+/* 마이페이지 첫 화면 · 주문내역 — Figma MY-01 (1012:12624)
+ * 레이아웃 간격(16 · 24 · 12 · 8 · 4 · 32)은 Figma에서 변수 연결 없이 쓰인 값이라 px 그대로 둡니다.
+ * 변수에 연결된 곳(Footer Zone · 컴포넌트 안쪽)만 토큰을 씁니다. */
+
+/* 내용이 화면보다 짧을 때 Body(Wash 배경)가 푸터까지 남는 높이를 채웁니다.
+ * 늘어나는 것은 Body뿐이고 안의 카드 높이는 그대로입니다(그리드는 흐름대로). */
+.page-clip:has(> .mypage) {
+  display: flex;
+  flex-direction: column;
+}
+.mypage {
+  flex: 1 0 auto;
+  padding-block: 16px; /* Body 위아래 16 */
+  border-top: var(--border-width) solid var(--border-default); /* Body 위 테두리 1 (Figma 안쪽 선) */
+  background: var(--background-wash-on-web);
+}
+.mypage__layout {
+  display: grid;
+  grid-template-columns: var(--col-3) minmax(0, 1fr); /* 사이드 3컬럼(308) · 본문 9컬럼(956) */
+  gap: 16px;
+  align-items: stretch;
+}
+.mypage__main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.mypage-card {
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+  background: var(--core-background-surface);
+}
+/* "주문내역" · "총 N건" — H3, 글자색은 Figma에서 변수 없이 검정(#000) */
+.mypage__heading {
+  color: var(--unbound-mypage-heading);
+}
+
+/* ---------- 사이드 메뉴 ---------- */
+.mypage-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+.mypage-member {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+.mypage-member__head {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.mypage-member__hello {
+  display: flex;
+  flex-direction: column;
+}
+.mypage-member__hello .t-h5 {
+  color: var(--text-secondary);
+}
+.mypage-member__hello .t-h3 {
+  color: var(--text-primary);
+}
+.mypage-member__prepaid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mypage-member__amount {
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* Selector · size sm — 라벨(H5 · Text/Secondary) · Spacing/1 · 트리거(Element/Small · Border/Emphasized · Radius/Element · Spacing/1 · 2)
+   State focused → Core/Accent 테두리. hover 베리언트는 rest와 모양이 같습니다. */
+.ds-selector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.ds-selector__label {
+  color: var(--text-secondary);
+}
+.ds-selector__trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ds-selector__trigger select {
+  width: 100%;
+  height: var(--element-small);
+  padding: var(--spacing-1) calc(var(--spacing-2) * 2 + 20px) var(--spacing-1) var(--spacing-2);
+  border: var(--border-width) solid var(--border-emphasized);
+  border-radius: var(--radius-element);
+  background: var(--core-background-surface);
+  color: var(--text-secondary);
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+.ds-selector__trigger select:focus {
+  outline: none;
+  border-color: var(--core-accent);
+}
+.ds-selector__trigger select:focus-visible {
+  box-shadow: 0 0 0 2px var(--core-accent);
+}
+.ds-selector__chevron {
+  position: absolute;
+  right: var(--spacing-2);
+  color: var(--icon-secondary);
+  pointer-events: none;
+}
+
+.mypage-side__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 16px;
+}
+.mypage-side__section ul {
+  display: flex;
+  flex-direction: column;
+}
+/* Divider strong — 좌우 16 (Figma 인스턴스 여백) */
+.mypage-side__divider {
+  width: auto;
+  margin-inline: 16px;
+}
+/* SideNavSection 머리 — H5 · Text/Disabled. 높이 44 = 위아래 Spacing/1 × 2 + TitleContainer 24 */
+.mypage-side__title {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--spacing-1) * 4 + 24px);
+  color: var(--text-disabled);
+}
+.mypage-side__footer {
+  padding: var(--spacing-1) var(--spacing-4) var(--spacing-2);
+}
+.mypage-side__footer .ds-snav > .ds-icon {
+  color: var(--icon-primary);
+}
+
+/* ---------- 주문 현황 ---------- */
+.mypage-status {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+.mypage-status__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 16px;
+}
+.mypage-status__item {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.mypage-status__count {
+  color: var(--text-primary);
+}
+.mypage-status__count.is-zero {
+  color: var(--text-disabled);
+}
+.mypage-status__label {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.mypage-status__arrow {
+  flex-shrink: 0;
+  color: var(--icon-secondary);
+}
+.mypage-status__divider {
+  flex-shrink: 0;
+  width: var(--border-width);
+  height: 40px;
+  background: var(--border-default);
+}
+
+/* ---------- 기간 · 검색 ---------- */
+.mypage-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+}
+.mypage-filter__periods {
+  display: flex;
+  gap: 8px;
+}
+.mypage-filter__search {
+  display: flex;
+  flex: 1 1 280px;
+  gap: 12px;
+  min-width: 0;
+}
+/* PowerSearch / Trigger — Rest(Border/Emphasized) · Focused(Core/Accent), py Spacing/1-half · px Spacing/3 · gap Spacing/2
+   Figma 테두리는 안쪽 선이라 여백에서 테두리 두께를 뺍니다(높이 38). */
+.power-search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-width: 0;
+  padding: calc(var(--spacing-1-half) - var(--border-width)) calc(var(--spacing-3) - var(--border-width));
+  border: var(--border-width) solid var(--border-emphasized);
+  border-radius: var(--radius-element);
+  background: var(--core-background-surface);
+  cursor: text;
+}
+.power-search:focus-within {
+  border-color: var(--core-accent);
+}
+.power-search__icon {
+  flex-shrink: 0;
+  color: var(--icon-secondary);
+}
+.power-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  outline: none;
+}
+.power-search input::placeholder {
+  color: var(--text-secondary);
+}
+.power-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+/* ---------- 주문 목록 ---------- */
+.mypage-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: 24px;
+}
+.mypage-orders__count {
+  padding-inline: 24px;
+}
+.mypage-orders__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mypage-orders__tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-inline: 24px;
+}
+.mypage-orders__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.mypage-orders__empty {
+  padding: 40px 24px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* GroupHeader — Background/Wash On Web · 위아래 8 · 좌우 12 · 간격 16 (Figma 첫 묶음만 위아래 6) */
+.order-group__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: var(--background-wash-on-web);
+}
+.order-group__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.order-group__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+}
+.order-group__toggle .ds-icon {
+  color: var(--icon-primary);
+}
+/* 날짜 — 14 SemiBold · 줄 높이 자동 · 자간 0 · 고정 폭 88 (Figma 텍스트 스타일 없음, 변수 연결 없음) */
+.order-group__date {
+  width: 88px;
+  margin-right: -4px; /* 날짜 · 배지 사이 4 (버튼 간격 8에서 4를 뺌) */
+  line-height: normal;
+  letter-spacing: 0;
+  text-align: left;
+}
+.order-group__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+}
+.order-group__no {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.order-group__copy {
+  display: inline-flex;
+  padding: 3px;
+  margin: -3px;
+  border-radius: var(--radius-inner);
+  color: var(--icon-secondary);
+}
+.order-group__detail {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+/* 상품 행 — TableCell(Density Balanced · State Default/Hovered): 위아래 Spacing/2 · 좌우 Spacing/3, 아래 Border/Default 1 */
+.order-row {
+  display: grid;
+  grid-template-columns: 400px 100px 90px 130px 80px minmax(0, 1fr);
+  background: var(--core-background-surface);
+  box-shadow: inset 0 calc(var(--border-width) * -1) 0 var(--border-default);
+}
+.order-row:hover {
+  background: var(--core-overlay-hover);
+}
+.order-row__cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: var(--spacing-2) var(--spacing-3);
+  color: var(--text-primary);
+}
+.order-row__product {
+  gap: 8px;
+}
+.order-row__thumb {
+  flex-shrink: 0;
+  width: 57px;
+  height: 57px;
+}
+.order-row__names {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.order-row__name,
+.order-row__option {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.order-row__option {
+  color: var(--text-secondary);
+}
+.order-row__brand {
+  justify-content: center;
+}
+.order-row__qty,
+.order-row__price {
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+
+/* ---------- 반응형 ---------- */
+/* 1280 그리드보다 좁으면 상품 칸을 늘이고 나머지를 줄입니다. */
+@media (max-width: 1327px) {
+  .order-row {
+    grid-template-columns: minmax(0, 1fr) 80px 90px 112px 64px 120px;
+  }
+}
+
+/* 태블릿 이하: 사이드 메뉴를 본문 위로, 메뉴 묶음은 가로로 나눕니다. */
+@media (max-width: 1023px) {
+  .mypage__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mypage-side__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+  .mypage-side__top > .mypage-side__divider {
+    display: none;
+  }
+  .mypage-member {
+    border-right: var(--border-width) solid var(--border-emphasized);
+  }
+  .mypage-side__nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    align-content: start;
+    column-gap: 8px;
+  }
+  .mypage-side__footer {
+    border-top: var(--border-width) solid var(--border-default);
+  }
+}
+
+@media (max-width: 767px) {
+  .mypage-side__top {
+    display: block;
+  }
+  .mypage-side__top > .mypage-side__divider {
+    display: block;
+  }
+  .mypage-member {
+    border-right: 0;
+  }
+}
+
+/* 모바일: 카드 안쪽 여백 16, 현황은 가로 스크롤, 상품 행은 쌓기 */
+@media (max-width: 599px) {
+  .mypage-member,
+  .mypage-status,
+  .mypage-filter {
+    padding: 16px;
+  }
+  .mypage-orders {
+    padding-block: 16px;
+  }
+  .mypage-orders__count,
+  .mypage-orders__tools {
+    padding-inline: 16px;
+  }
+  .mypage-status__row {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mypage-status__item {
+    flex: 1 0 64px;
+  }
+  .mypage-filter__periods,
+  .mypage-filter .date-input,
+  .mypage-filter .date-input__field {
+    width: 100%;
+  }
+  .mypage-filter__periods > * {
+    flex: 1;
+  }
+  .mypage-filter__search {
+    flex-basis: 100%;
+  }
+  .order-group__head {
+    align-items: flex-start;
+  }
+  .order-row {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      'product product product'
+      'status brand date'
+      'qty qty price';
+    gap: 8px;
+    padding: 12px 16px;
+  }
+  .order-row__cell {
+    padding: 0;
+  }
+  .order-row__product {
+    grid-area: product;
+  }
+  .order-row__brand {
+    grid-area: brand;
+  }
+  .order-row__status {
+    grid-area: status;
+  }
+  .order-row__date {
+    grid-area: date;
+  }
+  .order-row__qty {
+    grid-area: qty;
+    justify-content: flex-start;
+  }
+  .order-row__price {
+    grid-area: price;
+  }
+}

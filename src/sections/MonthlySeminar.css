@@ -1,0 +1,338 @@
+/* Figma 프레임: 위 56 · 콘텐츠 · 아래 46 */
+/* Figma 2946:39391: 프레임 1068 고정 · 위 56 + 내용 974(탭 44) → 아래 38 */
+.seminar {
+  padding-block: 56px 38px;
+  background: var(--surface-card);
+}
+/* 콘텐츠 1280: Figma 1068 — 탭 전환 시 높이 고정 */
+@media (min-width: 1328px) {
+  .seminar { min-height: 1068px; }
+}
+.seminar__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.seminar__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.seminar__title { color: var(--text-primary); }
+.seminar__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.seminar__intro {
+  display: none;
+  color: var(--text-secondary);
+}
+.seminar__more {
+  display: flex;
+  flex-shrink: 0;
+}
+.seminar__more--compact {
+  display: none;
+}
+.seminar__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+/* 탭이 화면보다 길면 가로 스크롤 */
+.seminar__bar > .ds-tabs {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seminar__bar > .ds-tabs::-webkit-scrollbar {
+  display: none;
+}
+.seminar__bar > :not(.ds-tabs) {
+  flex-shrink: 0;
+}
+
+/* 2컬럼 띠배너 + 10컬럼 목록 (gap = 거터 16) */
+.seminar__body {
+  display: grid;
+  grid-template-columns: var(--col-2) var(--col-10);
+  column-gap: var(--grid-gutter);
+  align-items: stretch;
+}
+
+/* ---------- 세로 띠배너 · 덴티움 세미나 ---------- */
+.seminar-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  padding: 16px;
+  overflow: hidden;
+  border-radius: var(--radius-container);
+  background: var(--secondary-blue-900);
+  color: var(--text-on-dark);
+}
+/* 배경 이미지 — 50% (Figma 2946:39413, 원본 1024×1536의 가운데 35%를 잘라 둔 파일) */
+.seminar-banner__photo {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/seminar/seminar-bg.jpg') center / 100% 100% no-repeat;
+  opacity: 0.5;
+}
+/* 배경 그라데이션 — Blue/900 100% → Blue/700 40% → 0%(가운데) → 40% → Blue/900 100% */
+.seminar-banner__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--secondary-blue-900) 0%,
+    color-mix(in srgb, var(--secondary-blue-700) 40%, transparent) 25%,
+    color-mix(in srgb, var(--secondary-blue-700) 0%, transparent) 50%,
+    color-mix(in srgb, var(--secondary-blue-700) 40%, transparent) 75%,
+    var(--secondary-blue-900) 100%
+  );
+}
+.seminar-banner__copy,
+.seminar-banner__kinds {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.seminar-banner__copy { gap: 8px; }
+.seminar-banner__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.seminar-banner__kinds { gap: 16px; }
+.seminar-banner__kind {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.seminar-banner__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+.seminar-banner__kind-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ---------- 세미나 카드 ---------- */
+.seminar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* Card · Padding=compact (Spacing/1) */
+.seminar-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: var(--spacing-1);
+  border-radius: var(--radius-container);
+}
+/* 408 × 272 (3:2). 좁은 화면에서는 카드 폭의 절반까지 줄어듭니다. */
+.seminar-card__poster {
+  position: relative;
+  flex-shrink: 0;
+  width: min(408px, 50%);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-element);
+}
+.seminar-card__poster img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  max-width: none;
+}
+.seminar-card__poster.is-bordered::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: inherit;
+}
+
+.seminar-card__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.seminar-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.seminar-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.seminar-card__title { color: var(--text-primary); }
+.seminar-card__summary { color: var(--text-accent); }
+
+.seminar-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.seminar-card__detail {
+  display: flex;
+  gap: 8px;
+}
+.seminar-card__detail dt {
+  flex-shrink: 0;
+  width: 60px;
+  color: var(--text-secondary);
+}
+.seminar-card__detail dd {
+  min-width: 0;
+  color: var(--text-accent);
+}
+/* 데스크톱: Figma처럼 한 줄 — 카드보다 긴 값(장소 등)은 말줄임(전체 문구는 title) */
+@media (min-width: 1024px) {
+  .seminar-card__detail dd {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* 빈 상태 — EmptyState 패턴 */
+.seminar__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 280px;
+  padding: 16px;
+  color: var(--text-disabled);
+}
+
+/* ---------- Pad · Mobile (Figma 3003:7502 · 3003:9438) ----------
+ * 위아래 40(모바일 32) · 제목 줄(H1 + 전체보기) / 소개(Large Regular) / 탭(md 36) — 간격 8, 목록까지 20(모바일 16)
+ * 띠배너 없음 · 세로형 카드 280(안쪽 4 · 포스터 272 × 181 · 간격 12)을 화면 끝까지 가로 스크롤(간격 12) */
+@media (max-width: 1023px) {
+  .seminar {
+    min-height: 0;
+    padding-block: 40px;
+  }
+  .seminar__inner {
+    gap: 20px;
+  }
+  .seminar__intro {
+    display: block;
+  }
+  .seminar__more--compact {
+    display: flex;
+  }
+  .seminar__more--wide {
+    display: none;
+  }
+  .seminar__body {
+    display: block;
+  }
+  .seminar-banner {
+    display: none;
+  }
+
+  .seminar__list {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    margin-inline: calc(var(--content-edge) * -1);
+    padding-inline: var(--content-edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--content-edge);
+    scrollbar-width: none;
+  }
+  .seminar__list::-webkit-scrollbar {
+    display: none;
+  }
+  .seminar-card {
+    flex: 0 0 280px;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    scroll-snap-align: start;
+  }
+  .seminar-card__poster {
+    width: 100%;
+    aspect-ratio: 272 / 181;
+  }
+  .seminar-card__info {
+    flex: none;
+    gap: 12px;
+  }
+  /* 상태 배지 위 · 제목(Large 17/24, 한 줄 말줄임) 아래 */
+  .seminar-card__title-row {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .seminar-card__title {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-large);
+  }
+  .seminar-card__summary {
+    display: none;
+  }
+  .seminar-card__details {
+    gap: 4px;
+  }
+  .seminar-card__detail dt {
+    width: 44px;
+  }
+  .seminar-card__detail dd {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Pad · Mobile 카드에는 정원이 없습니다 */
+  .seminar-card__detail--wide-only {
+    display: none;
+  }
+  /* 일시는 두 줄까지, 넘치면 말줄임 (Figma: 회차가 여럿이면 줄바꿈) */
+  .seminar-card__detail--wrap dd {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+  .seminar__empty {
+    flex: 1;
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 599px) {
+  .seminar {
+    padding-block: 32px;
+  }
+  .seminar__inner {
+    gap: 16px;
+  }
+}

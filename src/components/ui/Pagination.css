@@ -1,0 +1,23 @@
+.ds-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.ds-pagination .xds-button {
+  min-width: var(--element-medium);
+}
+.ds-pagination__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-element);
+  color: var(--icon-primary);
+}
+.ds-pagination__arrow:disabled {
+  color: var(--core-accent-muted);
+  cursor: default;
+}

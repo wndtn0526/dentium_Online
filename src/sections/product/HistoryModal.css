@@ -1,0 +1,111 @@
+/* 이전 구매이력 모달 — Figma 2946:37386 */
+.history-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-4);
+}
+/* 딤 · 블러 — LNB 딤과 같은 값 */
+.history-modal__dim {
+  position: absolute;
+  inset: 0;
+  background: var(--core-overlay);
+  backdrop-filter: blur(4px);
+  cursor: default;
+}
+.history-modal__dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: min(840px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: var(--spacing-5);
+  border-radius: var(--radius-page);
+  background: var(--core-background-surface);
+  box-shadow: var(--elevation-high);
+}
+.history-modal__dialog:focus {
+  outline: none;
+}
+.history-modal__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.history-modal__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+.history-modal__title {
+  color: var(--core-accent);
+}
+.history-modal__product {
+  color: var(--text-secondary);
+}
+.history-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.history-modal__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+.history-modal__month {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: var(--text-primary);
+}
+.history-modal__sum {
+  display: flex;
+  gap: var(--spacing-4);
+  color: var(--text-primary);
+}
+.history-modal__table-wrap {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+}
+.history-modal__table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+.history-modal__table th,
+.history-modal__table td {
+  height: 40px;
+  padding: var(--spacing-2) var(--spacing-3);
+  text-align: left;
+  white-space: nowrap;
+}
+.history-modal__table th {
+  background: var(--core-background-muted);
+  color: var(--text-secondary);
+}
+.history-modal__table td {
+  color: var(--text-primary);
+}
+.history-modal__table th:nth-child(1),
+.history-modal__table th:nth-child(2) { width: 120px; }
+.history-modal__table th:nth-child(3),
+.history-modal__table th:nth-child(4),
+.history-modal__table th:nth-child(6),
+.history-modal__table th:nth-child(7) { width: 100px; }
+.history-modal__table .is-num {
+  text-align: right;
+}
+.history-modal__table .history-modal__empty {
+  height: 80px;
+  color: var(--text-secondary);
+  text-align: center;
+}

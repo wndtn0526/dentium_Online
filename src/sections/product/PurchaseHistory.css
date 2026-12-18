@@ -1,0 +1,99 @@
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.history__muted {
+  color: var(--text-secondary);
+}
+
+/* ---------- 머리: 달 이동 + 요약 ---------- */
+.history__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.history__controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* Ghost · MD · Icon Only 를 줄인 Figma 인스턴스(28 · 아이콘 15) */
+.history__nav.xds-button--icon-only {
+  width: 28px;
+  height: 28px;
+}
+.history__nav .xds-button__icon,
+.history__nav .xds-button__icon img {
+  width: 15px;
+  height: 15px;
+}
+.history__month {
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.history__summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.history__summary .t-h4 {
+  color: var(--text-primary);
+}
+
+/* ---------- 월 표 (테두리 없음) — 1~6월 / 7~12월 두 줄, 줄 사이 8 · 달 이름 줄 28 · 구매 수 줄 40 ---------- */
+/* position: relative — 표 안 sr-only(절대 위치)가 페이지를 넓히지 않게 */
+.history__table {
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+.history__table th {
+  height: 28px;
+  padding: 0;
+  color: var(--text-secondary);
+  font-weight: 400;
+  white-space: nowrap;
+}
+/* 두 번째 줄(7~12월) 위 간격 8 */
+.history__table tbody + tbody th {
+  height: 36px;
+  padding-top: 8px;
+}
+.history__th {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+/* 선택한 달 배지 — 글자를 Body로 (Figma 3102:14417) */
+.history__th .ds-badge {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+}
+.history__table td {
+  height: 40px;
+  padding: 0;
+  color: var(--text-primary);
+}
+
+/* ---------- 바닥 ---------- */
+.history__foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 8px;
+}
+.history__all {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}

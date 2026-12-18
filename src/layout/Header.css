@@ -1,0 +1,185 @@
+/* 헤더 자리 — 태블릿 이하에서 전체 헤더를 화면 위에 고정(is-pinned)해도 본문이 그대로 있도록 높이를 잡아 둡니다. */
+.site-header-slot {
+  min-height: var(--site-header-h, auto);
+}
+
+.site-header {
+  position: relative;
+  z-index: 50;
+  /* Figma drop-shadow: 0 2 6 · 0 1 1 (Effects/Elevation Shadow) */
+  box-shadow: 0 2px 6px var(--effects-elevation-shadow), 0 1px 1px var(--effects-elevation-shadow);
+}
+
+/* ---------- GNB 영역 (112.5) ---------- */
+.gnb {
+  background: var(--core-background-surface);
+}
+/* 높이 112.5 = 위 32 + 검색 영역 64.5(위 3.5 + 검색바 61) + 아래 16 — 메인 · 서브 페이지 공통 */
+.gnb__inner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 32px 16px;
+}
+.gnb__left {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+  padding-top: 3.5px;
+}
+/* 메뉴(Ghost Button)와 같은 상태 속성 */
+.state-overlay {
+  background-color: var(--core-background-surface);
+}
+.state-overlay:hover {
+  background-image: linear-gradient(var(--core-overlay-hover), var(--core-overlay-hover));
+}
+.state-overlay:active,
+.state-overlay.is-active {
+  background-image: linear-gradient(var(--core-overlay-pressed), var(--core-overlay-pressed));
+}
+
+/* 로고: 호버·프레스 상태 없이 클릭 영역만 (로고 + 좌우 8 · 높이 56). 레이아웃 위치는 유지 */
+.gnb__logo {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding-inline: 8px;
+  margin-inline: calc(8px * -1);
+  border-radius: var(--radius-element);
+}
+
+.gnb__utils {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 16px;
+}
+.gnb__alarm {
+  position: relative;
+}
+
+.icon-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--icon-box-radius);
+  color: var(--text-accent);
+  white-space: nowrap;
+}
+
+/* ---------- Header 영역 (56) ---------- */
+.header-menu {
+  height: 56px;
+  background: var(--core-background-surface);
+}
+/* 메뉴가 화면보다 길면 가로로 스크롤합니다(태블릿·모바일). */
+.header-menu__inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.header-menu__inner::-webkit-scrollbar {
+  display: none;
+}
+.header-menu__inner > * {
+  flex-shrink: 0;
+}
+
+/* ---------- Tablet (Figma 3003:7502 GNB 92 = 위 16 + 아이콘 박스 64 + 아래 12) ---------- */
+@media (max-width: 1023px) {
+  .gnb__inner {
+    gap: 16px;
+    padding-block: 16px 12px;
+  }
+  .gnb__left {
+    gap: 16px;
+  }
+  .gnb__logo {
+    flex-shrink: 0;
+    width: 128px;
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+}
+
+/* ---------- Foldable 펼침 · Mobile (Figma 3003:9438 GNB 133 = 8 + 상단 바 56 + 8 + 검색 49 + 12)
+ * 1줄: 로고 · 아이콘 36(라벨 없음, 간격 4) / 2줄: 검색(전체 폭) ---------- */
+@media (max-width: 767px) {
+  .gnb__inner {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 8px;
+    padding-block: 8px 12px;
+  }
+  .gnb__left {
+    display: contents;
+  }
+  .gnb__logo {
+    height: 56px;
+  }
+  .gnb__utils {
+    gap: 4px;
+  }
+  .gnb .icon-box {
+    width: 36px;
+    height: 36px;
+  }
+  .gnb .icon-box__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .gnb .search {
+    order: 1;
+    flex-basis: 100%;
+  }
+  /* 알림 팝오버는 GNB 전체 폭 기준으로, 상단 바(8 + 56) 바로 아래에 펼칩니다 */
+  .gnb .gnb__alarm {
+    position: static;
+  }
+}
+
+/* 메뉴 줄 — Ghost LG(Pad 36) · Tablet 간격 8 / Foldable 펼침 · Mobile 간격 0 (Figma Header_Menu) */
+@media (max-width: 767px) {
+  .header-menu__inner {
+    gap: 0;
+  }
+}
+
+/* ---------- 스크롤 중 위로 올렸을 때 (태블릿 이하, Figma 3049:20205 메모) ----------
+ * "위로 살짝 올리면 전체 헤더가 다시 내려와요" — 전체 헤더를 화면 위에 고정하고 위에서 내려옵니다. */
+@media (max-width: 1023px) {
+  .site-header.is-pinned {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 61;
+    animation: site-header-drop 0.2s ease;
+  }
+}
+@keyframes site-header-drop {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header.is-pinned {
+    animation: none;
+  }
+}

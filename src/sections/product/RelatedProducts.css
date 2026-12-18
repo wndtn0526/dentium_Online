@@ -1,0 +1,34 @@
+.pdp-related {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.pdp-related__list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+/* Card · compact — 썸네일은 카드 안쪽 여백(Spacing/1) 안에 들어갑니다(인기 제품 카드처럼 가장자리까지 채우지 않음). */
+.pdp-related .product-card--vertical {
+  width: auto;
+}
+.pdp-related .product-card--vertical .product-card__media {
+  margin-inline: 0;
+}
+.pdp-related .product-card--vertical .product-card__thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+@media (max-width: 1023px) {
+  .pdp-related__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .pdp-related__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
