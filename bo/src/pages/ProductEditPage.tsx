@@ -288,34 +288,35 @@ function Editor({ saved }: { saved: Product }) {
             <Files draft={draft} patch={patch} />
           </section>
         </div>
-        <span className="bo-edit__vr" aria-hidden />
-
-        {/* 오른쪽: 사이트 미리보기 · 조회 통계 */}
-        <aside className="bo-edit__side" aria-label="사이트 미리보기와 조회 통계">
-          <SitePreview product={draft} categories={categories} products={products} />
-          <Divider />
-          <div className="bo-stats">
-            <h2 className="t-h2">조회 통계</h2>
-            <dl>
-              <div>
-                <dt className="t-large-regular">조회</dt>
-                <dd className="t-large">{draft.views.toLocaleString()}회</dd>
-              </div>
-              <div>
-                <dt className="t-large-regular">Q&amp;A</dt>
-                <dd className="t-large">{draft.qna}건</dd>
-              </div>
-              <div>
-                <dt className="t-large-regular">마지막 수정</dt>
-                <dd className="t-large">{saved.updatedAt.replace(/-/g, '. ')}</dd>
-              </div>
-            </dl>
-            <button type="button" className="bo-stats__history t-label" onClick={() => setDialog('history')}>
-              변경 이력 보기
-              <BoIcon name="chevron-right" size={16} />
-            </button>
-          </div>
-        </aside>
+        {/* 오른쪽 묶음(Figma Frame 188): Divider · 간격 24 · 사이트 미리보기 · 조회 통계 */}
+        <div className="bo-edit__right">
+          <span className="bo-edit__vr" aria-hidden />
+          <aside className="bo-edit__side" aria-label="사이트 미리보기와 조회 통계">
+            <SitePreview product={draft} categories={categories} products={products} />
+            <Divider />
+            <div className="bo-stats">
+              <h2 className="t-h2">조회 통계</h2>
+              <dl>
+                <div>
+                  <dt className="t-large-regular">조회</dt>
+                  <dd className="t-large">{draft.views.toLocaleString()}회</dd>
+                </div>
+                <div>
+                  <dt className="t-large-regular">Q&amp;A</dt>
+                  <dd className="t-large">{draft.qna}건</dd>
+                </div>
+                <div>
+                  <dt className="t-large-regular">마지막 수정</dt>
+                  <dd className="t-large">{saved.updatedAt.replace(/-/g, '. ')}</dd>
+                </div>
+              </dl>
+              <button type="button" className="bo-stats__history t-label" onClick={() => setDialog('history')}>
+                변경 이력 보기
+                <BoIcon name="chevron-right" size={16} />
+              </button>
+            </div>
+          </aside>
+        </div>
       </div>
 
       {dialog === 'history' && (
