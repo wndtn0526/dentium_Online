@@ -13,7 +13,7 @@ import { categoryPath, formatDate, hasLang, LANGS, langCode, STATUSES, statusLab
 import { href } from '../router';
 import { moveProducts, setStatus, toast, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
-import { RadioItem, SearchInput, useDismiss } from '../ui/controls';
+import { RadioItem, SearchInput, StatusChip, useDismiss } from '../ui/controls';
 import { PageHead } from './PageHead';
 import { NewProductModal } from './NewProductModal';
 import './ProductListPage.css';
@@ -346,20 +346,6 @@ export function ProductListPage() {
 }
 
 /** 상태 칩 — Token MD + 개수 Badge(전체 Info · 공개 Green · 준비 중 Yellow · 숨김 Gray) */
-function StatusChip({ label, count, active, tone, onClick }: { label: string; count: number; active: boolean; tone: 'info' | 'green' | 'yellow' | 'gray'; onClick: () => void }) {
-  const badgeTone = tone === 'info' && !active ? 'gray' : tone;
-  return (
-    <TokenButton
-      tone={active ? 'blue' : 'default'}
-      size="md"
-      aria-pressed={active}
-      onClick={onClick}
-      endIcon={<span className={`ds-badge ds-badge--${badgeTone} t-supporting`}>{count}</span>}
-    >
-      {label}
-    </TokenButton>
-  );
-}
 
 /** 하단 플로팅 바 — 선택한 제품에 한꺼번에 하는 작업 */
 function FloatingBar({

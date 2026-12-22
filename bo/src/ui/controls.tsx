@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode, type DragEvent, type KeyboardEvent } from 'react';
 import { FieldLabel } from '../../../src/components/ui/Field';
+import { Badge } from '../../../src/components/ui/Badge';
+import { TokenButton } from '../../../src/components/ui/Token';
 import { BoIcon } from './BoIcon';
 import './controls.css';
 
@@ -534,5 +536,29 @@ export function Toast({ text }: { text: string }) {
     <div className="bo-toast t-label" role="status">
       {text}
     </div>
+  );
+}
+
+/**
+ * 개수 토큰 — Token(MD) + Badge(Pill). 고르면 Token Color=Blue.
+ * 제품 목록 상태 칩 · 대시보드 할 일 칩에서 씁니다. "전체"(info)는 고르지 않았을 때 Neutral 배지.
+ */
+export function StatusChip({
+  label,
+  count,
+  active,
+  tone,
+  onClick,
+}: {
+  label: string;
+  count: number;
+  active: boolean;
+  tone: 'info' | 'green' | 'blue' | 'yellow' | 'gray';
+  onClick: () => void;
+}) {
+  return (
+    <TokenButton tone={active ? 'blue' : 'default'} size="md" aria-pressed={active} onClick={onClick} endIcon={<Badge tone={tone === 'info' && !active ? 'gray' : tone}>{count}</Badge>}>
+      {label}
+    </TokenButton>
   );
 }

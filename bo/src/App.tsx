@@ -8,14 +8,15 @@ import { useStore } from './store';
 import { ProductListPage } from './pages/ProductListPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { ProductEditPage } from './pages/ProductEditPage';
+import { DashboardPage } from './pages/DashboardPage';
 
 /**
- * 메뉴 — Figma SideNav(현황 · 제품 관리 · 사이트 관리 · 콘텐츠 · 통계 · 설정)
+ * 메뉴 — Figma SideNav(대시보드 · 제품 관리 · 사이트 관리 · 콘텐츠 · 통계 · 설정)
  * 묶음의 하위 메뉴는 같은 페이지의 사이트맵(현행 BO 메뉴 · FO 초안 기준 추가)에서 가져왔습니다.
  */
 type MenuItem = { key: string; label: string; children?: { key: string; label: string }[] };
 export const MENU: MenuItem[] = [
-  { key: 'dashboard', label: '현황' },
+  { key: 'dashboard', label: '대시보드' },
   { key: 'products', label: '제품 관리' },
   { key: 'site', label: '사이트 관리' },
   { key: 'content', label: '콘텐츠', children: [{ key: 'notice', label: '공지사항' }, { key: 'faq', label: 'FAQ' }, { key: 'guide', label: '직구 가이드' }] },
@@ -26,7 +27,7 @@ export const MENU: MenuItem[] = [
     children: [{ key: 'terms', label: '이용약관' }, { key: 'footer', label: '푸터 정보' }, { key: 'log', label: '작업 이력' }, { key: 'account', label: '내 계정' }],
   },
 ];
-/** 사이트 관리 · 현황은 메뉴 안 탭으로 나뉘는 화면 — 사이트맵 기준 */
+/** 사이트 관리는 메뉴 안 탭으로 나뉘는 화면 — 사이트맵 기준 */
 const MENU_TABS: Record<string, string[]> = {
   site: ['배너', 'BEST', '신제품', '기획전', '술식별 큐레이션', '이달의 라인', '추천 제품'],
 };
@@ -40,7 +41,8 @@ const menuLabel = (key: string) => {
   return { label: key, parent: null };
 };
 
-const groupOf = (route: BoRoute) => (route.name === 'menu' ? MENU.find((m) => m.children?.some((c) => c.key === route.key))?.key ?? route.key : 'products');
+const groupOf = (route: BoRoute) =>
+  route.name === 'dashboard' ? 'dashboard' : route.name === 'menu' ? (MENU.find((m) => m.children?.some((c) => c.key === route.key))?.key ?? route.key) : 'products';
 
 export default function App() {
   const route = useRoute();
@@ -49,6 +51,7 @@ export default function App() {
     <div className="bo-app">
       <SideNav route={route} />
       <main className="bo-main">
+        {route.name === 'dashboard' && <DashboardPage tab={route.tab} />}
         {route.name === 'products' && <ProductListPage />}
         {route.name === 'categories' && <CategoryPage selectedId={route.id} />}
         {route.name === 'edit' && <ProductEditPage key={route.id} id={route.id} />}
@@ -109,7 +112,7 @@ function SideNav({ route }: { route: BoRoute }) {
                     label={m.label}
                     labelStyle="t-label"
                     tone="brand"
-                    href={m.key === 'products' ? href.products : href.menu(m.key)}
+                    href={m.key === 'products' ? href.products : m.key === 'dashboard' ? href.dashboard() : href.menu(m.key)}
                     selected={current === m.key}
                   />
                 </li>
@@ -131,7 +134,7 @@ function MenuPlaceholder({ menuKey }: { menuKey: string }) {
   return (
     <div className="bo-page">
       <div className="bo-head">
-        <Breadcrumbs items={[{ label: '홈', href: href.products }, ...(parent ? [{ label: parent }] : []), { label }]} />
+        <Breadcrumbs items={[{ label: '홈', href: href.home }, ...(parent ? [{ label: parent }] : []), { label }]} />
         <div className="bo-head__row">
           <h1 className="bo-head__title t-h1">{label}</h1>
         </div>

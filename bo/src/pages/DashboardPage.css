@@ -1,0 +1,438 @@
+/* 대시보드 — Figma 3459:7965 (해야 할 일 3461:42022 · 통계 3468:45788)
+ * 레이아웃 간격(24 · 16 · 8 · 6 · 4)과 카드 radius 12는 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다.
+ * 변수에 묶이지 않은 색은 아래 --unbound-dash-* 로 둡니다. */
+.bo-dash-page {
+  --unbound-dash-text: #262626; /* 표 안 제목 · 제품명 · 그래프 선/점/값 */
+  --unbound-dash-sub: #595959; /* 카테고리 · 안내 문구 · 범례 · 날짜 */
+  --unbound-dash-muted: #8c8c8c; /* "이전 7일 …" · 눈금 숫자 */
+  --unbound-dash-prev: #a3a3a3; /* 이전 7일 선 */
+  --unbound-dash-base: #d9d9d9; /* 그래프 0 눈금 · 통계 탭 요약 구분선 */
+  --unbound-dash-grid: #ececec; /* 그래프 눈금 */
+  --unbound-dash-ring: #ffffff; /* 그래프 점 바깥 2px */
+  gap: 0; /* 머리 Divider 바로 아래에서 본문 줄이 시작 (본문 칸 위 여백 24) */
+  padding-bottom: 0;
+}
+.bo-dash-page h2,
+.bo-dash-page p {
+  margin: 0;
+}
+
+/* ---------- 본문 줄: 왼쪽(flex) | 세로 Divider 1 | 요약 400 ---------- */
+.bo-dash {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 401px;
+  min-height: calc(100vh - 137px); /* 머리(위 48 + 89) 아래를 화면 끝까지 — 세로 Divider가 바닥까지 닿게 */
+}
+.bo-dash__main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 24px 0 48px;
+}
+.bo-dash__side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 24px 0 48px 24px;
+  border-left: var(--border-width) solid var(--border-default); /* Divider Orientation=vertical */
+}
+.bo-dash__block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* 최근 변경: 제목 · 목록 */
+  min-width: 0;
+}
+.bo-dash__block--table,
+.bo-dash__chart-block {
+  gap: 16px;
+}
+.bo-dash__sub {
+  color: var(--text-secondary);
+}
+/* 글자 링크 — Label Text · Core/Accent */
+.bo-dash__link {
+  flex: none;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--core-accent);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ---------- 해야 할 일: 칩 줄(오른쪽 여백 24) · 간격 8 · 표 ---------- */
+.bo-dash__todo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.bo-dash__chips {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  padding-right: 24px;
+}
+.bo-dash__chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bo-dash__chip-list .ds-badge {
+  min-width: 0;
+}
+
+/* ---------- 표 — TableHeaderCell Density=Compact · TableCell Density=Spacious ---------- */
+.bo-dtable {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.bo-dtable__row {
+  display: grid;
+  grid-template-columns: var(--cols);
+}
+.bo-dtable--todo {
+  --cols: 120px minmax(0, 1fr) 120px 113px; /* 구분 · 할 일 · 날짜 · 버튼 (1163 기준) */
+}
+.bo-dtable--top {
+  /* 순위 80 · 제품 400 · 카테고리 400 · 제품 조회 · 견적 문의 — 1163에서 Figma 폭, 좁아지면 같은 비율로 */
+  --cols: 80px minmax(0, 400fr) minmax(0, 400fr) minmax(96px, 141.5fr) minmax(96px, 141.5fr);
+}
+.bo-dtable__th,
+.bo-dtable__td {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+  box-shadow: inset 0 -1px 0 var(--border-default); /* 아래 1px — 높이에 더하지 않음 */
+}
+.bo-dtable__th {
+  gap: var(--spacing-2);
+  height: 28px;
+  padding: var(--spacing-1) var(--spacing-2);
+  background: var(--core-background-muted);
+  color: var(--text-secondary);
+}
+.bo-dtable__td {
+  gap: var(--spacing-2);
+  height: 44px;
+  padding: 0 var(--spacing-4); /* 위아래 Spacing/3 + 20 = 44 */
+  color: var(--text-primary);
+}
+.bo-dtable__th--end,
+.bo-dtable__td--end {
+  justify-content: flex-end;
+}
+.bo-dash__task {
+  gap: 8px;
+}
+.bo-dash__task-title {
+  flex: none;
+  color: var(--unbound-dash-text);
+}
+.bo-dash__task-sub {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+}
+
+/* ---------- 최근 변경 — 위 1px 선 · 줄 44 (이름 120 · 내용 · 시간 104) ---------- */
+.bo-dash__changes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-width) solid var(--border-default);
+}
+.bo-dash__change {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 104px;
+  align-items: center;
+  height: 44px;
+  box-shadow: inset 0 -1px 0 var(--border-default);
+}
+.bo-dash__change > * {
+  min-width: 0;
+  padding: 0 var(--spacing-4);
+  white-space: nowrap;
+}
+.bo-dash__who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bo-dash__what {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bo-dash__when {
+  text-align: right;
+}
+/* Avatar Size=XSmall · Content=Initials — 24 · r7 · Core/Neutral · 10 Medium 대문자 Text/Secondary */
+.bo-avatar-xs {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--core-neutral);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 12px;
+  text-transform: uppercase;
+}
+
+/* ---------- 오른쪽 요약 — 묶음 간격 16 · 묶음 사이 Divider (간격 24) ---------- */
+.bo-dash__group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.bo-dash__group-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bo-dash__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  white-space: nowrap;
+}
+.bo-dash__label {
+  color: var(--text-secondary);
+}
+.bo-dash__note {
+  color: var(--unbound-dash-sub);
+}
+.bo-dash__rule {
+  flex: none;
+  margin: 0;
+}
+.bo-dash__rule--raw {
+  height: 1px;
+  border: 0;
+  background: var(--unbound-dash-base);
+}
+.bo-dash__lang {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bo-dash__lang-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bo-dash__pct {
+  color: var(--text-disabled);
+}
+.bo-dash__bar {
+  position: relative;
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--core-accent-muted);
+}
+.bo-dash__bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+  background: var(--core-overlay);
+}
+
+/* ---------- 통계: 지표 카드 4개 (간격 8 · 오른쪽 여백 24) ---------- */
+.bo-dash__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding-right: 24px;
+}
+.bo-kpi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: calc(24px - var(--border-width)); /* Figma 테두리는 안쪽 — 카드 높이 128 */
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 12px;
+  background: var(--core-background-surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+/* 고른 카드 — Core/Accent 테두리 + 안쪽 3px 링(Input Ring/Focus) */
+.bo-kpi.is-selected {
+  border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+}
+.bo-kpi__compare {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.bo-kpi__prev {
+  color: var(--unbound-dash-muted);
+}
+
+/* ---------- 통계: 그래프 (제목 줄 · 간격 16 · 그래프 256) ---------- */
+.bo-dash__chart-block {
+  padding-right: 24px;
+}
+.bo-chart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bo-chart__legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--unbound-dash-sub);
+}
+.bo-chart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.bo-chart__key-line {
+  stroke: var(--unbound-dash-text);
+  stroke-width: 2;
+}
+.bo-chart__key-line.is-prev {
+  stroke: var(--unbound-dash-prev);
+  stroke-dasharray: 4 3;
+}
+.bo-chart {
+  position: relative;
+  height: 256px;
+}
+.bo-chart__grid {
+  position: absolute;
+  right: 0;
+  left: 40px;
+  height: 1px;
+  background: var(--unbound-dash-grid);
+}
+.bo-chart__grid.is-base {
+  background: var(--unbound-dash-base);
+}
+.bo-chart__tick {
+  position: absolute;
+  top: -8px;
+  right: calc(100% + 10px); /* 숫자 오른쪽 끝 x 30 */
+  color: var(--unbound-dash-muted);
+  white-space: nowrap;
+}
+.bo-chart__lines {
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: calc(100% - 40px);
+  height: 256px;
+  overflow: visible;
+}
+.bo-chart__cur,
+.bo-chart__prev {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.bo-chart__cur {
+  stroke: var(--unbound-dash-text);
+}
+.bo-chart__prev {
+  stroke: var(--unbound-dash-prev);
+  stroke-dasharray: 5 4;
+}
+/* 점 8 · 바깥 2px 흰 테두리 — 값 글자는 점 위 4 */
+.bo-chart__point {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--unbound-dash-text);
+  box-shadow: 0 0 0 2px var(--unbound-dash-ring);
+}
+.bo-chart__value {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  color: var(--unbound-dash-text);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.bo-chart__day {
+  position: absolute;
+  top: 238px;
+  color: var(--unbound-dash-sub);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ---------- 통계: 많이 본 제품 ---------- */
+.bo-dash__product {
+  gap: 16px; /* 썸네일 32 · 간격 8 · (빈 글자) · 간격 8 · 제품명 */
+}
+.bo-dash__product-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--unbound-dash-text);
+  text-decoration: none;
+  text-overflow: ellipsis;
+}
+.bo-dash__cat {
+  color: var(--unbound-dash-sub);
+}
+
+/* ---------- 좁은 화면: 요약을 본문 아래로 (본문 칸이 843 아래로 줄어드는 폭부터) ---------- */
+@media (max-width: 1599px) {
+  .bo-dash {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .bo-dash__main {
+    padding-bottom: 24px;
+  }
+  .bo-dash__side {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    align-items: start;
+    gap: 24px 32px;
+    padding: 24px 0 48px;
+    border-top: var(--border-width) solid var(--border-default);
+    border-left: 0;
+  }
+  .bo-dash__rule {
+    display: none;
+  }
+  .bo-dash__chips,
+  .bo-dash__kpis,
+  .bo-dash__chart-block {
+    padding-right: 0;
+  }
+}
+@media (max-width: 1199px) {
+  .bo-dash__kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

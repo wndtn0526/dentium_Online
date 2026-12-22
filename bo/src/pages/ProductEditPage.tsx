@@ -164,7 +164,7 @@ function Editor({ saved }: { saved: Product }) {
     <div className="bo-page bo-edit">
       <div className="bo-top">
         <div className="bo-head">
-          <Breadcrumbs items={[{ label: '홈', href: href.products }, { label: '제품 관리', href: href.products }]} />
+          <Breadcrumbs items={[{ label: '홈', href: href.home }, { label: '제품 관리', href: href.products }]} />
           <div className="bo-head__row">
             <h1 className="bo-head__title t-h1">
               <span className="bo-edit__name">{draft.name.trim() || '제품명 없음'}</span>
