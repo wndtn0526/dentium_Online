@@ -1,0 +1,231 @@
+/* ==========================================================================
+   덴티움 일본법인 BO — Figma "[BO] 일본법인"(3287:62741)
+   BO 프레임은 디자인 시스템 컬렉션 모드를 Typography · Spacing = "Pad · Mobile", Size = "BO · Pad · Mobile" 로 씁니다.
+   메인 사이트 tokens.css는 이 값을 1023px 이하에서만 쓰므로, BO에서는 화면 폭과 상관없이 항상 이 모드로 둡니다.
+   ========================================================================== */
+:root {
+  --spacing-1: 4px;
+  --spacing-1-half: 6px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+
+  --element-small: 28px;
+  --element-medium: 32px;
+  --element-large: 36px;
+
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 17px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 29px;
+  --font-size-4xl: 35px;
+  --line-height-h6: 16px;
+  --line-height-body: 20px;
+  --line-height-large: 24px;
+  --line-height-h2: 28px;
+  --line-height-h1: 32px;
+  --line-height-display3: 36px;
+  --line-height-display2: 44px;
+
+  --bo-nav-width: 260px; /* SideNav 260 */
+  --bo-page-pad: 48px; /* content body 안쪽 48 (변수 없음) */
+}
+
+body {
+  background: var(--core-background-surface);
+}
+
+/* 텍스트 스타일 "Label Text"는 Pretendard Medium(500) */
+.t-label {
+  font-weight: 500;
+}
+
+/* ---------- 앱 틀 ---------- */
+.bo-app {
+  min-height: 100vh;
+}
+.bo-nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: var(--bo-nav-width);
+  border-right: var(--border-width) solid var(--border-default);
+  background: var(--core-background-surface);
+}
+.bo-nav__items {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: var(--spacing-1) var(--spacing-2);
+  overflow-y: auto;
+}
+.bo-nav__profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+}
+.bo-avatar {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+.bo-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+.bo-avatar::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--core-background-surface);
+  border-radius: 50%;
+  background: var(--status-success);
+}
+.bo-nav__name {
+  margin: 0;
+  font-size: 14px; /* 텍스트 스타일 없이 Bold 14/20 */
+  line-height: 20px;
+  font-weight: 700;
+}
+.bo-nav__role {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.bo-nav__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-nav__head {
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--text-secondary);
+}
+.bo-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-nav__list .ds-snav {
+  width: 100%;
+}
+.bo-nav__chev {
+  display: inline-flex;
+  margin-right: var(--spacing-2);
+  transition: transform 0.15s;
+}
+.bo-nav__chev.is-open {
+  transform: rotate(180deg);
+}
+.bo-nav__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+}
+.bo-nav__foot {
+  padding: var(--spacing-1) var(--spacing-2) var(--spacing-2);
+  border-top: var(--border-width) solid var(--border-default);
+}
+.bo-nav__foot .ds-snav {
+  width: 100%;
+  text-decoration: none;
+}
+
+.bo-main {
+  min-width: 0;
+  margin-left: var(--bo-nav-width);
+}
+.bo-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* content body 간격 24 */
+  padding: var(--bo-page-pad);
+}
+
+/* ---------- 페이지 머리: 브레드크럼 · 제목 · 탭 ---------- */
+.bo-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-head__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+}
+.bo-head__title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+}
+.bo-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 버튼 글자 뒤에 붙는 chevron — Button 간격 Spacing/2 */
+.xds-button__label:has(> .ds-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+/* ---------- 공용: 섹션 제목 ---------- */
+.bo-sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bo-sec-head h2,
+.bo-sec-head p {
+  margin: 0;
+}
+.bo-sec-head__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+/* ---------- 플레이스홀더(아직 Figma가 없는 메뉴) ---------- */
+.bo-empty {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 320px;
+  border: var(--border-width) dashed var(--border-emphasized);
+  border-radius: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.bo-empty p {
+  margin: 0;
+}

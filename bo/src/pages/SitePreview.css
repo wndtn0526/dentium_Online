@@ -1,0 +1,304 @@
+/* ==========================================================================
+   사이트 미리보기 — Figma 3441:32678(목록 카드) · 3414:17912(상세)
+   카드 틀(Card · Thumbnail · Token · Button · 가격 안내 상자)은 라이브러리 변수를 쓰고,
+   그 아래 사이트 와이어프레임은 Figma에서 변수 없이 회색을 써서(#e5e5e5 · #d9d9d9 · #8c8c8c · #595959 · #262626)
+   그 값을 아래 --unbound-pv-* 로 그대로 둡니다.
+   ========================================================================== */
+.bo-pv {
+  --unbound-pv-fill: #e5e5e5;
+  --unbound-pv-line: #d9d9d9;
+  --unbound-pv-muted: #8c8c8c;
+  --unbound-pv-sub: #595959;
+  --unbound-pv-text: #262626;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.bo-pv p {
+  margin: 0;
+}
+.bo-pv__top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bo-pv__head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bo-pv__head h2 {
+  margin: 0;
+  color: var(--text-primary);
+}
+.bo-pv__ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bo-pv__langs {
+  min-width: 140px;
+}
+
+/* ---------- Card · Padding default (12) · Radius/Container · Border/Default ---------- */
+.bo-pv__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+  background: var(--surface-card);
+}
+.bo-pv__main {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.bo-pv__title {
+  color: var(--unbound-pv-text);
+  overflow-wrap: anywhere;
+}
+.bo-pv__muted {
+  color: var(--unbound-pv-muted);
+}
+.bo-pv__sub {
+  color: var(--unbound-pv-sub);
+}
+.bo-pv__add {
+  width: 300px; /* Figma: 카드 안 버튼 300 (변수 없음) */
+  max-width: 100%;
+}
+
+/* 추가 사진 — 57 · r6 · 선택 테두리 #262626 */
+.bo-pv__thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--spacing-2);
+}
+.bo-pv__thumb {
+  height: 57px;
+  padding: 0;
+  overflow: hidden;
+  border: var(--border-width) solid transparent;
+  border-radius: 6px;
+  background: var(--unbound-pv-fill);
+  cursor: pointer;
+}
+.bo-pv__thumb.is-selected {
+  border-color: var(--unbound-pv-text);
+}
+.bo-pv__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 핵심 특징 — 문구가 없으면 Figma처럼 회색 줄(300 · 270 · 180 × 8, r4) */
+.bo-pv__features {
+  white-space: pre-line;
+}
+.bo-pv__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.bo-pv__skeleton i {
+  max-width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--unbound-pv-fill);
+}
+.bo-pv__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+/* 가격 안내 — Core/Background Muted · 안쪽 8 · r8 · Body · Text/Secondary */
+.bo-pv__price {
+  padding: var(--spacing-2);
+  border-radius: 8px;
+  background: var(--core-background-muted);
+  color: var(--text-secondary);
+}
+.bo-pv__opt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.bo-pv__opt > p {
+  color: var(--unbound-pv-text);
+}
+.bo-pv__opt-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+.bo-pv__picked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+.bo-pv__picked-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.bo-pv__combo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: var(--unbound-pv-text);
+}
+.bo-pv__combo-part {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+/* 수량 — 안쪽 6/8 · 간격 16 · r8 · Border/Default */
+.bo-pv__qty {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-1-half) var(--spacing-2);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 8px;
+  color: var(--text-primary);
+}
+.bo-pv__qty button {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.bo-pv__qty button:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+.bo-pv__btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2);
+}
+.bo-pv__btns .xds-button,
+.bo-pv__btns button {
+  width: 100%;
+}
+
+/* ---------- 상세 아래 섹션 (제품 정보 · 규격표 · 호환 부품 · 자료 다운로드) ---------- */
+.bo-pv__sec {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bo-pv__sec--info {
+  gap: 8px;
+}
+.bo-pv__sec h3 {
+  margin: 0;
+  color: var(--text-primary);
+}
+.bo-pv__ph {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--unbound-pv-fill);
+  color: var(--unbound-pv-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-supporting);
+}
+.bo-pv__ph--detail {
+  height: 200px;
+  border-radius: 6px;
+  font-size: 11px; /* Figma 11/16 (변수 없음) */
+  line-height: 16px;
+}
+.bo-pv__ph--square {
+  aspect-ratio: 1;
+}
+.bo-pv__ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bo-pv__detail-img {
+  width: 100%;
+  border-radius: 6px;
+}
+.bo-pv__box {
+  border: var(--border-width) solid var(--unbound-pv-line);
+  border-radius: 6px;
+  background: var(--core-background-surface);
+  color: var(--unbound-pv-text);
+}
+.bo-pv__point {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+}
+.bo-pv__point .t-supporting {
+  color: var(--unbound-pv-sub);
+}
+
+/* 규격표 — 머리 줄 #e5e5e5 · 칸 안쪽 9/8/9/10 · Supporting */
+.bo-pv__table-wrap {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--unbound-pv-line);
+  border-radius: 6px;
+}
+.bo-pv__table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--unbound-pv-text);
+}
+.bo-pv__table th,
+.bo-pv__table td {
+  padding: 9px 8px 9px 10px;
+  border-top: var(--border-width) solid var(--unbound-pv-line);
+  text-align: left;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.bo-pv__table thead th {
+  border-top: 0;
+  background: var(--unbound-pv-fill);
+}
+.bo-pv__table td {
+  color: var(--unbound-pv-sub);
+}
+
+.bo-pv__compat {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.bo-pv__compat-card {
+  overflow: hidden;
+}
+.bo-pv__compat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 10px 12px;
+}
+.bo-pv__files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-pv__file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+}
