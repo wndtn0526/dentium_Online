@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode, type DragEvent, type KeyboardEvent } from 'react';
+import { FieldLabel } from '../../../src/components/ui/Field';
 import { BoIcon } from './BoIcon';
 import './controls.css';
 
@@ -107,6 +108,175 @@ export function RadioItem({
         {description && <span className="t-supporting bo-muted">{description}</span>}
       </span>
     </label>
+  );
+}
+
+/**
+ * Selector + 목록 팝오버 — Figma 새 제품 등록 3461:41876 · Popover 3461:41926
+ *  칸: Selector(높이 Element/Large · md는 Element/Medium) — 열려 있거나 포커스면 focused(Core/Accent 테두리 + Input Ring/Focus)
+ *  목록: 칸 바로 아래 8 · 칸과 같은 폭 · Core/Background Surface · Radius/Container · Elevation/Medium · 안쪽 Spacing/1 · 항목 간격 2
+ *  항목: DropdownMenuItem(36) — Highlighted(Core/Background Muted)는 지금 고른 값, 키보드 ↑ ↓로 옮깁니다(호버 베리언트 없음).
+ *  아래 공간이 모자라면 위로 엽니다. Enter · Space 고르기, Esc 닫기, 글자 입력으로 그 글자로 시작하는 항목으로 이동.
+ */
+export function Select({
+  label,
+  required,
+  description,
+  value,
+  options,
+  onChange,
+  placeholder = '옵션을 선택하세요',
+  size = 'lg',
+  error,
+  className = '',
+  ariaLabel,
+}: {
+  label?: string;
+  required?: boolean;
+  description?: ReactNode;
+  value: string;
+  options: readonly { value: string; label: string }[];
+  onChange: (v: string) => void;
+  placeholder?: string;
+  size?: 'lg' | 'md';
+  error?: string | null;
+  className?: string;
+  ariaLabel?: string;
+}) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const [up, setUp] = useState(false);
+  const [active, setActive] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const typed = useRef({ text: '', at: 0 });
+  const selectedIndex = options.findIndex((o) => o.value === value);
+  const current = options[selectedIndex];
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [open]);
+  useEffect(() => {
+    if (open) list.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' });
+  }, [open, active]);
+
+  const show = () => {
+    const r = trigger.current?.getBoundingClientRect();
+    const need = Math.min(options.length * 38 + 8, 320) + 8;
+    setUp(!!r && window.innerHeight - r.bottom < need && r.top > window.innerHeight - r.bottom);
+    setActive(selectedIndex >= 0 ? selectedIndex : 0);
+    setOpen(true);
+  };
+  const pick = (i: number) => {
+    const o = options[i];
+    if (o) onChange(o.value);
+    setOpen(false);
+    trigger.current?.focus();
+  };
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const last = options.length - 1;
+    if (!open) {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+        e.preventDefault();
+        show();
+      }
+      return;
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation(); // 모달 Esc(닫기)까지 가지 않게
+      setOpen(false);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActive((a) => Math.min(last, a + 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActive((a) => Math.max(0, a - 1));
+    } else if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      setActive(e.key === 'Home' ? 0 : last);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      pick(active);
+    } else if (e.key === 'Tab') {
+      setOpen(false);
+    } else if (e.key.length === 1) {
+      const now = Date.now();
+      typed.current = { text: (now - typed.current.at < 700 ? typed.current.text : '') + e.key.toLowerCase(), at: now };
+      const i = options.findIndex((o) => o.label.toLowerCase().startsWith(typed.current.text));
+      if (i >= 0) setActive(i);
+    }
+  };
+
+  return (
+    <div className={`ds-field bo-select bo-select--${size} ${className}`.trim()}>
+      {(label || description) && (
+        <div className="bo-select__head">
+          {label && (
+            <FieldLabel id={`${id}-label`} required={required}>
+              {label}
+            </FieldLabel>
+          )}
+          {description && <p className="t-supporting bo-muted">{description}</p>}
+        </div>
+      )}
+      <div className={`ds-field__status ${error ? 'is-error' : ''}`}>
+        <div className="bo-select__box" ref={box}>
+          <button
+            ref={trigger}
+            type="button"
+            role="combobox"
+            className={`bo-select__trigger t-body ${open ? 'is-open' : ''} ${current ? '' : 'is-placeholder'}`}
+            aria-haspopup="listbox"
+            aria-expanded={open}
+            aria-controls={open ? `${id}-list` : undefined}
+            aria-activedescendant={open ? `${id}-opt-${active}` : undefined}
+            aria-labelledby={label ? `${id}-label ${id}-value` : undefined}
+            aria-label={label ? undefined : ariaLabel}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? `${id}-msg` : undefined}
+            aria-required={required || undefined}
+            onClick={() => (open ? setOpen(false) : show())}
+            onKeyDown={onKey}
+          >
+            <span className="bo-select__value" id={`${id}-value`}>
+              {current?.label ?? placeholder}
+            </span>
+            <BoIcon name={error ? 'circle-alert' : 'chevron-down'} size={16} className="bo-select__icon" />
+          </button>
+          {open && (
+            <div ref={list} id={`${id}-list`} role="listbox" aria-labelledby={label ? `${id}-label` : undefined} aria-label={label ? undefined : ariaLabel} className={`ds-dropdown bo-select__list ${up ? 'is-up' : ''}`}>
+              {options.map((o, i) => (
+                <div
+                  key={o.value}
+                  id={`${id}-opt-${i}`}
+                  data-index={i}
+                  role="option"
+                  aria-selected={o.value === value}
+                  className={`ds-dropdown-item t-label ${i === active ? 'is-highlighted' : ''}`}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onMouseMove={() => i !== active && setActive(i)}
+                  onClick={() => pick(i)}
+                >
+                  <span className="ds-dropdown-item__label">{o.label}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+        {error && (
+          <p className="ds-field__message t-supporting" id={`${id}-msg`}>
+            {error}
+          </p>
+        )}
+      </div>
+    </div>
   );
 }
 

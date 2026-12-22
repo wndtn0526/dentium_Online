@@ -4,7 +4,7 @@ import { Breadcrumbs } from '../../../src/components/ui/Breadcrumbs';
 import { Button } from '../../../src/components/ui/Button';
 import { Divider } from '../../../src/components/ui/Divider';
 import { DropdownMenu, DropdownMenuDivider, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
-import { FieldLabel, SelectField, TextAreaField, TextField } from '../../../src/components/ui/Field';
+import { FieldLabel, TextAreaField, TextField } from '../../../src/components/ui/Field';
 import { SideNavItem } from '../../../src/components/ui/SideNav';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { Token } from '../../../src/components/ui/Token';
@@ -12,7 +12,7 @@ import { categoryPath, LANGS, langLabel, STATUSES, statusLabel, techniqueOptions
 import { href } from '../router';
 import { moveProducts, setStatus, toast, updateProduct, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
-import { DropZone, Grip, Modal, SearchInput, SegmentedControl, useDismiss, useReorder } from '../ui/controls';
+import { DropZone, Grip, Modal, SearchInput, SegmentedControl, Select, useDismiss, useReorder } from '../ui/controls';
 import { SitePreview } from './SitePreview';
 import './ProductEditPage.css';
 
@@ -240,16 +240,8 @@ function Editor({ saved }: { saved: Product }) {
                 onValueChange={(v) => patch({ name: v })}
                 error={tried && !draft.name.trim() ? '제품명을 입력해 주세요.' : undefined}
               />
-              <SelectField
-                className="bo-field-lg"
-                label="카테고리"
-                required
-                options={catOptions.map((o) => o.label)}
-                value={catOptions.find((o) => o.value === draft.categoryId)?.label ?? ''}
-                onValueChange={(l) => patch({ categoryId: catOptions.find((o) => o.label === l)?.value ?? '' })}
-                placeholder="카테고리 선택"
-              />
-              <SelectField className="bo-field-lg" label="입점사" options={vendors} value={draft.vendor} onValueChange={(v) => patch({ vendor: v })} />
+              <Select label="카테고리" required options={catOptions} value={draft.categoryId} onChange={(v) => patch({ categoryId: v })} placeholder="카테고리 선택" />
+              <Select label="입점사" options={vendors.map((v) => ({ value: v, label: v }))} value={draft.vendor} onChange={(v) => patch({ vendor: v })} />
               <TechniqueInput value={draft.techniques} onChange={(v) => patch({ techniques: v })} />
             </div>
           </section>

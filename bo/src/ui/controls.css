@@ -160,6 +160,8 @@
   background: none;
   color: var(--text-primary);
   font: inherit;
+  font-size: var(--font-size-base); /* Body Text 14/20 */
+  line-height: var(--line-height-body);
 }
 .bo-search input::placeholder {
   color: var(--text-secondary);
@@ -169,6 +171,92 @@
 }
 .bo-search:focus-within {
   border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+}
+
+/* ---------- Selector + 목록 팝오버 (Select) ---------- */
+.bo-select__head {
+  display: flex;
+  flex-direction: column;
+}
+.bo-select__head p {
+  margin: 0;
+}
+.bo-select__box {
+  position: relative;
+}
+.bo-select__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  width: 100%;
+  height: var(--element-large);
+  padding: var(--spacing-1) var(--spacing-2);
+  border: var(--border-width) solid var(--border-emphasized);
+  border-radius: var(--radius-element);
+  background: var(--core-background-surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.bo-select--md .bo-select__trigger {
+  height: var(--element-medium);
+}
+.bo-select__trigger.is-placeholder {
+  color: var(--text-secondary);
+}
+.bo-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-select__icon {
+  flex: none;
+  color: var(--icon-secondary);
+  transition: transform 0.15s;
+}
+.bo-select__trigger.is-open .bo-select__icon {
+  transform: rotate(180deg);
+}
+/* state=focused — 열려 있거나 포커스 */
+.bo-select__trigger:focus,
+.bo-select__trigger.is-open {
+  border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+  outline: 0;
+}
+.ds-field__status.is-error .bo-select__trigger {
+  border-color: var(--status-error);
+  box-shadow: var(--input-ring-error);
+}
+.ds-field__status.is-error .bo-select__icon {
+  color: var(--status-error);
+}
+@media (hover: hover) {
+  /* state=hover — Input Ring/Hover */
+  .bo-select__trigger:hover:not(:focus):not(.is-open) {
+    box-shadow: var(--input-ring-hover);
+  }
+}
+.bo-select__list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  min-width: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  box-shadow: var(--elevation-medium); /* Popover · Elevation/Medium */
+}
+.bo-select__list.is-up {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+.bo-select__list .ds-dropdown-item {
+  cursor: pointer;
 }
 
 /* ---------- FileInput · dropzone ---------- */

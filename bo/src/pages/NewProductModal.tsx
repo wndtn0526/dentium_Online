@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Badge } from '../../../src/components/ui/Badge';
 import { Button } from '../../../src/components/ui/Button';
-import { SelectField, TextField } from '../../../src/components/ui/Field';
+import { TextField } from '../../../src/components/ui/Field';
 import { blankProduct, categoryPath, copyProduct, statusLabel, type Status } from '../data';
 import { go, href } from '../router';
 import { addProduct, toast, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
-import { Modal, RadioItem, SearchInput } from '../ui/controls';
+import { Modal, RadioItem, SearchInput, Select } from '../ui/controls';
 import './NewProductModal.css';
 
 const statusBadge: Record<Status, 'green' | 'gray'> = { public: 'green', ready: 'gray', hidden: 'gray' };
@@ -105,17 +105,15 @@ export function NewProductModal({ onClose }: { onClose: () => void }) {
           </div>
         )}
         <TextField className="bo-field-lg" label="새 제품명" required placeholder="예) OSTEON™ Xeno" value={copyName} onValueChange={setCopyName} error={tried && !copyName.trim() ? '새 제품명을 입력해 주세요.' : undefined} />
-        <div className="bo-field-lg bo-new__select">
-          <SelectField
-            label="카테고리"
-            required
-            options={catOptions.map((o) => o.label)}
-            value={catOptions.find((o) => o.value === copyCategory)?.label ?? ''}
-            onValueChange={(label) => setCopyCategory(catOptions.find((o) => o.label === label)?.value ?? '')}
-            placeholder="카테고리 선택"
-          />
-          <p className="t-supporting bo-muted bo-new__desc">원본 제품의 카테고리가 먼저 들어갑니다. 공개하기 전까지 사이트에는 보이지 않습니다.</p>
-        </div>
+        <Select
+          label="카테고리"
+          required
+          description="원본 제품의 카테고리가 먼저 들어갑니다. 공개하기 전까지 사이트에는 보이지 않습니다."
+          options={catOptions}
+          value={copyCategory}
+          onChange={setCopyCategory}
+          placeholder="카테고리 선택"
+        />
       </Modal>
     );
   }
@@ -142,17 +140,7 @@ export function NewProductModal({ onClose }: { onClose: () => void }) {
         공개하기 전까지 사이트에는 보이지 않습니다.
       </p>
       <TextField className="bo-field-lg" label="제품명" required placeholder="예) OSTEON™ Xeno" value={name} onValueChange={setName} error={tried && !name.trim() ? '제품명을 입력해 주세요.' : undefined} />
-      <div className="bo-field-lg">
-        <SelectField
-          label="카테고리"
-          required
-          options={catOptions.map((o) => o.label)}
-          value={catOptions.find((o) => o.value === category)?.label ?? ''}
-          onValueChange={(label) => setCategory(catOptions.find((o) => o.label === label)?.value ?? '')}
-          placeholder="카테고리 선택"
-          error={tried && !category ? '카테고리를 골라 주세요.' : undefined}
-        />
-      </div>
+      <Select label="카테고리" required options={catOptions} value={category} onChange={setCategory} placeholder="카테고리 선택" error={tried && !category ? '카테고리를 골라 주세요.' : undefined} />
       <button type="button" className="bo-new__copy" onClick={() => (setTried(false), setStep('copy'))}>
         <BoIcon name="copy" size={16} />
         <span className="bo-new__copy-text">
