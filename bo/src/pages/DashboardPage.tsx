@@ -1,36 +1,34 @@
 import { useState, type ReactNode } from 'react';
-import { Badge } from '../../../src/components/ui/Badge';
-import { Button } from '../../../src/components/ui/Button';
-import { Divider } from '../../../src/components/ui/Divider';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { LANGS, langLabel, STATUSES, statusLabel, type Lang } from '../data';
 import { go, href, type DashTab } from '../router';
 import { toast, useStore } from '../store';
-import { BoIcon } from '../ui/BoIcon';
-import { StatusChip } from '../ui/controls';
+import { BoIcon, type BoIconName } from '../ui/BoIcon';
 import { TitleHead } from './PageHead';
 import './DashboardPage.css';
 
 /**
- * 대시보드 — Figma "[일본몰_BO] 현황"(3459:7965)
- *  해야 할 일 3461:42022 · 통계 3468:45788
- *  [머리] 아래 한 줄: 왼쪽 본문(flex) | 세로 Divider | 오른쪽 요약 400 (pl 24)
+ * 홈 — Figma "[일본몰_BO] 현황"(3459:7965)
+ *  홈피드 3509:52930 · 대시보드(통계) 3468:45788
+ *  머리: 위 32 · 제목 탭 줄(좌우 40) · 간격 32 · Divider(LNB 끝부터 오른쪽 48 앞까지)
+ *  본문 줄: 왼쪽(flex) | 세로 Divider | 오른쪽 요약 400 — 세로 선은 화면 바닥까지
  *  숫자는 목업이라 아래 데이터에 두고, 제품 현황만 제품 데이터에서 셉니다.
  */
 
-const dashPages = [
-  { id: 'todo', label: '해야 할 일', to: href.dashboard('todo') },
-  { id: 'stats', label: '통계', to: href.dashboard('stats') },
+const homePages = [
+  { id: 'feed', label: '홈피드', to: href.dashboard('feed') },
+  { id: 'stats', label: '대시보드', to: href.dashboard('stats') },
 ] as const;
 
 export function DashboardPage({ tab }: { tab: DashTab }) {
+  const feed = tab === 'feed';
   return (
     <div className="bo-page bo-dash-page">
-      <TitleHead crumbs={[{ label: '홈', href: href.home }, { label: '대시보드' }]} pages={dashPages} current={tab} />
-      <div className="bo-dash">
-        <div className="bo-dash__main">{tab === 'todo' ? <TodoMain /> : <StatsMain />}</div>
-        <aside className="bo-dash__side" aria-label={tab === 'todo' ? '요약' : '언어 · 검색어 통계'}>
-          {tab === 'todo' ? <TodoSide /> : <StatsSide />}
+      <TitleHead pages={homePages} current={tab} />
+      <div className={`bo-dash ${feed ? 'bo-dash--feed' : 'bo-dash--stats'}`}>
+        <div className="bo-dash__main">{feed ? <FeedMain /> : <StatsMain />}</div>
+        <aside className="bo-dash__side" aria-label={feed ? '요약' : '언어 · 검색어 통계'}>
+          {feed ? <FeedSide /> : <StatsSide />}
         </aside>
       </div>
     </div>
@@ -42,41 +40,40 @@ export function DashboardPage({ tab }: { tab: DashTab }) {
    ========================================================================== */
 
 type TodoKind = 'quote' | 'qna' | 'check' | 'lang';
-const KINDS: readonly TodoKind[] = ['quote', 'qna', 'check', 'lang'];
 const kindLabel: Record<TodoKind, string> = { quote: '견적 문의', qna: '제품 Q&A', check: '공개 전 점검', lang: '번역 미입력' };
-/** 표 안 배지 글자 — Figma 그대로("견적문의"는 붙여 씀) */
-const kindBadge: Record<TodoKind, string> = { quote: '견적문의', qna: '제품 Q&A', check: '공개 전 점검', lang: '번역 미입력' };
-const kindTone: Record<TodoKind, 'green' | 'blue' | 'yellow' | 'gray'> = { quote: 'green', qna: 'blue', check: 'yellow', lang: 'gray' };
+/** 구분 태그 아이콘 — Figma 그대로 */
+const kindIcon: Record<TodoKind, BoIconName> = { quote: 'mail', qna: 'message-circle', check: 'list-checks', lang: 'languages' };
 
-/** fresh: 아직 열어 보지 않은 할 일 — 제목 · 날짜 Text/Primary (열어 본 줄은 Text/Secondary) */
-type Todo = { id: string; kind: TodoKind; title: string; sub: string; when: string; productId?: string; fresh?: boolean };
-const quote = (id: string, when: string, fresh = false): Todo => ({ id, kind: 'quote', title: '[치과명] 견적 문의드립니다.', sub: 'OSTEON™ Xeno 외 3개', when, fresh });
+/** who: 요청자(치과 · 고객 · 시스템) */
+type Todo = { id: string; kind: TodoKind; who: string; title: string; sub: string; when: string; productId?: string };
 const QNA_SUB = '질문내용 Text...질문내용 Text...질문내용 Text...';
+const quote = (id: string, who: string, sub: string, when: string): Todo => ({ id, kind: 'quote', who, title: '견적 문의드립니다.', sub, when });
 
-/** 앞 10줄은 Figma 표 그대로, 뒤 2줄은 "전체보기"로 펼쳤을 때 보이는 줄 */
+/** 앞 5줄은 Figma 그대로, 뒤 8줄은 "더 보기"로 펼쳤을 때 보이는 목업 */
 const TODOS: Todo[] = [
-  quote('q1', '1시간 전', true),
-  quote('q2', '2시간 전', true),
-  quote('q3', '3시간 전', true),
-  quote('q4', '4시간 전', true),
-  { id: 'a1', kind: 'qna', title: 'OSTEON™ Xeno', sub: QNA_SUB, when: '7시간 전', productId: 'osteon-xeno' },
-  quote('q5', '어제'),
-  { id: 'a2', kind: 'qna', title: 'Collagen Membrane Hard', sub: QNA_SUB, when: '2일 전', productId: 'membrane-hard' },
-  { id: 'c1', kind: 'check', title: 'Bright Oral-Pack', sub: '필수 항목 2개 남음 · 대표 이미지 · 규격', when: '2026. 12. 18', productId: 'oral-pack' },
-  { id: 'c2', kind: 'check', title: 'bright Implant', sub: '필수 항목 1개 남음 · 일본어 소개 문구', when: '2026. 12. 18', productId: 'bright-implant' },
-  { id: 'l1', kind: 'lang', title: 'MONALISA High Elastic Filler', sub: '영어 문구가 비어 있습니다', when: '2026. 12. 15', productId: 'monalisa' },
-  { id: 'c3', kind: 'check', title: 'MONALISA High Elastic Filler', sub: '필수 항목 1개 남음 · 영어 소개 문구', when: '2026. 12. 15', productId: 'monalisa' },
-  { id: 'l2', kind: 'lang', title: 'Bright Oral-Pack', sub: '영어 문구가 비어 있습니다', when: '2026. 12. 14', productId: 'oral-pack' },
+  quote('q1', '브라이트 치과', 'OSTEON™ Xeno 외 3개', '1시간 전'),
+  { id: 'a1', kind: 'qna', who: '김브라이트', title: 'OSTEON™ Xeno', sub: QNA_SUB, when: '1시간 전', productId: 'osteon-xeno' },
+  { id: 'l1', kind: 'lang', who: '시스템', title: 'MONALISA High Elastic Filler', sub: '영어 문구가 비어 있습니다', when: '7시간 전', productId: 'monalisa' },
+  { id: 'c1', kind: 'check', who: '시스템', title: 'Bright Oral-Pack', sub: '필수 항목 2개 남음 · 대표 이미지 · 규격', when: '2026. 12. 18', productId: 'oral-pack' },
+  { id: 'c2', kind: 'check', who: '시스템', title: 'bright Implant', sub: '필수 항목 1개 남음 · 일본어 소개 문구', when: '2026. 12. 18', productId: 'bright-implant' },
+  quote('q2', '스마일 치과', 'Collagen Graft x2D 외 1개', '2026. 12. 18'),
+  { id: 'a2', kind: 'qna', who: '다나카 유키', title: 'Collagen Membrane Hard', sub: QNA_SUB, when: '2026. 12. 17', productId: 'membrane-hard' },
+  quote('q3', '오사카 덴탈 클리닉', 'bright Implant', '2026. 12. 17'),
+  { id: 'l2', kind: 'lang', who: '시스템', title: 'Bright Oral-Pack', sub: '영어 문구가 비어 있습니다', when: '2026. 12. 16', productId: 'oral-pack' },
+  { id: 'c3', kind: 'check', who: '시스템', title: 'MONALISA High Elastic Filler', sub: '필수 항목 1개 남음 · 영어 소개 문구', when: '2026. 12. 16', productId: 'monalisa' },
+  quote('q4', '요코하마 치과', 'OSTEON™ Xeno Collagen 외 2개', '2026. 12. 15'),
+  { id: 'a3', kind: 'qna', who: '사토 켄', title: 'Bright Hydrogel Dressing Gel', sub: QNA_SUB, when: '2026. 12. 15', productId: 'hydrogel-gel' },
+  { id: 'l3', kind: 'lang', who: '시스템', title: 'OSTEON™ 3 Collagen', sub: '일본어 문구가 비어 있습니다', when: '2026. 12. 14', productId: 'osteon-3-collagen' },
 ];
-const TODO_PAGE = 10;
-/** 이번 방문에서 상세보기로 열어 본 할 일 (새로고침하면 처음으로) */
-const opened = new Set<string>();
+const TODO_PAGE = 5;
 
+/** 최근 변경 — 바뀐 내용 줄은 Figma 그대로(이전 Text/Secondary → 이후 Text/Primary), 누르면 바뀐 곳으로 */
+const DIFF = '변경사항...Text...변경사항...Text...';
 const CHANGES = [
-  { id: 'h1', who: '김프로', initials: 'JD', what: "'OSTEON™ Xeno' 소개 문구를 수정했습니다", when: '1시간 전' },
-  { id: 'h2', who: '김프로', initials: 'JD', what: "'Collagen Graft x2D' 상태를 공개로 바꿨습니다", when: '1시간 전' },
-  { id: 'h3', who: '김프로', initials: 'JD', what: "'멤브레인' 제품 노출 순서를 바꿨습니다", when: '1시간 전' },
-  { id: 'h4', who: '김프로', initials: 'JD', what: "분류 '치주팩'을 추가했습니다", when: '1시간 전' },
+  { id: 'h1', who: '김프로', initial: '김', what: "'OSTEON™ Xeno' 소개 문구를 수정했습니다", when: '1시간 전', to: href.edit('osteon-xeno') },
+  { id: 'h2', who: '김프로', initial: '김', what: "'Collagen Graft x2D' 상태를 공개로 바꿨습니다", when: '2시간 전', to: href.edit('graft-x2d') },
+  { id: 'h3', who: '김프로', initial: '김', what: "'멤브레인' 제품 노출 순서를 바꿨습니다", when: '3시간 전', to: href.categories('membrane') },
+  { id: 'h4', who: '김프로', initial: '김', what: "분류 '치주팩'을 추가했습니다", when: '4시간 전', to: href.categories('perio') },
 ];
 
 /** 최근 7일(12. 15 – 12. 21) · 이전 7일 — 방문 값은 Figma 그래프 점 위치에서 읽은 값 */
@@ -123,95 +120,81 @@ const TOP_PRODUCTS = [
 ];
 
 /* ==========================================================================
-   해야 할 일
+   홈피드 — 구역 제목(Background/Wash On Web, 아래 선) · 줄 56 / 변경 116
    ========================================================================== */
 
-function TodoMain() {
-  const [kind, setKind] = useState<TodoKind | null>(null);
+function FeedMain() {
   const [all, setAll] = useState(false);
-  const [, setOpenedCount] = useState(0);
-  const rows = kind ? TODOS.filter((t) => t.kind === kind) : TODOS;
-  const shown = all ? rows : rows.slice(0, TODO_PAGE);
-  const pick = (k: TodoKind | null) => {
-    setKind(k);
-    setAll(false);
-  };
+  const shown = all ? TODOS : TODOS.slice(0, TODO_PAGE);
   const open = (t: Todo) => {
-    opened.add(t.id);
-    setOpenedCount(opened.size);
     if (t.productId && (t.kind === 'check' || t.kind === 'lang')) go(href.edit(t.productId));
     else toast(`${kindLabel[t.kind]} 상세 화면은 시안에 아직 없어요`);
   };
   return (
     <>
-      <section className="bo-dash__todo" aria-label="해야 할 일 목록">
-        <div className="bo-dash__chips">
-          <div className="bo-dash__chip-list">
-            <StatusChip label="전체" count={TODOS.length} active={kind === null} tone="info" onClick={() => pick(null)} />
-            {KINDS.map((k) => (
-              <StatusChip key={k} label={kindLabel[k]} count={TODOS.filter((t) => t.kind === k).length} active={kind === k} tone={kindTone[k]} onClick={() => pick(kind === k ? null : k)} />
-            ))}
-          </div>
+      <section className="bo-feed" aria-labelledby="feed-todo">
+        <div className="bo-feed__bar">
+          <h2 id="feed-todo" className="t-h4">
+            해야할 일 ({TODOS.length})
+          </h2>
+          {TODOS.length > TODO_PAGE && (
+            <button type="button" className="bo-feed__more t-h4" aria-expanded={all} aria-controls="feed-todo-list" onClick={() => setAll((v) => !v)}>
+              {all ? '접기' : '더 보기'}
+            </button>
+          )}
         </div>
-        <div className="bo-dtable bo-dtable--todo" role="table" aria-label="해야 할 일">
-          <div className="bo-dtable__row bo-dtable__row--head" role="row">
-            <span className="bo-dtable__th t-label" role="columnheader">
-              구분
-            </span>
-            <span className="bo-dtable__th t-label" role="columnheader">
-              할 일
-            </span>
-            <span className="bo-dtable__th bo-dtable__th--end t-label" role="columnheader">
-              날짜
-            </span>
-            <span className="bo-dtable__th bo-dtable__th--end t-label" role="columnheader">
-              {!all && rows.length > TODO_PAGE ? (
-                <button type="button" className="bo-dash__all t-label" onClick={() => setAll(true)} aria-label={`전체보기 — ${rows.length}개 모두 보기`}>
-                  전체보기
-                  <BoIcon name="chevron-right" size={16} />
-                </button>
-              ) : (
-                <span className="bo-sr">상세보기</span>
-              )}
-            </span>
-          </div>
+        <ul id="feed-todo-list" className="bo-feed__list">
           {shown.map((t) => (
-            <div key={t.id} className={`bo-dtable__row ${t.fresh && !opened.has(t.id) ? 'is-fresh' : ''}`} role="row">
-              <span className="bo-dtable__td" role="cell">
-                <Badge tone={kindTone[t.kind]}>{kindBadge[t.kind]}</Badge>
-              </span>
-              <span className="bo-dtable__td bo-dash__task t-body" role="cell">
-                <span className="bo-dash__task-title">{t.title}</span>
-                <span className="bo-dash__task-sub">{t.sub}</span>
-              </span>
-              <span className="bo-dtable__td bo-dtable__td--end bo-dash__when-cell t-body" role="cell">
-                {t.when}
-              </span>
-              <span className="bo-dtable__td bo-dtable__td--end" role="cell">
-                <Button variant="ghost" size="sm" onClick={() => open(t)} aria-label={`${t.title} 상세보기`}>
-                  상세보기
-                </Button>
-              </span>
-            </div>
+            <li key={t.id}>
+              <button type="button" className="bo-feed__todo" onClick={() => open(t)}>
+                <span className="bo-feed__who t-body">
+                  <BoIcon name="forward-filled" size={16} />
+                  <span className="bo-feed__clip">{t.who}</span>
+                </span>
+                <span className="bo-feed__task">
+                  <span className="bo-feed__title t-h4">{t.title}</span>
+                  <span className="bo-feed__sub t-body">{t.sub}</span>
+                </span>
+                <span className="bo-feed__tag t-supporting">
+                  <BoIcon name={kindIcon[t.kind]} size={14} />
+                  {kindLabel[t.kind]}
+                </span>
+                <span className="bo-feed__when t-body">{t.when}</span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section className="bo-dash__block" aria-labelledby="dash-changes">
-        <h2 id="dash-changes" className="t-h2">
-          최근 변경
-        </h2>
-        <ul className="bo-dash__changes">
+      <section className="bo-feed" aria-labelledby="feed-changes">
+        <div className="bo-feed__bar">
+          <h2 id="feed-changes" className="t-h4">
+            최근 변경 ({CHANGES.length})
+          </h2>
+          <a className="bo-feed__more t-h4" href={href.menu('log')}>
+            더 보기
+          </a>
+        </div>
+        <ul className="bo-feed__list">
           {CHANGES.map((c) => (
-            <li key={c.id} className="bo-dash__change">
-              <span className="bo-dash__who">
-                <span className="bo-avatar-xs" aria-hidden>
-                  {c.initials}
+            <li key={c.id}>
+              <a className="bo-feed__change" href={c.to}>
+                <span className="bo-avatar-initials" aria-hidden>
+                  {c.initial}
                 </span>
-                <span className="t-h4">{c.who}</span>
-              </span>
-              <span className="bo-dash__sub bo-dash__what t-body">{c.what}</span>
-              <span className="bo-dash__sub bo-dash__when t-body">{c.when}</span>
+                <span className="bo-feed__change-body t-body">
+                  <span className="bo-feed__change-head">
+                    <span className="bo-feed__change-title">
+                      <span className="bo-feed__clip">{c.what}</span>
+                      <span className="bo-feed__time">{c.when}</span>
+                    </span>
+                    <span className="bo-feed__by">{c.who}님</span>
+                  </span>
+                  <span className="bo-feed__diff">
+                    <span className="bo-feed__before">{DIFF}</span> → {DIFF}
+                  </span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>
@@ -220,24 +203,49 @@ function TodoMain() {
   );
 }
 
-function TodoSide() {
+function FeedSide() {
   const products = useStore((s) => s.products);
   return (
     <>
-      <SideGroup title="제품 현황" sub={`전체 ${products.length}개`}>
+      <SideBlock title="제품 현황" sub={`전체 ${products.length}개`}>
         {STATUSES.map((s) => (
-          <ValueRow key={s} size="large" label={statusLabel[s]} value={`${products.filter((p) => p.status === s).length}개`} />
+          <ValueRow key={s} label={statusLabel[s]} value={`${products.filter((p) => p.status === s).length}개`} />
         ))}
-      </SideGroup>
-      <Divider className="bo-dash__rule" />
-      <SideGroup title="최근 7일 통계">
+      </SideBlock>
+      <SideBlock title="최근 7일 통계">
         {METRICS.map((m) => (
-          <ValueRow key={m.id} size="large" label={m.label} value={`${fmt(sum(m.cur))}${m.unit}`} />
+          <ValueRow key={m.id} label={m.label} value={`${fmt(sum(m.cur))}${m.unit}`} />
         ))}
-      </SideGroup>
-      <Divider className="bo-dash__rule" />
-      <ZeroKeywords size="large" />
+      </SideBlock>
+      <SideBlock title="제품을 찾지 못한 검색어">
+        {ZERO_KEYWORDS.map((k) => (
+          <ValueRow key={k.word} label={k.word} value={`${k.n}회`} />
+        ))}
+        <p className="bo-dash__note t-body">
+          방문자가 검색했지만 결과가 0건인 키워드입니다.
+          <br />
+          키워드가 제대로 들어가 있는지 확인이 필요해요.
+        </p>
+        <div className="bo-feed__btn-row">
+          <a className="bo-feed__pill t-label" href={href.menu('keywords')}>
+            검색어 통계 전체 보기
+          </a>
+        </div>
+      </SideBlock>
     </>
+  );
+}
+
+/** 홈피드 오른쪽 묶음 — 안쪽 32/40 · 아래 선 · 제목 Large Text · 간격 16 */
+function SideBlock({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
+  return (
+    <section className="bo-feed-side">
+      <div className="bo-dash__group-head">
+        <h2 className="t-large">{title}</h2>
+        {sub && <p className="bo-dash__label t-body">{sub}</p>}
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -391,21 +399,21 @@ function SideGroup({ title, sub, children }: { title: string; sub?: string; chil
   );
 }
 
-/** 이름 … 값 — large: Large Text 17 (해야 할 일 탭) · body: Body 14 / H4 (통계 탭) */
-function ValueRow({ label, value, size = 'body' }: { label: string; value: string; size?: 'large' | 'body' }) {
+/** 이름(Body · Text/Secondary) … 값(H4 · Text/Primary) */
+function ValueRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className={`bo-dash__row ${size === 'large' ? 'bo-dash__row--large' : ''}`}>
-      <span className={`bo-dash__label ${size === 'large' ? 't-large-regular' : 't-body'}`}>{label}</span>
-      <span className={size === 'large' ? 't-large' : 't-h4'}>{value}</span>
+    <div className="bo-dash__row">
+      <span className="bo-dash__label t-body">{label}</span>
+      <span className="t-h4">{value}</span>
     </div>
   );
 }
 
-function ZeroKeywords({ size = 'body' }: { size?: 'large' | 'body' }) {
+function ZeroKeywords() {
   return (
     <SideGroup title="제품을 찾지 못한 검색어">
       {ZERO_KEYWORDS.map((k) => (
-        <ValueRow key={k.word} size={size} label={k.word} value={`${k.n}회`} />
+        <ValueRow key={k.word} label={k.word} value={`${k.n}회`} />
       ))}
       <p className="bo-dash__note t-body">
         방문자가 검색했지만 결과가 0건인 키워드입니다.

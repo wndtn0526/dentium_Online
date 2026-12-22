@@ -51,6 +51,7 @@ body {
 .bo-app {
   min-height: 100vh;
 }
+/* ---------- LNB — Figma 3529:9144 ---------- */
 .bo-nav {
   position: fixed;
   inset: 0 auto 0 0;
@@ -58,104 +59,116 @@ body {
   display: flex;
   flex-direction: column;
   width: var(--bo-nav-width);
-  border-right: var(--border-width) solid var(--border-default);
   background: var(--core-background-surface);
+  box-shadow: inset calc(-1 * var(--border-width)) 0 0 var(--border-default); /* 오른쪽 선 — Figma 안쪽 선이라 폭 260 안에서 */
 }
-.bo-nav__items {
-  flex: 1;
+/* 회사 — 84 · 안쪽 24/24/20/24 · 간격 12 (변수 없음) */
+.bo-nav__company {
   display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: var(--spacing-1) var(--spacing-2);
-  overflow-y: auto;
-}
-.bo-nav__profile {
-  display: flex;
+  flex: none;
   align-items: center;
   gap: 12px;
-  padding: 8px;
+  padding: 24px 24px 20px;
+  color: var(--text-primary);
 }
-.bo-avatar {
-  position: relative;
+/* 회사 로고 40 — Primary/300, 모서리 13 + Corner smoothing 0.6(변수 없음). CSS에 corner smoothing이 없어 Figma 방식으로 계산한 경로로 자릅니다.
+ * 안의 icon/building 22 — 선 Surface/Card */
+.bo-nav__logo {
+  display: grid;
   flex: none;
-  width: 48px;
-  height: 48px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--primary-300);
+  color: var(--surface-card);
+  clip-path: path('M20 0c6.5271 0 9.7906 0 12.3354 1.1453a13 13 0 0 1 6.5193 6.5193c1.1453 2.5448 1.1453 5.8083 1.1453 12.3354L40 20c0 6.5271 0 9.7906 -1.1453 12.3354a13 13 0 0 1 -6.5193 6.5193c-2.5448 1.1453 -5.8083 1.1453 -12.3354 1.1453L20 40c-6.5271 0 -9.7906 0 -12.3354 -1.1453a13 13 0 0 1 -6.5193 -6.5193c-1.1453 -2.5448 -1.1453 -5.8083 -1.1453 -12.3354L0 20c0 -6.5271 0 -9.7906 1.1453 -12.3354a13 13 0 0 1 6.5193 -6.5193c2.5448 -1.1453 5.8083 -1.1453 12.3354 -1.1453Z');
 }
-/* Avatar · Medium · Image · Status=Positive — 48 스쿼클: 모서리 15 + Corner smoothing 0.6 (변수 없음).
- * CSS에는 corner smoothing이 없어 Figma 방식으로 계산한 48 × 48 경로로 자릅니다. */
-.bo-avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  clip-path: path('M24 0c8.4008 0 12.6012 0 15.8099 1.6349a15 15 0 0 1 6.5552 6.5552c1.6349 3.2087 1.6349 7.4091 1.6349 15.8099L48 24c0 8.4008 0 12.6012 -1.6349 15.8099a15 15 0 0 1 -6.5552 6.5552c-3.2087 1.6349 -7.4091 1.6349 -15.8099 1.6349L24 48c-8.4008 0 -12.6012 0 -15.8099 -1.6349a15 15 0 0 1 -6.5552 -6.5552c-1.6349 -3.2087 -1.6349 -7.4091 -1.6349 -15.8099L0 24c0 -8.4008 0 -12.6012 1.6349 -15.8099a15 15 0 0 1 6.5552 -6.5552c3.2087 -1.6349 7.4091 -1.6349 15.8099 -1.6349Z');
-}
-/* StatusDot 20 · (31, 31) — Status/Success + 안쪽 테두리 2 Core/Background Surface */
-.bo-avatar::after {
-  content: '';
-  position: absolute;
-  top: 31px;
-  left: 31px;
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--core-background-surface);
-  border-radius: 50%;
-  background: var(--status-success);
-}
-.bo-nav__name {
-  margin: 0;
-  font-size: 14px; /* 텍스트 스타일 없이 Bold 14/20 */
-  line-height: 20px;
-  font-weight: 700;
-}
-.bo-nav__role {
-  margin: 0;
-  color: var(--text-secondary);
-}
-.bo-nav__menu {
+/* 내 메뉴 — 안쪽 0/16/16/16 · 간격 4 · 아래 Border/Default */
+.bo-nav__mine {
   display: flex;
+  flex: none;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
+  padding: 0 16px 16px;
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-default); /* 아래 선 — Figma 안쪽 선(높이 84 안) */
 }
-.bo-nav__head {
-  margin: 0;
-  padding: 4px 8px;
-  color: var(--text-secondary);
-}
+/* 메뉴 — 안쪽 16 · 간격 4, 남는 높이를 채우고 넘치면 스크롤 */
 .bo-nav__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  margin: 0;
+  padding: 16px;
+  overflow-y: auto;
+  list-style: none;
+}
+.bo-nav__list > li {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
-.bo-nav__list .ds-snav {
-  width: 100%;
-}
-.bo-nav__chev {
-  display: inline-flex;
-  margin-right: var(--spacing-2);
-  transition: transform 0.15s;
-}
-.bo-nav__chev.is-open {
-  transform: rotate(180deg);
-}
+/* 하위 메뉴 — 왼쪽 16, 목록은 왼쪽 선(Border/Default 1, Figma 안쪽 선) + 왼쪽 8 */
 .bo-nav__sub {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin: 0;
-  padding: 0 0 0 28px;
+  margin: 0 0 0 16px;
+  padding: 0 0 0 8px;
+  box-shadow: inset var(--border-width) 0 0 var(--border-default);
   list-style: none;
 }
+/* 하단 — 48 · 안쪽 8/16 · 위 Border/Default */
 .bo-nav__foot {
-  padding: var(--spacing-1) var(--spacing-2) var(--spacing-2);
-  border-top: var(--border-width) solid var(--border-default);
+  flex: none;
+  padding: 8px 16px;
+  box-shadow: inset 0 var(--border-width) 0 var(--border-default); /* 위 선 — Figma 안쪽 선(높이 48 안) */
 }
-.bo-nav__foot .ds-snav {
-  width: 100%;
+
+/* .SideNavItem md — LNB 인스턴스는 라벨 Label Text · Text/Secondary, 아이콘 Icon/Small 16 · Text/Secondary.
+ * 지금 메뉴(Selected)는 라벨 H4 · Text/Primary, 아이콘 Text/Primary.
+ * SideNav.css가 bo.css 뒤에 들어오므로 .bo-nav를 붙여 우선순위를 올립니다. */
+.bo-nav .bo-lnb__item {
+  color: var(--text-secondary);
   text-decoration: none;
+}
+.bo-nav .bo-lnb__item.is-selected {
+  color: var(--text-primary);
+}
+.bo-lnb__item > .ds-icon {
+  flex: none;
+}
+/* 묶음 펼침 표시 — 16 칸 안에 20 chevron(Figma "Expand"), 선 Text/Secondary */
+.bo-lnb__item .ds-snav__end {
+  color: var(--text-secondary);
+}
+.bo-nav__expand {
+  display: block;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+}
+.bo-nav__expand .ds-icon {
+  display: block;
+}
+/* 내 프로필 — 안쪽 왼쪽 6 · 간격 6 (Avatar Tiny 20) */
+.bo-nav .bo-lnb__item--profile {
+  gap: 6px;
+  padding-left: 6px;
+}
+/* Avatar · Tiny · Image — 20 스쿼클: 모서리 6 + Corner smoothing 0.6 (변수 없음) */
+.bo-avatar-tiny {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.bo-avatar-tiny img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: path('M10.4 0c3.3603 0 5.0405 0 6.324 0.654a6 6 0 0 1 2.6221 2.6221c0.654 1.2835 0.654 2.9637 0.654 6.324L20 10.4c0 3.3603 0 5.0405 -0.654 6.324a6 6 0 0 1 -2.6221 2.6221c-1.2835 0.654 -2.9637 0.654 -6.324 0.654L9.6 20c-3.3603 0 -5.0405 0 -6.324 -0.654a6 6 0 0 1 -2.6221 -2.6221c-0.654 -1.2835 -0.654 -2.9637 -0.654 -6.324L0 9.6c0 -3.3603 0 -5.0405 0.654 -6.324a6 6 0 0 1 2.6221 -2.6221c1.2835 -0.654 2.9637 -0.654 6.324 -0.654Z');
 }
 
 .bo-main {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export type DashTab = 'todo' | 'stats';
+export type DashTab = 'feed' | 'stats';
 export type BoRoute =
   | { name: 'dashboard'; tab: DashTab }
   | { name: 'products' }
@@ -18,12 +18,12 @@ export function parse(hash: string): BoRoute {
   }
   if (parts[0] === 'm' && parts[1] && parts[1] !== 'dashboard') return { name: 'menu', key: parts[1] };
   // 첫 화면(#/) · 그 밖의 주소는 대시보드
-  return { name: 'dashboard', tab: parts[0] === 'dashboard' && parts[1] === 'stats' ? 'stats' : 'todo' };
+  return { name: 'dashboard', tab: parts[0] === 'dashboard' && parts[1] === 'stats' ? 'stats' : 'feed' };
 }
 
 export const href = {
   home: '#/',
-  dashboard: (tab: DashTab = 'todo') => (tab === 'stats' ? '#/dashboard/stats' : '#/dashboard'),
+  dashboard: (tab: DashTab = 'feed') => (tab === 'stats' ? '#/dashboard/stats' : '#/dashboard'),
   products: '#/products',
   categories: (id?: string) => (id ? `#/products/categories/${encodeURIComponent(id)}` : '#/products/categories'),
   edit: (id: string) => `#/products/${encodeURIComponent(id)}`,

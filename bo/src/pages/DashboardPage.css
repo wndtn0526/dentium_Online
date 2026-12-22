@@ -1,55 +1,61 @@
-/* 대시보드 — Figma 3459:7965 (해야 할 일 3461:42022 · 통계 3468:45788)
- * 레이아웃 간격(24 · 16 · 8 · 6 · 4)과 카드 radius 12는 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다.
+/* 홈 — Figma 3459:7965 (홈피드 3509:52930 · 대시보드 3468:45788)
+ * 레이아웃 간격(40 · 32 · 24 · 16 · 8 · 6 · 4)과 카드 radius 12는 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다.
  * 변수에 묶이지 않은 색은 아래 --unbound-dash-* 로 둡니다. */
 .bo-dash-page {
   --unbound-dash-text: #262626; /* 제품명 · 그래프 선/점/값 */
   --unbound-dash-sub: #595959; /* 카테고리 · 안내 문구 · 범례 · 날짜 */
   --unbound-dash-muted: #8c8c8c; /* "이전 7일 …" · 눈금 숫자 */
   --unbound-dash-prev: #a3a3a3; /* 이전 7일 선 */
-  --unbound-dash-base: #d9d9d9; /* 그래프 0 눈금 · 통계 탭 요약 구분선 */
+  --unbound-dash-base: #d9d9d9; /* 그래프 0 눈금 · 대시보드 요약 구분선 */
   --unbound-dash-grid: #ececec; /* 그래프 눈금 */
   --unbound-dash-ring: #ffffff; /* 그래프 점 바깥 2px */
-  gap: 0; /* 머리 Divider 바로 아래에서 본문 줄이 시작 (본문 칸 위 여백 24) */
-  padding-bottom: 0;
+  --unbound-dash-black: #000000; /* "검색어 통계 전체 보기" 버튼 글자 */
+  gap: 0;
+  padding: 32px 48px 0 0; /* content body 위 32 · 오른쪽 48 · 왼쪽 0 (LNB에 붙음) */
 }
 .bo-dash-page h2,
 .bo-dash-page p {
   margin: 0;
+}
+/* 머리 — 제목 탭 줄 좌우 40 · 간격 32 · Divider는 왼쪽 끝까지 */
+.bo-dash-page .bo-top {
+  gap: 32px;
+}
+.bo-dash-page .bo-head__row {
+  padding: 0 40px;
 }
 
 /* ---------- 본문 줄: 왼쪽(flex) | 세로 Divider 1 | 요약 400 ---------- */
 .bo-dash {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 401px;
-  min-height: calc(100vh - 137px); /* 머리(위 48 + 89) 아래를 화면 끝까지 — 세로 Divider가 바닥까지 닿게 */
+  min-height: calc(100vh - 97px); /* 머리(위 32 + 65) 아래를 화면 끝까지 — 세로 Divider가 바닥까지 닿게 */
 }
 .bo-dash__main {
   display: flex;
   flex-direction: column;
-  gap: 24px;
   min-width: 0;
-  padding: 24px 0 48px;
 }
 .bo-dash__side {
   display: flex;
   flex-direction: column;
-  gap: 24px;
   min-width: 0;
-  padding: 24px 0 48px 24px;
   border-left: var(--border-width) solid var(--border-default); /* Divider Orientation=vertical */
+}
+/* 대시보드 탭 — 본문 안쪽 40(아래 48) · 간격 24, 요약 안쪽 40 · 간격 24 */
+.bo-dash--stats .bo-dash__main {
+  gap: 24px;
+  padding: 40px 40px 48px;
+}
+.bo-dash--stats .bo-dash__side {
+  gap: 24px;
+  padding: 40px;
 }
 .bo-dash__block {
   display: flex;
   flex-direction: column;
-  gap: 8px; /* 최근 변경: 제목 · 목록 */
-  min-width: 0;
-}
-.bo-dash__block--table,
-.bo-dash__chart-block {
   gap: 16px;
-}
-.bo-dash__sub {
-  color: var(--text-secondary);
+  min-width: 0;
 }
 /* 글자 링크 — Label Text · Core/Accent */
 .bo-dash__link {
@@ -64,27 +70,217 @@
   cursor: pointer;
 }
 
-/* ---------- 해야 할 일: 칩 줄(오른쪽 여백 24) · 간격 8 · 표 ---------- */
-.bo-dash__todo {
+/* ---------- 홈피드: 구역 ---------- */
+/* 두 번째 구역부터 위에 Divider */
+.bo-feed + .bo-feed {
+  border-top: var(--border-width) solid var(--border-default);
+}
+/* 구역 제목 줄 — 37 · 좌우 40 · Background/Wash On Web · 아래 Border/Default(Figma 안쪽 선) · H4 Text/Secondary */
+.bo-feed__bar {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 37px;
+  padding: 0 40px;
+  background: var(--background-wash-on-web);
+  box-shadow: inset 0 -1px 0 var(--border-default);
+  color: var(--text-secondary);
+}
+.bo-feed__bar h2 {
+  color: inherit;
+}
+/* "더 보기" — 글자(H4 · Text/Secondary), 베리언트가 없어 hover 모양 없음 */
+.bo-feed__more {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bo-feed__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-feed__clip {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 할 일 줄 — 56 · 좌우 40: 요청자 180 · 할 일(채움, 간격 8) · 구분 태그 · 시간 100(오른쪽 맞춤) */
+.bo-feed__todo {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  padding: 0 40px;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+/* 마우스를 올린 줄 — Figma 최근 변경 두 번째 줄의 Background/Wash On Web */
+.bo-feed__todo:hover,
+.bo-feed__change:hover {
+  background: var(--background-wash-on-web);
+}
+.bo-feed__who {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 180px;
+  padding-right: 8px;
+  color: var(--text-secondary);
+}
+/* icon/forward-filled — 채우기 Border/Emphasized */
+.bo-feed__who .ds-icon {
+  flex: none;
+  color: var(--border-emphasized);
+}
+.bo-feed__task {
+  display: flex;
+  flex: 1;
+  align-items: center;
   gap: 8px;
   min-width: 0;
 }
-.bo-dash__chips {
+.bo-feed__title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-feed__sub {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 구분 태그 — 28 · 좌우 12 · 간격 4 · Core/Background Surface · Border/Default · 모서리 14(변수 없음) · 아이콘 14 · Supporting Text */
+.bo-feed__tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 calc(12px - var(--border-width));
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 14px;
+  background: var(--core-background-surface);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.bo-feed__tag .ds-icon {
+  flex: none;
+}
+.bo-feed__when {
+  flex: none;
+  width: 100px;
+  color: var(--text-secondary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 최근 변경 — 116 · 안쪽 16/40 · 아바타 48 · 간격 16 */
+.bo-feed__change {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 40px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+/* Avatar · Medium · Initials — 48 스쿼클(모서리 15 + Corner smoothing 0.6, 변수 없음) · Yellow/Background · 글자 Pretendard Medium 19 Yellow/Text */
+.bo-avatar-initials {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--yellow-background);
+  color: var(--yellow-text);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: normal;
+  clip-path: path('M24 0c8.4008 0 12.6012 0 15.8099 1.6349a15 15 0 0 1 6.5552 6.5552c1.6349 3.2087 1.6349 7.4091 1.6349 15.8099L48 24c0 8.4008 0 12.6012 -1.6349 15.8099a15 15 0 0 1 -6.5552 6.5552c-3.2087 1.6349 -7.4091 1.6349 -15.8099 1.6349L24 48c-8.4008 0 -12.6012 0 -15.8099 -1.6349a15 15 0 0 1 -6.5552 -6.5552c-1.6349 -3.2087 -1.6349 -7.4091 -1.6349 -15.8099L0 24c0 -8.4008 0 -12.6012 1.6349 -15.8099a15 15 0 0 1 6.5552 -6.5552c3.2087 -1.6349 7.4091 -1.6349 15.8099 -1.6349Z');
+}
+.bo-feed__change-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.bo-feed__change-head {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+.bo-feed__change-title {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 24px;
-  padding-right: 24px;
-}
-.bo-dash__chip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.bo-dash__chip-list .ds-badge {
   min-width: 0;
+}
+.bo-feed__time {
+  flex: none;
+  color: var(--text-disabled);
+  white-space: nowrap;
+}
+.bo-feed__by {
+  color: var(--text-secondary);
+}
+/* 바뀐 내용 — 폭 422 · 한 줄 말줄임, 이전 Text/Secondary → 이후 Text/Primary */
+.bo-feed__diff {
+  width: min(422px, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-feed__before {
+  color: var(--text-secondary);
+}
+
+/* ---------- 홈피드 오른쪽: 묶음 안쪽 32/40 · 아래 선 · 간격 16 ---------- */
+.bo-feed-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 32px 40px;
+  box-shadow: inset 0 -1px 0 var(--border-default); /* Figma 안쪽 선 — 높이에 더하지 않음 */
+}
+.bo-feed-side:last-child {
+  box-shadow: none;
+}
+/* 버튼 줄 — 위 8 · 가운데: 32 · 좌우 16 · 모서리 16(변수 없음) · Border/Default · 글자 Label Text #000(변수 없음) */
+.bo-feed__btn-row {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+.bo-feed__pill {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 calc(16px - var(--border-width));
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 16px;
+  background: var(--core-background-surface);
+  color: var(--unbound-dash-black);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 /* ---------- 표 — TableHeaderCell Density=Compact · TableCell Density=Spacious ---------- */
@@ -96,9 +292,6 @@
 .bo-dtable__row {
   display: grid;
   grid-template-columns: var(--cols);
-}
-.bo-dtable--todo {
-  --cols: 120px minmax(0, 1fr) 120px 113px; /* 구분 · 할 일 · 날짜 · 버튼 (1163 기준) */
 }
 .bo-dtable--top {
   /* 순위 48 · 제품 400 · 카테고리 400 · 제품 조회 157.5 · 견적 문의 157.5 — 1163에서 Figma 폭, 좁아지면 같은 비율로 */
@@ -129,91 +322,7 @@
 .bo-dtable__td--end {
   justify-content: flex-end;
 }
-.bo-dash__task {
-  gap: 8px;
-}
-.bo-dash__task-title {
-  flex: none;
-  color: var(--text-secondary);
-}
-.bo-dash__when-cell {
-  color: var(--text-secondary);
-}
-/* 아직 열어 보지 않은 할 일 — 제목 · 날짜 Text/Primary */
-.bo-dtable__row.is-fresh .bo-dash__task-title,
-.bo-dtable__row.is-fresh .bo-dash__when-cell {
-  color: var(--text-primary);
-}
-/* 표 머리 "전체보기 >" — Label Text · Text/Secondary, chevron-right 16 Icon/Secondary, 간격 0 */
-.bo-dash__all {
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  cursor: pointer;
-}
-.bo-dash__all .ds-icon {
-  color: var(--icon-secondary);
-}
-.bo-dash__task-sub {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--text-secondary);
-  text-overflow: ellipsis;
-}
-
-/* ---------- 최근 변경 — 위 1px 선 · 줄 44 (이름 120 · 내용 · 시간 104) ---------- */
-.bo-dash__changes {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: var(--border-width) solid var(--border-default);
-}
-.bo-dash__change {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr) 104px;
-  align-items: center;
-  height: 44px;
-  box-shadow: inset 0 -1px 0 var(--border-default);
-}
-.bo-dash__change > * {
-  min-width: 0;
-  padding: 0 var(--spacing-4);
-  white-space: nowrap;
-}
-.bo-dash__who {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.bo-dash__what {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.bo-dash__when {
-  text-align: right;
-}
-/* Avatar Size=XSmall · Content=Initials — 24 · r7 · Core/Neutral · 10 Medium 대문자 Text/Secondary */
-.bo-avatar-xs {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: var(--core-neutral);
-  color: var(--text-secondary);
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 12px;
-  text-transform: uppercase;
-}
-
-/* ---------- 오른쪽 요약 — 묶음 간격 16 · 묶음 사이 Divider (간격 24) ---------- */
+/* ---------- 오른쪽 요약 조각 — 묶음 간격 16 (대시보드 탭은 묶음 사이 구분선 · 간격 24) ---------- */
 .bo-dash__group {
   display: flex;
   flex-direction: column;
@@ -275,12 +384,11 @@
   background: var(--core-accent);
 }
 
-/* ---------- 통계: 지표 카드 4개 (간격 8 · 오른쪽 여백 24) ---------- */
+/* ---------- 대시보드: 지표 카드 4개 (간격 8) ---------- */
 .bo-dash__kpis {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  padding-right: 24px;
 }
 .bo-kpi {
   display: flex;
@@ -311,10 +419,7 @@
   color: var(--unbound-dash-muted);
 }
 
-/* ---------- 통계: 그래프 (제목 줄 · 간격 16 · 그래프 256) ---------- */
-.bo-dash__chart-block {
-  padding-right: 24px;
-}
+/* ---------- 대시보드: 그래프 (제목 줄 · 간격 16 · 그래프 256) ---------- */
 .bo-chart__head {
   display: flex;
   align-items: center;
@@ -410,7 +515,7 @@
   transform: translateX(-50%);
 }
 
-/* ---------- 통계: 많이 본 제품 ---------- */
+/* ---------- 대시보드: 많이 본 제품 ---------- */
 .bo-dash__product {
   gap: 16px; /* 썸네일 32 · 간격 8 · (빈 글자) · 간격 8 · 제품명 */
 }
@@ -431,29 +536,33 @@
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
-  .bo-dash__main {
-    padding-bottom: 24px;
-  }
   .bo-dash__side {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     align-items: start;
-    gap: 24px 32px;
-    padding: 24px 0 48px;
     border-top: var(--border-width) solid var(--border-default);
     border-left: 0;
+  }
+  .bo-dash--stats .bo-dash__main {
+    padding-bottom: 40px;
+  }
+  .bo-dash--stats .bo-dash__side {
+    gap: 24px 32px;
   }
   .bo-dash__rule {
     display: none;
   }
-  .bo-dash__chips,
-  .bo-dash__kpis,
-  .bo-dash__chart-block {
-    padding-right: 0;
+  .bo-feed-side,
+  .bo-feed-side:last-child {
+    box-shadow: none;
   }
 }
 @media (max-width: 1199px) {
   .bo-dash__kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* 구분 태그가 들어갈 자리가 모자라면 요청자 칸을 줄입니다 */
+  .bo-feed__who {
+    width: 140px;
   }
 }

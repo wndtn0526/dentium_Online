@@ -8,12 +8,13 @@ type HeadPage = { id: string; label: string; to: string };
 /**
  * 화면 머리 — Figma 3441:33228: 브레드크럼 · [제목 탭들 … 버튼] · 간격 24 · Divider
  * 제목이 곧 탭입니다. 지금 화면은 Text/Primary, 다른 화면은 Text/Disabled 링크(hover 베리언트 없음).
+ * 브레드크럼이 없는 머리(홈 — 3509:52930)는 crumbs를 비워 둡니다.
  */
-export function TitleHead({ crumbs, pages, current, actions }: { crumbs: Crumb[]; pages: readonly HeadPage[]; current: string; actions?: ReactNode }) {
+export function TitleHead({ crumbs, pages, current, actions }: { crumbs?: Crumb[]; pages: readonly HeadPage[]; current: string; actions?: ReactNode }) {
   return (
     <div className="bo-top">
       <div className="bo-head">
-        <Breadcrumbs items={crumbs} />
+        {crumbs && <Breadcrumbs items={crumbs} />}
         <div className="bo-head__row">
           <div className="bo-head__titles">
             {pages.map((p) =>
