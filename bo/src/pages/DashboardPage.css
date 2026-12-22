@@ -2,7 +2,7 @@
  * 레이아웃 간격(24 · 16 · 8 · 6 · 4)과 카드 radius 12는 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다.
  * 변수에 묶이지 않은 색은 아래 --unbound-dash-* 로 둡니다. */
 .bo-dash-page {
-  --unbound-dash-text: #262626; /* 표 안 제목 · 제품명 · 그래프 선/점/값 */
+  --unbound-dash-text: #262626; /* 제품명 · 그래프 선/점/값 */
   --unbound-dash-sub: #595959; /* 카테고리 · 안내 문구 · 범례 · 날짜 */
   --unbound-dash-muted: #8c8c8c; /* "이전 7일 …" · 눈금 숫자 */
   --unbound-dash-prev: #a3a3a3; /* 이전 7일 선 */
@@ -74,7 +74,6 @@
 .bo-dash__chips {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   min-height: 24px;
   padding-right: 24px;
@@ -102,8 +101,8 @@
   --cols: 120px minmax(0, 1fr) 120px 113px; /* 구분 · 할 일 · 날짜 · 버튼 (1163 기준) */
 }
 .bo-dtable--top {
-  /* 순위 80 · 제품 400 · 카테고리 400 · 제품 조회 · 견적 문의 — 1163에서 Figma 폭, 좁아지면 같은 비율로 */
-  --cols: 80px minmax(0, 400fr) minmax(0, 400fr) minmax(96px, 141.5fr) minmax(96px, 141.5fr);
+  /* 순위 48 · 제품 400 · 카테고리 400 · 제품 조회 157.5 · 견적 문의 157.5 — 1163에서 Figma 폭, 좁아지면 같은 비율로 */
+  --cols: 48px minmax(0, 400fr) minmax(0, 400fr) minmax(96px, 157.5fr) minmax(96px, 157.5fr);
 }
 .bo-dtable__th,
 .bo-dtable__td {
@@ -135,7 +134,29 @@
 }
 .bo-dash__task-title {
   flex: none;
-  color: var(--unbound-dash-text);
+  color: var(--text-secondary);
+}
+.bo-dash__when-cell {
+  color: var(--text-secondary);
+}
+/* 아직 열어 보지 않은 할 일 — 제목 · 날짜 Text/Primary */
+.bo-dtable__row.is-fresh .bo-dash__task-title,
+.bo-dtable__row.is-fresh .bo-dash__when-cell {
+  color: var(--text-primary);
+}
+/* 표 머리 "전체보기 >" — Label Text · Text/Secondary, chevron-right 16 Icon/Secondary, 간격 0 */
+.bo-dash__all {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bo-dash__all .ds-icon {
+  color: var(--icon-secondary);
 }
 .bo-dash__task-sub {
   min-width: 0;
@@ -251,7 +272,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: 3px;
-  background: var(--core-overlay);
+  background: var(--core-accent);
 }
 
 /* ---------- 통계: 지표 카드 4개 (간격 8 · 오른쪽 여백 24) ---------- */

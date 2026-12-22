@@ -6,6 +6,7 @@ import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { LANGS, langLabel, STATUSES, statusLabel, type Lang } from '../data';
 import { go, href, type DashTab } from '../router';
 import { toast, useStore } from '../store';
+import { BoIcon } from '../ui/BoIcon';
 import { StatusChip } from '../ui/controls';
 import { TitleHead } from './PageHead';
 import './DashboardPage.css';
@@ -47,16 +48,17 @@ const kindLabel: Record<TodoKind, string> = { quote: '견적 문의', qna: '제�
 const kindBadge: Record<TodoKind, string> = { quote: '견적문의', qna: '제품 Q&A', check: '공개 전 점검', lang: '번역 미입력' };
 const kindTone: Record<TodoKind, 'green' | 'blue' | 'yellow' | 'gray'> = { quote: 'green', qna: 'blue', check: 'yellow', lang: 'gray' };
 
-type Todo = { id: string; kind: TodoKind; title: string; sub: string; when: string; productId?: string };
-const quote = (id: string, when: string): Todo => ({ id, kind: 'quote', title: '[치과명] 견적 문의드립니다.', sub: 'OSTEON™ Xeno 외 3개', when });
+/** fresh: 아직 열어 보지 않은 할 일 — 제목 · 날짜 Text/Primary (열어 본 줄은 Text/Secondary) */
+type Todo = { id: string; kind: TodoKind; title: string; sub: string; when: string; productId?: string; fresh?: boolean };
+const quote = (id: string, when: string, fresh = false): Todo => ({ id, kind: 'quote', title: '[치과명] 견적 문의드립니다.', sub: 'OSTEON™ Xeno 외 3개', when, fresh });
 const QNA_SUB = '질문내용 Text...질문내용 Text...질문내용 Text...';
 
 /** 앞 10줄은 Figma 표 그대로, 뒤 2줄은 "전체보기"로 펼쳤을 때 보이는 줄 */
 const TODOS: Todo[] = [
-  quote('q1', '1시간 전'),
-  quote('q2', '2시간 전'),
-  quote('q3', '3시간 전'),
-  quote('q4', '4시간 전'),
+  quote('q1', '1시간 전', true),
+  quote('q2', '2시간 전', true),
+  quote('q3', '3시간 전', true),
+  quote('q4', '4시간 전', true),
   { id: 'a1', kind: 'qna', title: 'OSTEON™ Xeno', sub: QNA_SUB, when: '7시간 전', productId: 'osteon-xeno' },
   quote('q5', '어제'),
   { id: 'a2', kind: 'qna', title: 'Collagen Membrane Hard', sub: QNA_SUB, when: '2일 전', productId: 'membrane-hard' },
@@ -67,6 +69,8 @@ const TODOS: Todo[] = [
   { id: 'l2', kind: 'lang', title: 'Bright Oral-Pack', sub: '영어 문구가 비어 있습니다', when: '2026. 12. 14', productId: 'oral-pack' },
 ];
 const TODO_PAGE = 10;
+/** 이번 방문에서 상세보기로 열어 본 할 일 (새로고침하면 처음으로) */
+const opened = new Set<string>();
 
 const CHANGES = [
   { id: 'h1', who: '김프로', initials: 'JD', what: "'OSTEON™ Xeno' 소개 문구를 수정했습니다", when: '1시간 전' },
@@ -125,6 +129,7 @@ const TOP_PRODUCTS = [
 function TodoMain() {
   const [kind, setKind] = useState<TodoKind | null>(null);
   const [all, setAll] = useState(false);
+  const [, setOpenedCount] = useState(0);
   const rows = kind ? TODOS.filter((t) => t.kind === kind) : TODOS;
   const shown = all ? rows : rows.slice(0, TODO_PAGE);
   const pick = (k: TodoKind | null) => {
@@ -132,6 +137,8 @@ function TodoMain() {
     setAll(false);
   };
   const open = (t: Todo) => {
+    opened.add(t.id);
+    setOpenedCount(opened.size);
     if (t.productId && (t.kind === 'check' || t.kind === 'lang')) go(href.edit(t.productId));
     else toast(`${kindLabel[t.kind]} 상세 화면은 시안에 아직 없어요`);
   };
@@ -145,11 +152,6 @@ function TodoMain() {
               <StatusChip key={k} label={kindLabel[k]} count={TODOS.filter((t) => t.kind === k).length} active={kind === k} tone={kindTone[k]} onClick={() => pick(kind === k ? null : k)} />
             ))}
           </div>
-          {!all && rows.length > TODO_PAGE && (
-            <button type="button" className="bo-dash__link t-label" onClick={() => setAll(true)}>
-              전체보기
-            </button>
-          )}
         </div>
         <div className="bo-dtable bo-dtable--todo" role="table" aria-label="해야 할 일">
           <div className="bo-dtable__row bo-dtable__row--head" role="row">
@@ -162,12 +164,19 @@ function TodoMain() {
             <span className="bo-dtable__th bo-dtable__th--end t-label" role="columnheader">
               날짜
             </span>
-            <span className="bo-dtable__th t-label" role="columnheader">
-              <span className="bo-sr">상세보기</span>
+            <span className="bo-dtable__th bo-dtable__th--end t-label" role="columnheader">
+              {!all && rows.length > TODO_PAGE ? (
+                <button type="button" className="bo-dash__all t-label" onClick={() => setAll(true)} aria-label={`전체보기 — ${rows.length}개 모두 보기`}>
+                  전체보기
+                  <BoIcon name="chevron-right" size={16} />
+                </button>
+              ) : (
+                <span className="bo-sr">상세보기</span>
+              )}
             </span>
           </div>
           {shown.map((t) => (
-            <div key={t.id} className="bo-dtable__row" role="row">
+            <div key={t.id} className={`bo-dtable__row ${t.fresh && !opened.has(t.id) ? 'is-fresh' : ''}`} role="row">
               <span className="bo-dtable__td" role="cell">
                 <Badge tone={kindTone[t.kind]}>{kindBadge[t.kind]}</Badge>
               </span>
@@ -175,11 +184,11 @@ function TodoMain() {
                 <span className="bo-dash__task-title">{t.title}</span>
                 <span className="bo-dash__task-sub">{t.sub}</span>
               </span>
-              <span className="bo-dtable__td bo-dtable__td--end bo-dash__sub t-body" role="cell">
+              <span className="bo-dtable__td bo-dtable__td--end bo-dash__when-cell t-body" role="cell">
                 {t.when}
               </span>
-              <span className="bo-dtable__td" role="cell">
-                <Button variant="secondary" size="sm" onClick={() => open(t)} aria-label={`${t.title} 상세보기`}>
+              <span className="bo-dtable__td bo-dtable__td--end" role="cell">
+                <Button variant="ghost" size="sm" onClick={() => open(t)} aria-label={`${t.title} 상세보기`}>
                   상세보기
                 </Button>
               </span>
