@@ -1,13 +1,15 @@
 /* 카테고리 — Figma 3397:60669
- * 왼쪽 분류 480 | 세로 Divider | 오른쪽 상세(안쪽 24 · 간격 24). 줄 높이 56 · 좌우 24(하위 분류 왼쪽 56) · 끝에 더보기(…).
- * 레이아웃 간격은 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다. */
+ * content body 안쪽 48 · 40 · 0 · 0. 왼쪽 분류 480(LNB에 붙음) | 세로 Divider | 오른쪽 상세(안쪽 40 · 24 · 24 · 40, 간격 24).
+ * 줄 높이 56 · 왼쪽 40(하위 분류 80) · 오른쪽 24 · 끝에 더보기(…). 레이아웃 간격은 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다. */
 .bo-cat-page {
   gap: 0; /* 머리 Divider 바로 아래에 목록 */
+  padding-right: 40px;
+  padding-bottom: 0;
 }
 .bo-cat {
   display: flex;
   align-items: stretch;
-  min-height: calc(100vh - 185px); /* 위 48 + 머리 89 + 아래 48 */
+  min-height: calc(100vh - 137px); /* 위 48 + 머리 89 아래를 화면 끝까지 — 세로 Divider가 바닥까지 */
 }
 .bo-cat__divider {
   flex: none;
@@ -24,10 +26,10 @@
 }
 .bo-cat__tree-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center; /* 제목 묶음(52) 가운데에 버튼 */
   justify-content: space-between;
   gap: 16px;
-  padding: 24px 24px 16px 0;
+  padding: 40px 24px 8px 40px;
   border-bottom: var(--border-width) solid var(--border-default);
 }
 .bo-cat__list {
@@ -40,12 +42,12 @@
   align-items: center;
   gap: 8px;
   height: 56px;
-  padding: 0 24px;
+  padding: 0 24px 0 40px;
   border-bottom: var(--border-width) solid var(--border-default);
   background: var(--core-background-surface);
 }
 .bo-cat__row.is-child {
-  padding-left: 56px; /* Figma Frame 60: 하위 분류 왼쪽 56 */
+  padding-left: 80px; /* Figma Frame 60: 하위 분류 왼쪽 80 */
 }
 .bo-cat__row.is-selected {
   background: var(--primary-300);
@@ -95,7 +97,7 @@
   flex-direction: column;
   gap: 24px;
   min-width: 0;
-  padding: 24px 0 24px 24px;
+  padding: 40px 24px 24px 40px;
 }
 .bo-cat__detail-head {
   display: flex;

@@ -10,7 +10,7 @@ import './DashboardPage.css';
 /**
  * 홈 — Figma "[일본몰_BO] 현황"(3459:7965)
  *  홈피드 3509:52930 · 대시보드(통계) 3468:45788
- *  머리: 위 32 · 제목 탭 줄(좌우 40) · 간격 32 · Divider(LNB 끝부터 오른쪽 48 앞까지)
+ *  머리: 위 32(대시보드 48) · 제목 탭 줄(좌우 40) · 간격 32 · Divider(LNB 끝부터 오른쪽 48 앞까지)
  *  본문 줄: 왼쪽(flex) | 세로 Divider | 오른쪽 요약 400 — 세로 선은 화면 바닥까지
  *  숫자는 목업이라 아래 데이터에 두고, 제품 현황만 제품 데이터에서 셉니다.
  */
@@ -23,7 +23,7 @@ const homePages = [
 export function DashboardPage({ tab }: { tab: DashTab }) {
   const feed = tab === 'feed';
   return (
-    <div className="bo-page bo-dash-page">
+    <div className={`bo-page bo-dash-page ${feed ? '' : 'bo-dash-page--stats'}`.trim()}>
       <TitleHead pages={homePages} current={tab} />
       <div className={`bo-dash ${feed ? 'bo-dash--feed' : 'bo-dash--stats'}`}>
         <div className="bo-dash__main">{feed ? <FeedMain /> : <StatsMain />}</div>
@@ -110,14 +110,19 @@ const ZERO_KEYWORDS = [
   { word: '검색어 C', n: 2 },
   { word: '검색어 D', n: 1 },
 ];
-/** 많이 본 제품 — 최근 7일 (견적 문의 합은 위 견적 문의 9건 안) */
+/** 많이 본 제품 — 최근 7일. 앞 4줄은 Figma 순서 · 조회 수, 뒤 4줄은 "더 보기"로 펼치는 목업.
+ *  견적 문의는 합이 위 "견적 문의 9건"이 되도록 나눴습니다(Figma는 모두 4건). */
 const TOP_PRODUCTS = [
   { id: 'osteon-xeno', views: 1204, quotes: 4 },
-  { id: 'graft-x2d', views: 862, quotes: 2 },
-  { id: 'membrane-hard', views: 641, quotes: 1 },
+  { id: 'membrane-hard', views: 641, quotes: 2 },
   { id: 'graft-x1d', views: 498, quotes: 1 },
-  { id: 'membrane-soft', views: 327, quotes: 0 },
+  { id: 'membrane-soft', views: 327, quotes: 1 },
+  { id: 'graft-x2d', views: 289, quotes: 0 },
+  { id: 'osteon-xeno-collagen', views: 214, quotes: 1 },
+  { id: 'oral-pack', views: 156, quotes: 0 },
+  { id: 'monalisa', views: 98, quotes: 0 },
 ];
+const TOP_PAGE = 4;
 
 /* ==========================================================================
    홈피드 — 구역 제목(Background/Wash On Web, 아래 선) · 줄 56 / 변경 116
@@ -217,21 +222,7 @@ function FeedSide() {
           <ValueRow key={m.id} label={m.label} value={`${fmt(sum(m.cur))}${m.unit}`} />
         ))}
       </SideBlock>
-      <SideBlock title="제품을 찾지 못한 검색어">
-        {ZERO_KEYWORDS.map((k) => (
-          <ValueRow key={k.word} label={k.word} value={`${k.n}회`} />
-        ))}
-        <p className="bo-dash__note t-body">
-          방문자가 검색했지만 결과가 0건인 키워드입니다.
-          <br />
-          키워드가 제대로 들어가 있는지 확인이 필요해요.
-        </p>
-        <div className="bo-feed__btn-row">
-          <a className="bo-feed__pill t-label" href={href.menu('keywords')}>
-            검색어 통계 전체 보기
-          </a>
-        </div>
-      </SideBlock>
+      <ZeroKeywords className="bo-feed-side" />
     </>
   );
 }
@@ -255,6 +246,7 @@ function SideBlock({ title, sub, children }: { title: string; sub?: string; chil
 
 function StatsMain() {
   const [metricId, setMetricId] = useState<MetricId>('visit');
+  const [allTop, setAllTop] = useState(false);
   const metric = METRICS.find((m) => m.id === metricId) ?? METRICS[0];
   const products = useStore((s) => s.products);
   const categories = useStore((s) => s.categories);
@@ -298,51 +290,40 @@ function StatsMain() {
         <LineChart metric={metric} />
       </section>
 
-      <section className="bo-dash__block bo-dash__block--table" aria-labelledby="dash-top">
-        <h2 id="dash-top" className="t-h2">
-          많이 본 제품
-        </h2>
-        <div className="bo-dtable bo-dtable--top" role="table" aria-labelledby="dash-top">
-          <div className="bo-dtable__row bo-dtable__row--head" role="row">
-            {['순위', '제품', '카테고리'].map((h) => (
-              <span key={h} className="bo-dtable__th t-label" role="columnheader">
-                {h}
-              </span>
-            ))}
-            {['제품 조회', '견적 문의'].map((h) => (
-              <span key={h} className="bo-dtable__th bo-dtable__th--end t-label" role="columnheader">
-                {h}
-              </span>
-            ))}
-          </div>
-          {TOP_PRODUCTS.map((t, i) => {
+      <section className="bo-feed bo-feed--top" aria-labelledby="dash-top">
+        <div className="bo-feed__bar">
+          <h2 id="dash-top" className="t-h4">
+            많이 본 제품
+          </h2>
+          <button type="button" className="bo-feed__more t-h4" aria-expanded={allTop} aria-controls="dash-top-list" onClick={() => setAllTop((v) => !v)}>
+            {allTop ? '접기' : '더 보기'}
+          </button>
+        </div>
+        <ol id="dash-top-list" className="bo-feed__list">
+          {(allTop ? TOP_PRODUCTS : TOP_PRODUCTS.slice(0, TOP_PAGE)).map((t, i) => {
             const p = products.find((x) => x.id === t.id);
             if (!p) return null;
             const cat = categories.find((c) => c.id === p.categoryId);
             return (
-              <div key={t.id} className="bo-dtable__row" role="row">
-                <span className="bo-dtable__td t-body" role="cell">
-                  {i + 1}
-                </span>
-                <span className="bo-dtable__td bo-dash__product t-body" role="cell">
-                  <Thumbnail className="bo-thumb-32" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} iconSize={16} />
-                  <a className="bo-dash__product-name" href={href.edit(p.id)}>
-                    {p.name}
-                  </a>
-                </span>
-                <span className="bo-dtable__td bo-dash__cat t-body" role="cell">
-                  {cat?.name.ko ?? '—'}
-                </span>
-                <span className="bo-dtable__td bo-dtable__td--end t-body" role="cell">
-                  {fmt(t.views)}회
-                </span>
-                <span className="bo-dtable__td bo-dtable__td--end t-body" role="cell">
-                  {t.quotes}건
-                </span>
-              </div>
+              <li key={t.id}>
+                <a className="bo-top-row t-body" href={href.edit(p.id)}>
+                  <span className="bo-top-row__product">
+                    <span className="bo-top-row__rank">{i + 1}</span>
+                    <Thumbnail className="bo-thumb-32" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} iconSize={16} />
+                    <span className="bo-top-row__name">{p.name}</span>
+                  </span>
+                  <span className="bo-top-row__cat">{cat?.name.ko ?? '—'}</span>
+                  <span className="bo-top-row__num" aria-label={`제품 조회 ${fmt(t.views)}회`}>
+                    {fmt(t.views)}회
+                  </span>
+                  <span className="bo-top-row__num" aria-label={`견적 문의 ${t.quotes}건`}>
+                    {t.quotes}건
+                  </span>
+                </a>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </section>
     </>
   );
@@ -378,7 +359,7 @@ function StatsSide() {
         ))}
       </SideGroup>
       <hr className="bo-dash__rule bo-dash__rule--raw" />
-      <ZeroKeywords />
+      <ZeroKeywords className="bo-dash__group" />
     </>
   );
 }
@@ -409,21 +390,27 @@ function ValueRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-function ZeroKeywords() {
+/** 제품을 찾지 못한 검색어 — 홈피드 · 대시보드 공통: 제목 Large Text · 줄 · 안내(#595959) · 가운데 버튼 */
+function ZeroKeywords({ className }: { className: string }) {
   return (
-    <SideGroup title="제품을 찾지 못한 검색어">
+    <section className={className} aria-labelledby={`${className}-zero`}>
+      <h2 id={`${className}-zero`} className="t-large">
+        제품을 찾지 못한 검색어
+      </h2>
       {ZERO_KEYWORDS.map((k) => (
         <ValueRow key={k.word} label={k.word} value={`${k.n}회`} />
       ))}
       <p className="bo-dash__note t-body">
         방문자가 검색했지만 결과가 0건인 키워드입니다.
         <br />
-        제품에 키워드가 제대로 들어가 있는지 확인이 필요해요.
+        키워드가 제대로 들어가 있는지 확인이 필요해요.
       </p>
-      <a className="bo-dash__link t-label" href={href.menu('keywords')}>
-        검색어 통계 전체 보기
-      </a>
-    </SideGroup>
+      <div className="bo-feed__btn-row">
+        <a className="bo-feed__pill t-label" href={href.menu('keywords')}>
+          검색어 통계 전체 보기
+        </a>
+      </div>
+    </section>
   );
 }
 

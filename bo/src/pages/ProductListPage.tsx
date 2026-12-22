@@ -116,7 +116,7 @@ export function ProductListPage() {
   const sizeRef = useDismiss(menu === 'size', closeMenu);
 
   return (
-    <div className="bo-page bo-list">
+    <div className="bo-page bo-page--flush bo-list">
       <PageHead
         tab="list"
         actions={

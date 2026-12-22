@@ -1,3 +1,12 @@
+/* 제품 목록 — content body 안쪽 48 · 40 · 48 · 0, 상태 칩 · 검색 줄 · 표는 왼쪽 40 (Figma 3364:3011) */
+.bo-list {
+  padding-right: 40px;
+}
+.bo-list__chips,
+.bo-list__search,
+.bo-list__body {
+  padding-left: 40px;
+}
 /* 제품 목록 — Figma 3364:3011
  * content body 안쪽 48 · 간격 24 / 검색 줄 56 / 표 묶음 간격 8 — 레이아웃 간격은 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다. */
 

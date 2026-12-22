@@ -17,6 +17,10 @@
 .bo-dash-page p {
   margin: 0;
 }
+/* 대시보드 탭 — content body 위 48 (홈피드는 32) */
+.bo-dash-page--stats {
+  padding-top: 48px;
+}
 /* 머리 — 제목 탭 줄 좌우 40 · 간격 32 · Divider는 왼쪽 끝까지 */
 .bo-dash-page .bo-top {
   gap: 32px;
@@ -42,10 +46,17 @@
   min-width: 0;
   border-left: var(--border-width) solid var(--border-default); /* Divider Orientation=vertical */
 }
-/* 대시보드 탭 — 본문 안쪽 40(아래 48) · 간격 24, 요약 안쪽 40 · 간격 24 */
+/* 대시보드 탭 — 본문 위 40 · 간격 24(지표 · 그래프는 좌우 40, 많이 본 제품은 끝까지), 요약 안쪽 40 · 간격 24 */
+.bo-dash-page--stats .bo-dash {
+  min-height: calc(100vh - 113px); /* 머리(위 48 + 65) 아래를 화면 끝까지 */
+}
 .bo-dash--stats .bo-dash__main {
   gap: 24px;
-  padding: 40px 40px 48px;
+  padding: 40px 0 48px;
+}
+.bo-dash--stats .bo-dash__kpis,
+.bo-dash--stats .bo-dash__chart-block {
+  padding: 0 40px;
 }
 .bo-dash--stats .bo-dash__side {
   gap: 24px;
@@ -57,19 +68,6 @@
   gap: 16px;
   min-width: 0;
 }
-/* 글자 링크 — Label Text · Core/Accent */
-.bo-dash__link {
-  flex: none;
-  align-self: flex-start;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--core-accent);
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
 /* ---------- 홈피드: 구역 ---------- */
 /* 두 번째 구역부터 위에 Divider */
 .bo-feed + .bo-feed {
@@ -283,45 +281,6 @@
   white-space: nowrap;
 }
 
-/* ---------- 표 — TableHeaderCell Density=Compact · TableCell Density=Spacious ---------- */
-.bo-dtable {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.bo-dtable__row {
-  display: grid;
-  grid-template-columns: var(--cols);
-}
-.bo-dtable--top {
-  /* 순위 48 · 제품 400 · 카테고리 400 · 제품 조회 157.5 · 견적 문의 157.5 — 1163에서 Figma 폭, 좁아지면 같은 비율로 */
-  --cols: 48px minmax(0, 400fr) minmax(0, 400fr) minmax(96px, 157.5fr) minmax(96px, 157.5fr);
-}
-.bo-dtable__th,
-.bo-dtable__td {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  white-space: nowrap;
-  box-shadow: inset 0 -1px 0 var(--border-default); /* 아래 1px — 높이에 더하지 않음 */
-}
-.bo-dtable__th {
-  gap: var(--spacing-2);
-  height: 28px;
-  padding: var(--spacing-1) var(--spacing-2);
-  background: var(--core-background-muted);
-  color: var(--text-secondary);
-}
-.bo-dtable__td {
-  gap: var(--spacing-2);
-  height: 44px;
-  padding: 0 var(--spacing-4); /* 위아래 Spacing/3 + 20 = 44 */
-  color: var(--text-primary);
-}
-.bo-dtable__th--end,
-.bo-dtable__td--end {
-  justify-content: flex-end;
-}
 /* ---------- 오른쪽 요약 조각 — 묶음 간격 16 (대시보드 탭은 묶음 사이 구분선 · 간격 24) ---------- */
 .bo-dash__group {
   display: flex;
@@ -384,11 +343,11 @@
   background: var(--core-accent);
 }
 
-/* ---------- 대시보드: 지표 카드 4개 (간격 8) ---------- */
+/* ---------- 대시보드: 지표 카드 4개 (간격 16) ---------- */
 .bo-dash__kpis {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* Figma는 고른 카드 279 · 나머지 268 — 고를 때마다 폭이 바뀌지 않게 같은 폭 */
+  gap: 16px;
 }
 .bo-kpi {
   display: flex;
@@ -404,10 +363,10 @@
   text-align: left;
   cursor: pointer;
 }
-/* 고른 카드 — Core/Accent 테두리 + 안쪽 3px 링(Input Ring/Focus) */
+/* 고른 카드 — Core/Accent 테두리 + 안쪽 3px 링(Input Ring/Focus) + Elevation/Medium */
 .bo-kpi.is-selected {
   border-color: var(--core-accent);
-  box-shadow: var(--input-ring-focus);
+  box-shadow: var(--input-ring-focus), var(--elevation-medium);
 }
 .bo-kpi__compare {
   display: flex;
@@ -449,6 +408,10 @@
 .bo-chart {
   position: relative;
   height: 256px;
+}
+/* Figma "그래프"는 1139로, 제목 줄(1131)보다 오른쪽으로 8 더 나갑니다 — 점 위치를 맞추려고 그대로 둡니다 */
+.bo-dash--stats .bo-chart {
+  margin-right: -8px;
 }
 .bo-chart__grid {
   position: absolute;
@@ -515,24 +478,66 @@
   transform: translateX(-50%);
 }
 
-/* ---------- 대시보드: 많이 본 제품 ---------- */
-.bo-dash__product {
-  gap: 16px; /* 썸네일 32 · 간격 8 · (빈 글자) · 간격 8 · 제품명 */
+/* ---------- 대시보드: 많이 본 제품 — 구역 제목(위아래 선) · 줄 64(안쪽 16/40) ---------- */
+.bo-feed--top .bo-feed__bar {
+  box-shadow:
+    inset 0 var(--border-width) 0 var(--border-default),
+    inset 0 calc(-1 * var(--border-width)) 0 var(--border-default);
 }
-.bo-dash__product-name {
+/* 제품(400: 순위 40 · 썸네일 32 · 이름) · 간격 8 · 카테고리(채움) · 제품 조회 126 · 견적 문의 126(오른쪽 맞춤) */
+.bo-top-row {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 16px 40px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.bo-top-row:hover {
+  background: var(--background-wash-on-web); /* 홈피드 줄과 같은 hover */
+}
+.bo-top-row__product {
+  display: flex;
+  flex: 0 1 400px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.bo-top-row__rank {
+  flex: none;
+  width: 40px;
+}
+.bo-top-row__product .ds-thumb,
+.bo-top-row__product .bo-thumb-32 {
+  flex: none;
+}
+.bo-top-row__name {
   min-width: 0;
   overflow: hidden;
   color: var(--unbound-dash-text);
-  text-decoration: none;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.bo-dash__cat {
+.bo-top-row__cat {
+  flex: 1;
+  min-width: 0;
+  margin-left: 8px;
+  overflow: hidden;
   color: var(--unbound-dash-sub);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-top-row__num {
+  flex: none;
+  width: 126px;
+  text-align: right;
+  white-space: nowrap;
 }
 
 /* ---------- 좁은 화면: 요약을 본문 아래로 (본문 칸이 843 아래로 줄어드는 폭부터) ---------- */
 @media (max-width: 1599px) {
-  .bo-dash {
+  .bo-dash,
+  .bo-dash-page--stats .bo-dash {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }

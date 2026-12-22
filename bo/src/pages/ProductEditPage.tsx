@@ -161,7 +161,7 @@ function Editor({ saved }: { saved: Product }) {
   const setRef = (sid: SectionId) => (el: HTMLElement | null) => void (refs.current[sid] = el);
 
   return (
-    <div className="bo-page bo-edit">
+    <div className="bo-page bo-page--flush bo-edit">
       <div className="bo-top">
         <div className="bo-head">
           <Breadcrumbs items={[{ label: '홈', href: href.home }, { label: '제품 관리', href: href.products }]} />

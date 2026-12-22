@@ -7,6 +7,7 @@
   --unbound-edit-tertiary: #8c8c8c; /* Figma: 원문 참고 · 분류 경로 글자 (변수 없음) */
 
   gap: 0;
+  padding-bottom: 0; /* content body 안쪽 48 · 48 · 0 · 0 — 세 칸 사이 세로 Divider가 바닥까지 */
 }
 .bo-edit__name {
   min-width: 0;
@@ -20,10 +21,12 @@
   white-space: nowrap;
 }
 
+/* 네비게이션 248(안쪽 왼쪽 40) | 간격 40 · Divider · 간격 40 | 입력(채움) | 간격 40 · Divider · 간격 40 | 미리보기 344 — Figma Frame 81 */
 .bo-edit__cols {
   display: grid;
-  grid-template-columns: 208px 1px minmax(0, 1fr) 1px 344px;
-  gap: 16px;
+  grid-template-columns: 248px 1px minmax(0, 1fr) 1px 344px;
+  gap: 40px;
+  min-height: calc(100vh - 137px);
 }
 .bo-edit__vr {
   background: var(--border-default); /* Divider · vertical · subtle */
@@ -37,7 +40,10 @@
   flex-direction: column;
   gap: 24px;
   min-width: 0;
-  padding-top: 16px;
+  padding-top: 40px;
+}
+.bo-edit__nav {
+  padding-left: 40px;
 }
 .bo-edit__nav h2,
 .bo-edit__side h2 {
@@ -79,7 +85,8 @@
   flex-direction: column;
   gap: 24px;
   min-width: 0;
-  padding-top: 16px;
+  padding-top: 40px;
+  padding-bottom: 48px;
 }
 .bo-edit__sec {
   display: flex;
@@ -482,6 +489,9 @@
   .bo-edit__cols {
     grid-template-columns: minmax(0, 1fr) 1px 344px;
   }
+  .bo-edit__form {
+    padding-left: 40px; /* 네비게이션 칸이 빠지면 입력 칸이 LNB에 붙지 않도록 */
+  }
   .bo-edit__nav,
   .bo-edit__nav + .bo-edit__vr {
     display: none;
@@ -496,6 +506,10 @@
   }
   .bo-edit__side {
     position: static;
-    max-width: 480px;
+    max-width: 520px;
+    padding: 0 0 48px 40px;
+  }
+  .bo-edit__form {
+    padding-bottom: 0;
   }
 }

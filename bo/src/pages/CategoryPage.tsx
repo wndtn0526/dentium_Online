@@ -36,7 +36,7 @@ export function CategoryPage({ selectedId }: { selectedId: string | null }) {
   };
 
   return (
-    <div className="bo-page bo-cat-page">
+    <div className="bo-page bo-page--flush bo-cat-page">
       <PageHead
         tab="categories"
         actions={

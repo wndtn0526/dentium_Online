@@ -182,6 +182,15 @@ body {
   padding: var(--bo-page-pad);
 }
 
+/* 제품 관리 화면 — Figma 3441:33228: content body 왼쪽 0(LNB에 바로 붙음) · 오른쪽 40(편집 48).
+ * 머리와 본문 칸은 안쪽 왼쪽 40, 머리 Divider는 LNB 끝부터 이어집니다. */
+.bo-page--flush {
+  padding-left: 0;
+}
+.bo-page--flush .bo-head {
+  padding-left: 40px;
+}
+
 /* ---------- 페이지 머리: [브레드크럼 · 제목] · 간격 24 · Divider (Figma Frame 36 · Frame 80) ---------- */
 .bo-top {
   display: flex;
