@@ -1,0 +1,59 @@
+/* 토큰형 필터 — 필터 동작 기준 3167:27785 */
+.filter-token {
+  position: relative;
+}
+.filter-token__end {
+  display: inline-flex;
+  align-items: center;
+}
+/* 값 — 14 Bold(굵기는 변수 연결 없음) · Text/Primary, 오른쪽 4 */
+.filter-token__value {
+  padding-right: 4px;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+/* 토큰 안 chevron만 — 패널(체크박스 체크 등) 아이콘 색은 건드리지 않습니다 */
+.filter-token__end .ds-icon {
+  color: var(--icon-primary);
+}
+.filter-token__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+}
+
+/* Popover "필터 추가" */
+.filter-popover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  width: 312px;
+  max-width: calc(100vw - 32px);
+  padding: var(--spacing-3);
+  border-radius: var(--radius-container);
+  background: var(--core-background-surface);
+  box-shadow: var(--elevation-low);
+}
+.filter-popover__title {
+  color: var(--text-primary);
+}
+.filter-popover__content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.filter-popover__list {
+  display: flex;
+  flex-direction: column;
+}
+.filter-popover__item {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 8px;
+}
+.filter-popover__actions {
+  display: flex;
+  gap: 8px;
+}

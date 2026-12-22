@@ -1,0 +1,116 @@
+.rail {
+  position: relative;
+  --rail-button-y: 50%;
+  --rail-gap: var(--rail-gap-base);
+}
+/* Pad · Mobile: 카드 간격 12 (Figma Tablet · Mobile 프레임 공통) */
+@media (max-width: 1023px) {
+  .rail {
+    --rail-gap: 12px;
+  }
+}
+
+/* 뷰: 콘텐츠 폭(1280). 끝선 밖의 카드는 화면 끝까지 그대로 보이고(블러 · 그라데이션 없음),
+ * 화면 밖으로 나가는 부분은 각 섹션의 overflow: clip이 잘라냅니다. */
+.rail__view {
+  /* 카드 안 절대 위치 요소(sr-only 등)가 스크롤 영역 밖 기준으로 잡혀 페이지를 넓히지 않게 */
+  position: relative;
+  width: 100%;
+}
+.rail__track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rail-gap);
+  width: max-content;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 53 스퀘어클 버튼 (그림자 포함 SVG 76.94) — 콘텐츠 끝선 중앙 */
+.rail__btn {
+  position: absolute;
+  top: var(--rail-button-y);
+  z-index: 2;
+  width: 53px;
+  height: 53px;
+  transform: translate(-50%, -50%);
+  border-radius: 16px;
+}
+.rail__btn img {
+  position: absolute;
+  top: -18.87%;
+  left: -22.64%;
+  width: 145.17%;
+  height: 145.17%;
+  max-width: none;
+  pointer-events: none;
+}
+/* 버튼 중심은 콘텐츠 끝선. 화면 여백이 버튼 반폭보다 좁으면(1328px 미만) 화면 끝에서 8 안쪽까지 당깁니다. */
+.rail__btn {
+  --rail-btn-shift: min(0px, var(--content-edge) - 26.5px - 8px);
+}
+.rail__btn--next {
+  left: calc(100% + var(--rail-btn-shift));
+}
+.rail__btn--prev {
+  left: calc(0px - var(--rail-btn-shift));
+}
+.rail__btn--prev img {
+  transform: scaleX(-1);
+}
+
+/* ---------- 스와이프 모드 (태블릿 이하 · 터치 기기) ----------
+ * 뷰를 화면 끝까지 넓히고 같은 폭만큼 안쪽 여백을 줘서, 첫 카드는 그리드 시작선에 맞고 스크롤하면 화면 끝까지 흐릅니다. */
+.rail--swipe .rail__view {
+  width: auto;
+  margin-inline: calc(var(--content-edge) * -1);
+  padding-inline: var(--content-edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--content-edge);
+  scrollbar-width: none;
+}
+.rail--swipe .rail__view::-webkit-scrollbar {
+  display: none;
+}
+.rail--swipe .rail__track > * {
+  scroll-snap-align: start;
+}
+
+/* ---------- 헤더 이전 / 다음 (Figma 3146:27625) — 36 스퀘어클 · 간격 8 · 아이콘 16 ----------
+ * Figma는 아이콘을 바깥쪽으로 0.5 옮겨 두었습니다(이전 오른쪽 여백 1 · 다음 왼쪽 여백 1). */
+.rail-nav {
+  display: flex;
+  gap: 8px;
+}
+.rail-nav__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--icon-primary);
+}
+.rail-nav__btn--prev { padding-right: 1px; }
+.rail-nav__btn--next { padding-left: 1px; }
+.rail-nav__btn:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+.rail-nav__shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--core-background-surface);
+  stroke: var(--border-default);
+  stroke-width: 1;
+}
+.rail-nav__btn .ds-icon {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail__track { transition: none; }
+}

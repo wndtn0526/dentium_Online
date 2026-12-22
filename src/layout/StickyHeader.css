@@ -1,0 +1,105 @@
+/* 헤더 · 스크롤 중 — 56 · 좌우 16 · 간격 12 · Elevation Medium(D2@1 · D12@2) */
+.sticky-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding-inline: 16px;
+  background: var(--core-background-surface);
+  box-shadow: var(--elevation-medium);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 0.2s ease, visibility 0s linear 0.2s;
+}
+.sticky-header.is-shown {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.2s ease;
+}
+
+.sticky-header__logo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 128px;
+  height: 56px;
+}
+
+/* 뒤로(‹) — 36 · 안쪽 6 · Icon box Radius (상태=검색 입력 · 입력 중에서만) */
+.sticky-header__back {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border-radius: var(--icon-box-radius);
+  background: var(--core-background-surface);
+}
+
+/* 상태=검색 입력 · 입력 중 (599 이하) — 왼쪽 Spacing/2 · 간격 Spacing/1, 아이콘을 숨기고 검색창을 넓힘 */
+.sticky-header.is-searching {
+  gap: var(--spacing-1);
+  padding-left: var(--spacing-2);
+}
+.sticky-header.is-searching .sticky-header__back {
+  display: flex;
+}
+.sticky-header.is-searching .sticky-header__logo,
+.sticky-header.is-searching .gnb__utils {
+  display: none;
+}
+
+/* 아이콘 36 · 간격 4 · 라벨 없음 */
+.sticky-header .gnb__utils {
+  gap: 4px;
+}
+.sticky-header .icon-box {
+  width: 36px;
+  height: 36px;
+}
+.sticky-header .icon-box__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 알림 팝오버는 헤더 오른쪽 아래에 펼칩니다 */
+.sticky-header .gnb__alarm {
+  position: static;
+}
+.sticky-header .alarm {
+  top: calc(100% + 8px);
+  left: auto;
+  right: 16px;
+  width: 383px;
+}
+
+/* Logo=false — 모바일 · 폴더블 접음(599 이하). 폴더블 펼침(626) · 태블릿은 로고를 켭니다. */
+@media (max-width: 599px) {
+  .sticky-header__logo {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .sticky-header .alarm {
+    left: 16px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-header,
+  .sticky-header.is-shown {
+    transition: none;
+  }
+}

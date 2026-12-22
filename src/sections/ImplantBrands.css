@@ -1,0 +1,100 @@
+.brands {
+  overflow: clip; /* 화면 끝까지 밀어 넘기는 레일(태블릿 이하)을 섹션 경계에서 자름 */
+  padding-block: 56px;
+  background: var(--surface-card);
+}
+/* 콘텐츠 1280에서는 Figma 프레임 높이 그대로 */
+@media (min-width: 1328px) {
+  .brands { height: 1078px; }
+}
+.brands__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+/* 이전 / 다음은 두 줄 제목의 윗선에 맞춥니다(Figma 3138:27349 y 56). */
+.brands .section-header__row {
+  align-items: flex-start;
+}
+
+.brands__lead {
+  font-weight: 400;
+}
+
+.brands__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: var(--col-4);
+}
+
+.brands__head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius-container);
+}
+.brands__title {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-on-dark);
+}
+.brands__desc {
+  color: var(--core-accent-muted);
+}
+/* 콘텐츠 1280에서 설명은 한 줄(헤더 136). 웹 Pretendard 가 Figma 보다 ~0.4% 넓게 그려져 SUPERLINE 문구가 1px 넘치므로 줄바꿈을 막습니다.
+ * 그보다 좁으면 열 폭이 줄어드니 줄바꿈을 허용합니다. */
+@media (min-width: 1328px) {
+  .brands__desc { white-space: nowrap; }
+}
+
+.brands__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.brands__list .product-card {
+  width: var(--col-4);
+}
+
+/* ---------- Tablet · Foldable 펼침 (Figma 3003:7502): 위아래 40 · 열 416 · 열 간격 12 ----------
+ * 헤더 카드 안쪽 20 · 상품 카드(가로형 Pad · Mobile 416 × 88) 간격 12 */
+@media (max-width: 1023px) {
+  .brands {
+    padding-block: 40px;
+  }
+  .brands__inner {
+    gap: 20px;
+  }
+  .brands__col {
+    width: 416px;
+  }
+  .brands__head {
+    padding: 20px;
+  }
+  .brands__list {
+    gap: 12px;
+  }
+  .brands__list .product-card {
+    width: 100%;
+  }
+}
+/* Mobile: 위아래 32 · 헤더 카드 안쪽 16 */
+@media (max-width: 599px) {
+  .brands {
+    padding-block: 32px;
+  }
+  .brands__inner {
+    gap: 16px;
+  }
+  .brands__head {
+    padding: 16px;
+  }
+}
+/* Mobile 375: 열 280 (Figma ProductCard 설명 — 가로형은 416, 모바일 375만 280) */
+@media (max-width: 465px) {
+  .brands__col {
+    width: 280px;
+  }
+}

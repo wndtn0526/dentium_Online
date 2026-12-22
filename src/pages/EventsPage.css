@@ -1,0 +1,109 @@
+/* 이벤트 전체보기 — Figma 2946:40453 */
+.events {
+  padding-block: 56px;
+}
+.events__title {
+  margin-bottom: var(--spacing-5);
+}
+.events__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2) var(--spacing-4);
+  margin-bottom: 8px; /* Figma 도구 줄 아래 8 — 변수 연결 없음 */
+}
+/* 도구 줄 간격 — 상태 버튼 사이 8 · 버튼 묶음과 기간 칸 16 · 검색 | 정렬 8 (Figma 2946:40461, 변수 연결 없음) */
+.events__filters,
+.events__tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.events__tools {
+  gap: 8px;
+}
+.events__chips {
+  display: flex;
+  gap: 8px;
+}
+.events__divider {
+  width: var(--border-width);
+  height: 16px;
+  background: var(--border-default);
+}
+.events__search input {
+  width: 220px;
+  height: var(--element-medium);
+  padding: 5px var(--spacing-2);
+  border: var(--border-width) solid var(--border-emphasized);
+  border-radius: var(--radius-element);
+  background: var(--core-background-surface);
+  color: var(--text-primary);
+}
+.events__search input:focus {
+  outline: none;
+  border-color: var(--core-accent);
+}
+.events__search input::placeholder {
+  color: var(--text-secondary);
+}
+
+.events__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+.events__card {
+  display: block;
+  aspect-ratio: 425 / 213;
+  overflow: hidden;
+  border-radius: 8px; /* Figma 카드 radius 8 — 변수 연결 없음 */
+  background: var(--core-neutral);
+}
+.events__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.events__card--contain img {
+  object-fit: contain;
+}
+.events__empty {
+  padding-block: 80px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 1023px) {
+  .events {
+    padding-block: 40px 56px;
+  }
+  .events__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .events__filters {
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+  }
+  .events__search input {
+    width: 160px;
+  }
+}
+@media (max-width: 599px) {
+  .events__toolbar {
+    align-items: stretch;
+  }
+  .events__filters {
+    width: 100%;
+  }
+  .events__tools {
+    margin-left: auto;
+  }
+  .events__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-2);
+  }
+}

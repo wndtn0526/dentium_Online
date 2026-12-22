@@ -1,0 +1,90 @@
+/* ---------- .SideNavItem ---------- */
+.ds-snav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  width: 100%;
+  min-width: 0;
+  height: var(--element-medium);
+  padding-inline: var(--spacing-2);
+  border-radius: var(--radius-element);
+  color: var(--text-primary);
+  text-align: left;
+  transition: background-color 0.12s ease;
+}
+.ds-snav--sm {
+  height: var(--element-small);
+  padding-inline: var(--spacing-1);
+}
+.ds-snav:not(:disabled):hover {
+  background-color: var(--core-overlay-hover);
+}
+.ds-snav.is-selected {
+  background-color: var(--core-accent-muted);
+  color: var(--text-accent);
+}
+/* 상품 목록 사이드바 · 브레드크럼 셀렉트: Selected 채우기 Primary/300 (Figma 인스턴스 덮어쓰기) */
+.ds-snav--brand.is-selected,
+.ds-snav--brand.is-selected:hover {
+  background-color: var(--primary-300);
+}
+/* 마이페이지 사이드 메뉴: 현재 메뉴 채우기 Blue/Background · 글자 Text/Primary (Figma 인스턴스 덮어쓰기) */
+.ds-snav--blue.is-selected,
+.ds-snav--blue.is-selected:hover {
+  background-color: var(--blue-background);
+  color: var(--text-primary);
+}
+.ds-snav:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+.ds-snav__indent {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+.ds-snav__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-snav__end {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  color: var(--icon-secondary);
+}
+.ds-snav > .ds-icon {
+  flex-shrink: 0;
+}
+
+/* ---------- .SideNavSection 머리 (위아래 Spacing/1 · 안쪽 px Spacing/2 · py Spacing/1) ---------- */
+.ds-snav-section {
+  padding: calc(var(--spacing-1) * 2) var(--spacing-2);
+}
+.ds-snav-section__title {
+  color: var(--core-accent);
+}
+.ds-snav-section__subtitle {
+  color: var(--text-secondary);
+}
+
+/* ---------- panelContent ---------- */
+/* radius 14는 Figma에서 변수 없이 쓰인 값입니다. */
+.ds-menu {
+  min-width: 204px;
+  padding: 10px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 14px;
+  background: var(--surface-card);
+  box-shadow: var(--elevation-medium);
+}
+.ds-menu--high {
+  box-shadow: var(--elevation-high);
+}
+.ds-menu ul {
+  display: flex;
+  flex-direction: column;
+}

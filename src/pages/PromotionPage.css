@@ -1,0 +1,168 @@
+/* 프로모션 상세 — Figma 3248:14303
+ * 레이아웃 간격(56 · 48 · 24 · 16 · 8)과 목업 자리 라운드(10)는 Figma에서 변수 연결 없이 쓰인 값이라 px 그대로 둡니다. */
+
+.promo-page {
+  padding-block: 56px 120px; /* Body 위 56 · 아래 120 */
+}
+.promo {
+  display: flex;
+  flex-direction: column;
+  gap: 48px; /* 본문 블록 간격 48 */
+}
+.promo-muted {
+  color: var(--text-secondary);
+}
+.promo__top {
+  display: flex;
+  flex-direction: column;
+  gap: 48px; /* 브레드크럼 · 히어로 */
+}
+
+/* 히어로 — 정보 592 | 56 | 대표 이미지 632 × 316 */
+.promo-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 632px);
+  gap: 56px;
+  align-items: start;
+}
+.promo-hero__info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.promo-hero__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.promo-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.promo-hero__title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.promo-hero__title h1,
+.promo-hero__title p {
+  margin: 0;
+}
+.promo-hero__summary {
+  white-space: pre-line; /* Figma 줄바꿈 그대로 */
+}
+.promo-hero__period {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+}
+.promo-hero__period dt {
+  flex: none;
+  width: 92px; /* 라벨 92 */
+}
+.promo-hero__period dd {
+  margin: 0;
+}
+.promo-hero__actions {
+  display: flex;
+  gap: 8px;
+}
+.promo-hero__image {
+  overflow: hidden;
+  aspect-ratio: 632 / 316;
+  border-radius: 10px;
+  background: var(--core-neutral);
+}
+.promo-hero__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 프로모션 상품 */
+.promo-products {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  scroll-margin-top: 24px;
+  outline: none;
+}
+.promo-products__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.promo-products__head h2,
+.promo-products__head p {
+  margin: 0;
+}
+.promo-products__tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.promo-products__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px; /* 카드 200 × 6 · 간격 16 = 1280 */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.promo-products__list > li {
+  display: flex;
+  min-width: 0;
+}
+
+/* 이벤트 상세 이미지 (목업 자리 1280 × 1280) */
+.promo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: var(--core-neutral);
+  color: var(--text-secondary);
+}
+
+/* ---------- 태블릿 이하: 대표 이미지를 위로, 상품은 칸을 채우는 격자 ---------- */
+@media (max-width: 1023px) {
+  .promo-page {
+    padding-block: 40px 80px;
+  }
+  .promo,
+  .promo__top {
+    gap: 32px;
+  }
+  .promo-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .promo-hero__image {
+    order: -1;
+  }
+  .promo-products__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    row-gap: 20px;
+  }
+  .promo-products__list > li > .product-card {
+    flex: 1;
+  }
+}
+@media (max-width: 767px) {
+  .promo-products__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .promo-products__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .promo-hero__actions > :first-child {
+    flex: 1;
+  }
+}

@@ -1,0 +1,99 @@
+/* 높이 96 · 문구 블록은 세로 중앙
+ * Desktop: H2(24/32) + H1 크기(29/36, "덴티움몰"만 SemiBold) · 선물상자 301 × 128 (콘텐츠 끝에서 11 안쪽, 위 5.5 — 띠배너 밖은 잘림)
+ * Tablet : H2(20/28) + Large(17/24) · 선물상자 200 × 85 (콘텐츠 끝, 위 6)
+ * Foldable 펼침 · Mobile: H3(17/24) + Body(14/20) · 선물상자 135 × 57 (626) · 150 × 64 (466) · 375에서는 없음 */
+.strip-shipping {
+  overflow: hidden;
+  background-image: linear-gradient(90deg, var(--primary-500), var(--unbound-shipping-end));
+}
+.strip-shipping__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 96px;
+  color: var(--text-on-dark);
+}
+.strip-shipping__text {
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+}
+.strip-shipping__lead {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-h2);
+  font-weight: 600;
+}
+.strip-shipping__title {
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-h1);
+  font-weight: 400;
+}
+.strip-shipping__title strong {
+  font-weight: 600;
+}
+.strip-shipping__gift {
+  position: absolute;
+  top: 5.5px;
+  right: 11px;
+  width: 301px;
+  height: 128px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .strip-shipping__text {
+    padding-right: 200px; /* 선물상자 자리 */
+  }
+  .strip-shipping__title {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-large);
+  }
+  .strip-shipping__gift {
+    top: 6px;
+    right: 0;
+    width: 200px;
+    height: 85px;
+  }
+}
+
+@media (max-width: 767px) {
+  .strip-shipping__text {
+    padding-right: 135px;
+  }
+  .strip-shipping__lead {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-large);
+  }
+  .strip-shipping__title {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-body);
+  }
+  .strip-shipping__gift {
+    top: 20px;
+    width: 135px;
+    height: 57px;
+  }
+}
+
+@media (max-width: 599px) {
+  .strip-shipping__text {
+    padding-right: 142px;
+  }
+  .strip-shipping__gift {
+    top: 16px;
+    width: 150px;
+    height: 64px;
+  }
+}
+
+/* Mobile 375 프레임에는 선물상자가 없습니다 — 폴더블 접음(466)보다 좁으면 숨깁니다. */
+@media (max-width: 465px) {
+  .strip-shipping__text {
+    padding-right: 0;
+  }
+  .strip-shipping__gift {
+    display: none;
+  }
+}

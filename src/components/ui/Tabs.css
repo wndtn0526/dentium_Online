@@ -1,0 +1,42 @@
+.ds-tabs {
+  display: flex;
+  align-items: flex-start;
+}
+
+.ds-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ds-tab__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1);
+  height: var(--element-large);
+  padding-inline: var(--spacing-3);
+  border-radius: var(--radius-element);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.ds-tab:hover .ds-tab__content {
+  background: var(--core-overlay-hover);
+}
+.ds-tab:active .ds-tab__content {
+  background: var(--core-overlay-pressed);
+}
+.ds-tab.is-selected .ds-tab__content {
+  color: var(--text-primary);
+}
+
+.ds-tab__indicator {
+  position: absolute;
+  right: var(--spacing-3);
+  bottom: 0;
+  left: var(--spacing-3);
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--core-accent);
+}
