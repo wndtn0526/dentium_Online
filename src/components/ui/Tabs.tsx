@@ -18,9 +18,11 @@ type Props = {
   idPrefix: string;
   /** 개수 배지 — state: 선택 Info · 기본 Gray / neutral: 모두 Neutral (프로모션 상세 3248:14303) */
   countTone?: 'state' | 'neutral';
+  /** TabList hasDivider — 아래 Border/Default 1px(안쪽)가 탭 목록 폭 전체에 깔립니다 */
+  hasDivider?: boolean;
 };
 
-export function Tabs({ tabs, value, onChange, label, idPrefix, countTone = 'state' }: Props) {
+export function Tabs({ tabs, value, onChange, label, idPrefix, countTone = 'state', hasDivider = false }: Props) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKeyDown = (e: KeyboardEvent, index: number) => {
@@ -33,7 +35,7 @@ export function Tabs({ tabs, value, onChange, label, idPrefix, countTone = 'stat
   };
 
   return (
-    <div className="ds-tabs" role="tablist" aria-label={label}>
+    <div className={`ds-tabs ${hasDivider ? 'ds-tabs--divider' : ''}`.trim()} role="tablist" aria-label={label}>
       {tabs.map((tab, i) => {
         const selected = tab.id === value;
         return (

@@ -19,6 +19,7 @@ export function PageHead({ tab, actions }: { tab: 'list' | 'categories'; actions
         <Tabs
           label="제품 관리"
           idPrefix="bo-products"
+          hasDivider
           tabs={[
             { id: 'list', label: '제품 목록' },
             { id: 'categories', label: '카테고리' },
