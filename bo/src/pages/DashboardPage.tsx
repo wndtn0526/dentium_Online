@@ -23,7 +23,7 @@ const homePages = [
 export function DashboardPage({ tab }: { tab: DashTab }) {
   const feed = tab === 'feed';
   return (
-    <div className={`bo-page bo-dash-page ${feed ? '' : 'bo-dash-page--stats'}`.trim()}>
+    <div className="bo-page bo-dash-page">
       <TitleHead pages={homePages} current={tab} />
       <div className={`bo-dash ${feed ? 'bo-dash--feed' : 'bo-dash--stats'}`}>
         <div className="bo-dash__main">{feed ? <FeedMain /> : <StatsMain />}</div>

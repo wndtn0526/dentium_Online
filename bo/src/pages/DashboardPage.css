@@ -11,15 +11,11 @@
   --unbound-dash-ring: #ffffff; /* 그래프 점 바깥 2px */
   --unbound-dash-black: #000000; /* "검색어 통계 전체 보기" 버튼 글자 */
   gap: 0;
-  padding: 32px 48px 0 0; /* content body 위 32 · 오른쪽 48 · 왼쪽 0 (LNB에 붙음) */
+  padding: 32px 48px 0 0; /* content body 위 32 · 오른쪽 48 · 왼쪽 0 (LNB에 붙음) — 홈피드 · 대시보드 탭 같음 */
 }
 .bo-dash-page h2,
 .bo-dash-page p {
   margin: 0;
-}
-/* 대시보드 탭 — content body 위 48 (홈피드는 32) */
-.bo-dash-page--stats {
-  padding-top: 48px;
 }
 /* 머리 — 제목 탭 줄 좌우 40 · 간격 32 · Divider는 왼쪽 끝까지 */
 .bo-dash-page .bo-top {
@@ -47,9 +43,6 @@
   border-left: var(--border-width) solid var(--border-default); /* Divider Orientation=vertical */
 }
 /* 대시보드 탭 — 본문 위 40 · 간격 24(지표 · 그래프는 좌우 40, 많이 본 제품은 끝까지), 요약 안쪽 40 · 간격 24 */
-.bo-dash-page--stats .bo-dash {
-  min-height: calc(100vh - 113px); /* 머리(위 48 + 65) 아래를 화면 끝까지 */
-}
 .bo-dash--stats .bo-dash__main {
   gap: 24px;
   padding: 40px 0 48px;
@@ -536,8 +529,7 @@
 
 /* ---------- 좁은 화면: 요약을 본문 아래로 (본문 칸이 843 아래로 줄어드는 폭부터) ---------- */
 @media (max-width: 1599px) {
-  .bo-dash,
-  .bo-dash-page--stats .bo-dash {
+  .bo-dash {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
