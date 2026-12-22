@@ -115,7 +115,7 @@ export function RadioItem({
  * Selector + 목록 팝오버 — Figma 새 제품 등록 3461:41876 · Popover 3461:41926
  *  칸: Selector(높이 Element/Large · md는 Element/Medium) — 열려 있거나 포커스면 focused(Core/Accent 테두리 + Input Ring/Focus)
  *  목록: 칸 바로 아래 8 · 칸과 같은 폭 · Core/Background Surface · Radius/Container · Elevation/Medium · 안쪽 Spacing/1 · 항목 간격 2
- *  항목: DropdownMenuItem(36) — Highlighted(Core/Background Muted)는 지금 고른 값, 키보드 ↑ ↓로 옮깁니다(호버 베리언트 없음).
+ *  항목: DropdownMenuItem(36) — Highlighted(Core/Background Muted)는 처음엔 지금 고른 값, 키보드 ↑ ↓와 마우스(호버 베리언트가 없어 Highlighted)로 옮깁니다.
  *  아래 공간이 모자라면 위로 엽니다. Enter · Space 고르기, Esc 닫기, 글자 입력으로 그 글자로 시작하는 항목으로 이동.
  */
 export function Select({

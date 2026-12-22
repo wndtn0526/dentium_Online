@@ -165,7 +165,12 @@ body {
   padding: var(--bo-page-pad);
 }
 
-/* ---------- 페이지 머리: 브레드크럼 · 제목 · 탭 ---------- */
+/* ---------- 페이지 머리: [브레드크럼 · 제목] · 간격 24 · Divider (Figma Frame 36 · Frame 80) ---------- */
+.bo-top {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* 변수 없음 */
+}
 .bo-head {
   display: flex;
   flex-direction: column;
@@ -189,6 +194,35 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+/* 제품 관리: 제목이 곧 탭 — 간격 16, 다른 화면 제목은 Text/Disabled (hover 베리언트 없음) */
+.bo-head__titles {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.bo-head__title--other {
+  color: var(--text-disabled);
+  text-decoration: none;
+}
+
+/* 버튼 아이콘 칸 — BO 버튼은 Icon/Small 16 프레임(라벨이 x 36에서 시작). 공용 Button.css는 20 칸이라 아이콘 크기에 맞춥니다 */
+.xds-button__icon:has(> .ds-icon) {
+  width: auto;
+  height: auto;
+}
+
+/* DropdownMenuItem 호버 — 베리언트가 Rest · Highlighted · Disabled뿐이라 마우스를 올린 항목이 Highlighted가 됩니다.
+ * 지금 값이라 강조된 항목은 다른 항목에 마우스가 올라가 있는 동안 Rest로 돌아가, 강조는 늘 하나만 보입니다.
+ * 셀렉트 목록(.bo-select__list)은 키보드와 함께 스크립트로 강조를 옮깁니다. */
+@media (hover: hover) {
+  .ds-dropdown:not(.bo-select__list) .ds-dropdown-item:not(:disabled):hover {
+    background: var(--core-background-muted);
+  }
+  .ds-dropdown:not(.bo-select__list):has(.ds-dropdown-item:not(:disabled):hover) .ds-dropdown-item.is-highlighted:not(:hover) {
+    background: none;
+  }
 }
 
 /* 입력칸 글자는 Body Text(14/20) — Field.css의 `font: inherit`가 .t-body를 덮어 16px로 커지던 것을 되돌립니다.

@@ -162,7 +162,7 @@ function Editor({ saved }: { saved: Product }) {
 
   return (
     <div className="bo-page bo-edit">
-      <div className="bo-edit__top">
+      <div className="bo-top">
         <div className="bo-head">
           <Breadcrumbs items={[{ label: '홈', href: href.products }, { label: '제품 관리', href: href.products }]} />
           <div className="bo-head__row">

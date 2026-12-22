@@ -120,14 +120,9 @@ export function ProductListPage() {
       <PageHead
         tab="list"
         actions={
-          <>
-            <Button variant="secondary" size="md" icon={<BoIcon name="download" size={16} />} onClick={() => download(rows)}>
-              엑셀 다운로드
-            </Button>
-            <Button variant="primary" size="md" icon={<BoIcon name="plus" size={16} />} onClick={() => setCreating(true)}>
-              새 제품 등록
-            </Button>
-          </>
+          <Button variant="primary" size="md" icon={<BoIcon name="plus" size={16} />} onClick={() => setCreating(true)}>
+            새 제품 등록
+          </Button>
         }
       />
 

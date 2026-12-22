@@ -2,12 +2,12 @@
  * 왼쪽 분류 480 | 세로 Divider | 오른쪽 상세(안쪽 24 · 간격 24). 줄 높이 56 · 좌우 24, 하위 분류 들여쓰기 24.
  * 레이아웃 간격은 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다. */
 .bo-cat-page {
-  gap: 0; /* 머리(탭) 바로 아래에 목록 */
+  gap: 0; /* 머리 Divider 바로 아래에 목록 */
 }
 .bo-cat {
   display: flex;
   align-items: stretch;
-  min-height: calc(100vh - 204px);
+  min-height: calc(100vh - 185px); /* 위 48 + 머리 89 + 아래 48 */
 }
 .bo-cat__divider {
   flex: none;
