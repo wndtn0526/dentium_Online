@@ -78,3 +78,8 @@ export function setCategories(categories: Category[]) {
 export function addCategory(c: Category) {
   set({ categories: [...state.categories, c] });
 }
+
+/** 하위 분류도 제품도 없는 분류만 지웁니다(화면에서 먼저 확인). */
+export function removeCategory(id: string) {
+  set({ categories: state.categories.filter((c) => c.id !== id) });
+}

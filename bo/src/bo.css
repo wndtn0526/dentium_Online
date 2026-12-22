@@ -81,19 +81,23 @@ body {
   width: 48px;
   height: 48px;
 }
+/* Avatar · Medium · Image · Status=Positive — 48 스쿼클: 모서리 15 + Corner smoothing 0.6 (변수 없음).
+ * CSS에는 corner smoothing이 없어 Figma 방식으로 계산한 48 × 48 경로로 자릅니다. */
 .bo-avatar img {
+  display: block;
   width: 100%;
   height: 100%;
-  border-radius: var(--radius-full);
   object-fit: cover;
+  clip-path: path('M24 0c8.4008 0 12.6012 0 15.8099 1.6349a15 15 0 0 1 6.5552 6.5552c1.6349 3.2087 1.6349 7.4091 1.6349 15.8099L48 24c0 8.4008 0 12.6012 -1.6349 15.8099a15 15 0 0 1 -6.5552 6.5552c-3.2087 1.6349 -7.4091 1.6349 -15.8099 1.6349L24 48c-8.4008 0 -12.6012 0 -15.8099 -1.6349a15 15 0 0 1 -6.5552 -6.5552c-1.6349 -3.2087 -1.6349 -7.4091 -1.6349 -15.8099L0 24c0 -8.4008 0 -12.6012 1.6349 -15.8099a15 15 0 0 1 6.5552 -6.5552c3.2087 -1.6349 7.4091 -1.6349 15.8099 -1.6349Z');
 }
+/* StatusDot 20 · (31, 31) — Status/Success + 안쪽 테두리 2 Core/Background Surface */
 .bo-avatar::after {
   content: '';
   position: absolute;
-  right: -2px;
-  bottom: -2px;
-  width: 16px;
-  height: 16px;
+  top: 31px;
+  left: 31px;
+  width: 20px;
+  height: 20px;
   border: 2px solid var(--core-background-surface);
   border-radius: 50%;
   background: var(--status-success);

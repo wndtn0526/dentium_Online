@@ -1,5 +1,5 @@
 /* 카테고리 — Figma 3397:60669
- * 왼쪽 분류 480 | 세로 Divider | 오른쪽 상세(안쪽 24 · 간격 24). 줄 높이 56 · 좌우 24, 하위 분류 들여쓰기 24.
+ * 왼쪽 분류 480 | 세로 Divider | 오른쪽 상세(안쪽 24 · 간격 24). 줄 높이 56 · 좌우 24(하위 분류 왼쪽 56) · 끝에 더보기(…).
  * 레이아웃 간격은 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다. */
 .bo-cat-page {
   gap: 0; /* 머리 Divider 바로 아래에 목록 */
@@ -20,6 +20,7 @@
 .bo-cat__tree {
   flex: none;
   width: 480px;
+  padding-right: 1px; /* Figma Frame 77: 목록 479 + 세로 Divider 1 (Divider가 이 1px 위에 겹칩니다) */
 }
 .bo-cat__tree-head {
   display: flex;
@@ -44,7 +45,7 @@
   background: var(--core-background-surface);
 }
 .bo-cat__row.is-child {
-  padding-left: 48px;
+  padding-left: 56px; /* Figma Frame 60: 하위 분류 왼쪽 56 */
 }
 .bo-cat__row.is-selected {
   background: var(--primary-300);
@@ -184,4 +185,9 @@
   color: var(--text-secondary);
   cursor: default;
   opacity: 0.5;
+}
+
+/* 줄 끝 더보기 — Button Ghost · SM · Icon Only(28) + DropdownMenu(삭제하기, 다른 BO 메뉴처럼 버튼 오른쪽 끝에 맞춰 4 아래) */
+.bo-cat__more {
+  flex: none;
 }

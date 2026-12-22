@@ -4,6 +4,13 @@ import { Icon, type IconName } from '../../../src/components/ui/Icon';
  * BO 아이콘 — 메인 사이트 Icon(Lucide)에 없는 것만 여기서 더합니다. 그리는 방식(24 그리드 · stroke)은 같습니다.
  */
 const extra = {
+  'ellipsis-vertical': (
+    <>
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="12" cy="5" r="1" />
+      <circle cx="12" cy="19" r="1" />
+    </>
+  ),
   'grip-vertical': (
     <>
       <circle cx="9" cy="12" r="1" />

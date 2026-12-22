@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type DragEvent, type KeyboardEvent } from 'react';
 import { Badge } from '../../../src/components/ui/Badge';
 import { Button } from '../../../src/components/ui/Button';
+import { DropdownMenu, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { TextField } from '../../../src/components/ui/Field';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { LANGS, langLabel, statusLabel, uid, type Category, type Lang, type Status } from '../data';
 import { go, href } from '../router';
-import { addCategory, setCategories, toast, updateCategory, useStore } from '../store';
+import { addCategory, removeCategory, setCategories, toast, updateCategory, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
-import { Grip, Switch, useReorder } from '../ui/controls';
+import { Grip, Modal, Switch, useDismiss, useReorder } from '../ui/controls';
 import { NewProductModal } from './NewProductModal';
 import { PageHead } from './PageHead';
 import './CategoryPage.css';
@@ -17,6 +18,7 @@ const statusTone: Record<Status, 'green' | 'gray'> = { public: 'green', ready: '
 /**
  * 카테고리(분류 · 노출 순서) — Figma 3397:60669
  *  왼쪽 분류 목록: 끌어서 순서와 단계를 바꿉니다 · 바로 저장 / 스위치를 끄면 사이트 메뉴와 첫 화면에서 빠집니다
+ *                 줄 끝 더보기(…) → 삭제하기 (하위 분류나 제품이 있으면 지우지 않고 이유를 알려 줍니다)
  *  오른쪽: 이름(세 언어) — 칸을 벗어나면 바로 저장 / 제품 노출 순서 — 끌어서 바꾸면 바로 저장
  */
 export function CategoryPage({ selectedId }: { selectedId: string | null }) {
@@ -61,6 +63,9 @@ function CategoryTree({ selectedId, onAdd }: { selectedId: string | null; onAdd:
   const [armed, setArmed] = useState<string | null>(null);
   const [dragging, setDragging] = useState<string | null>(null);
   const [over, setOver] = useState<{ id: string; after: boolean } | null>(null);
+  const [menuFor, setMenuFor] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<Category | null>(null);
+  const menuRef = useDismiss(menuFor !== null, () => setMenuFor(null));
 
   const tops = categories.filter((c) => !c.parentId);
   const kids = (id: string) => categories.filter((c) => c.parentId === id);
@@ -184,11 +189,88 @@ function CategoryTree({ selectedId, onAdd }: { selectedId: string | null; onAdd:
                   toast(v ? `${c.name.ko}을(를) 사이트에 표시해요` : `${c.name.ko}을(를) 사이트 메뉴와 첫 화면에서 뺐어요`);
                 }}
               />
+              <div className="bo-pop-anchor bo-cat__more" ref={menuFor === c.id ? menuRef : undefined}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  iconOnly
+                  icon={<BoIcon name="ellipsis-vertical" size={16} />}
+                  aria-label={`${c.name.ko || '이름 없음'} 더보기`}
+                  aria-haspopup="menu"
+                  aria-expanded={menuFor === c.id}
+                  selected={menuFor === c.id}
+                  onClick={() => setMenuFor(menuFor === c.id ? null : c.id)}
+                />
+                {menuFor === c.id && (
+                  <DropdownMenu className="bo-menu bo-menu--end" role="menu" aria-label={`${c.name.ko || '이름 없음'} 더보기`}>
+                    <DropdownMenuItem role="menuitem" onClick={() => (setMenuFor(null), setDeleting(c))}>
+                      삭제하기
+                    </DropdownMenuItem>
+                  </DropdownMenu>
+                )}
+              </div>
             </li>
           );
         })}
       </ul>
+      {deleting && <DeleteCategory category={deleting} selectedId={selectedId} onClose={() => setDeleting(null)} />}
     </section>
+  );
+}
+
+/** 분류 삭제 — 하위 분류나 제품이 남아 있으면 지우지 않고 먼저 옮기라고 알려 줍니다. */
+function DeleteCategory({ category, selectedId, onClose }: { category: Category; selectedId: string | null; onClose: () => void }) {
+  const categories = useStore((s) => s.categories);
+  const products = useStore((s) => s.products);
+  const name = category.name.ko || '이름 없음';
+  const subs = categories.filter((c) => c.parentId === category.id).length;
+  const items = products.filter((p) => p.categoryId === category.id).length;
+  const blocked = subs > 0 || items > 0;
+
+  const remove = () => {
+    removeCategory(category.id);
+    onClose();
+    toast(`${name}을(를) 삭제했어요`);
+    if (category.id === selectedId) {
+      const next = categories.find((c) => c.id !== category.id && c.id === category.parentId) ?? categories.find((c) => c.id !== category.id);
+      go(href.categories(next?.id), { replace: true });
+    }
+  };
+
+  if (blocked) {
+    return (
+      <Modal
+        title="아직 삭제할 수 없어요"
+        onClose={onClose}
+        footer={
+          <Button variant="primary" size="lg" onClick={onClose}>
+            확인
+          </Button>
+        }
+      >
+        <p className="bo-new__lead">
+          {subs > 0 ? `${name} 아래에 하위 분류 ${subs}개가 있어요. 하위 분류를 다른 곳으로 옮기거나 먼저 삭제해 주세요.` : `${name}에 제품 ${items}개가 있어요. 제품 목록에서 다른 분류로 옮긴 뒤 삭제해 주세요.`}
+        </p>
+      </Modal>
+    );
+  }
+  return (
+    <Modal
+      title={`${name}을(를) 삭제할까요?`}
+      onClose={onClose}
+      footer={
+        <>
+          <Button variant="secondary" size="lg" onClick={onClose}>
+            취소
+          </Button>
+          <Button variant="primary" size="lg" onClick={remove}>
+            삭제하기
+          </Button>
+        </>
+      }
+    >
+      <p className="bo-new__lead">삭제한 분류는 되돌릴 수 없어요.</p>
+    </Modal>
   );
 }
 
