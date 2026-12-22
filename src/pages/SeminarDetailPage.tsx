@@ -26,8 +26,8 @@ function readState(seminar: SeminarDetail, params: URLSearchParams): ApplyState 
 
 /**
  * 세미나 상세 — Figma 3254:14475
- *  - Body: 위 56 · 아래 120 · 블록 간격 56 / 상단: 브레드크럼 + 24 + 히어로(포스터 5컬럼 524 | 정보 740, 간격 16)
- *  - 정보: 배지(Neutral · Green) · 제목 H1 + 요약 Body(간격 8) · 정보 줄(라벨 92 · 간격 16, 줄 간격 16)
+ *  - Body: 위 56 · 아래 120 · 블록 간격 56 / 상단: 브레드크럼 + 24 + 히어로(포스터 5컬럼 524 | 정보 732, 간격 24)
+ *  - 정보: 배지(Neutral · Green) · 제목 H2 + 요약 Body(간격 8) · 정보 줄(라벨 92 · 간격 16, 줄 간격 16)
  *          아래 끝에 신청 버튼(Primary LG) + 공유(Secondary LG Icon Only) · 안내 Supporting
  *  - 탭(TabList lg) → 섹션(제목 H2 + 24): 소개 이미지 · 커리큘럼 표 · 연자 카드 · 지도 + 주소
  */
@@ -103,7 +103,7 @@ export function SeminarDetailPage({ seminar, params }: { seminar: SeminarDetail;
                 {closed ? <Badge tone="gray">{applyStateLabel[state]}</Badge> : <Badge tone="green">모집중</Badge>}
               </div>
               <div className="seminar-hero__title">
-                <h1 className="t-h1">{seminar.title}</h1>
+                <h1 className="t-h2">{seminar.title}</h1>
                 <p className="t-body seminar-muted">{seminar.summary}</p>
               </div>
               <dl className="seminar-facts">

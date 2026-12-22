@@ -93,8 +93,18 @@ export function useRoute(): VisitedRoute {
 
   useEffect(() => {
     const onChange = () => {
-      const next = parse(window.location.hash);
+      const hash = window.location.hash;
+      const next = parse(hash);
       if (!next) return;
+      // 브라우저 뒤로 · 앞으로 가기로 떠나려 할 때도 이동 막기에 먼저 묻습니다.
+      // 막으면 주소를 보고 있던 페이지로 되돌려 두고(페이지는 그대로), 페이지가 확인 모달을 띄웁니다.
+      const forced = skipGuard;
+      skipGuard = false;
+      if (!forced && guard && hash !== shownHash && guard(hash)) {
+        window.history.pushState(null, '', shownHash || '#/');
+        return;
+      }
+      shownHash = hash;
       setRoute((r) => ({ ...next, visit: r.visit }));
       window.scrollTo({ top: 0, behavior: 'instant' });
     };
@@ -167,9 +177,17 @@ let guard: ((href: string) => boolean) | null = null;
 export const setNavigationGuard = (fn: ((href: string) => boolean) | null) => {
   guard = fn;
 };
+/** 화면에 보이는 페이지의 주소 — 이동을 막을 때 되돌아갈 곳 */
+let shownHash = typeof window === 'undefined' ? '' : window.location.hash;
+/** force 이동 — 바로 다음 주소 변경은 이동 막기를 건너뜁니다. */
+let skipGuard = false;
 
-/** 페이지 이동 — force면 이동 막기를 건너뜁니다. */
-export const navigate = (href: string, { force = false }: { force?: boolean } = {}) => {
+/** 페이지 이동 — force면 이동 막기를 건너뜁니다. replace면 방문 기록을 남기지 않고 지금 주소를 바꿉니다. */
+export const navigate = (href: string, { force = false, replace = false }: { force?: boolean; replace?: boolean } = {}) => {
   if (!force && guard && guard(href)) return;
-  window.location.hash = href.startsWith('#') ? href.slice(1) : href;
+  const hash = href.startsWith('#') ? href : `#${href}`;
+  if (hash === window.location.hash) return;
+  skipGuard = force;
+  if (replace) window.location.replace(hash);
+  else window.location.hash = hash.slice(1);
 };

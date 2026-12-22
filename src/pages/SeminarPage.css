@@ -27,8 +27,8 @@
 }
 .seminar-hero {
   display: grid;
-  grid-template-columns: var(--col-5) minmax(0, 1fr); /* 포스터 5컬럼(524) · 정보 740 */
-  gap: 16px;
+  grid-template-columns: var(--col-5) minmax(0, 1fr); /* 포스터 5컬럼(524) · 정보 732 */
+  gap: 24px;
   min-height: 654px;
 }
 .seminar-hero__poster {
@@ -214,15 +214,15 @@
 }
 .seminar-apply__layout {
   display: grid;
-  grid-template-columns: var(--col-8) 1px minmax(0, 1fr); /* 신청서 8컬럼(848) | 세로 Divider | 요약 399 */
-  gap: 16px;
+  grid-template-columns: var(--col-8) 1px minmax(0, 1fr); /* 신청서 8컬럼(848) | 세로 Divider | 요약 383 */
+  gap: 24px;
   align-items: start;
 }
 .seminar-apply__form {
   display: flex;
   flex-direction: column;
   gap: 48px;
-  padding-block: 16px 56px;
+  padding-block: 24px 56px;
   min-width: 0;
 }
 .seminar-apply__vdivider {
@@ -299,32 +299,34 @@
   top: 24px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-top: 16px;
+  gap: 48px; /* 세미나 정보 · 결제 금액 */
+  padding-top: 24px;
   min-width: 0;
 }
 .seminar-summary {
   display: flex;
   flex-direction: column;
+  gap: 24px; /* 제목 줄 · 일시 · 장소 */
+}
+/* 제목(H3)과 배지를 한 줄에 — 세로 가운데 맞춤, 좁으면 배지가 아래 줄로 내려갑니다. */
+.seminar-summary__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
-.seminar-summary__body {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.seminar-summary__body p {
+.seminar-summary__title p {
   margin: 0;
 }
 .seminar-pay {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 24px;
 }
 .seminar-pay__rows {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px; /* 최종 결제 금액 · 결제 버튼 */
 }
 .seminar-pay__row {
   display: flex;
@@ -431,9 +433,6 @@
     position: static;
     padding-block: 24px 40px;
     border-top: var(--border-width) solid var(--border-default);
-  }
-  .seminar-pay {
-    gap: 24px;
   }
   .seminar-done {
     padding-bottom: 80px;

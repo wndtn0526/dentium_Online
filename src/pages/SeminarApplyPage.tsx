@@ -9,6 +9,7 @@ import {
   ageOptions,
   channelOptions,
   createReceipt,
+  getReceipt,
   interestOptions,
   jobOptions,
   memberProfile,
@@ -16,6 +17,7 @@ import {
   sampleAddress,
   usageOptions,
   won,
+  applyStateLabel,
   type SeminarDetail,
 } from '../data/seminar';
 import { navigate, seminarHref, setNavigationGuard } from '../router';
@@ -67,10 +69,14 @@ type DialogKind = 'leave' | 'closed' | 'full' | 'fail';
 /**
  * 세미나 신청 · 결제 — Figma 3255:14558
  *  - 제목 H1 + 안내 Body(간격 8) · 24 · Divider
- *  - 왼쪽 8컬럼(848) 신청서: 위 16 · 아래 56 · 블록 간격 48(사이 Divider)
+ *  - 왼쪽 8컬럼(848) 신청서: 위 24 · 아래 56 · 블록 간격 48(사이 Divider)
  *      신청자 정보(Field 2열 · 간격 16) / 세미나 신청 항목(Selector 2열 간격 20 · Radio · Checkbox · Selector · TextArea, 간격 24) / 동의 + 취소·환불 규정
- *  - 세로 Divider · 오른쪽 요약(위 16 · 간격 24): 세미나 정보 / Divider / 결제 금액 H1 · 48 · 금액 줄 · 결제 버튼(Primary LG)
- *  결제 결과는 ?pay=fail(첫 시도 실패) · full(정원 마감) · closed(모집기간 아님)으로 확인합니다. 없으면 바로 완료.
+ *  - 24 · 세로 Divider · 24 · 오른쪽 요약(위 24 · 간격 48)
+ *      세미나 정보: 제목 H3 + 배지(한 줄, 간격 8) · 24 · 일시 · 장소
+ *      결제 금액 H3 · 24 · 최종 결제 금액(H2) · 8 · 결제 버튼(Primary LG)
+ *  상세에서 신청할 수 있을 때만 들어옵니다 — 이미 신청을 마쳤으면 상세(신청 완료)로 돌려보냅니다.
+ *  결제 결과는 ?pay=fail(첫 시도 실패) · full(정원 마감) · closed(모집기간 지남)으로 확인합니다. 없으면 바로 완료.
+ *  정원 마감 모달을 닫으면 결제 버튼이 "정원 마감"(Disabled)으로 바뀝니다(Figma "세미나 신청 페이지 버튼").
  */
 export function SeminarApplyPage({ seminar, params }: { seminar: SeminarDetail; params: URLSearchParams }) {
   useDocumentTitle('세미나 신청');
@@ -88,6 +94,8 @@ export function SeminarApplyPage({ seminar, params }: { seminar: SeminarDetail; 
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
   const [dialog, setDialog] = useState<DialogKind | null>(null);
+  const [full, setFull] = useState(false);
+  const [applied] = useState(() => getReceipt(seminar.id) !== null);
   const pending = useRef<string | null>(null);
   const attempts = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
@@ -100,8 +108,15 @@ export function SeminarApplyPage({ seminar, params }: { seminar: SeminarDetail; 
     if (submitted) setErrors(validate(next));
   };
 
-  // 작성 중인 신청서를 두고 다른 페이지로 가려 하면 확인을 받습니다.
+  // 이미 신청을 마친 세미나(완료 화면에서 뒤로 가기 등)는 신청서를 열지 않고 상세로 돌려보냅니다.
   useEffect(() => {
+    if (applied) navigate(seminarHref(seminar.id), { force: true, replace: true });
+  }, [applied, seminar.id]);
+
+  // 작성 중인 신청서를 두고 다른 페이지로 가려 하면(링크 · 브라우저 뒤로 가기) 확인을 받습니다.
+  // 정원이 마감되어 더 결제할 수 없으면 묻지 않습니다.
+  useEffect(() => {
+    if (applied || full) return;
     const own = [seminarHref(seminar.id, 'apply'), seminarHref(seminar.id, 'done')];
     setNavigationGuard((href) => {
       if (own.some((h) => href.split('?')[0] === h)) return false;
@@ -110,7 +125,7 @@ export function SeminarApplyPage({ seminar, params }: { seminar: SeminarDetail; 
       return true;
     });
     return () => setNavigationGuard(null);
-  }, [seminar.id]);
+  }, [applied, full, seminar.id]);
 
   const findZip = () => {
     const next = { ...form, zip: sampleAddress.zip, address: sampleAddress.address, addressDetail: '' };
@@ -121,6 +136,7 @@ export function SeminarApplyPage({ seminar, params }: { seminar: SeminarDetail; 
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (full) return;
     const next = validate(form);
     setSubmitted(true);
     setErrors(next);
@@ -146,6 +162,14 @@ export function SeminarApplyPage({ seminar, params }: { seminar: SeminarDetail; 
     setDialog(null);
     navigate(href, { force: true });
   };
+
+  // 정원 마감 — 신청서에 머물고 결제 버튼을 "정원 마감"(Disabled)으로 바꿉니다.
+  const closeFull = () => {
+    setDialog(null);
+    setFull(true);
+  };
+
+  if (applied) return null;
 
   return (
     <main className="seminar-page seminar-apply">
@@ -257,38 +281,33 @@ export function SeminarApplyPage({ seminar, params }: { seminar: SeminarDetail; 
 
           <aside className="seminar-apply__aside" aria-label="신청 세미나 · 결제 금액">
             <div className="seminar-summary">
-              <div className="seminar-badges">
-                <Badge tone="gray">{seminar.category}</Badge>
-                <Badge tone="green">모집중</Badge>
+              <div className="seminar-summary__title">
+                <p className="t-h3">{seminar.title}</p>
+                <div className="seminar-badges">
+                  <Badge tone="gray">{seminar.category}</Badge>
+                  {full ? <Badge tone="gray">{applyStateLabel.full}</Badge> : <Badge tone="green">모집중</Badge>}
+                </div>
               </div>
-              <div className="seminar-summary__body">
-                <p className="t-h1">{seminar.title}</p>
-                <dl className="seminar-facts seminar-facts--tight">
-                  <div className="seminar-facts__row">
-                    <dt className="t-body seminar-muted">일시</dt>
-                    <dd className="t-body">{seminar.date}</dd>
-                  </div>
-                  <div className="seminar-facts__row">
-                    <dt className="t-body seminar-muted">장소</dt>
-                    <dd className="t-body">{seminar.venue}</dd>
-                  </div>
-                </dl>
-              </div>
+              <dl className="seminar-facts seminar-facts--tight">
+                <div className="seminar-facts__row">
+                  <dt className="t-body seminar-muted">일시</dt>
+                  <dd className="t-body">{seminar.date}</dd>
+                </div>
+                <div className="seminar-facts__row">
+                  <dt className="t-body seminar-muted">장소</dt>
+                  <dd className="t-body">{seminar.venue}</dd>
+                </div>
+              </dl>
             </div>
-            <Divider />
             <div className="seminar-pay">
-              <h2 className="t-h1">결제 금액</h2>
+              <h2 className="t-h3">결제 금액</h2>
               <div className="seminar-pay__rows">
                 <p className="seminar-pay__row">
-                  <span className="t-body seminar-muted">등록비</span>
-                  <span className="t-body">{won(seminar.fee)}</span>
-                </p>
-                <p className="seminar-pay__row seminar-pay__row--total">
                   <span className="t-body seminar-muted">최종 결제 금액</span>
                   <span className="t-h2">{won(seminar.fee)}</span>
                 </p>
-                <Button type="submit" variant="primary" size="lg" className="seminar-pay__btn">
-                  {won(seminar.fee)} 결제하기
+                <Button type="submit" variant="primary" size="lg" className="seminar-pay__btn" disabled={full}>
+                  {full ? applyStateLabel.full : `${won(seminar.fee)} 결제하기`}
                 </Button>
               </div>
             </div>
@@ -319,8 +338,8 @@ export function SeminarApplyPage({ seminar, params }: { seminar: SeminarDetail; 
         <AlertDialog
           title="정원이 마감되어 신청하지 못했어요."
           description="세미나의 정원이 모두 마감되어 신청할 수 없어요."
-          onClose={() => leave(seminarHref(seminar.id, 'detail', 'state=full'))}
-          actions={[{ label: '확인', variant: 'primary', onClick: () => leave(seminarHref(seminar.id, 'detail', 'state=full')) }]}
+          onClose={closeFull}
+          actions={[{ label: '확인', variant: 'primary', onClick: closeFull }]}
         />
       )}
       {dialog === 'fail' && (
