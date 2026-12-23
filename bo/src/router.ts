@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { isSiteTab, type SiteTab } from './site/siteData';
 
 export type DashTab = 'feed' | 'stats';
 export type BoRoute =
@@ -6,6 +7,7 @@ export type BoRoute =
   | { name: 'products' }
   | { name: 'categories'; id: string | null }
   | { name: 'edit'; id: string }
+  | { name: 'site'; tab: SiteTab; excluded: boolean }
   | { name: 'menu'; key: string };
 
 export function parse(hash: string): BoRoute {
@@ -15,6 +17,10 @@ export function parse(hash: string): BoRoute {
     if (parts[1] === 'categories') return { name: 'categories', id: parts[2] ?? null };
     if (parts[1]) return { name: 'edit', id: parts[1] };
     return { name: 'products' };
+  }
+  if (parts[0] === 'site' || (parts[0] === 'm' && parts[1] === 'site')) {
+    const tab = parts[0] === 'site' && isSiteTab(parts[1]) ? parts[1] : 'banner';
+    return { name: 'site', tab, excluded: tab === 'best' && parts[2] === 'excluded' };
   }
   if (parts[0] === 'm' && parts[1] && parts[1] !== 'dashboard') return { name: 'menu', key: parts[1] };
   // 첫 화면(#/) · 그 밖의 주소는 대시보드
@@ -28,6 +34,8 @@ export const href = {
   categories: (id?: string) => (id ? `#/products/categories/${encodeURIComponent(id)}` : '#/products/categories'),
   edit: (id: string) => `#/products/${encodeURIComponent(id)}`,
   menu: (key: string) => `#/m/${encodeURIComponent(key)}`,
+  site: (tab: SiteTab = 'banner') => `#/site/${tab}`,
+  excluded: '#/site/best/excluded',
 };
 
 export const go = (to: string, { replace = false } = {}) => {

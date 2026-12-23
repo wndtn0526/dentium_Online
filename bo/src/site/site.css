@@ -1,0 +1,707 @@
+/* ==========================================================================
+   사이트 관리 — Figma 3465:8227 (배너 3509:48286 · BEST 3562:34348)
+   변수에 연결되지 않은 Figma 값은 px로 두고 주석을 남깁니다.
+   ========================================================================== */
+
+/* content body: 위 48 · 오른쪽 48 · 아래 0 · 왼쪽 0 — 머리 ↔ 탭 간격 24 */
+.bo-site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: var(--bo-page-pad) var(--bo-page-pad) 0 0;
+}
+.bo-site__top {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* 변수 없음 */
+}
+.bo-site__head {
+  padding-left: 40px; /* Frame 36 왼쪽 40 */
+}
+/* Tabs / TabList · lg · hasDivider — 왼쪽 40 · 탭 간격 2 · 아래 Border/Default(안쪽 선 — 높이 36 그대로) */
+.bo-site__tabs {
+  padding-left: 40px;
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-default);
+  overflow-x: auto;
+}
+.bo-site__tabs .ds-tabs {
+  gap: var(--spacing-half);
+}
+.bo-site__panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* ---------- [목록 479 | Divider | 상세] ---------- */
+.bo-split {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 479px 1px minmax(0, 1fr);
+}
+.bo-split__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 40px 0 48px; /* 목록 칸 위 40 — 줄은 칸 폭 그대로, 머리만 좌우 40 */
+}
+.bo-split__vr {
+  background: var(--border-default); /* Divider · vertical · subtle */
+}
+.bo-split__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 40px 0 48px 40px; /* Frame 189 왼쪽 40 · 간격 24 */
+}
+
+/* 목록 머리 — Frame 185: 좌우 40 · [제목 20 SemiBold / 설명 14] 간격 4 … 버튼 */
+.bo-colhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 40px;
+}
+.bo-split__detail .bo-colhead,
+.bo-single .bo-colhead {
+  padding: 0;
+}
+.bo-colhead__text,
+.bo-dhead__text,
+.bo-subhead__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.bo-colhead p,
+.bo-dhead p,
+.bo-subhead p {
+  margin: 0;
+}
+
+/* 상세 머리 — Frame 184: [제목 · 배지 / 설명] … [추가 동작 · 16 · 취소 · 8 · 저장] */
+.bo-dhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bo-dhead__title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.bo-dhead__title h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-dhead__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+}
+.bo-dhead__buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* 소제목 — 상세 안 묶음 */
+.bo-subhead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bo-site-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bo-site-sec--pad {
+  padding: 0 40px;
+}
+
+.bo-langseg {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.bo-langseg p {
+  margin: 0;
+}
+
+/* ---------- 목록 줄 — 56(안쪽 0/40 · 아래 선). 고른 줄의 표시는 Figma에 없어 배경을 바꾸지 않습니다(오른쪽 제목으로 구분) ---------- */
+.bo-rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-rows__chips {
+  padding: 0 40px;
+}
+.bo-pickrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 7px 40px; /* 줄 56 = 안쪽 42 + 위아래 7 */
+  border-bottom: var(--border-width) solid var(--border-default);
+  background: var(--core-background-surface);
+}
+.bo-pickrow__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bo-pickrow__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.bo-pickrow__title {
+  overflow: hidden;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 배지 칸 — Frame 187 끝 맞춤: 배지 폭이 달라도 스위치 자리는 그대로 (노출 중 50) */
+.bo-pickrow__badge {
+  display: inline-flex;
+  flex: none;
+  justify-content: flex-end;
+  min-width: 50px;
+}
+
+/* ---------- 입력 칸 줄 · 폭 ---------- */
+.bo-frow {
+  display: flex;
+  flex-wrap: wrap; /* 좁으면 다음 줄로 */
+  align-items: flex-start;
+  gap: 16px;
+}
+.bo-grow {
+  flex: 1;
+  min-width: 0;
+}
+.bo-w-320 {
+  flex: none;
+  width: 320px;
+}
+.bo-w-248 {
+  flex: none;
+  width: 248px;
+}
+.bo-w-140 {
+  flex: none;
+  width: 140px;
+}
+.bo-w-full {
+  width: 100%;
+}
+.bo-thumb-32 {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+/* FileInput · mode=input — [↑ 16 · 파일 선택] (Field와 같은 테두리 · 높이) */
+.bo-file-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--icon-secondary);
+  cursor: pointer;
+}
+.bo-file-input:focus-within {
+  border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+}
+.bo-file-input__placeholder {
+  color: var(--text-secondary);
+}
+.bo-file-input__name {
+  overflow: hidden;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* DateInput · lg + Date Picker Popover 248 — Calendar 안쪽 12 · 간격 8 · 칸 32 (Figma 3562:31098) */
+.bo-period__label {
+  display: flex;
+  flex-direction: column;
+}
+.bo-period .date-input {
+  position: relative;
+}
+.bo-period .date-input__field {
+  width: 100%;
+  height: var(--element-large);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-element);
+}
+.bo-period .date-input__value.is-placeholder {
+  color: var(--text-secondary);
+}
+.bo-period .date-input__icon {
+  width: 16px;
+  height: 16px;
+}
+.bo-period .date-picker {
+  width: 248px;
+}
+.bo-period .calendar {
+  gap: 8px;
+  padding: calc(12px - var(--border-width));
+}
+.bo-period .calendar__weekdays,
+.bo-period .calendar__week {
+  grid-template-columns: repeat(7, 32px);
+}
+.bo-period .calendar__weeks {
+  gap: 8px;
+}
+.bo-period .calendar__week,
+.bo-period .calendar-day {
+  height: 32px;
+}
+.bo-period .calendar-day {
+  width: 32px;
+}
+.bo-period .calendar-day__circle {
+  width: 28px;
+  height: 28px;
+}
+.bo-period .calendar-day--range-start {
+  border-radius: 14px 0 0 14px;
+}
+.bo-period .calendar-day--range-end {
+  border-radius: 0 14px 14px 0;
+}
+
+/* 이미지 자리 — Core/Background Muted · r8 · 가운데 [이름 / 크기] 14 Text/Secondary */
+.bo-imgbox {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px; /* 변수 없음 */
+  background: var(--core-background-muted);
+}
+.bo-imgbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bo-imgbox__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-secondary);
+}
+.bo-imgbox__action {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+.bo-imgbox__note {
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--core-background-surface);
+  color: var(--text-secondary);
+}
+.bo-banner-preview {
+  height: 240px;
+}
+
+/* ---------- 제품 찾기 ---------- */
+.bo-finder {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bo-finder__search {
+  padding: 0 40px;
+}
+.bo-finder__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-finder__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 40px;
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-finder__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.bo-finder__name {
+  overflow: hidden;
+  color: var(--text-primary);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-finder__row > .bo-finder__name {
+  flex: 0 1 auto;
+}
+.bo-finder__cat {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.bo-finder__done {
+  flex: none;
+  margin-left: auto;
+  padding: 0 4px;
+}
+.bo-finder__row > .xds-button {
+  margin-left: auto;
+}
+.bo-finder__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--core-background-muted);
+  color: var(--icon-secondary);
+}
+.bo-finder__none {
+  padding: 24px 40px;
+}
+.bo-pick-modal__list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+.bo-pick-modal__list .bo-finder__row {
+  padding: 0 4px;
+}
+
+/* ---------- 순서 목록 ---------- */
+.bo-olist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-olist__group {
+  padding-top: 8px;
+}
+.bo-olist__group:first-child {
+  padding-top: 0;
+}
+.bo-olist__sub {
+  white-space: nowrap;
+}
+
+/* ---------- 카드 · 구성 제품 ---------- */
+.bo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 12px; /* r12 (변수 없음) */
+  background: var(--core-background-surface);
+}
+.bo-card--tight {
+  gap: 12px;
+  padding: 16px;
+}
+.bo-card__head,
+.bo-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bo-card__head {
+  margin: -8px 0 0;
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-card__row h2 {
+  margin: 0;
+}
+.bo-strip {
+  margin: 0 40px;
+}
+.bo-pcards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-pcard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 160px;
+  padding: 8px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 12px;
+  background: var(--core-background-surface);
+}
+.bo-pcard__top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+}
+.bo-pcard__x {
+  margin-left: auto;
+}
+.bo-pcard__thumb {
+  width: 100%;
+  height: 112px;
+}
+.bo-pcard__name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.bo-pcard--add {
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 186px;
+  border-style: dashed;
+  border-color: var(--border-emphasized);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* 주력 라인 타입 — [대표 이미지 300 | 이름 · 규격 요약] */
+.bo-type {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+}
+.bo-type__image,
+.bo-new__visual {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-type__box {
+  height: 210px;
+}
+.bo-type__fields,
+.bo-new__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bo-specs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.bo-specs > .ds-field {
+  width: 100%;
+}
+.bo-specs__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+/* 신제품 — [키비주얼 340 | 이름 · 출시일 · 핵심 특징] */
+.bo-new {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 24px;
+}
+.bo-new__box {
+  height: 255px;
+}
+
+/* ---------- BEST — [본문 | 40 · Divider · 40 | 설정 360] ---------- */
+.bo-best {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 1px 360px;
+  gap: 40px;
+}
+.bo-best__main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Frame 35 간격 8 */
+  min-width: 0;
+  padding: 40px 0 48px 40px;
+}
+.bo-best__filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.bo-best__table {
+  min-width: 0;
+}
+.bo-best__table th {
+  background: var(--core-row-hover); /* TableHeaderCell · Core/Row Hover */
+}
+.bo-best__table td {
+  height: 44px;
+}
+.bo-best__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-best__none {
+  text-align: center;
+}
+.bo-best__side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 40px;
+}
+.bo-best__side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.bo-best__side-head h2 {
+  margin: 0;
+}
+.bo-best__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.bo-best__last {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+/* 제외한 제품 */
+.bo-excl__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 40px;
+}
+.bo-excl__body > p {
+  margin: 0;
+}
+.bo-excl__product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* 기획전 표 */
+.bo-promo__table {
+  min-width: 900px;
+}
+.bo-promo__table td {
+  padding-block: 6px;
+}
+.bo-promo__flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* 안내 문구 — 한 칸 */
+.bo-single {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1200px;
+  padding: 40px 0 48px 40px;
+}
+.bo-cards4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.bo-step {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--core-accent);
+  color: var(--core-on-accent);
+}
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width: 1439px) {
+  .bo-split {
+    grid-template-columns: 400px 1px minmax(0, 1fr);
+  }
+  .bo-best {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .bo-best > .bo-split__vr {
+    display: none;
+  }
+  .bo-best__side {
+    padding: 0 0 48px 40px;
+  }
+  .bo-cards4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1199px) {
+  .bo-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bo-split > .bo-split__vr {
+    height: 1px;
+  }
+  .bo-split__list {
+    padding-bottom: 24px;
+  }
+  .bo-split__detail {
+    padding-top: 24px;
+  }
+  .bo-type,
+  .bo-new {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -455,7 +455,13 @@
   flex: 0 1 88px;
   min-width: 72px;
 }
+/* 파일명이 남는 폭을 쓰고 가장 먼저 줄어듭니다 */
+.bo-files__head > span:last-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
 .bo-files__name {
+  flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
   color: var(--text-primary);

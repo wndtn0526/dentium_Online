@@ -9,6 +9,7 @@ import { ProductListPage } from './pages/ProductListPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { ProductEditPage } from './pages/ProductEditPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { SitePage } from './site/SitePage';
 
 /**
  * 메뉴 — Figma "일본법인BO_LNB"(3529:9144): 홈 · 제품 관리 · 사이트 관리 · 콘텐츠 · 통계 · 설정
@@ -29,10 +30,6 @@ const MINE = [
   { key: 'profile', label: '내 프로필' },
   { key: 'search', label: '검색' },
 ];
-/** 사이트 관리는 메뉴 안 탭으로 나뉘는 화면 — 사이트맵 기준 */
-const MENU_TABS: Record<string, string[]> = {
-  site: ['배너', 'BEST', '신제품', '기획전', '술식별 큐레이션', '이달의 라인', '추천 제품'],
-};
 
 const menuLabel = (key: string) => {
   const mine = MINE.find((m) => m.key === key);
@@ -46,7 +43,7 @@ const menuLabel = (key: string) => {
 };
 
 const groupOf = (route: BoRoute) =>
-  route.name === 'dashboard' ? 'dashboard' : route.name === 'menu' ? (MENU.find((m) => m.children?.some((c) => c.key === route.key))?.key ?? route.key) : 'products';
+  route.name === 'dashboard' ? 'dashboard' : route.name === 'site' ? 'site' : route.name === 'menu' ? (MENU.find((m) => m.children?.some((c) => c.key === route.key))?.key ?? route.key) : 'products';
 
 export default function App() {
   const route = useRoute();
@@ -59,6 +56,7 @@ export default function App() {
         {route.name === 'products' && <ProductListPage />}
         {route.name === 'categories' && <CategoryPage selectedId={route.id} />}
         {route.name === 'edit' && <ProductEditPage key={route.id} id={route.id} />}
+        {route.name === 'site' && <SitePage key={route.excluded ? 'excluded' : 'tabs'} tab={route.tab} excluded={route.excluded} />}
         {route.name === 'menu' && <MenuPlaceholder menuKey={route.key} />}
       </main>
       {toast && <Toast key={toast.id} text={toast.text} />}
@@ -111,7 +109,7 @@ function SideNav({ route }: { route: BoRoute }) {
       <ul className="bo-nav__list">
         {MENU.map((m) => {
           if (!m.children) {
-            const to = m.key === 'products' ? href.products : m.key === 'dashboard' ? href.dashboard() : href.menu(m.key);
+            const to = m.key === 'products' ? href.products : m.key === 'dashboard' ? href.dashboard() : m.key === 'site' ? href.site() : href.menu(m.key);
             return <li key={m.key}>{item(m.key, m.label, to, <BoIcon name={m.icon} size={16} />, current === m.key)}</li>;
           }
           const open = !closed[m.key];
@@ -148,7 +146,6 @@ function SideNav({ route }: { route: BoRoute }) {
 
 function MenuPlaceholder({ menuKey }: { menuKey: string }) {
   const { label, parent } = menuLabel(menuKey);
-  const tabs = MENU_TABS[menuKey];
   return (
     <div className="bo-page">
       <div className="bo-head">
@@ -160,8 +157,7 @@ function MenuPlaceholder({ menuKey }: { menuKey: string }) {
       <div className="bo-empty">
         <div>
           <p className="t-h3">아직 Figma 시안이 없는 메뉴예요</p>
-          <p className="t-body">이번 목업은 제품 관리(제품 목록 · 카테고리 · 제품 편집)만 동작합니다.</p>
-          {tabs && <p className="t-supporting">메뉴 안 탭: {tabs.join(' · ')}</p>}
+          <p className="t-body">이번 목업은 홈 · 제품 관리 · 사이트 관리만 동작합니다.</p>
         </div>
       </div>
     </div>

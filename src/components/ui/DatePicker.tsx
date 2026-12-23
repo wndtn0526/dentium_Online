@@ -193,7 +193,20 @@ export function RangeCalendar({
  *  - 폭은 피커 팝오버(294)와 같습니다 — Figma 메모 "캘린더 셀렉트는 피커 팝오버 폭과 동일하게 맞춥니다."
  *  - 팝오버는 칸 아래 8 · 왼쪽 맞춤(Figma 필터 1013:25419 → 1016:29304)
  */
-export function DateRangeInput({ value, onChange, className = '' }: { value: DateRangeValue; onChange: (v: DateRangeValue) => void; className?: string }) {
+export function DateRangeInput({
+  value,
+  onChange,
+  className = '',
+  placeholder,
+  id,
+}: {
+  value: DateRangeValue;
+  onChange: (v: DateRangeValue) => void;
+  className?: string;
+  /** 비어 있을 때 "시작일 → 종료일" 대신 보일 문구 (일본법인 BO "날짜를 선택해 주세요") */
+  placeholder?: string;
+  id?: string;
+}) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const fieldRef = useRef<HTMLButtonElement>(null);
@@ -216,6 +229,7 @@ export function DateRangeInput({ value, onChange, className = '' }: { value: Dat
     <div className={`date-input ${className}`.trim()} ref={rootRef}>
       <button
         ref={fieldRef}
+        id={id}
         type="button"
         className={`date-input__field ${open ? 'is-focused' : ''}`}
         aria-haspopup="dialog"
@@ -223,11 +237,15 @@ export function DateRangeInput({ value, onChange, className = '' }: { value: Dat
         aria-label={empty ? '기간 선택' : `기간 ${value.from || '처음'}부터 ${value.to || '끝'}까지`}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className={`date-input__value t-body ${empty ? 'is-placeholder' : ''}`}>
-          <span className={value.from ? '' : 'is-placeholder'}>{value.from || '시작일'}</span>
-          <Icon name="arrow-right" size={16} className="date-input__arrow" />
-          <span className={value.to ? '' : 'is-placeholder'}>{value.to || '종료일'}</span>
-        </span>
+        {empty && placeholder ? (
+          <span className="date-input__value t-body is-placeholder">{placeholder}</span>
+        ) : (
+          <span className={`date-input__value t-body ${empty ? 'is-placeholder' : ''}`}>
+            <span className={value.from ? '' : 'is-placeholder'}>{value.from || '시작일'}</span>
+            <Icon name="arrow-right" size={16} className="date-input__arrow" />
+            <span className={value.to ? '' : 'is-placeholder'}>{value.to || '종료일'}</span>
+          </span>
+        )}
         <Icon name="calendar" className="date-input__icon" />
       </button>
       {open && (
