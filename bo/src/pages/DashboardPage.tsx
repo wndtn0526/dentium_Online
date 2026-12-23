@@ -11,6 +11,7 @@ import './DashboardPage.css';
 /**
  * 홈 — Figma "[일본몰_BO] 현황"(3459:7965)
  *  홈피드 3509:52930 · 대시보드(통계) 3468:45788
+ *  지표 카드를 고르면 나오는 아래 표 — 제품 조회 3699:137795 · 검색 3699:137863 · 견적 문의 3699:137931
  *  머리: 위 32(대시보드 48) · 제목 탭 줄(좌우 40) · 간격 32 · Divider(LNB 끝부터 오른쪽 48 앞까지)
  *  본문 줄: 왼쪽(flex) | 세로 Divider | 오른쪽 요약 400 — 세로 선은 화면 바닥까지
  *  숫자는 목업이라 아래 데이터에 두고, 제품 현황만 제품 데이터에서 셉니다.
@@ -104,11 +105,10 @@ const valueOn = (m: Metric, n: number) => {
 };
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 const fmt = (n: number) => n.toLocaleString('ko-KR');
-const deltaText = (m: Metric) => {
-  const cur = sum(m.cur);
-  const prev = sum(m.prev);
+/** 증감 — 견적 문의는 건수 차이, 나머지는 % (같으면 0건 · 0%) */
+const deltaText = (m: Metric, cur: number, prev: number) => {
   const d = m.delta === 'count' ? cur - prev : Math.round(((cur - prev) / prev) * 100);
-  return `${d > 0 ? '+' : d < 0 ? '-' : '±'}${Math.abs(d)}${m.delta === 'count' ? m.unit : '%'}`;
+  return `${d > 0 ? '+' : ''}${d}${m.delta === 'count' ? m.unit : '%'}`;
 };
 
 /** 최근 7일 방문 1,284회를 언어별로 */
@@ -126,19 +126,42 @@ const ZERO_KEYWORDS = [
   { word: '검색어 C', n: 2 },
   { word: '검색어 D', n: 1 },
 ];
-/** 많이 본 제품 — 최근 7일. 앞 4줄은 Figma 순서 · 조회 수, 뒤 4줄은 "더 보기"로 펼치는 목업.
- *  견적 문의는 합이 위 "견적 문의 9건"이 되도록 나눴습니다(Figma는 모두 4건). */
-const TOP_PRODUCTS = [
-  { id: 'osteon-xeno', views: 1204, quotes: 4 },
-  { id: 'membrane-hard', views: 641, quotes: 2 },
-  { id: 'graft-x1d', views: 498, quotes: 1 },
-  { id: 'membrane-soft', views: 327, quotes: 1 },
-  { id: 'graft-x2d', views: 289, quotes: 0 },
-  { id: 'osteon-xeno-collagen', views: 214, quotes: 1 },
-  { id: 'oral-pack', views: 156, quotes: 0 },
-  { id: 'monalisa', views: 98, quotes: 0 },
+/** 제품별 순위 — 최근 7일(cur) · 이전 7일(prev). 앞 6줄은 Figma 순서 · 값, 제품 조회의 뒤 3줄은 "더 보기"로 펼치는 목업 */
+type TopRow = { id: string; cur: number; prev: number };
+const TOP_VIEWS: TopRow[] = [
+  { id: 'osteon-xeno', cur: 1204, prev: 1098 },
+  { id: 'membrane-hard', cur: 641, prev: 602 },
+  { id: 'graft-x1d', cur: 498, prev: 512 },
+  { id: 'membrane-soft', cur: 327, prev: 301 },
+  { id: 'graft-x2d', cur: 286, prev: 254 },
+  { id: 'bright-implant', cur: 241, prev: 230 },
+  { id: 'osteon-xeno-collagen', cur: 214, prev: 198 },
+  { id: 'oral-pack', cur: 156, prev: 149 },
+  { id: 'monalisa', cur: 98, prev: 104 },
 ];
-const TOP_PAGE = 4;
+const TOP_SEARCHES: TopRow[] = [
+  { id: 'osteon-xeno', cur: 48, prev: 52 },
+  { id: 'bright-implant', cur: 37, prev: 35 },
+  { id: 'membrane-hard', cur: 29, prev: 31 },
+  { id: 'graft-x2d', cur: 21, prev: 20 },
+  { id: 'membrane-soft', cur: 16, prev: 18 },
+  { id: 'graft-x1d', cur: 9, prev: 9 },
+];
+const TOP_QUOTES: TopRow[] = [
+  { id: 'bright-implant', cur: 3, prev: 2 },
+  { id: 'osteon-xeno', cur: 2, prev: 2 },
+  { id: 'graft-x2d', cur: 1, prev: 1 },
+  { id: 'membrane-hard', cur: 1, prev: 1 },
+  { id: 'graft-x1d', cur: 1, prev: 0 },
+  { id: 'membrane-soft', cur: 1, prev: 1 },
+];
+/** 지표 카드마다 아래에 나오는 표. page: 처음에 보이는 줄 수, count: 값 칸 제목(없으면 칸 제목 없이 조회 수 · 견적 문의), more: "더 보기"가 있는지(없으면 그 자리에 "증감") */
+const TOP_TABLES: Record<MetricId, { title: string; rows: TopRow[]; page: number; count?: string; more: boolean }> = {
+  visit: { title: '많이 본 제품', rows: TOP_VIEWS, page: 4, more: true },
+  view: { title: '많이 본 제품', rows: TOP_VIEWS, page: 6, count: '조회 수', more: true },
+  search: { title: '많이 검색한 제품', rows: TOP_SEARCHES, page: 6, count: '검색 수', more: false },
+  quote: { title: '많이 문의한 제품', rows: TOP_QUOTES, page: 6, count: '문의 수', more: true },
+};
 
 /* ==========================================================================
    홈피드 — 구역 제목(Background/Wash On Web, 아래 선) · 줄 56 / 변경 116
@@ -240,7 +263,7 @@ function FeedSide() {
           <ValueRow key={m.id} label={m.label} value={`${fmt(sum(m.cur))}${m.unit}`} />
         ))}
       </SideBlock>
-      <ZeroKeywords className="bo-feed-side" />
+      <ZeroKeywords className="bo-feed-side" heading="t-large" />
     </>
   );
 }
@@ -270,7 +293,6 @@ const NO_RANGE: DateRangeValue = { from: '', to: '' };
 
 function StatsMain() {
   const [metricId, setMetricId] = useState<MetricId>('visit');
-  const [allTop, setAllTop] = useState(false);
   const metric = METRICS.find((m) => m.id === metricId) ?? METRICS[0];
 
   // 그래프 기간 — 최근 7일 · 30일. 조회 기간을 시작일 · 종료일까지 고르면 그 기간이 먼저입니다.
@@ -288,11 +310,9 @@ function StatsMain() {
     }
     setRange(v.to > LAST_KEY ? { ...v, to: LAST_KEY } : v);
   };
-  const products = useStore((s) => s.products);
-  const categories = useStore((s) => s.categories);
   return (
     <>
-      <div className="bo-dash__kpis" role="group" aria-label="최근 7일 지표 — 고르면 아래 그래프가 바뀝니다">
+      <div className="bo-dash__kpis" role="group" aria-label="최근 7일 지표 — 고르면 아래 그래프와 표가 바뀝니다">
         {METRICS.map((m) => (
           <button key={m.id} type="button" className={`bo-kpi ${m.id === metricId ? 'is-selected' : ''}`} aria-pressed={m.id === metricId} onClick={() => setMetricId(m.id)}>
             <span className="bo-kpi__label t-body">{m.label}</span>
@@ -305,7 +325,7 @@ function StatsMain() {
                 이전 7일 {fmt(sum(m.prev))}
                 {m.unit}
               </span>
-              <span>{deltaText(m)}</span>
+              <span>{deltaText(m, sum(m.cur), sum(m.prev))}</span>
             </span>
           </button>
         ))}
@@ -342,42 +362,84 @@ function StatsMain() {
         <LineChart metric={metric} end={end} cur={serie(end)} prev={serie(end - days)} names={names} />
       </section>
 
-      <section className="bo-feed bo-feed--top" aria-labelledby="dash-top">
+      <TopProducts key={metric.id} metric={metric} />
+    </>
+  );
+}
+
+/** 고른 지표의 제품 순위 — 방문은 조회 수 · 견적 문의, 나머지는 최근 7일 · 이전 7일 · 증감 */
+function TopProducts({ metric }: { metric: Metric }) {
+  const { title, rows, page, count, more } = TOP_TABLES[metric.id];
+  const [all, setAll] = useState(false);
+  const products = useStore((s) => s.products);
+  const categories = useStore((s) => s.categories);
+  const moreButton = (
+    <button
+      type="button"
+      className="bo-feed__more t-h4"
+      aria-expanded={all}
+      aria-controls="dash-top-list"
+      onClick={() => (rows.length > page ? setAll((v) => !v) : toast('최근 7일 순위는 여기까지예요'))}
+    >
+      {all ? '접기' : '더 보기'}
+    </button>
+  );
+  return (
+    <section className="bo-feed bo-feed--top" aria-labelledby="dash-top">
+      {count ? (
+        <div className="bo-feed__bar bo-feed__bar--cols t-h4">
+          <h2 id="dash-top" className="bo-top-row__product t-h4">
+            {title}
+          </h2>
+          <span className="bo-top-row__cat">카테고리</span>
+          <span className="bo-top-row__num">{count}</span>
+          <span className="bo-top-row__num">이전 7일</span>
+          <span className="bo-top-row__num">{more ? moreButton : '증감'}</span>
+        </div>
+      ) : (
         <div className="bo-feed__bar">
           <h2 id="dash-top" className="t-h4">
-            많이 본 제품
+            {title}
           </h2>
-          <button type="button" className="bo-feed__more t-h4" aria-expanded={allTop} aria-controls="dash-top-list" onClick={() => setAllTop((v) => !v)}>
-            {allTop ? '접기' : '더 보기'}
-          </button>
+          {moreButton}
         </div>
-        <ol id="dash-top-list" className="bo-feed__list">
-          {(allTop ? TOP_PRODUCTS : TOP_PRODUCTS.slice(0, TOP_PAGE)).map((t, i) => {
-            const p = products.find((x) => x.id === t.id);
-            if (!p) return null;
-            const cat = categories.find((c) => c.id === p.categoryId);
-            return (
-              <li key={t.id}>
-                <a className="bo-top-row t-body" href={href.edit(p.id)}>
-                  <span className="bo-top-row__product">
-                    <span className="bo-top-row__rank">{i + 1}</span>
-                    <ListThumb src={p.photos[0]?.src} />
-                    <span className="bo-top-row__name">{p.name}</span>
+      )}
+      <ol id="dash-top-list" className="bo-feed__list">
+        {(all ? rows : rows.slice(0, page)).map((t, i) => {
+          const p = products.find((x) => x.id === t.id);
+          if (!p) return null;
+          const cat = categories.find((c) => c.id === p.categoryId);
+          const quotes = TOP_QUOTES.find((q) => q.id === t.id)?.cur ?? 0;
+          const cells = count
+            ? [
+                { label: count, value: `${fmt(t.cur)}${metric.unit}` },
+                { label: '이전 7일', value: `${fmt(t.prev)}${metric.unit}`, prev: true },
+                { label: '증감', value: deltaText(metric, t.cur, t.prev) },
+              ]
+            : [
+                { label: '제품 조회', value: `${fmt(t.cur)}회` },
+                { label: '견적 문의', value: `${quotes}건` },
+              ];
+          return (
+            <li key={t.id}>
+              <a className="bo-top-row t-body" href={href.edit(p.id)}>
+                <span className="bo-top-row__product">
+                  <span className="bo-top-row__rank">{i + 1}</span>
+                  <ListThumb src={p.photos[0]?.src} />
+                  <span className="bo-top-row__name">{p.name}</span>
+                </span>
+                <span className="bo-top-row__cat">{cat?.name.ko ?? '—'}</span>
+                {cells.map((c) => (
+                  <span key={c.label} className={`bo-top-row__num ${c.prev ? 'bo-top-row__num--prev' : ''}`.trim()} aria-label={`${c.label} ${c.value}`}>
+                    {c.value}
                   </span>
-                  <span className="bo-top-row__cat">{cat?.name.ko ?? '—'}</span>
-                  <span className="bo-top-row__num" aria-label={`제품 조회 ${fmt(t.views)}회`}>
-                    {fmt(t.views)}회
-                  </span>
-                  <span className="bo-top-row__num" aria-label={`견적 문의 ${t.quotes}건`}>
-                    {t.quotes}건
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-    </>
+                ))}
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 
@@ -411,7 +473,7 @@ function StatsSide() {
         ))}
       </SideGroup>
       <hr className="bo-dash__rule bo-dash__rule--raw" />
-      <ZeroKeywords className="bo-dash__group" />
+      <ZeroKeywords className="bo-dash__group" heading="t-h2" />
     </>
   );
 }
@@ -442,11 +504,11 @@ function ValueRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** 제품을 찾지 못한 검색어 — 홈피드 · 대시보드 공통: 제목 Large Text · 줄 · 안내(#595959) · 가운데 버튼 */
-function ZeroKeywords({ className }: { className: string }) {
+/** 제품을 찾지 못한 검색어 — 홈피드 · 대시보드 공통: 제목(홈피드 Large Text · 대시보드 H2) · 줄 · 안내(#595959) · 가운데 버튼 */
+function ZeroKeywords({ className, heading }: { className: string; heading: 't-large' | 't-h2' }) {
   return (
     <section className={className} aria-labelledby={`${className}-zero`}>
-      <h2 id={`${className}-zero`} className="t-large">
+      <h2 id={`${className}-zero`} className={heading}>
         제품을 찾지 못한 검색어
       </h2>
       {ZERO_KEYWORDS.map((k) => (

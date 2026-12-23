@@ -2,8 +2,8 @@
  * 레이아웃 간격(40 · 32 · 24 · 16 · 8 · 6 · 4)과 카드 radius 12는 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다.
  * 변수에 묶이지 않은 색은 아래 --unbound-dash-* 로 둡니다. */
 .bo-dash-page {
-  --unbound-dash-text: #262626; /* 제품명 · 그래프 선/점/값 */
-  --unbound-dash-sub: #595959; /* 카테고리 · 안내 문구 · 범례 · 날짜 */
+  --unbound-dash-text: #262626; /* 그래프 선/점/값 */
+  --unbound-dash-sub: #595959; /* 안내 문구 · 범례 · 날짜 */
   --unbound-dash-muted: #8c8c8c; /* "이전 7일 …" · 눈금 숫자 */
   --unbound-dash-prev: #a3a3a3; /* 이전 7일 선 */
   --unbound-dash-base: #d9d9d9; /* 그래프 0 눈금 · 대시보드 요약 구분선 */
@@ -199,7 +199,7 @@
   color: var(--text-primary);
   text-decoration: none;
 }
-/* Avatar · Medium · Initials — 48 스쿼클(모서리 15 + Corner smoothing 0.6, 변수 없음) · Yellow/Background · 글자 Pretendard Medium 19 Yellow/Text */
+/* Avatar · Medium · Initials — 48 스쿼클(모서리 15 + Corner smoothing 0.6, 변수 없음) · Yellow/Background · 글자 Pretendard Bold 19 Yellow/Text */
 .bo-avatar-initials {
   display: grid;
   flex: none;
@@ -209,7 +209,7 @@
   background: var(--yellow-background);
   color: var(--yellow-text);
   font-size: 19px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: normal;
   clip-path: path('M24 0c8.4008 0 12.6012 0 15.8099 1.6349a15 15 0 0 1 6.5552 6.5552c1.6349 3.2087 1.6349 7.4091 1.6349 15.8099L48 24c0 8.4008 0 12.6012 -1.6349 15.8099a15 15 0 0 1 -6.5552 6.5552c-3.2087 1.6349 -7.4091 1.6349 -15.8099 1.6349L24 48c-8.4008 0 -12.6012 0 -15.8099 -1.6349a15 15 0 0 1 -6.5552 -6.5552c-1.6349 -3.2087 -1.6349 -7.4091 -1.6349 -15.8099L0 24c0 -8.4008 0 -12.6012 1.6349 -15.8099a15 15 0 0 1 6.5552 -6.5552c3.2087 -1.6349 7.4091 -1.6349 15.8099 -1.6349Z');
 }
@@ -510,7 +510,11 @@
     0 calc(-1 * var(--border-width)) 0 var(--border-default),
     0 var(--border-width) 0 var(--border-default);
 }
-/* 제품(400: 순위 20 · 썸네일 32 · 이름) · 간격 8 · 카테고리(채움) · 제품 조회 126 · 견적 문의 126(오른쪽 맞춤) */
+/* 칸 제목 줄 — 아래 줄과 같은 칸 폭 */
+.bo-feed__bar--cols {
+  gap: 0;
+}
+/* 제품(400: 순위 20 · 썸네일 32 · 이름) · 간격 8 · 카테고리(채움) · 값 126씩(오른쪽 맞춤) */
 .bo-top-row {
   display: flex;
   align-items: center;
@@ -540,16 +544,16 @@
 .bo-top-row__name {
   min-width: 0;
   overflow: hidden;
-  color: var(--unbound-dash-text);
+  color: var(--text-primary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .bo-top-row__cat {
-  flex: 1;
+  flex: 1 0 64px; /* 좁은 화면에서는 제품 칸이 먼저 줄어듭니다 */
   min-width: 0;
   margin-left: 8px;
   overflow: hidden;
-  color: var(--unbound-dash-sub);
+  color: var(--text-secondary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -558,6 +562,9 @@
   width: 126px;
   text-align: right;
   white-space: nowrap;
+}
+.bo-top-row__num--prev {
+  color: var(--text-secondary);
 }
 
 /* ---------- 좁은 화면: 요약을 본문 아래로 (본문 칸이 843 아래로 줄어드는 폭부터) ---------- */
