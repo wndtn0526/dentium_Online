@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Button } from '../../../src/components/ui/Button';
 import { DropdownMenu, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
-import { LANGS, langLabel, type Category, type Lang, type Product } from '../data';
+import { fileKinds, LANGS, langLabel, type Category, type Lang, type Product } from '../data';
 import { toast } from '../store';
 import { BoIcon } from '../ui/BoIcon';
 import { SegmentedControl, useDismiss } from '../ui/controls';
@@ -136,7 +136,7 @@ export function SitePreview({
               <div className="bo-pv__files">
                 {product.files.map((f) => (
                   <div key={f.id} className="bo-pv__box bo-pv__file">
-                    <span className="t-supporting">{f.title || f.fileName}</span>
+                    <span className="t-supporting">{fileKinds.find((k) => k.value === f.kind)?.label ?? f.title}</span>
                     <span className="t-supporting bo-pv__sub">PDF</span>
                   </div>
                 ))}
@@ -154,7 +154,7 @@ const demo = () => toast('미리보기라 담기 · 문의는 되지 않아요')
 /** 목록 카드 — Card(Padding default) · 사진 320 · 카테고리 · 제품명 · 한 줄 소개 · 品番 · 문의 리스트에 담기 */
 function ListCard({ product, category, oneLine }: { product: Product; category: string; oneLine: string }) {
   return (
-    <article className="bo-pv__card" aria-label="목록 카드 미리보기">
+    <article className="bo-pv__card bo-pv__card--list" aria-label="목록 카드 미리보기">
       <Thumbnail className="bo-pv__main" src={product.photos[0]?.src} variant={product.photos[0] ? 'image' : 'placeholder'} alt="" />
       <p className="t-body bo-pv__muted">{category}</p>
       <p className="t-large bo-pv__title">{product.name || '제품명'}</p>

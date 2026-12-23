@@ -102,6 +102,7 @@ export function NewProductModal({ onClose }: { onClose: () => void }) {
                 사진 {source.photos.length}장 · 규격 {source.specRows.length}줄 · 소개 문구
               </span>
             </span>
+            <BoIcon name="chevron-right" size={16} />
           </div>
         )}
         <TextField className="bo-field-lg" label="새 제품명" required placeholder="예) OSTEON™ Xeno" value={copyName} onValueChange={setCopyName} error={tried && !copyName.trim() ? '새 제품명을 입력해 주세요.' : undefined} />
@@ -139,8 +140,8 @@ export function NewProductModal({ onClose }: { onClose: () => void }) {
         <br />
         공개하기 전까지 사이트에는 보이지 않습니다.
       </p>
-      <TextField className="bo-field-lg" label="제품명" required placeholder="예) OSTEON™ Xeno" value={name} onValueChange={setName} error={tried && !name.trim() ? '제품명을 입력해 주세요.' : undefined} />
-      <Select label="카테고리" required options={catOptions} value={category} onChange={setCategory} placeholder="카테고리 선택" error={tried && !category ? '카테고리를 골라 주세요.' : undefined} />
+      <TextField className="bo-field-lg bo-quiet-label" label="제품명" required placeholder="예) OSTEON™ Xeno" value={name} onValueChange={setName} error={tried && !name.trim() ? '제품명을 입력해 주세요.' : undefined} />
+      <Select className="bo-quiet-label" label="카테고리" required options={catOptions} value={category} onChange={setCategory} placeholder="카테고리 선택" error={tried && !category ? '카테고리를 골라 주세요.' : undefined} />
       <button type="button" className="bo-new__copy" onClick={() => (setTried(false), setStep('copy'))}>
         <BoIcon name="copy" size={16} />
         <span className="bo-new__copy-text">

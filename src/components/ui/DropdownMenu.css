@@ -7,7 +7,7 @@
   padding: var(--spacing-1);
   border-radius: var(--radius-container);
   background: var(--core-background-surface);
-  box-shadow: var(--elevation-low);
+  box-shadow: inset 0 0 0 var(--dropdown-stroke) var(--border-default), var(--elevation-low);
 }
 .ds-dropdown-item {
   display: flex;

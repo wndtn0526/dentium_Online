@@ -1,5 +1,5 @@
 /* ==========================================================================
-   사이트 관리 — Figma 3465:8227 (배너 3509:48286 · BEST 3562:34348)
+   사이트 관리 — Figma 3465:8227 (배너 3509:48286 · BEST 3562:34348 · 제외한 제품 3601:49561 · 추천 제품 3601:51111 · 사용설명서 3636:68705)
    변수에 연결되지 않은 Figma 값은 px로 두고 주석을 남깁니다.
    ========================================================================== */
 
@@ -17,6 +17,12 @@
 }
 .bo-site__head {
   padding-left: 40px; /* Frame 36 왼쪽 40 */
+}
+/* 제외한 제품 — 제목 앞 뒤로 가기(chevron 24) */
+.bo-site__back {
+  display: inline-flex;
+  flex: none;
+  color: var(--icon-primary);
 }
 /* Tabs / TabList · lg · hasDivider — 왼쪽 40 · 탭 간격 2 · 아래 Border/Default(안쪽 선 — 높이 36 그대로) */
 .bo-site__tabs {
@@ -57,6 +63,14 @@
   padding: 40px 0 48px 40px; /* Frame 189 왼쪽 40 · 간격 24 */
 }
 
+/* 찾아서 고르기(추천 제품 · 사용설명서) — [찾기 639 | Divider | 순서 목록] */
+.bo-split--find {
+  grid-template-columns: 639px 1px minmax(0, 1fr);
+}
+.bo-split--find .bo-split__list {
+  padding-bottom: 0;
+}
+
 /* 목록 머리 — Frame 185: 좌우 40 · [제목 20 SemiBold / 설명 14] 간격 4 … 버튼 */
 .bo-colhead {
   display: flex;
@@ -86,7 +100,7 @@
 /* 상세 머리 — Frame 184: [제목 · 배지 / 설명] … [추가 동작 · 16 · 취소 · 8 · 저장] */
 .bo-dhead {
   display: flex;
-  align-items: center;
+  align-items: flex-end; /* 버튼은 설명 줄 아래에 맞춤 */
   justify-content: space-between;
   gap: 16px;
 }
@@ -154,7 +168,7 @@
   gap: 8px;
   min-height: 56px;
   padding: 7px 40px; /* 줄 56 = 안쪽 42 + 위아래 7 */
-  border-bottom: var(--border-width) solid var(--border-default);
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-default); /* 아래 선 — 줄 56 안쪽 */
   background: var(--core-background-surface);
 }
 .bo-pickrow__main {
@@ -173,6 +187,7 @@
 .bo-pickrow__text {
   display: flex;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 .bo-pickrow__title {
@@ -200,6 +215,10 @@
   flex: 1;
   min-width: 0;
 }
+/* 배너 — [이미지 · 이름 · 연결 페이지 | 노출 기간 248] 한 줄, 좁으면 다음 줄로 */
+.bo-frow--banner > .bo-grow {
+  min-width: 240px;
+}
 .bo-w-320 {
   flex: none;
   width: 320px;
@@ -214,11 +233,6 @@
 }
 .bo-w-full {
   width: 100%;
-}
-.bo-thumb-32 {
-  flex: none;
-  width: 32px;
-  height: 32px;
 }
 
 /* FileInput · mode=input — [↑ 16 · 파일 선택] (Field와 같은 테두리 · 높이) */
@@ -244,7 +258,7 @@
 }
 
 /* DateInput · lg + Date Picker Popover 248 — Calendar 안쪽 12 · 간격 8 · 칸 32 (Figma 3562:31098) */
-.bo-period__label {
+.bo-label-desc {
   display: flex;
   flex-direction: column;
 }
@@ -254,7 +268,7 @@
 .bo-period .date-input__field {
   width: 100%;
   height: var(--element-large);
-  padding: var(--spacing-1) var(--spacing-2);
+  padding: 0 calc(var(--spacing-2) - var(--field-stroke-inset));
   border-radius: var(--radius-element);
 }
 .bo-period .date-input__value.is-placeholder {
@@ -331,15 +345,130 @@
   height: 240px;
 }
 
-/* ---------- 제품 찾기 ---------- */
-.bo-finder {
+/* ---------- 찾아서 고르기(PickFinder) — 머리 → Divider → [분류 트리 260 | Divider | 결과] ---------- */
+.bo-find {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.bo-find__head {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
+  padding: 0 24px 24px 40px;
 }
-.bo-finder__search {
-  padding: 0 40px;
+.bo-find__head .bo-colhead {
+  padding: 0;
 }
+.bo-find__body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 260px minmax(0, 1fr);
+  border-top: var(--border-width) solid var(--border-default);
+}
+/* 메뉴 / 콘텐츠 — .SideNavItem md · 라벨 Label Text(Text/Secondary), 고른 분류 Core/Accent Muted + Text/Accent */
+.bo-find__tree {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 16px 24px 24px 40px;
+  list-style: none;
+}
+.bo-find__cat.ds-snav {
+  color: var(--text-secondary);
+}
+.bo-find__cat.is-selected {
+  color: var(--text-accent);
+}
+.bo-find__cat > .ds-icon {
+  color: var(--icon-secondary);
+}
+.bo-find__indent {
+  flex: none;
+  width: 16px;
+}
+.bo-find__result {
+  min-width: 0;
+  border-left: var(--border-width) solid var(--border-default);
+}
+.bo-find__title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 57px;
+  padding: 0 24px;
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-find__title > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-find__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-find__row {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 24px;
+}
+.bo-find__row .ds-checkbox {
+  width: 100%;
+  min-width: 0;
+}
+.bo-find__row .ds-checkbox__label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-accent);
+}
+/* 파일 아이콘과 이름 사이는 4 */
+.bo-find__file + .bo-find__text {
+  margin-left: -4px;
+}
+.bo-find__file {
+  flex: none;
+  color: var(--icon-secondary);
+}
+.bo-find__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.bo-find__name,
+.bo-find__text > .t-supporting {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 정한 개수를 채운 뒤 나머지 줄 — 상자 · 사진 50% · 이름 Text/Disabled */
+.bo-find__row .is-disabled :is(.ds-checkbox__box, .ds-thumb, .bo-find__file) {
+  opacity: 0.5;
+}
+.bo-find__row .is-disabled .ds-checkbox__label {
+  color: var(--text-disabled);
+}
+/* EmptyState — 안쪽 16 · 아이콘 28 · 간격 8 (3636:67458) */
+.bo-find__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  color: var(--icon-primary);
+  text-align: center;
+}
+.bo-find__empty > svg {
+  margin: -2px; /* EmptyState · Icon 자리 24, 아이콘 28 */
+}
+
+/* ---------- 제품 추가 창(ProductPickModal) 목록 ---------- */
 .bo-finder__list {
   display: flex;
   flex-direction: column;
@@ -355,12 +484,6 @@
   padding: 0 40px;
   border-bottom: var(--border-width) solid var(--border-default);
 }
-.bo-finder__text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
 .bo-finder__name {
   overflow: hidden;
   color: var(--text-primary);
@@ -371,11 +494,6 @@
 .bo-finder__row > .bo-finder__name {
   flex: 0 1 auto;
 }
-.bo-finder__cat {
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-}
 .bo-finder__done {
   flex: none;
   margin-left: auto;
@@ -383,16 +501,6 @@
 }
 .bo-finder__row > .xds-button {
   margin-left: auto;
-}
-.bo-finder__icon {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  background: var(--core-background-muted);
-  color: var(--icon-secondary);
 }
 .bo-finder__none {
   padding: 24px 40px;
@@ -414,14 +522,34 @@
   padding: 0;
   list-style: none;
 }
+/* 묶음 이름 H4 · Text/Secondary — 앞 묶음과 24 */
 .bo-olist__group {
-  padding-top: 8px;
+  padding-top: 16px;
 }
 .bo-olist__group:first-child {
   padding-top: 0;
 }
-.bo-olist__sub {
-  white-space: nowrap;
+/* 줄 56 · 안쪽 오른쪽 16 · 끝 동작 사이 16 */
+.bo-olist__row {
+  height: 56px;
+  padding: 0 16px 0 8px;
+}
+.bo-olist__row .bo-order-row__end {
+  flex: none;
+  gap: 16px;
+}
+.bo-olist__row .bo-order-row__index {
+  width: 20px;
+}
+.bo-olist__file {
+  flex: none;
+  color: var(--icon-primary);
+}
+.bo-olist__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 /* ---------- 카드 · 구성 제품 ---------- */
@@ -510,7 +638,7 @@
   gap: 24px;
 }
 .bo-type__image,
-.bo-new__visual {
+.bo-newtab__visual {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -519,7 +647,7 @@
   height: 210px;
 }
 .bo-type__fields,
-.bo-new__fields {
+.bo-newtab__fields {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -541,12 +669,12 @@
 }
 
 /* 신제품 — [키비주얼 340 | 이름 · 출시일 · 핵심 특징] */
-.bo-new {
+.bo-newtab {
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
   gap: 24px;
 }
-.bo-new__box {
+.bo-newtab__box {
   height: 255px;
 }
 
@@ -565,6 +693,7 @@
   padding: 40px 0 48px 40px;
 }
 .bo-best__filters {
+  height: 24px; /* 필터 토큰 24 — 오른쪽 "제외한 제품" 버튼(28)이 표를 밀지 않게 */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -572,12 +701,6 @@
 }
 .bo-best__table {
   min-width: 0;
-}
-.bo-best__table th {
-  background: var(--core-row-hover); /* TableHeaderCell · Core/Row Hover */
-}
-.bo-best__table td {
-  height: 44px;
 }
 .bo-best__name {
   overflow: hidden;
@@ -602,6 +725,11 @@
 .bo-best__side-head h2 {
   margin: 0;
 }
+/* Selector 펼친 목록 — Dropdown 3595:11955 · 12008 · 12061 (Border/Default · Elevation/Low) */
+.bo-best__side .bo-select__list {
+  border: var(--border-width) solid var(--border-default);
+  box-shadow: var(--elevation-low);
+}
 .bo-best__pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -615,21 +743,12 @@
   color: var(--text-primary);
 }
 
-/* 제외한 제품 */
-.bo-excl__body {
+/* 제외한 제품 — 탭 아래 40 · 왼쪽 40 · 간격 8 */
+.bo-excl {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding-left: 40px;
-}
-.bo-excl__body > p {
-  margin: 0;
-}
-.bo-excl__product {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
+  gap: 8px;
+  padding: 40px 0 48px 40px;
 }
 
 /* 기획전 표 */
@@ -673,6 +792,9 @@
   .bo-split {
     grid-template-columns: 400px 1px minmax(0, 1fr);
   }
+  .bo-split--find {
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  }
   .bo-best {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -688,7 +810,8 @@
   }
 }
 @media (max-width: 1199px) {
-  .bo-split {
+  .bo-split,
+  .bo-split--find {
     grid-template-columns: minmax(0, 1fr);
   }
   .bo-split > .bo-split__vr {
@@ -701,7 +824,7 @@
     padding-top: 24px;
   }
   .bo-type,
-  .bo-new {
+  .bo-newtab {
     grid-template-columns: minmax(0, 1fr);
   }
 }

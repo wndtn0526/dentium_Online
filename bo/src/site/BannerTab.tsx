@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Button } from '../../../src/components/ui/Button';
-import { TextField } from '../../../src/components/ui/Field';
 import { today, uid, type Lang } from '../data';
+import { NewProductModal } from '../pages/NewProductModal';
 import { toast } from '../store';
 import { Grip, Select, useReorder } from '../ui/controls';
 import { linkOptions, periodText, setSite, useSite, type Banner } from './siteData';
-import { ColHead, DetailHead, ImageBox, ImageInput, LangSeg, LiveBadge, PeriodField, PickRow, Split, plusIcon, useDraft } from './siteUi';
+import { ColHead, DescField, DetailHead, HeadActions, ImageBox, ImageInput, LangSeg, LiveBadge, PeriodField, PickRow, Split, plusIcon, useDraft } from './siteUi';
 
 /** 올린 파일 이름 — 목업이라 화면에서만 기억합니다 */
 const fileNames = new Map<string, string>();
@@ -16,13 +16,15 @@ const nameOf = (src?: string) => (src ? (fileNames.get(src) ?? src.split('/').po
  *  왼쪽 479: "배너" · "드래그해서 순서를 변경할 수 있어요" · [배너 추가 SM]
  *           줄 56(안쪽 0/40 · 아래 선): 손잡이 · [이름 / 기간] … 스위치 · 배지(노출 중 Green · 예약 Neutral)
  *  오른쪽: [이름 · 배지 / "첨부 이미지가 없는 언어는 대표 언어 이미지로 노출돼요"] … 취소 · 저장
- *         언어(SegmentedControl) → 미리보기 1092×240 → [배너 이미지 320 · 배너 이름] → [연결 페이지 320 · 노출 기간 248]
+ *         언어(SegmentedControl) → 미리보기 1092×240 → [배너 이미지 · 배너 이름 · 연결 페이지 | 노출 기간 248] 한 줄(간격 16)
+ *  머리 오른쪽: [+ 새 제품 등록]
  */
 export function BannerTab() {
   const banners = useSite((s) => s.banners);
   const [selId, setSelId] = useState(banners[0]?.id ?? '');
   const sel = banners.find((b) => b.id === selId) ?? banners[0];
   const now = today();
+  const [creating, setCreating] = useState(false);
   const { rowProps, handleProps } = useReorder(banners, (next) => {
     setSite({ banners: next });
     toast('배너 순서를 저장했어요');
@@ -36,42 +38,50 @@ export function BannerTab() {
   };
 
   return (
-    <Split
-      list={
-        <>
-          <ColHead
-            title="배너"
-            desc="드래그해서 순서를 변경할 수 있어요"
-            action={
-              <Button variant="secondary" size="sm" icon={plusIcon} onClick={add}>
-                배너 추가
-              </Button>
-            }
-          />
-          <ol className="bo-rows" aria-label="배너 순서">
-            {banners.map((b) => (
-              <li key={b.id} {...rowProps(b.id)}>
-                <PickRow
-                  selected={b.id === sel?.id}
-                  onSelect={() => setSelId(b.id)}
-                  grip={<Grip {...handleProps(b.id, b.name)} />}
-                  title={b.name}
-                  sub={periodText(b.from, b.to)}
-                  switchLabel={`${b.name} 사이트에 표시`}
-                  checked={b.visible}
-                  onToggle={(v) => {
-                    setSite((s) => ({ banners: s.banners.map((x) => (x.id === b.id ? { ...x, visible: v } : x)) }));
-                    toast(v ? `${b.name} 배너를 켰어요` : `${b.name} 배너를 껐어요`);
-                  }}
-                  badge={<LiveBadge visible={b.visible} from={b.from} to={b.to} today={now} />}
-                />
-              </li>
-            ))}
-          </ol>
-        </>
-      }
-      detail={sel ? <BannerDetail key={sel.id} banner={sel} today={now} /> : null}
-    />
+    <>
+      <HeadActions>
+        <Button variant="primary" size="md" icon={plusIcon} onClick={() => setCreating(true)}>
+          새 제품 등록
+        </Button>
+      </HeadActions>
+      {creating && <NewProductModal onClose={() => setCreating(false)} />}
+      <Split
+        list={
+          <>
+            <ColHead
+              title="배너"
+              desc="드래그해서 순서를 변경할 수 있어요"
+              action={
+                <Button variant="secondary" size="sm" icon={plusIcon} onClick={add}>
+                  배너 추가
+                </Button>
+              }
+            />
+            <ol className="bo-rows" aria-label="배너 순서">
+              {banners.map((b) => (
+                <li key={b.id} {...rowProps(b.id)}>
+                  <PickRow
+                    selected={b.id === sel?.id}
+                    onSelect={() => setSelId(b.id)}
+                    grip={<Grip {...handleProps(b.id, b.name)} />}
+                    title={b.name}
+                    sub={periodText(b.from, b.to)}
+                    switchLabel={`${b.name} 사이트에 표시`}
+                    checked={b.visible}
+                    onToggle={(v) => {
+                      setSite((s) => ({ banners: s.banners.map((x) => (x.id === b.id ? { ...x, visible: v } : x)) }));
+                      toast(v ? `${b.name} 배너를 켰어요` : `${b.name} 배너를 껐어요`);
+                    }}
+                    badge={<LiveBadge visible={b.visible} from={b.from} to={b.to} today={now} />}
+                  />
+                </li>
+              ))}
+            </ol>
+          </>
+        }
+        detail={sel ? <BannerDetail key={sel.id} banner={sel} today={now} /> : null}
+      />
+    </>
   );
 }
 
@@ -116,30 +126,30 @@ function BannerDetail({ banner, today: now }: { banner: Banner; today: string })
         size="1920 × 422"
         action={fallback ? <span className="bo-imgbox__note t-supporting">日本語 이미지로 보여요</span> : undefined}
       />
-      <div className="bo-frow">
+      <div className="bo-frow bo-frow--banner">
         <ImageInput
-          className="bo-w-320"
+          className="bo-grow"
           label="배너 이미지"
           required={lang === 'ja'}
+          description="세로로 긴 이미지 · 언어별로 다르게 올릴 수 있습니다"
           fileName={nameOf(draft.images[lang])}
           onFile={(url, name) => {
             fileNames.set(url, name);
             patch({ images: { ...draft.images, [lang]: url } });
           }}
         />
-        <TextField
-          className="bo-field-lg bo-grow"
+        <DescField
+          className="bo-grow"
           label="배너 이름"
           required
+          description="배너 이름을 입력해주세요"
           value={draft.name}
           placeholder="예) bright Implant"
           onValueChange={(v) => patch({ name: v })}
           error={tried && !draft.name.trim() ? '배너 이름을 입력해 주세요.' : undefined}
         />
-      </div>
-      <div className="bo-frow">
         <Select
-          className="bo-w-320"
+          className="bo-grow"
           label="연결 페이지"
           required
           description="배너를 클릭했을 때 랜딩되는 페이지를 선택해요"

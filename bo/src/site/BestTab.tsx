@@ -3,14 +3,12 @@ import { Button } from '../../../src/components/ui/Button';
 import { Divider } from '../../../src/components/ui/Divider';
 import { DropdownMenu, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { SelectFilterToken } from '../../../src/components/ui/FilterToken';
-import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { TokenButton } from '../../../src/components/ui/Token';
 import { vendors, type Category, type Product } from '../data';
 import { go, href } from '../router';
 import { toast, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
-import { PagerGroup, Select, Switch, useDismiss } from '../ui/controls';
-import { TitleHead } from '../pages/PageHead';
+import { PagerGroup, Select, Switch, useDismiss, ListThumb } from '../ui/controls';
 import { basisOptions, dot, periodOptions, setSite, statsFor, updateOptions, useSite, type BestPeriod, type BestSettings } from './siteData';
 import { useDraft } from './siteUi';
 
@@ -48,7 +46,7 @@ const extraLabel: Record<Extra, string> = { vendor: '입점사', pinned: '순위
 
 /**
  * BEST — Figma 3562:34348
- *  왼쪽: 필터(카테고리 · 집계 기간 · + 추가) → 표(순위 64 · 제품 이미지 88 · 제품 명 370 · 카테고리 240 · 문의 수 · 조회 수 · 순위 고정 · 제외 각 92)
+ *  왼쪽: 필터(카테고리 · 집계 기간 · + 추가) → 표(순위 64 · 제품 이미지 88 · 제품 명 370 · 카테고리 240 · 문의 수 · 조회 수 · 순위 고정 · 상세보기 각 92.25)
  *        → "N개 중 a–b" … [Pagination · 10개씩 보기 Ghost SM]
  *  Divider · 오른쪽 360: BEST 집계 설정(저장) · 집계 기준 · [집계 기간 · 순위 업데이트 기간] · Divider · 마지막 업데이트
  */
@@ -136,10 +134,7 @@ export function BestTab() {
               <col style={{ width: 88 }} />
               <col style={{ width: 370 }} />
               <col style={{ width: 240 }} />
-              <col style={{ width: 92 }} />
-              <col style={{ width: 92 }} />
-              <col style={{ width: 92 }} />
-              <col style={{ width: 92 }} />
+              <col span={4} />
             </colgroup>
             <thead>
               <tr className="t-label">
@@ -150,7 +145,7 @@ export function BestTab() {
                 <th scope="col">문의 수</th>
                 <th scope="col">조회 수</th>
                 <th scope="col">순위 고정</th>
-                <th scope="col">제외</th>
+                <th scope="col">상세보기</th>
               </tr>
             </thead>
             <tbody className="t-body">
@@ -158,7 +153,7 @@ export function BestTab() {
                 <tr key={p.id}>
                   <td>{rank}</td>
                   <td>
-                    <Thumbnail className="bo-thumb-32" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} iconSize={16} alt="" />
+                    <ListThumb src={p.photos[0]?.src} />
                   </td>
                   <td className="bo-best__name">
                     <a className="bo-table__name" href={href.edit(p.id)}>
@@ -218,14 +213,14 @@ function BestSettingsPanel({ best }: { best: BestSettings }) {
           저장
         </Button>
       </div>
-      <Select label="집계 기준" options={basisOptions} value={draft.basis} onChange={(v) => setDraft((d) => ({ ...d, basis: v as BestSettings['basis'] }))} />
+      <Select quiet label="집계 기준" options={basisOptions} value={draft.basis} onChange={(v) => setDraft((d) => ({ ...d, basis: v as BestSettings['basis'] }))} />
       <div className="bo-best__pair">
-        <Select label="집계 기간" options={periodOptions} value={draft.period} onChange={(v) => setDraft((d) => ({ ...d, period: v as BestPeriod }))} />
-        <Select label="순위 업데이트 기간" options={updateOptions} value={draft.update} onChange={(v) => setDraft((d) => ({ ...d, update: v as BestSettings['update'] }))} />
+        <Select quiet label="집계 기간" options={periodOptions} value={draft.period} onChange={(v) => setDraft((d) => ({ ...d, period: v as BestPeriod }))} />
+        <Select quiet label="순위 업데이트 기간" options={updateOptions} value={draft.update} onChange={(v) => setDraft((d) => ({ ...d, update: v as BestSettings['update'] }))} />
       </div>
       <Divider />
       <p className="bo-best__last">
-        <span className="t-body">마지막 업데이트</span>
+        <span className="t-body bo-muted">마지막 업데이트</span>
         <span className="t-h4">{dot(best.lastUpdated)}</span>
       </p>
     </aside>
@@ -233,92 +228,115 @@ function BestSettingsPanel({ best }: { best: BestSettings }) {
 }
 
 /**
- * 제외한 제품 — 와이어프레임 3581:11857
- *  브레드크럼(홈 › 사이트 관리 › BEST › 제외한 제품) · 제목 "제외한 제품 N개" … [← BEST로 돌아가기]
- *  설명 · 표(제품 · 카테고리 · 문의 수 · 조회 수 · 제외 해제)
+ * 제외한 제품 — Figma 3601:49561. 사이트 관리 머리(← 제외한 제품 N개)와 탭은 그대로 두고 본문만 바뀝니다.
+ *  필터(카테고리 · + 추가) → 표(제품 이미지 88 · 제품 명 560 · 카테고리 480 · 문의 수 · 조회 수 각 170 · 상세보기 104)
+ *  → "N개 중 a–b" … [Pagination · 10개씩 보기]. "제외 해제"를 누르면 바로 순위에 다시 들어갑니다.
  */
-export function ExcludedPage() {
+export function ExcludedPanel() {
   const products = useStore((s) => s.products);
   const cats = useStore((s) => s.categories);
   const { excluded, best } = useSite((s) => s);
-  const list = excluded.map((id) => products.find((p) => p.id === id)).filter((p): p is Product => !!p);
+  const [category, setCategory] = useState<string | null>(null);
+  const [vendor, setVendor] = useState<string | null>(null);
+  const [extra, setExtra] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const menuRef = useDismiss(menu, () => setMenu(false));
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState(10);
+  const rows = excluded
+    .map((id) => products.find((p) => p.id === id))
+    .filter((p): p is Product => !!p && (!category || rootOf(cats, p.categoryId)?.id === category) && (!vendor || p.vendor === vendor));
+  const pages = Math.max(1, Math.ceil(rows.length / size));
+  const current = Math.min(page, pages);
+  const shown = rows.slice((current - 1) * size, current * size);
   const restore = (p: Product) => {
     setSite((s) => ({ excluded: s.excluded.filter((x) => x !== p.id) }));
     toast(`${p.name}을(를) BEST 순위에 다시 넣었어요`);
   };
   return (
-    <div className="bo-page bo-page--flush bo-excl">
-      <TitleHead
-        crumbs={[
-          { label: '홈', href: href.home },
-          { label: '사이트 관리', href: href.site() },
-          { label: 'BEST', href: href.site('best') },
-          { label: '제외한 제품' },
-        ]}
-        pages={[{ id: 'excluded', label: `제외한 제품 ${list.length}개`, to: href.excluded }]}
-        current="excluded"
-        actions={
-          <Button variant="secondary" size="md" icon={<BoIcon name="arrow-left" size={16} />} onClick={() => go(href.site('best'))}>
-            BEST로 돌아가기
-          </Button>
-        }
-      />
-      <div className="bo-excl__body">
-        <p className="t-body bo-muted">제외한 제품은 BEST에 나오지 않습니다. 제외를 해제하면 바로 순위에 다시 들어갑니다.</p>
-        {list.length ? (
-          <div className="bo-table-wrap">
-            <table className="bo-table bo-best__table">
-              <colgroup>
-                <col />
-                <col style={{ width: 240 }} />
-                <col style={{ width: 120 }} />
-                <col style={{ width: 120 }} />
-                <col style={{ width: 120 }} />
-              </colgroup>
-              <thead>
-                <tr className="t-label">
-                  <th scope="col">제품</th>
-                  <th scope="col">카테고리</th>
-                  <th scope="col">문의 수</th>
-                  <th scope="col">조회 수</th>
-                  <th scope="col">제외 해제</th>
-                </tr>
-              </thead>
-              <tbody className="t-body">
-                {list.map((p) => {
-                  const [q, v] = statsFor(p.id, best.period);
-                  return (
-                    <tr key={p.id}>
-                      <td>
-                        <span className="bo-excl__product">
-                          <Thumbnail className="bo-thumb-32" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} iconSize={16} alt="" />
-                          <a className="bo-table__name" href={href.edit(p.id)}>
-                            {p.name}
-                          </a>
-                        </span>
-                      </td>
-                      <td>{cats.find((c) => c.id === p.categoryId)?.name.ko}</td>
-                      <td>{q}</td>
-                      <td>{v}</td>
-                      <td>
-                        <Button variant="secondary" size="sm" onClick={() => restore(p)}>
-                          제외 해제
-                        </Button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+    <div className="bo-excl">
+      <div className="bo-list__filters">
+        <SelectFilterToken
+          label="카테고리"
+          options={cats.filter((c) => !c.parentId).map((c) => ({ id: c.id, label: c.name.ko }))}
+          value={category}
+          onChange={(v) => (setCategory(v), setPage(1))}
+        />
+        {extra ? (
+          <SelectFilterToken label="입점사" options={vendors.map((v) => ({ id: v, label: v }))} value={vendor} onChange={(v) => (setVendor(v), setPage(1))} />
         ) : (
-          <div className="bo-empty">
-            <div>
-              <p className="t-h3">제외한 제품이 없어요</p>
-              <p className="t-body">BEST 표에서 "제외"를 누르면 여기에 모여요.</p>
-            </div>
+          <div className="bo-pop-anchor" ref={menuRef}>
+            <TokenButton tone="default" size="md" className="bo-add-token" aria-expanded={menu} onClick={() => setMenu((v) => !v)}>
+              <BoIcon name="plus" size={12} />
+              <b>추가</b>
+            </TokenButton>
+            {menu && (
+              <DropdownMenu className="bo-menu" role="group" aria-label="필터 추가">
+                <DropdownMenuItem onClick={() => (setExtra(true), setMenu(false))}>{extraLabel.vendor}</DropdownMenuItem>
+              </DropdownMenu>
+            )}
           </div>
         )}
+      </div>
+      <div className="bo-table-wrap">
+        <table className="bo-table bo-best__table">
+          <colgroup>
+            <col style={{ width: 88 }} />
+            <col style={{ width: 560 }} />
+            <col />
+            <col style={{ width: 170 }} />
+            <col style={{ width: 170 }} />
+            <col style={{ width: 104 }} />
+          </colgroup>
+          <thead>
+            <tr className="t-label">
+              <th scope="col">제품 이미지</th>
+              <th scope="col">제품 명</th>
+              <th scope="col">카테고리</th>
+              <th scope="col">문의 수</th>
+              <th scope="col">조회 수</th>
+              <th scope="col">상세보기</th>
+            </tr>
+          </thead>
+          <tbody className="t-body">
+            {shown.map((p) => {
+              const [q, v] = statsFor(p.id, best.period);
+              return (
+                <tr key={p.id}>
+                  <td>
+                    <ListThumb src={p.photos[0]?.src} />
+                  </td>
+                  <td className="bo-best__name">
+                    <a className="bo-table__name" href={href.edit(p.id)}>
+                      {p.name}
+                    </a>
+                  </td>
+                  <td>{cats.find((c) => c.id === p.categoryId)?.name.ko}</td>
+                  <td>{q}</td>
+                  <td>{v}</td>
+                  <td>
+                    <Button variant="secondary" size="sm" onClick={() => restore(p)}>
+                      제외 해제
+                    </Button>
+                  </td>
+                </tr>
+              );
+            })}
+            {!shown.length && (
+              <tr>
+                <td colSpan={6} className="bo-best__none bo-muted">
+                  {excluded.length ? '조건에 맞는 제품이 없어요' : '제외한 제품이 없어요'}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      <div className="bo-list__foot">
+        <p className="t-supporting bo-muted">
+          {rows.length}개 중 {rows.length ? (current - 1) * size + 1 : 0}–{Math.min(current * size, rows.length)}
+        </p>
+        <PagerGroup page={current} total={pages} onPage={setPage} pageSize={size} onPageSize={setSize} label="제외한 제품 페이지" buttonSize="sm" />
       </div>
     </div>
   );

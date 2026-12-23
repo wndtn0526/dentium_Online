@@ -4,11 +4,10 @@ import { Button } from '../../../src/components/ui/Button';
 import { AlertDialog } from '../../../src/components/ui/Dialog';
 import { TextField } from '../../../src/components/ui/Field';
 import { Tabs } from '../../../src/components/ui/Tabs';
-import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { uid, type Lang } from '../data';
 import { toast, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
-import { Grip, Switch, useReorder } from '../ui/controls';
+import { Grip, Switch, useReorder, ListThumb } from '../ui/controls';
 import { setSite, texts, useSite, type Line, type LineType } from './siteData';
 import { ColHead, DetailHead, ImageBox, ImageInput, koOr, LangSeg, PickRow, ProductCards, Split, SubHead, plusIcon, useDraft } from './siteUi';
 
@@ -51,7 +50,7 @@ export function LinesTab() {
                   selected={l.id === sel?.id}
                   onSelect={() => setSelId(l.id)}
                   grip={<Grip {...handleProps(l.id, koOr(l.name) || '새 라인')} />}
-                  thumb={<Thumbnail className="bo-thumb-32" src={l.image ?? undefined} variant={l.image ? 'image' : 'placeholder'} iconSize={16} alt="" />}
+                  thumb={<ListThumb src={l.image} />}
                   title={koOr(l.name) || '새 라인'}
                   sub={l.types.length ? l.types.map((t) => t.name).join(' · ') : '타입 없음'}
                   switchLabel={`${koOr(l.name)} 사이트에 표시`}

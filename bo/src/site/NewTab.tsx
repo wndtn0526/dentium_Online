@@ -179,13 +179,13 @@ function NewDetail({ item, index, onDeleted }: { item: NewItem; index: number; o
         onSave={save}
       />
       <LangSeg value={lang} onChange={setLang} note="아래 문구는 언어마다 따로 입력합니다" filled={(l) => !!draft.name[l].trim()} />
-      <div className="bo-new">
-        <div className="bo-new__visual">
+      <div className="bo-newtab">
+        <div className="bo-newtab__visual">
           <span className="ds-field__label t-label">키비주얼</span>
-          <ImageBox className="bo-new__box" src={draft.image} label="키비주얼" size="340 × 255" />
+          <ImageBox className="bo-newtab__box" src={draft.image} label="키비주얼" size="340 × 255" />
           <ImageInput className="bo-w-full" label="이미지 바꾸기" onFile={(url) => patch({ image: url })} />
         </div>
-        <div className="bo-new__fields">
+        <div className="bo-newtab__fields">
           <TextField
             className="bo-field-lg"
             label="신제품명"

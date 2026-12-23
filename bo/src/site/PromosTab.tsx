@@ -3,12 +3,11 @@ import { Badge } from '../../../src/components/ui/Badge';
 import { Button } from '../../../src/components/ui/Button';
 import { AlertDialog } from '../../../src/components/ui/Dialog';
 import { TextField } from '../../../src/components/ui/Field';
-import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { TokenButton } from '../../../src/components/ui/Token';
 import { today, uid, type Lang } from '../data';
 import { href } from '../router';
 import { toast, useStore } from '../store';
-import { StatusChip, Switch } from '../ui/controls';
+import { StatusChip, Switch, ListThumb } from '../ui/controls';
 import { dot, setSite, texts, useSite, type Promo, type PromoItem } from './siteData';
 import { ColHead, DetailHead, koOr, LangSeg, PeriodField, PickRow, ProductPickModal, Split, SubHead, plusIcon, useDraft } from './siteUi';
 
@@ -188,8 +187,8 @@ function PromoDetail({ promo, now, onDeleted }: { promo: Promo; now: string; onD
                   return (
                     <tr key={it.productId}>
                       <td>
-                        <span className="bo-excl__product">
-                          <Thumbnail className="bo-thumb-32" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} iconSize={16} alt="" />
+                        <span className="bo-table__product">
+                          <ListThumb src={p.photos[0]?.src} />
                           <a className="bo-table__name" href={href.edit(p.id)}>
                             {p.name}
                           </a>

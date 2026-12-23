@@ -66,7 +66,7 @@
 .bo-feed + .bo-feed {
   border-top: var(--border-width) solid var(--border-default);
 }
-/* 구역 제목 줄 — 37 · 좌우 40 · Background/Wash On Web · 아래 Border/Default(Figma 안쪽 선) · H4 Text/Secondary */
+/* 구역 제목 줄 — 37 · 좌우 40 · Core/Row Hover · 아래 Border/Default(Figma 바깥쪽 선) · H4 Text/Secondary */
 .bo-feed__bar {
   display: flex;
   align-items: center;
@@ -74,8 +74,8 @@
   gap: 16px;
   height: 37px;
   padding: 0 40px;
-  background: var(--background-wash-on-web);
-  box-shadow: inset 0 -1px 0 var(--border-default);
+  background: var(--core-row-hover);
+  box-shadow: 0 var(--border-width) 0 var(--border-default);
   color: var(--text-secondary);
 }
 .bo-feed__bar h2 {
@@ -117,10 +117,10 @@
   text-align: left;
   cursor: pointer;
 }
-/* 마우스를 올린 줄 — Figma 최근 변경 두 번째 줄의 Background/Wash On Web */
+/* 마우스를 올린 줄 — Figma 최근 변경 두 번째 줄의 Core/Row Hover */
 .bo-feed__todo:hover,
 .bo-feed__change:hover {
-  background: var(--background-wash-on-web);
+  background: var(--core-row-hover);
 }
 .bo-feed__who {
   display: flex;
@@ -346,7 +346,7 @@
 /* ---------- 대시보드: 지표 카드 4개 (간격 16) ---------- */
 .bo-dash__kpis {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)); /* Figma는 고른 카드 279 · 나머지 268 — 고를 때마다 폭이 바뀌지 않게 같은 폭 */
+  grid-template-columns: minmax(0, 1.04fr) repeat(3, minmax(0, 1fr)); /* 첫 카드 278.8 · 나머지 268.1 */
   gap: 16px;
 }
 .bo-kpi {
@@ -355,9 +355,10 @@
   align-items: flex-start;
   gap: 4px;
   min-width: 0;
-  padding: calc(24px - var(--border-width)); /* Figma 테두리는 안쪽 — 카드 높이 128 */
-  border: var(--border-width) solid var(--border-default);
+  padding: 24px;
+  border: 0;
   border-radius: 12px;
+  box-shadow: 0 0 0 var(--border-width) var(--border-default); /* Figma 바깥쪽 선 — 카드 128 그대로 */
   background: var(--core-background-surface);
   color: var(--text-primary);
   text-align: left;
@@ -365,8 +366,7 @@
 }
 /* 고른 카드 — Core/Accent 테두리 + 안쪽 3px 링(Input Ring/Focus) + Elevation/Medium */
 .bo-kpi.is-selected {
-  border-color: var(--core-accent);
-  box-shadow: var(--input-ring-focus), var(--elevation-medium);
+  box-shadow: 0 0 0 var(--border-width) var(--core-accent), var(--input-ring-focus), var(--elevation-medium);
 }
 .bo-kpi__compare {
   display: flex;
@@ -415,7 +415,7 @@
 }
 .bo-chart__grid {
   position: absolute;
-  right: 0;
+  right: 8px; /* 선은 본문 칸 끝(1431)에서 끝납니다 */
   left: 40px;
   height: 1px;
   background: var(--unbound-dash-grid);
@@ -481,8 +481,8 @@
 /* ---------- 대시보드: 많이 본 제품 — 구역 제목(위아래 선) · 줄 64(안쪽 16/40) ---------- */
 .bo-feed--top .bo-feed__bar {
   box-shadow:
-    inset 0 var(--border-width) 0 var(--border-default),
-    inset 0 calc(-1 * var(--border-width)) 0 var(--border-default);
+    0 calc(-1 * var(--border-width)) 0 var(--border-default),
+    0 var(--border-width) 0 var(--border-default);
 }
 /* 제품(400: 순위 40 · 썸네일 32 · 이름) · 간격 8 · 카테고리(채움) · 제품 조회 126 · 견적 문의 126(오른쪽 맞춤) */
 .bo-top-row {
@@ -494,7 +494,7 @@
   text-decoration: none;
 }
 .bo-top-row:hover {
-  background: var(--background-wash-on-web); /* 홈피드 줄과 같은 hover */
+  background: var(--core-row-hover); /* 홈피드 줄과 같은 hover */
 }
 .bo-top-row__product {
   display: flex;

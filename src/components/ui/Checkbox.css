@@ -17,13 +17,16 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: var(--control-small);
+  height: var(--control-small);
   margin: 1px;
-  border: var(--border-width) solid var(--border-emphasized);
+  border: var(--control-stroke) solid var(--border-emphasized);
   border-radius: var(--radius-inner);
   background: var(--core-background-surface);
   color: var(--core-on-accent);
+}
+.ds-checkbox__box > .ds-icon {
+  flex: none;
 }
 .ds-checkbox__input:checked + .ds-checkbox__box {
   border-color: var(--core-accent);

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode, type DragEvent, type KeyboardEvent } from 'react';
 import { FieldLabel } from '../../../src/components/ui/Field';
+import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { Badge } from '../../../src/components/ui/Badge';
 import { TokenButton } from '../../../src/components/ui/Token';
 import { Button } from '../../../src/components/ui/Button';
@@ -7,6 +8,8 @@ import { DropdownMenu, DropdownMenuItem } from '../../../src/components/ui/Dropd
 import { Pagination } from '../../../src/components/ui/Pagination';
 import { BoIcon } from './BoIcon';
 import './controls.css';
+import './table.css';
+import './order-row.css';
 
 /* ==========================================================================
    브라이트몰 Library 컴포넌트 중 메인 사이트 코드에 아직 없는 것 — BO에서 처음 씁니다.
@@ -16,7 +19,7 @@ import './controls.css';
 /**
  * Switch — Label Position=start
  *  Track: 폭 Control/Switch Track(BO 40) · 높이 Spacing/6 · Radius/Full — on: Core/Accent · off: Border/Emphasized
- *  Thumb: Spacing/5(20) · 양끝 2, 흰색 — 라벨 Label · Text/Secondary · 간격 Spacing/2
+ *  Thumb: 켜짐 Spacing/5(20) 오른쪽 2 · 꺼짐 Spacing/4(16) 왼쪽 4, 흰색 — 라벨 Label · Text/Secondary · 간격 Spacing/2
  */
 export function Switch({
   checked,
@@ -45,7 +48,7 @@ export function Switch({
 /**
  * SegmentedControl · MD
  *  틀: Core/Background Muted · 안쪽 Spacing/half · 높이 Element/Medium · r10
- *  항목: 좌우 Spacing/3 · r8 · Label — 선택: Core/Background Surface + Elevation/Low · Text/Primary, 나머지 Text/Secondary
+ *  항목: 좌우 Spacing/3 · r8 · Label — 선택: Core/Background Surface + Elevation/Low · Text/Accent, 나머지 #595959
  */
 export function SegmentedControl<T extends string>({
   options,
@@ -135,6 +138,7 @@ export function Select({
   error,
   className = '',
   ariaLabel,
+  quiet = false,
 }: {
   label?: string;
   required?: boolean;
@@ -147,6 +151,8 @@ export function Select({
   error?: string | null;
   className?: string;
   ariaLabel?: string;
+  /** 고른 값 글자를 Text/Secondary로 (BEST 집계 설정 · 제품 편집 기본 정보) */
+  quiet?: boolean;
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -220,7 +226,7 @@ export function Select({
   };
 
   return (
-    <div className={`ds-field bo-select bo-select--${size} ${className}`.trim()}>
+    <div className={`ds-field bo-select bo-select--${size} ${quiet ? 'bo-select--quiet' : ''} ${className}`.trim()}>
       {(label || description) && (
         <div className="bo-select__head">
           {label && (
@@ -285,6 +291,11 @@ export function Select({
   );
 }
 
+/** 목록 사진 — Thumbnail(안쪽 테두리 Border/Default) · 표 32 · 고르기 목록과 순서 줄 40. 사진이 없으면 자리 아이콘 */
+export function ListThumb({ src, size = 32 }: { src?: string | null; size?: 32 | 40 }) {
+  return <Thumbnail bordered className={`bo-thumb-${size}`} src={src ?? undefined} variant={src ? 'image' : 'placeholder'} iconSize={16} alt="" />;
+}
+
 /** TextInput (startIcon=search) — 높이 Element/Large(lg) · Element/Medium(md) */
 export function SearchInput({
   value,
@@ -320,7 +331,6 @@ export function DropZone({
   label,
   description,
   hint,
-  compact = false,
 }: {
   accept: string;
   multiple?: boolean;
@@ -328,7 +338,6 @@ export function DropZone({
   label?: ReactNode;
   description?: ReactNode;
   hint?: ReactNode;
-  compact?: boolean;
 }) {
   const [over, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -348,12 +357,12 @@ export function DropZone({
               {label}
             </label>
           )}
-          {description && <p className="t-supporting bo-muted">{description}</p>}
+          {description && <p className="t-supporting bo-soft">{description}</p>}
         </div>
       )}
       <button
         type="button"
-        className={`bo-drop__zone ${compact ? 'bo-drop__zone--compact' : ''} ${over ? 'is-over' : ''}`}
+        className={`bo-drop__zone ${over ? 'is-over' : ''}`}
         onClick={() => input.current?.click()}
         onDragOver={(e) => {
           e.preventDefault();

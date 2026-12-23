@@ -120,7 +120,7 @@ img {
 .t-h6 { font-size: var(--font-size-xs); line-height: var(--line-height-h6); font-weight: 600; }
 .t-large { font-size: var(--font-size-lg); line-height: var(--line-height-large); font-weight: 600; }
 .t-large-regular { font-size: var(--font-size-lg); line-height: var(--line-height-large); font-weight: 400; }
-.t-label { font-size: var(--font-size-base); line-height: var(--line-height-body); font-weight: 600; }
+.t-label { font-size: var(--font-size-base); line-height: var(--line-height-body); font-weight: var(--label-weight); }
 .t-body { font-size: var(--font-size-base); line-height: var(--line-height-body); font-weight: 400; }
 .t-supporting { font-size: var(--font-size-sm); line-height: var(--line-height-supporting); font-weight: 400; }
 

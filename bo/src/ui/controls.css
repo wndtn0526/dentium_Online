@@ -12,6 +12,9 @@
 .bo-muted {
   color: var(--text-secondary);
 }
+.bo-soft {
+  color: var(--bo-text-soft);
+}
 
 /* ---------- Switch ---------- */
 .bo-switch {
@@ -36,14 +39,14 @@
   align-items: center;
   width: 40px; /* Control/Switch Track — BO 40 (Figma 3509:65143) */
   height: var(--spacing-6);
-  padding-left: var(--spacing-half);
+  padding-left: var(--spacing-1); /* 꺼짐 — 작은 원 16이 왼쪽 4 */
   border-radius: var(--radius-full);
   background: var(--border-emphasized);
   transition: background-color 0.15s;
 }
 .bo-switch__thumb {
-  width: var(--spacing-5);
-  height: var(--spacing-5);
+  width: var(--spacing-4);
+  height: var(--spacing-4);
   border-radius: 50%;
   background: var(--core-background-surface);
   transition: transform 0.15s, width 0.15s, height 0.15s;
@@ -52,6 +55,10 @@
   justify-content: flex-end;
   padding: 0 var(--spacing-half) 0 0;
   background: var(--core-accent);
+}
+.bo-switch__track.is-on .bo-switch__thumb {
+  width: var(--spacing-5); /* 켜짐 — 큰 원 20이 오른쪽 2 */
+  height: var(--spacing-5);
 }
 .bo-switch__input:focus-visible + .bo-switch__track {
   outline: 2px solid var(--core-accent);
@@ -78,12 +85,12 @@
   border: 0;
   border-radius: 8px; /* r8 (변수 없음) */
   background: none;
-  color: var(--text-secondary);
+  color: var(--bo-seg-rest, #595959); /* 고르지 않은 항목(변수 없음) — 화면에 따라 --bo-seg-rest로 바꿉니다 */
   cursor: pointer;
 }
 .bo-seg__item.is-selected {
   background: var(--core-background-surface);
-  color: var(--text-primary);
+  color: var(--text-accent);
   box-shadow: var(--elevation-low);
 }
 
@@ -130,6 +137,7 @@
 .bo-radio__text {
   display: flex;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
@@ -139,7 +147,7 @@
   align-items: center;
   gap: var(--spacing-2);
   height: var(--element-large);
-  padding: var(--spacing-1) var(--spacing-2);
+  padding: 0 calc(var(--spacing-2) - var(--field-stroke-inset));
   border: var(--border-width) solid var(--border-emphasized);
   border-radius: var(--radius-element);
   background: var(--core-background-surface);
@@ -151,6 +159,7 @@
 .bo-search input {
   flex: 1;
   min-width: 0;
+  padding: 0;
   border: 0;
   outline: 0;
   background: none;
@@ -187,7 +196,7 @@
   gap: var(--spacing-2);
   width: 100%;
   height: var(--element-large);
-  padding: var(--spacing-1) var(--spacing-2);
+  padding: 0 calc(var(--spacing-2) - var(--field-stroke-inset));
   border: var(--border-width) solid var(--border-emphasized);
   border-radius: var(--radius-element);
   background: var(--core-background-surface);
@@ -199,6 +208,10 @@
   height: var(--element-medium);
 }
 .bo-select__trigger.is-placeholder {
+  color: var(--text-secondary);
+}
+/* 고른 값도 Text/Secondary — BEST 집계 설정 · 제품 편집 기본 정보 */
+.bo-select--quiet .bo-select__trigger {
   color: var(--text-secondary);
 }
 .bo-select__value {
@@ -264,6 +277,11 @@
 .bo-drop__head p {
   margin: 0;
 }
+.bo-drop__head label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
 .bo-drop__zone {
   display: flex;
   flex-direction: column;
@@ -271,15 +289,13 @@
   justify-content: center;
   gap: var(--spacing-2);
   width: 100%;
-  padding: var(--spacing-6) var(--spacing-4);
+  height: 96px; /* 안쪽 Spacing/6 · 아이콘 20 · 간격 Spacing/2 · 글자 20 */
+  padding: 0 var(--spacing-4);
   border: var(--border-width) dashed var(--border-emphasized);
   border-radius: var(--radius-element);
   background: var(--core-background-surface);
   color: var(--icon-secondary);
   cursor: pointer;
-}
-.bo-drop__zone--compact {
-  padding-block: var(--spacing-6);
 }
 .bo-drop__zone.is-over,
 .bo-drop__zone:focus-visible {
@@ -308,6 +324,7 @@
   padding: 24px;
   border-radius: 16px; /* r16 (변수 없음) */
   background: var(--core-background-surface);
+  box-shadow: var(--elevation-medium);
   outline: 0;
 }
 .bo-modal__head {

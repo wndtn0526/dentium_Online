@@ -33,9 +33,9 @@
 
 .ds-tab__indicator {
   position: absolute;
-  right: var(--spacing-3);
+  right: var(--tab-indicator-inset);
   bottom: 0;
-  left: var(--spacing-3);
+  left: var(--tab-indicator-inset);
   height: 2px;
   border-radius: var(--radius-full);
   background: var(--core-accent);

@@ -5,14 +5,13 @@ import { Checkbox } from '../../../src/components/ui/Checkbox';
 import { DropdownMenu, DropdownMenuDivider, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { TextField } from '../../../src/components/ui/Field';
 import { SelectFilterToken } from '../../../src/components/ui/FilterToken';
-import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { TokenButton } from '../../../src/components/ui/Token';
 import { Token } from '../../../src/components/ui/Token';
 import { categoryPath, formatDate, hasLang, LANGS, langCode, STATUSES, statusLabel, vendors, type Lang, type Product, type Status } from '../data';
 import { href } from '../router';
 import { moveProducts, setStatus, toast, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
-import { PagerGroup, RadioItem, SearchInput, StatusChip, useDismiss } from '../ui/controls';
+import { PagerGroup, RadioItem, SearchInput, StatusChip, useDismiss, ListThumb } from '../ui/controls';
 import { PageHead } from './PageHead';
 import { NewProductModal } from './NewProductModal';
 import './ProductListPage.css';
@@ -141,7 +140,7 @@ export function ProductListPage() {
       <div className="bo-list__search">
         <div className="bo-list__query">
           <TextField
-            className="bo-field-md bo-list__field"
+            className="bo-field-md bo-list__field bo-quiet-label"
             label="제품명 또는 코드"
             placeholder="입력 내용"
             value={query}
@@ -226,12 +225,12 @@ export function ProductListPage() {
             <colgroup>
               <col style={{ width: 48 }} />
               {cols.includes('image') && <col style={{ width: 120 }} />}
-              <col />
+              <col style={{ width: 370 }} />
               {cols.includes('category') && <col style={{ width: 120 }} />}
               {(['langs', 'inquiries', 'status', 'updated'] as Col[]).filter((c) => cols.includes(c)).map((c) => (
-                <col key={c} className="bo-table__col" />
+                <col key={c} />
               ))}
-              <col className="bo-table__col" />
+              <col />
             </colgroup>
             <thead>
               <tr>
@@ -262,7 +261,7 @@ export function ProductListPage() {
                     </td>
                     {cols.includes('image') && (
                       <td>
-                        <Thumbnail className="bo-thumb-32" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} iconSize={16} alt="" />
+                        <ListThumb src={p.photos[0]?.src} />
                       </td>
                     )}
                     <td className="t-body">
@@ -359,7 +358,7 @@ function FloatingBar({
             <BoIcon name="chevron-down" size={16} />
           </Button>
           {menu === 'work' && (
-            <DropdownMenu className="bo-menu bo-menu--up bo-menu--work" role="group" aria-label="작업하기">
+            <DropdownMenu className="bo-menu bo-menu--up" role="group" aria-label="작업하기">
               <p className="bo-menu__title t-label">상태 변경</p>
               <DropdownMenuDivider />
               {STATUSES.map((s) => (
@@ -428,8 +427,12 @@ function MovePopover({ ids, onClose }: { ids: string[]; onClose: () => void }) {
           <div key={c.id} className={`bo-move__row ${c.parentId ? 'is-child' : ''} ${target === c.id ? 'is-picked' : ''}`}>
             <RadioItem name="move-target" checked={target === c.id} onChange={() => setTarget(c.id)} label={c.name.ko} />
             <span className="bo-move__badges">
-              {!c.visible && <Badge tone="gray">숨김</Badge>}
-              <Badge tone={target === c.id ? 'info' : 'gray'}>{count(c.id)}</Badge>
+              {!c.visible && (
+                <Token tone="default" size="sm" className="bo-move__hidden">
+                  숨김 {count(c.id)}
+                </Token>
+              )}
+              <Badge tone={c.parentId ? 'info' : 'gray'}>{count(c.id)}</Badge>
             </span>
           </div>
         ))}

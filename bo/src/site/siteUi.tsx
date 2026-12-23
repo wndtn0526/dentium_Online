@@ -1,13 +1,14 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Badge } from '../../../src/components/ui/Badge';
 import { Button } from '../../../src/components/ui/Button';
 import { DateRangeInput, type DateRangeValue } from '../../../src/components/ui/DatePicker';
-import { FieldLabel } from '../../../src/components/ui/Field';
+import { FieldLabel, TextField } from '../../../src/components/ui/Field';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { LANGS, langLabel, type Lang, type Product } from '../data';
 import { href } from '../router';
 import { BoIcon } from '../ui/BoIcon';
-import { Grip, Modal, SearchInput, SegmentedControl, Switch, useReorder } from '../ui/controls';
+import { Grip, Modal, SearchInput, SegmentedControl, Switch, useReorder, ListThumb } from '../ui/controls';
 import { liveState } from './siteData';
 
 /* ==========================================================================
@@ -25,6 +26,13 @@ export function useDraft<T>(source: T, key: string) {
   }
   const dirty = JSON.stringify(draft) !== JSON.stringify(source);
   return { draft, setDraft, dirty, reset: () => setDraft(source) };
+}
+
+/** 머리 오른쪽 버튼 자리 — 탭마다 다른 버튼(배너 "새 제품 등록" · 추천 제품 · 사용설명서 "저장하기")을 SitePage 머리에 그립니다 */
+export const HeadSlot = createContext<HTMLElement | null>(null);
+export function HeadActions({ children }: { children: ReactNode }) {
+  const slot = useContext(HeadSlot);
+  return slot && createPortal(children, slot);
 }
 
 export function Split({ list, detail, className = '' }: { list: ReactNode; detail: ReactNode; className?: string }) {
@@ -119,14 +127,55 @@ export function LiveBadge({ visible, from = '', to = '', today }: { visible: boo
   return <Badge tone={s === 'live' ? 'green' : 'gray'}>{label}</Badge>;
 }
 
-/** FileInput · mode=input · size=lg — 라벨 · [↑ 파일 선택 / 파일 이름] (이미지 파일) */
-export function ImageInput({ label, required, fileName, onFile, className = '' }: { label: string; required?: boolean; fileName?: string; onFile: (url: string, name: string) => void; className?: string }) {
-  const id = useId();
+/** 라벨 · 설명 묶음 — 라벨 바로 아래 Supporting 설명, 입력칸까지 4 */
+function LabelDesc({ id, label, required, description, soft }: { id: string; label: string; required?: boolean; description?: string; soft?: boolean }) {
   return (
-    <div className={`ds-field bo-field-lg ${className}`.trim()}>
+    <div className="bo-label-desc">
       <FieldLabel htmlFor={id} required={required}>
         {label}
       </FieldLabel>
+      {description && <span className={`t-supporting ${soft ? 'bo-soft' : 'bo-muted'}`}>{description}</span>}
+    </div>
+  );
+}
+
+/** TextInput · lg — 라벨 아래 설명이 있는 한 줄 입력 */
+export function DescField({
+  label,
+  required,
+  description,
+  className = '',
+  ...input
+}: { label: string; required?: boolean; description: string; className?: string; value: string; onValueChange: (v: string) => void; placeholder?: string; error?: string }) {
+  const id = useId();
+  return (
+    <div className={`ds-field bo-field-lg ${className}`.trim()}>
+      <LabelDesc id={id} label={label} required={required} description={description} soft />
+      <TextField id={id} aria-required={required || undefined} {...input} />
+    </div>
+  );
+}
+
+/** FileInput · mode=input · size=lg — 라벨 · 설명 · [↑ 파일 선택 / 파일 이름] (이미지 파일) */
+export function ImageInput({
+  label,
+  required,
+  description,
+  fileName,
+  onFile,
+  className = '',
+}: {
+  label: string;
+  required?: boolean;
+  description?: string;
+  fileName?: string;
+  onFile: (url: string, name: string) => void;
+  className?: string;
+}) {
+  const id = useId();
+  return (
+    <div className={`ds-field bo-field-lg ${className}`.trim()}>
+      <LabelDesc id={id} label={label} required={required} description={description} />
       <label className="ds-field__control bo-file-input t-body">
         <BoIcon name="arrow-up" size={16} />
         <span className={fileName ? 'bo-file-input__name' : 'bo-file-input__placeholder'}>{fileName || '파일 선택'}</span>
@@ -165,12 +214,7 @@ export function PeriodField({
   const id = useId();
   return (
     <div className={`ds-field bo-period ${className}`.trim()}>
-      <div className="bo-period__label">
-        <FieldLabel htmlFor={id} required={required}>
-          {label}
-        </FieldLabel>
-        {description && <span className="t-supporting bo-muted">{description}</span>}
-      </div>
+      <LabelDesc id={id} label={label} required={required} description={description} />
       <DateRangeInput id={id} value={value} onChange={onChange} placeholder="날짜를 선택해 주세요" />
     </div>
   );
@@ -236,56 +280,6 @@ export function PickRow({
   );
 }
 
-/** 제품 찾기 — 검색 · [사진 · 이름 · 카테고리 … 추가 / 추가됨] (공개 중인 제품만) */
-export function ProductFinder({
-  products,
-  categoryName,
-  added,
-  onAdd,
-  full,
-  title = '제품 찾기',
-  desc = '공개 중인 제품만 나옵니다',
-}: {
-  products: Product[];
-  categoryName: (p: Product) => string;
-  added: string[];
-  onAdd: (id: string) => void;
-  full?: string | null;
-  title?: string;
-  desc?: string;
-}) {
-  const [q, setQ] = useState('');
-  const list = products.filter((p) => p.status === 'public' && (p.name + p.code).toLowerCase().includes(q.trim().toLowerCase()));
-  return (
-    <section className="bo-finder" aria-label={title}>
-      <ColHead title={title} desc={desc} />
-      <div className="bo-finder__search">
-        <SearchInput value={q} onChange={setQ} placeholder="제품명 또는 품번" label="제품 검색" />
-      </div>
-      <ul className="bo-finder__list">
-        {list.map((p) => {
-          const on = added.includes(p.id);
-          return (
-            <li key={p.id} className="bo-finder__row">
-              <Thumbnail className="bo-thumb-32" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} iconSize={16} alt="" />
-              <span className="bo-finder__name t-label">{p.name}</span>
-              <span className="t-supporting bo-muted bo-finder__cat">{categoryName(p)}</span>
-              {on ? (
-                <span className="t-supporting bo-muted bo-finder__done">추가됨</span>
-              ) : (
-                <Button variant="secondary" size="sm" disabled={!!full} title={full ?? undefined} onClick={() => onAdd(p.id)}>
-                  추가
-                </Button>
-              )}
-            </li>
-          );
-        })}
-        {!list.length && <li className="bo-finder__none t-body bo-muted">찾는 제품이 없어요</li>}
-      </ul>
-    </section>
-  );
-}
-
 /** 순서 목록 — 손잡이 · 번호 · 사진 · 이름 · 설명 … 맨 위로 이동 · 빼기 (드래그 · ↑↓ 키) */
 export function OrderList<T extends { id: string }>({
   items,
@@ -302,7 +296,7 @@ export function OrderList<T extends { id: string }>({
   label: string;
   start?: number;
   removeLabel?: string;
-  /** 줄 사이 묶음 이름 — at번째 줄 앞에 넣습니다 (추천 제품 "첫 화면 (1 ~ 5)") */
+  /** 줄 사이 묶음 이름 — at번째 줄 앞에 넣습니다 (추천 제품 "첫 화면 (1~5)") */
   sections?: { at: number; label: string }[];
 }) {
   const { rowProps, handleProps } = useReorder(items, onChange);
@@ -313,7 +307,7 @@ export function OrderList<T extends { id: string }>({
         const sec = sections.find((x) => x.at === i);
         return [
           sec && (
-            <li key={`sec-${sec.at}`} className="bo-olist__group t-label bo-muted" aria-hidden>
+            <li key={`sec-${sec.at}`} className="bo-olist__group t-h4 bo-muted" aria-hidden>
               {sec.label}
             </li>
           ),
@@ -322,23 +316,25 @@ export function OrderList<T extends { id: string }>({
               <Grip {...handleProps(it.id, r.name)} />
               <span className="bo-order-row__index t-body">{start + i + 1}</span>
               {r.icon}
-              {r.thumb !== undefined && <Thumbnail className="bo-thumb-32" src={r.thumb ?? undefined} variant={r.thumb ? 'image' : 'placeholder'} iconSize={16} alt="" />}
-              {r.link ? (
-                <a className="bo-order-row__name t-label" href={r.link}>
-                  {r.name}
-                </a>
-              ) : (
-                <span className="bo-order-row__name t-label">{r.name}</span>
-              )}
-              {r.sub && <span className="t-supporting bo-muted bo-olist__sub">{r.sub}</span>}
+              {r.thumb !== undefined && <ListThumb size={40} src={r.thumb} />}
+              <span className="bo-olist__text">
+                {r.link ? (
+                  <a className="bo-order-row__name t-body" href={r.link}>
+                    {r.name}
+                  </a>
+                ) : (
+                  <span className="bo-order-row__name t-body">{r.name}</span>
+                )}
+                {r.sub && <span className="t-supporting bo-muted">{r.sub}</span>}
+              </span>
             </span>
             <span className="bo-order-row__end">
               <button type="button" className="bo-text-btn t-body" disabled={start + i === 0} onClick={() => onChange([it, ...items.filter((x) => x.id !== it.id)])}>
                 맨 위로 이동
               </button>
-              <button type="button" className="bo-text-btn t-body" onClick={() => onChange(items.filter((x) => x.id !== it.id))}>
+              <Button variant="ghost" size="sm" onClick={() => onChange(items.filter((x) => x.id !== it.id))}>
                 {removeLabel}
-              </button>
+              </Button>
             </span>
           </li>,
         ];
@@ -392,7 +388,7 @@ export function ProductPickModal({ products, added, onAdd, onClose, title = '제
       <ul className="bo-finder__list bo-pick-modal__list">
         {list.map((p) => (
           <li key={p.id} className="bo-finder__row">
-            <Thumbnail className="bo-thumb-32" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} iconSize={16} alt="" />
+            <ListThumb src={p.photos[0]?.src} />
             <span className="bo-finder__name t-label">{p.name}</span>
             {added.includes(p.id) ? (
               <span className="t-supporting bo-muted bo-finder__done">추가됨</span>

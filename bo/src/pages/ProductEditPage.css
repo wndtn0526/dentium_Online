@@ -5,16 +5,23 @@
    오른쪽 묶음(Frame 188, 간격 24): Divider | 사이트 미리보기 344
    ========================================================================== */
 .bo-edit {
-  --unbound-edit-tertiary: #8c8c8c; /* Figma: 원문 참고 · 분류 경로 글자 (변수 없음) */
-
   gap: 0;
   padding-bottom: 0; /* content body 안쪽 48 · 48 · 0 · 0 — 세 칸 사이 세로 Divider가 바닥까지 */
 }
 .bo-edit__name {
   min-width: 0;
+  color: var(--text-accent);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* 상태 버튼 — 폭 120, 글자는 왼쪽 · chevron은 오른쪽 끝 */
+.bo-edit__status {
+  width: 120px;
+}
+.bo-edit__status .xds-button__label {
+  flex: 1;
+  justify-content: space-between;
 }
 .bo-edit__dirty {
   margin-left: var(--spacing-2);
@@ -67,9 +74,7 @@
   display: flex;
   flex-direction: column;
 }
-.bo-edit__links .ds-snav {
-  color: var(--text-accent);
-}
+/* 고른 항목 Text/Accent · 나머지 Text/Primary (SideNavItem 기본값) */
 
 /* 공개 전 점검 — 완료: Text/Accent · 아직(선택 포함): Text/Secondary · 아이콘 16 · 간격 8 */
 .bo-checks {
@@ -109,6 +114,8 @@
   min-width: 0;
 }
 .bo-edit__sec > .bo-seg {
+  --bo-seg-rest: var(--text-accent);
+
   align-self: flex-start; /* SegmentedControl은 내용 폭 */
 }
 .bo-edit__grid {
@@ -243,7 +250,6 @@
 }
 .bo-ref__text {
   overflow: hidden;
-  color: var(--unbound-edit-tertiary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -326,11 +332,11 @@
   height: var(--element-small);
 }
 
-/* 규격 표 — Border/Default · r12 · 머리 칸 36(Core/Background Muted) · 줄 안쪽 6/8 · 간격 8 */
+/* 규격 표 — Border/Default · r12 · 머리 칸 36(Core/Row Hover, 칸 24 | 1fr씩 | 24 · 안쪽 12) · 줄 안쪽 6/8 · 간격 8 */
 .bo-spec {
   overflow: hidden;
-  border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-container);
+  box-shadow: 0 0 0 var(--border-width) var(--border-default); /* Figma 바깥쪽 선 */
 }
 .bo-spec__head,
 .bo-spec__row {
@@ -340,21 +346,23 @@
   padding: 0 8px;
 }
 .bo-spec__head {
+  gap: 0;
   height: 36px;
-  border-bottom: var(--border-width) solid var(--border-default);
-  background: var(--core-background-muted);
+  padding: 0;
+  background: var(--core-row-hover);
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-default); /* 아래 선 — 줄 36 안쪽 */
   color: var(--text-secondary);
 }
 .bo-spec__head .t-label {
-  padding-left: 4px;
+  padding: 0 12px;
 }
+/* 줄 49 = 6 · 칸 36 · 6 · 아래 선 1 (마지막 줄 48) */
 .bo-spec__row {
   padding-block: 6px;
-  border-bottom: var(--border-width) solid var(--border-default);
   background: var(--core-background-surface);
 }
-.bo-spec__row:last-child {
-  border-bottom: 0;
+.bo-spec__row:not(:last-child) {
+  border-bottom: var(--border-width) solid var(--border-default);
 }
 .bo-spec__row .ds-field__control {
   height: var(--element-large);
@@ -399,9 +407,6 @@
 }
 .bo-compat__text .t-body {
   color: var(--text-primary);
-}
-.bo-compat__cat {
-  color: var(--unbound-edit-tertiary);
 }
 
 /* 자료 다운로드 — 줄 간격 8 · 이름 칸 320 */
@@ -464,7 +469,7 @@
   flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

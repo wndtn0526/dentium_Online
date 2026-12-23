@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-1);
-  color: var(--text-secondary);
+  color: var(--field-label-color);
 }
 .ds-field-label__status {
   color: var(--text-secondary);
@@ -36,7 +36,7 @@
 .ds-field__control {
   width: 100%;
   height: var(--element-medium);
-  padding: var(--spacing-1) var(--spacing-2);
+  padding: calc(var(--spacing-1) - var(--field-stroke-inset)) calc(var(--spacing-2) - var(--field-stroke-inset));
   border: var(--border-width) solid var(--border-emphasized);
   border-radius: var(--radius-element);
   background: var(--core-background-surface);

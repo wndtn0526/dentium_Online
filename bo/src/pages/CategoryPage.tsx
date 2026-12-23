@@ -3,12 +3,11 @@ import { Badge } from '../../../src/components/ui/Badge';
 import { Button } from '../../../src/components/ui/Button';
 import { DropdownMenu, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { TextField } from '../../../src/components/ui/Field';
-import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { LANGS, langLabel, statusLabel, uid, type Category, type Status } from '../data';
 import { go, href } from '../router';
 import { addCategory, removeCategory, setCategories, toast, updateCategory, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
-import { Grip, Modal, Switch, useDismiss, useReorder } from '../ui/controls';
+import { Grip, Modal, Switch, useDismiss, useReorder, ListThumb } from '../ui/controls';
 import { NewProductModal } from './NewProductModal';
 import { PageHead } from './PageHead';
 import './CategoryPage.css';
@@ -317,7 +316,7 @@ function CategoryDetail({ category, autoFocus }: { category: Category; autoFocus
     <section className="bo-cat__detail" aria-labelledby="bo-cat-detail-title">
       <div className="bo-cat__detail-head">
         <div className="bo-cat__title">
-          {parent && <span className="t-supporting bo-muted">{parent.name.ko} ›</span>}
+          {parent && <span className="t-supporting bo-soft">{parent.name.ko} ›</span>}
           <h2 id="bo-cat-detail-title" className="t-h2">
             {category.name.ko || '이름 없음'}
           </h2>
@@ -359,9 +358,9 @@ function CategoryDetail({ category, autoFocus }: { category: Category; autoFocus
       <div className="bo-sec-head__row bo-cat__order-head">
         <div className="bo-sec-head">
           <h3 className="t-h2">제품 노출 순서</h3>
-          <p className="t-body bo-muted">분류 안에 보이는 순서예요. 드래그로 위치를 바꾸면 바로 저장됩니다.</p>
+          <p className="t-body bo-soft">분류 안에 보이는 순서예요. 드래그로 위치를 바꾸면 바로 저장됩니다.</p>
         </div>
-        <span className="t-body bo-muted">제품 {items.length}개</span>
+        <span className="t-body bo-soft">제품 {items.length}개</span>
       </div>
       {items.length ? (
         <ol className="bo-cat__products">
@@ -370,7 +369,7 @@ function CategoryDetail({ category, autoFocus }: { category: Category; autoFocus
               <span className="bo-order-row__main">
                 <Grip {...handleProps(p.id, p.name)} />
                 <span className="bo-order-row__index t-body">{i + 1}</span>
-                <Thumbnail className="bo-thumb-40" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} iconSize={16} alt="" />
+                <ListThumb size={40} src={p.photos[0]?.src} />
                 <a className="bo-order-row__name t-body" href={href.edit(p.id)}>
                   {p.name}
                 </a>

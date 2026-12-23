@@ -46,6 +46,9 @@
   border-bottom: var(--border-width) solid var(--border-default);
   background: var(--core-background-surface);
 }
+.bo-cat__row:last-child {
+  border-bottom: 0;
+}
 .bo-cat__row.is-child {
   padding-left: 80px; /* Figma Frame 60: 하위 분류 왼쪽 80 */
 }
@@ -72,6 +75,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
   color: var(--text-primary);
   text-decoration: none;
@@ -84,7 +88,6 @@
 .bo-cat__row.is-off .bo-cat__name,
 .bo-cat__row.is-off .bo-grip {
   color: var(--text-secondary);
-  opacity: 0.6;
 }
 .bo-cat__row.is-child .bo-grip {
   margin-left: 0;
@@ -101,7 +104,7 @@
 }
 .bo-cat__detail-head {
   display: flex;
-  align-items: center;
+  align-items: flex-end; /* 제목 묶음(52) 아래쪽에 스위치 · 버튼 */
   justify-content: space-between;
   gap: 16px;
 }
@@ -110,6 +113,12 @@
   display: flex;
   align-items: center;
   gap: 16px; /* 변수 없음 */
+}
+.bo-cat__detail-actions .bo-switch {
+  height: var(--element-medium);
+}
+.bo-cat__detail-actions .bo-switch__label {
+  color: var(--text-primary);
 }
 .bo-cat__detail-buttons {
   display: flex;
@@ -147,56 +156,6 @@
   padding: 24px;
   border: var(--border-width) dashed var(--border-emphasized);
   border-radius: 8px;
-}
-
-/* 노출 순서 줄 — 안쪽 8 · 테두리 Border/Default · r8 (제품 편집의 호환 부품 줄과 같은 모양) */
-.bo-order-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px;
-  border: var(--border-width) solid var(--border-default);
-  border-radius: 8px;
-  background: var(--core-background-surface);
-}
-.bo-order-row__main,
-.bo-order-row__end {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-.bo-order-row__index {
-  width: 32px;
-  padding-left: 4px;
-}
-.bo-order-row__name {
-  overflow: hidden;
-  color: var(--text-primary);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-decoration: none;
-}
-.bo-order-row__name:hover {
-  text-decoration: underline;
-}
-.bo-thumb-40 {
-  flex: none;
-  width: 40px;
-  height: 40px;
-}
-.bo-text-btn {
-  padding: 0 2px;
-  border: 0;
-  background: none;
-  color: var(--text-primary);
-  cursor: pointer;
-}
-.bo-text-btn:disabled {
-  color: var(--text-secondary);
-  cursor: default;
-  opacity: 0.5;
 }
 
 /* 줄 끝 더보기 — Button Ghost · SM · Icon Only(28) + DropdownMenu(삭제하기, 다른 BO 메뉴처럼 버튼 오른쪽 끝에 맞춰 4 아래) */

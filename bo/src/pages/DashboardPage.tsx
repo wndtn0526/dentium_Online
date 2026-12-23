@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { LANGS, langLabel, STATUSES, statusLabel, type Lang } from '../data';
 import { go, href, type DashTab } from '../router';
 import { toast, useStore } from '../store';
 import { BoIcon, type BoIconName } from '../ui/BoIcon';
+import { ListThumb } from '../ui/controls';
 import { TitleHead } from './PageHead';
 import './DashboardPage.css';
 
@@ -311,7 +311,7 @@ function StatsMain() {
                 <a className="bo-top-row t-body" href={href.edit(p.id)}>
                   <span className="bo-top-row__product">
                     <span className="bo-top-row__rank">{i + 1}</span>
-                    <Thumbnail className="bo-thumb-32" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} iconSize={16} />
+                    <ListThumb src={p.photos[0]?.src} />
                     <span className="bo-top-row__name">{p.name}</span>
                   </span>
                   <span className="bo-top-row__cat">{cat?.name.ko ?? '—'}</span>

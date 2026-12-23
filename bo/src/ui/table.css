@@ -1,0 +1,101 @@
+/* BO 표 · 목록 사진 — 제품 목록 · BEST · 제외한 제품 · 기획전이 함께 씁니다 (Figma 3364:3011 · 3562:34348 · 3601:49561) */
+
+/* ---------- 표 (TableHeaderCell Balanced · TableCell Spacious) ---------- */
+.bo-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px; /* r12 (변수 없음) */
+  box-shadow: 0 0 0 var(--border-width) var(--border-default); /* Figma 바깥쪽(OUTSIDE) 테두리 — 표는 칸 폭 그대로 */
+}
+.bo-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: separate; /* 줄 선을 칸 안쪽 그림자로 그리려면 separate */
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.bo-table th {
+  height: 36px;
+  padding: 0 var(--spacing-3);
+  background: var(--core-row-hover); /* TableHeaderCell · Core/Row Hover */
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-default); /* 아래 선 — 줄 36 안쪽 */
+  color: var(--text-secondary);
+  font-size: var(--font-size-base); /* Label Text */
+  font-weight: var(--label-weight);
+  line-height: var(--line-height-body);
+  text-align: left;
+  white-space: nowrap;
+}
+.bo-table td {
+  height: 44px;
+  padding: 0 var(--spacing-4);
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-default); /* 아래 선 — 줄 44 안쪽, 마지막 줄은 없음 */
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+.bo-table tbody tr:last-child td {
+  box-shadow: none;
+}
+.bo-table tr.is-selected td {
+  background: var(--background-wash-on-web);
+}
+.bo-table .ds-checkbox {
+  gap: 0;
+}
+.bo-table__name {
+  color: inherit;
+  text-decoration: none;
+}
+.bo-table__name:hover {
+  text-decoration: underline;
+}
+/* 사진 + 제품명이 한 칸에 있는 표 */
+.bo-table__product {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-width: 0;
+}
+.bo-table__empty {
+  padding: 40px 16px !important;
+  color: var(--text-secondary) !important;
+  text-align: center;
+}
+/* 목록 사진(ListThumb) — 표 32 · 고르기 목록 · 순서 줄 40 */
+.bo-thumb-32,
+.bo-thumb-40 {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.bo-thumb-40 {
+  width: 40px;
+  height: 40px;
+}
+.bo-langs {
+  display: inline-flex;
+  gap: 4px;
+}
+.bo-langs .ds-token {
+  height: 20px; /* 입력 언어 토큰 20 */
+}
+.bo-langs .ds-token.is-empty {
+  opacity: 0.5; /* Token · State=Disabled */
+}
+.bo-table .xds-button {
+  text-decoration: none;
+}
+
+.bo-list__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bo-list__foot p {
+  margin: 0;
+}
+.bo-list__pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

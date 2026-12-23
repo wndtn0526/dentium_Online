@@ -56,7 +56,7 @@ export default function App() {
         {route.name === 'products' && <ProductListPage />}
         {route.name === 'categories' && <CategoryPage selectedId={route.id} />}
         {route.name === 'edit' && <ProductEditPage key={route.id} id={route.id} />}
-        {route.name === 'site' && <SitePage key={route.excluded ? 'excluded' : 'tabs'} tab={route.tab} excluded={route.excluded} />}
+        {route.name === 'site' && <SitePage tab={route.tab} excluded={route.excluded} />}
         {route.name === 'menu' && <MenuPlaceholder menuKey={route.key} />}
       </main>
       {toast && <Toast key={toast.id} text={toast.text} />}
@@ -86,7 +86,7 @@ function SideNav({ route }: { route: BoRoute }) {
     />
   );
   return (
-    <nav className="bo-nav" aria-label="BO 메뉴">
+    <nav className={`bo-nav ${route.name === 'dashboard' && route.tab === 'feed' ? 'bo-nav--flat' : ''}`.trim()} aria-label="BO 메뉴">
       <div className="bo-nav__company">
         <span className="bo-nav__logo" aria-hidden>
           <BoIcon name="building" size={22} />

@@ -12,6 +12,9 @@
   color: var(--text-primary);
   font-weight: 700;
 }
+.ds-token--blue .filter-token__value {
+  color: var(--filter-token-active-value);
+}
 /* 토큰 안 chevron만 — 패널(체크박스 체크 등) 아이콘 색은 건드리지 않습니다 */
 .filter-token__end .ds-icon {
   color: var(--icon-primary);

@@ -12,16 +12,15 @@ import { categoryPath, LANGS, langLabel, STATUSES, statusLabel, fileKinds, uid, 
 import { href } from '../router';
 import { moveProducts, setStatus, toast, updateProduct, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
-import { DropZone, Grip, Modal, SearchInput, SegmentedControl, Select, useDismiss, useReorder } from '../ui/controls';
+import { DropZone, Grip, Modal, SearchInput, SegmentedControl, Select, useDismiss, useReorder, ListThumb } from '../ui/controls';
 import { SitePreview } from './SitePreview';
 import './ProductEditPage.css';
 
-/** 왼쪽 네비게이션 — Figma에는 규격이 빠져 있어(가운데에는 있음) 소개 문구 다음에 넣었습니다. */
+/** 왼쪽 네비게이션 — Figma 3397:61569 그대로 5개(규격은 없음) */
 const SECTIONS = [
   { id: 'basic', label: '기본 정보' },
   { id: 'photos', label: '사진' },
   { id: 'intro', label: '소개 문구' },
-  { id: 'spec', label: '규격' },
   { id: 'compat', label: '호환 부품' },
   { id: 'files', label: '자료 다운로드' },
 ] as const;
@@ -173,7 +172,7 @@ function Editor({ saved }: { saved: Product }) {
             </h1>
             <div className="bo-head__actions">
               <div className="bo-pop-anchor" ref={statusRef}>
-                <Button variant="secondary" size="md" selected={statusOpen} aria-expanded={statusOpen} aria-haspopup="menu" onClick={() => setStatusOpen((o) => !o)}>
+                <Button variant="secondary" size="md" className="bo-edit__status" selected={statusOpen} aria-expanded={statusOpen} aria-haspopup="menu" onClick={() => setStatusOpen((o) => !o)}>
                   상태: {statusLabel[saved.status]}
                   <BoIcon name="chevron-down" size={16} />
                 </Button>
@@ -240,8 +239,8 @@ function Editor({ saved }: { saved: Product }) {
                 onValueChange={(v) => patch({ name: v })}
                 error={tried && !draft.name.trim() ? '제품명을 입력해 주세요.' : undefined}
               />
-              <Select label="카테고리" required options={catOptions} value={draft.categoryId} onChange={(v) => patch({ categoryId: v })} placeholder="카테고리 선택" />
-              <Select label="입점사" options={vendors.map((v) => ({ value: v, label: v }))} value={draft.vendor} onChange={(v) => patch({ vendor: v })} />
+              <Select quiet label="카테고리" required options={catOptions} value={draft.categoryId} onChange={(v) => patch({ categoryId: v })} placeholder="카테고리 선택" />
+              <Select quiet label="입점사" options={vendors.map((v) => ({ value: v, label: v }))} value={draft.vendor} onChange={(v) => patch({ vendor: v })} />
             </div>
           </section>
           <Divider />
@@ -271,7 +270,7 @@ function Editor({ saved }: { saved: Product }) {
           </section>
           <Divider />
 
-          <section ref={setRef('spec')} className="bo-edit__sec" aria-labelledby="sec-spec">
+          <section className="bo-edit__sec" aria-labelledby="sec-spec">
             <SpecTable draft={draft} patch={patch} />
           </section>
           <Divider />
@@ -415,7 +414,7 @@ function IntroFields({ lang, draft, patchIntro }: { lang: Lang; draft: Product; 
     lang !== 'ja' && (
       <p className="bo-ref">
         <Badge tone="gray">日本語</Badge>
-        <span className="t-supporting bo-ref__text">{text || '일본어 원문이 아직 없어요'}</span>
+        <span className="t-supporting bo-soft bo-ref__text">{text || '일본어 원문이 아직 없어요'}</span>
       </p>
     );
   const setPoint = (i: number, p: { title?: string; desc?: string }) => {
@@ -432,7 +431,7 @@ function IntroFields({ lang, draft, patchIntro }: { lang: Lang; draft: Product; 
         <div className="ds-field bo-field-lg bo-oneline">
           <div className="bo-oneline__label">
             <FieldLabel htmlFor={`oneline-${lang}`}>한 줄 소개</FieldLabel>
-            <p className="t-supporting bo-muted">목록카드 · 상세 상단</p>
+            <p className="t-supporting bo-soft">목록카드 · 상세 상단</p>
           </div>
           <input
             id={`oneline-${lang}`}
@@ -529,6 +528,7 @@ function SpecTable({ draft, patch }: { draft: Product; patch: (p: Partial<Produc
   const { rowProps, handleProps } = useReorder(rows, (specRows) => patch({ specRows }));
   const [newAxis, setNewAxis] = useState<string | null>(null);
   const cols = { gridTemplateColumns: `16px repeat(${axes.length + 1}, minmax(0, 1fr)) 16px` };
+  const headCols = { gridTemplateColumns: `24px repeat(${axes.length + 1}, minmax(0, 1fr)) 24px` };
   const blankRow = () => ({ id: uid('row'), code: '', values: axes.map(() => '') });
   const setCell = (rid: string, col: number, v: string) =>
     patch({ specRows: rows.map((r) => (r.id === rid ? (col < 0 ? { ...r, code: v } : { ...r, values: r.values.map((x, i) => (i === col ? v : x)) }) : r)) });
@@ -617,7 +617,7 @@ function SpecTable({ draft, patch }: { draft: Product; patch: (p: Partial<Produc
         </span>
       </div>
       <div className="bo-spec" role="table" aria-label="규격표">
-        <div className="bo-spec__head" role="row" style={cols}>
+        <div className="bo-spec__head" role="row" style={headCols}>
           <span />
           <span className="t-label" role="columnheader">
             품번
@@ -699,10 +699,10 @@ function Compatible({ draft, products, onChange }: { draft: Product; products: P
         <div key={p.id} className="bo-order-row bo-compat__row" {...rowProps(p.id)}>
           <span className="bo-order-row__main">
             <Grip {...handleProps(p.id, p.name)} />
-            <Thumbnail className="bo-thumb-40" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} bordered iconSize={16} alt="" />
+            <ListThumb size={40} src={p.photos[0]?.src} />
             <span className="bo-compat__text">
               <span className="t-body">{p.name}</span>
-              <span className="t-supporting bo-compat__cat">{categoryPath(categories, p.categoryId)}</span>
+              <span className="t-supporting bo-soft">{categoryPath(categories, p.categoryId)}</span>
             </span>
           </span>
           <button type="button" className="bo-icon-btn" aria-label={`${p.name} 빼기`} onClick={() => onChange(draft.compatible.filter((x) => x !== p.id))}>
@@ -730,7 +730,6 @@ function Files({ draft, patch }: { draft: Product; patch: (p: Partial<Product>) 
     <>
       <DropZone
         accept="application/pdf"
-        compact
         onFiles={(fs) => {
           const pdfs = fs.filter((f) => /\.pdf$/i.test(f.name));
           if (!pdfs.length) return toast('PDF 파일만 올릴 수 있어요');
