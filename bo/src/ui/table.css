@@ -48,13 +48,6 @@
 .bo-table__name:hover {
   text-decoration: underline;
 }
-/* 사진 + 제품명이 한 칸에 있는 표 */
-.bo-table__product {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-3);
-  min-width: 0;
-}
 .bo-table__empty {
   padding: 40px 16px !important;
   color: var(--text-secondary) !important;

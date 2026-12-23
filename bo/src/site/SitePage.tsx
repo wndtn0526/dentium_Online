@@ -8,10 +8,6 @@ import { HeadSlot } from './siteUi';
 import { BannerTab } from './BannerTab';
 import { BestTab, ExcludedPanel } from './BestTab';
 import { ManualsTab, PicksTab } from './PicksTab';
-import { LinesTab } from './LinesTab';
-import { NewTab } from './NewTab';
-import { PromosTab } from './PromosTab';
-import { NoticesTab } from './NoticesTab';
 import './site.css';
 
 /**
@@ -19,7 +15,7 @@ import './site.css';
  *  content body 위 48 · 오른쪽 48 · 왼쪽 0(LNB에 붙음)
  *  머리(왼쪽 40): 브레드크럼(홈 › 사이트 관리) · [제목 … 탭별 버튼] — 간격 24 — Tabs / TabList(lg · hasDivider · 왼쪽 40 · 탭 간격 2)
  *  디자인 시안: 배너 3509:48286 · BEST 3562:34348(제외한 제품 3601:49561) · 추천 제품 3601:51111 · 사용설명서 3636:68705
- *  나머지 탭은 와이어프레임을 DS 컴포넌트로 옮겼습니다.
+ *  주력 라인 · 신제품 · 기획전 · 안내 문구는 확정된 디자인이 없어 비워 둡니다(와이어프레임은 옮기지 않음).
  */
 export function SitePage({ tab, excluded }: { tab: SiteTab; excluded: boolean }) {
   const excludedCount = useSite((s) => s.excluded.length);
@@ -53,10 +49,6 @@ export function SitePage({ tab, excluded }: { tab: SiteTab; excluded: boolean })
           {tab === 'best' && (excluded ? <ExcludedPanel /> : <BestTab />)}
           {tab === 'picks' && <PicksTab />}
           {tab === 'manuals' && <ManualsTab />}
-          {tab === 'lines' && <LinesTab />}
-          {tab === 'new' && <NewTab />}
-          {tab === 'promos' && <PromosTab />}
-          {tab === 'notices' && <NoticesTab />}
         </div>
       </div>
     </HeadSlot.Provider>

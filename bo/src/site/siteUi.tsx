@@ -1,14 +1,12 @@
-import { createContext, useContext, useEffect, useId, useState, type ReactNode } from 'react';
+import { createContext, useContext, useId, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Badge } from '../../../src/components/ui/Badge';
 import { Button } from '../../../src/components/ui/Button';
 import { DateRangeInput, type DateRangeValue } from '../../../src/components/ui/DatePicker';
 import { FieldLabel, TextField } from '../../../src/components/ui/Field';
-import { Thumbnail } from '../../../src/components/ui/Thumbnail';
-import { LANGS, langLabel, type Lang, type Product } from '../data';
-import { href } from '../router';
+import { LANGS, langLabel, type Lang } from '../data';
 import { BoIcon } from '../ui/BoIcon';
-import { Grip, Modal, SearchInput, SegmentedControl, Switch, useReorder, ListThumb } from '../ui/controls';
+import { Grip, SegmentedControl, Switch, useReorder, ListThumb } from '../ui/controls';
 import { liveState } from './siteData';
 
 /* ==========================================================================
@@ -343,115 +341,4 @@ export function OrderList<T extends { id: string }>({
   );
 }
 
-/** 상세 안 소제목 — 제목 t-h3 · 설명 · 오른쪽 버튼 */
-export function SubHead({ title, desc, action }: { title: ReactNode; desc?: ReactNode; action?: ReactNode }) {
-  return (
-    <div className="bo-subhead">
-      <div className="bo-subhead__text">
-        <h3 className="t-h3">{title}</h3>
-        {desc && <p className="t-supporting bo-muted">{desc}</p>}
-      </div>
-      {action}
-    </div>
-  );
-}
-
 export const plusIcon = <BoIcon name="plus" size={16} />;
-export const editHref = (id: string) => href.edit(id);
-
-/** 페이지를 벗어날 때 저장하지 않은 내용이 있으면 브라우저가 묻게 합니다 */
-export function useLeaveGuard(dirty: boolean) {
-  useEffect(() => {
-    if (!dirty) return;
-    const on = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener('beforeunload', on);
-    return () => window.removeEventListener('beforeunload', on);
-  }, [dirty]);
-}
-
-/** 제품 추가 창 — 공개 중인 제품을 찾아 여러 개 넣고 "완료"로 닫습니다 */
-export function ProductPickModal({ products, added, onAdd, onClose, title = '제품 추가' }: { products: Product[]; added: string[]; onAdd: (id: string) => void; onClose: () => void; title?: string }) {
-  const [q, setQ] = useState('');
-  const list = products.filter((p) => p.status === 'public' && (p.name + p.code).toLowerCase().includes(q.trim().toLowerCase()));
-  return (
-    <Modal
-      title={title}
-      onClose={onClose}
-      width={480}
-      footer={
-        <Button variant="primary" size="lg" onClick={onClose}>
-          완료
-        </Button>
-      }
-    >
-      <SearchInput value={q} onChange={setQ} placeholder="제품명 또는 품번" label="제품 검색" autoFocus />
-      <ul className="bo-finder__list bo-pick-modal__list">
-        {list.map((p) => (
-          <li key={p.id} className="bo-finder__row">
-            <ListThumb src={p.photos[0]?.src} />
-            <span className="bo-finder__name t-label">{p.name}</span>
-            {added.includes(p.id) ? (
-              <span className="t-supporting bo-muted bo-finder__done">추가됨</span>
-            ) : (
-              <Button variant="secondary" size="sm" onClick={() => onAdd(p.id)}>
-                추가
-              </Button>
-            )}
-          </li>
-        ))}
-        {!list.length && <li className="bo-finder__none t-body bo-muted">찾는 제품이 없어요</li>}
-      </ul>
-    </Modal>
-  );
-}
-
-/** 구성 제품 카드 — 가로로 끌어서 순서(← → 키) · × 빼기 · 점선 "제품 추가" 카드. 앞의 highlight개는 메인 표시 배지 */
-export function ProductCards({
-  ids,
-  onChange,
-  products,
-  highlight = 0,
-  highlightLabel = '메인',
-  tag,
-}: {
-  ids: string[];
-  onChange: (ids: string[]) => void;
-  products: Product[];
-  highlight?: number;
-  highlightLabel?: string;
-  tag?: ReactNode;
-}) {
-  const [picking, setPicking] = useState(false);
-  const items = ids.map((id) => products.find((p) => p.id === id)).filter((p): p is Product => !!p);
-  const { rowProps, handleProps } = useReorder(items, (next) => onChange(next.map((p) => p.id)), 'x');
-  return (
-    <>
-      <ol className="bo-pcards">
-        {items.map((p, i) => (
-          <li key={p.id} className="bo-pcard" {...rowProps(p.id)}>
-            <span className="bo-pcard__top">
-              <Grip {...handleProps(p.id, p.name)} />
-              {i < highlight && <Badge tone="blue">{highlightLabel}</Badge>}
-              <button type="button" className="bo-icon-btn bo-pcard__x" aria-label={`${p.name} 빼기`} onClick={() => onChange(ids.filter((x) => x !== p.id))}>
-                <BoIcon name="x" size={16} />
-              </button>
-            </span>
-            <Thumbnail className="bo-pcard__thumb" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} alt="" />
-            <span className="bo-pcard__name t-label">{p.name}</span>
-            {tag && <span className="bo-pcard__tag">{tag}</span>}
-          </li>
-        ))}
-        <li>
-          <button type="button" className="bo-pcard bo-pcard--add t-label" onClick={() => setPicking(true)}>
-            <BoIcon name="plus" size={16} />
-            제품 추가
-          </button>
-        </li>
-      </ol>
-      {picking && <ProductPickModal products={products} added={ids} onAdd={(id) => onChange([...ids, id])} onClose={() => setPicking(false)} />}
-    </>
-  );
-}
-
-/** BO 목록에 보일 이름 — 한국어가 없으면 日本語 · English 순 */
-export const koOr = (t: Record<Lang, string>) => t.ko || t.ja || t.en;
