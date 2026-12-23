@@ -159,21 +159,28 @@
   white-space: nowrap;
 }
 /* 구분 태그 — 28 · 좌우 12 · 간격 4 · Core/Background Surface · Border/Default · 모서리 14(변수 없음) · 아이콘 14 · Supporting Text */
+/* 할 일 종류 — DS Chip(Figma 3509:52930): 28 · 좌우 12 · 간격 2 · Core/Background Surface · Border/Default(안쪽) · Radius/Full
+ *  아이콘 칸 20 안에 14 아이콘(Text/Secondary) · 라벨 Label Text(14 Medium) · Text/Secondary */
 .bo-feed__tag {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 4px;
+  gap: var(--spacing-half);
   height: 28px;
-  padding: 0 calc(12px - var(--border-width));
+  padding: 0 calc(var(--spacing-3) - var(--border-width));
   border: var(--border-width) solid var(--border-default);
-  border-radius: 14px;
+  border-radius: var(--radius-full);
   background: var(--core-background-surface);
   color: var(--text-secondary);
   white-space: nowrap;
 }
-.bo-feed__tag .ds-icon {
+.bo-feed__tag-icon {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-5);
+  height: var(--spacing-5);
 }
 .bo-feed__when {
   flex: none;

@@ -405,7 +405,19 @@
 }
 
 /* 자료 다운로드 — 줄 간격 8 · 이름 칸 320 */
+/* 자료 다운로드 표 — Figma 3397:61569: 칸 이름 줄(왼쪽 48 = grip 16 · 8 · 아이콘 16 · 8) · 줄 36 · 줄 간격 8 */
 .bo-files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-files__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 48px;
+}
+.bo-files__list {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -421,17 +433,32 @@
 }
 .bo-files__main {
   display: flex;
+  flex: 1;
   align-items: center;
   gap: 8px;
   min-width: 0;
   color: var(--icon-secondary);
 }
+.bo-files__kind {
+  flex: 0 1 176px; /* 넓을 땐 Figma 폭 그대로, 좁으면 줄어듭니다 */
+  min-width: 140px;
+}
 .bo-files__title {
-  flex: none;
-  width: 320px;
+  flex: 0 1 300px;
+  min-width: 120px;
+}
+.bo-files__lang {
+  flex: 0 1 112px;
+  min-width: 96px;
+}
+.bo-files__rev {
+  flex: 0 1 88px;
+  min-width: 72px;
 }
 .bo-files__name {
+  min-width: 0;
   overflow: hidden;
+  color: var(--text-primary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

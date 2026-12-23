@@ -105,6 +105,16 @@
   justify-content: space-between;
   gap: 16px;
 }
+/* 머리 오른쪽: Switch · 16 · [취소 · 8 · 저장] (Figma 3397:60669) */
+.bo-cat__detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* 변수 없음 */
+}
+.bo-cat__detail-buttons {
+  display: flex;
+  gap: 8px;
+}
 .bo-cat__title {
   display: flex;
   flex-direction: column;

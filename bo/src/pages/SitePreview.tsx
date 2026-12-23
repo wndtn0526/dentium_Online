@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Button } from '../../../src/components/ui/Button';
 import { DropdownMenu, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
-import { Token } from '../../../src/components/ui/Token';
 import { LANGS, langLabel, type Category, type Lang, type Product } from '../data';
 import { toast } from '../store';
 import { BoIcon } from '../ui/BoIcon';
@@ -168,7 +167,7 @@ function ListCard({ product, category, oneLine }: { product: Product; category: 
   );
 }
 
-/** 상세 상단 — 사진 · 추가 사진 5 · 카테고리 · 제품명 · 소개 · 술식 · 가격 안내 · 규격 선택 · 수량 · 버튼 */
+/** 상세 상단 — 사진 · 추가 사진 5 · 카테고리 · 제품명 · 소개 · 가격 안내 · 규격 선택 · 수량 · 버튼 */
 function DetailCard({ product, category, oneLine, features }: { product: Product; category: string; oneLine: string; features: string }) {
   const [photo, setPhoto] = useState(0);
   const [qty, setQty] = useState(1);
@@ -201,15 +200,6 @@ function DetailCard({ product, category, oneLine, features }: { product: Product
           <i style={{ width: 300 }} />
           <i style={{ width: 270 }} />
           <i style={{ width: 180 }} />
-        </span>
-      )}
-      {product.techniques.length > 0 && (
-        <span className="bo-pv__tags">
-          {product.techniques.map((t) => (
-            <Token key={t} tone="default" size="sm">
-              {t}
-            </Token>
-          ))}
         </span>
       )}
       <p className="bo-pv__price t-body">가격은 문의하시면 메일로 안내드립니다</p>
@@ -277,19 +267,12 @@ function DetailCard({ product, category, oneLine, features }: { product: Product
   );
 }
 
-/** 규격표 — 첫 항목이 줄, 나머지 항목(여러 개면 · 로 묶음)이 칸, 칸 안은 品番 */
+/**
+ * 규격표 — Figma 3414:17912 Frame 133: 제목 · 16 · 표(Border/Default · r12)
+ *  칸: 품번 · 규격 항목들(같은 폭) — 머리 TableHeaderCell(Core/Row Hover) · 줄 TableCell 36(마지막 줄 빼고 아래 선)
+ */
 function SpecMatrix({ product }: { product: Product }) {
   const axes = product.specAxes;
-  const rowKey = (r: Product['specRows'][number]) => r.values[0]?.trim() || '-';
-  const colKey = (r: Product['specRows'][number]) => (axes.length > 1 ? r.values.slice(1).map((v) => v.trim()).filter(Boolean).join(' · ') || '-' : '品番');
-  const rows = [...new Set(product.specRows.map(rowKey))];
-  const cols = [...new Set(product.specRows.map(colKey))];
-  const cell = (rk: string, ck: string) =>
-    product.specRows
-      .filter((r) => rowKey(r) === rk && colKey(r) === ck)
-      .map((r) => r.code)
-      .filter(Boolean)
-      .join(', ');
   return (
     <section className="bo-pv__sec" aria-label="규격표">
       <h3 className="t-h2">규격표</h3>
@@ -297,25 +280,23 @@ function SpecMatrix({ product }: { product: Product }) {
         <table className="bo-pv__table">
           <thead>
             <tr>
-              <th className="t-supporting" scope="col">
-                {axes.length > 1 ? `${axes[0]} \\ ${axes.slice(1).join(' · ')}` : axes[0]}
+              <th className="t-label" scope="col">
+                품번
               </th>
-              {cols.map((c) => (
-                <th key={c} className="t-supporting" scope="col">
-                  {c}
+              {axes.map((a, i) => (
+                <th key={i} className="t-label" scope="col">
+                  {a || '-'}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
-              <tr key={r}>
-                <th className="t-supporting" scope="row">
-                  {r}
-                </th>
-                {cols.map((c) => (
-                  <td key={c} className="t-supporting">
-                    {cell(r, c) || '-'}
+            {product.specRows.map((r) => (
+              <tr key={r.id}>
+                <td className="t-label">{r.code || '-'}</td>
+                {axes.map((_, i) => (
+                  <td key={i} className="t-label">
+                    {r.values[i]?.trim() || '-'}
                   </td>
                 ))}
               </tr>

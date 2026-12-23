@@ -152,7 +152,7 @@ function MenuPlaceholder({ menuKey }: { menuKey: string }) {
   return (
     <div className="bo-page">
       <div className="bo-head">
-        <Breadcrumbs items={[{ label: '홈', href: href.home }, ...(parent ? [{ label: parent }] : []), { label }]} />
+        <Breadcrumbs separator="chevron" items={[{ label: '홈', href: href.home }, ...(parent ? [{ label: parent }] : []), { label }]} />
         <div className="bo-head__row">
           <h1 className="bo-head__title t-h1">{label}</h1>
         </div>

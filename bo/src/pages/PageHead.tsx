@@ -14,7 +14,7 @@ export function TitleHead({ crumbs, pages, current, actions }: { crumbs?: Crumb[
   return (
     <div className="bo-top">
       <div className="bo-head">
-        {crumbs && <Breadcrumbs items={crumbs} />}
+        {crumbs && <Breadcrumbs separator="chevron" items={crumbs} />}
         <div className="bo-head__row">
           <div className="bo-head__titles">
             {pages.map((p) =>

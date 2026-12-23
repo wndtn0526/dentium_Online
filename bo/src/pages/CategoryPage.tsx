@@ -4,7 +4,7 @@ import { Button } from '../../../src/components/ui/Button';
 import { DropdownMenu, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { TextField } from '../../../src/components/ui/Field';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
-import { LANGS, langLabel, statusLabel, uid, type Category, type Lang, type Status } from '../data';
+import { LANGS, langLabel, statusLabel, uid, type Category, type Status } from '../data';
 import { go, href } from '../router';
 import { addCategory, removeCategory, setCategories, toast, updateCategory, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
@@ -17,9 +17,10 @@ const statusTone: Record<Status, 'green' | 'gray'> = { public: 'green', ready: '
 
 /**
  * 카테고리(분류 · 노출 순서) — Figma 3397:60669
- *  왼쪽 분류 목록: 끌어서 순서와 단계를 바꿉니다 · 바로 저장 / 스위치를 끄면 사이트 메뉴와 첫 화면에서 빠집니다
+ *  왼쪽 분류 목록: 끌어서 순서와 단계를 바꿉니다(바로 저장) / 스위치를 끄면 사이트 메뉴와 첫 화면에서 빠집니다
  *                 줄 끝 더보기(…) → 삭제하기 (하위 분류나 제품이 있으면 지우지 않고 이유를 알려 줍니다)
- *  오른쪽: 이름(세 언어) — 칸을 벗어나면 바로 저장 / 제품 노출 순서 — 끌어서 바꾸면 바로 저장
+ *  오른쪽: 머리 [사이트에 표시 · 16 · 취소 · 8 · 저장] — 이름(세 언어)은 저장을 눌러야 반영, 취소는 되돌림
+ *         제품 노출 순서 — 드래그로 바꾸면 바로 저장
  */
 export function CategoryPage({ selectedId }: { selectedId: string | null }) {
   const categories = useStore((s) => s.categories);
@@ -115,7 +116,7 @@ function CategoryTree({ selectedId, onAdd }: { selectedId: string | null; onAdd:
           <h2 id="bo-cat-tree-title" className="t-h2">
             분류
           </h2>
-          <p className="t-body bo-muted">끌어서 순서와 단계를 바꿉니다 · 바로 저장</p>
+          <p className="t-body bo-muted">끌어서 순서와 단계를 바꿉니다</p>
         </div>
         <Button variant="secondary" size="md" icon={<BoIcon name="plus" size={16} />} onClick={onAdd}>
           분류 추가
@@ -291,16 +292,25 @@ function CategoryDetail({ category, autoFocus }: { category: Category; autoFocus
     toast('노출 순서를 저장했어요');
   });
 
-  const saveName = (l: Lang) => {
-    const v = names[l].trim();
-    if (v === category.name[l]) return;
-    if (!v) {
-      setNames((n) => ({ ...n, [l]: category.name[l] }));
-      toast(`${langLabel[l]} 이름은 비워 둘 수 없어요`);
+  const dirty = LANGS.some((l) => names[l].trim() !== category.name[l]);
+  const save = () => {
+    const empty = LANGS.find((l) => !names[l].trim());
+    if (empty) {
+      toast(`${langLabel[empty]} 이름은 비워 둘 수 없어요`);
       return;
     }
-    updateCategory(category.id, { name: { ...category.name, [l]: v } });
-    toast('이름을 저장했어요');
+    if (!dirty) {
+      toast('바뀐 내용이 없어요');
+      return;
+    }
+    const next = { ja: names.ja.trim(), en: names.en.trim(), ko: names.ko.trim() };
+    setNames(next);
+    updateCategory(category.id, { name: next });
+    toast('저장했어요');
+  };
+  const cancel = () => {
+    setNames(category.name);
+    if (dirty) toast('바꾼 내용을 되돌렸어요');
   };
 
   return (
@@ -312,14 +322,24 @@ function CategoryDetail({ category, autoFocus }: { category: Category; autoFocus
             {category.name.ko || '이름 없음'}
           </h2>
         </div>
-        <Switch
-          label="사이트에 표시"
-          checked={category.visible}
-          onChange={(v) => {
-            updateCategory(category.id, { visible: v });
-            toast(v ? '사이트에 표시해요' : '사이트 메뉴와 첫 화면에서 뺐어요');
-          }}
-        />
+        <div className="bo-cat__detail-actions">
+          <Switch
+            label="사이트에 표시"
+            checked={category.visible}
+            onChange={(v) => {
+              updateCategory(category.id, { visible: v });
+              toast(v ? '사이트에 표시해요' : '사이트 메뉴와 첫 화면에서 뺐어요');
+            }}
+          />
+          <span className="bo-cat__detail-buttons">
+            <Button variant="secondary" size="md" onClick={cancel}>
+              취소
+            </Button>
+            <Button variant="primary" size="md" onClick={save}>
+              저장
+            </Button>
+          </span>
+        </div>
       </div>
       <div className="bo-cat__names">
         {LANGS.map((l) => (
@@ -332,15 +352,14 @@ function CategoryDetail({ category, autoFocus }: { category: Category; autoFocus
             value={names[l]}
             placeholder={l === 'ja' ? '例) メンブレン' : l === 'en' ? 'e.g. Membrane' : '예) 멤브레인'}
             onValueChange={(v) => setNames((n) => ({ ...n, [l]: v }))}
-            onBlur={() => saveName(l)}
-            onKeyDown={(e) => e.key === 'Enter' && (e.currentTarget as HTMLInputElement).blur()}
+            onKeyDown={(e) => e.key === 'Enter' && save()}
           />
         ))}
       </div>
       <div className="bo-sec-head__row bo-cat__order-head">
         <div className="bo-sec-head">
           <h3 className="t-h2">제품 노출 순서</h3>
-          <p className="t-body bo-muted">분류 안에 보이는 순서예요. 끌어서 위치를 바꾸면 바로 저장됩니다.</p>
+          <p className="t-body bo-muted">분류 안에 보이는 순서예요. 드래그로 위치를 바꾸면 바로 저장됩니다.</p>
         </div>
         <span className="t-body bo-muted">제품 {items.length}개</span>
       </div>

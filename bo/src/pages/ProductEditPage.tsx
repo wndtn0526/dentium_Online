@@ -8,7 +8,7 @@ import { FieldLabel, TextAreaField, TextField } from '../../../src/components/ui
 import { SideNavItem } from '../../../src/components/ui/SideNav';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { Token } from '../../../src/components/ui/Token';
-import { categoryPath, LANGS, langLabel, STATUSES, statusLabel, techniqueOptions, uid, vendors, type Intro, type Lang, type Product, type Status } from '../data';
+import { categoryPath, LANGS, langLabel, STATUSES, statusLabel, fileKinds, uid, vendors, type Attachment, type Intro, type Lang, type Product, type Status } from '../data';
 import { href } from '../router';
 import { moveProducts, setStatus, toast, updateProduct, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
@@ -164,7 +164,7 @@ function Editor({ saved }: { saved: Product }) {
     <div className="bo-page bo-page--flush bo-edit">
       <div className="bo-top">
         <div className="bo-head">
-          <Breadcrumbs items={[{ label: '홈', href: href.home }, { label: '제품 관리', href: href.products }]} />
+          <Breadcrumbs separator="chevron" items={[{ label: '홈', href: href.home }, { label: '제품 관리', href: href.products }]} />
           <div className="bo-head__row">
             <h1 className="bo-head__title t-h1">
               <span className="bo-edit__name">{draft.name.trim() || '제품명 없음'}</span>
@@ -242,7 +242,6 @@ function Editor({ saved }: { saved: Product }) {
               />
               <Select label="카테고리" required options={catOptions} value={draft.categoryId} onChange={(v) => patch({ categoryId: v })} placeholder="카테고리 선택" />
               <Select label="입점사" options={vendors.map((v) => ({ value: v, label: v }))} value={draft.vendor} onChange={(v) => patch({ vendor: v })} />
-              <TechniqueInput value={draft.techniques} onChange={(v) => patch({ techniques: v })} />
             </div>
           </section>
           <Divider />
@@ -284,7 +283,7 @@ function Editor({ saved }: { saved: Product }) {
           <Divider />
 
           <section ref={setRef('files')} className="bo-edit__sec" aria-labelledby="sec-files">
-            <SecHead id="sec-files" title="자료 다운로드" desc="상세페이지 첨부파일을 올릴 수 있습니다" />
+            <SecHead id="sec-files" title="자료 다운로드" desc="상세페이지에 보입니다 · 사용설명서는 사용설명서(IFU) 페이지에도 보입니다" />
             <Files draft={draft} patch={patch} />
           </section>
         </div>
@@ -385,67 +384,6 @@ function SecHead({ id, title, desc, action }: { id: string; title: string; desc:
         {action}
       </div>
       <p className="t-body bo-muted">{desc}</p>
-    </div>
-  );
-}
-
-/** Tokenizer · sm — 적용 술식. 토큰 × 로 빼고, 입력 후 Enter 또는 목록에서 골라 더합니다. */
-function TechniqueInput({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
-  const [text, setText] = useState('');
-  const [open, setOpen] = useState(false);
-  const ref = useDismiss(open, () => setOpen(false));
-  const suggestions = techniqueOptions.filter((t) => !value.includes(t) && t.includes(text.trim()));
-  const add = (t: string) => {
-    const v = t.trim();
-    if (v && !value.includes(v)) onChange([...value, v]);
-    setText('');
-  };
-  return (
-    <div className="ds-field bo-tags-field" ref={ref}>
-      <FieldLabel htmlFor="bo-technique">적용 술식</FieldLabel>
-      <div className="bo-tags">
-        {value.map((t) => (
-          <Token
-            key={t}
-            tone="default"
-            size="sm"
-            endIcon={
-              <button type="button" className="bo-token-x" aria-label={`${t} 빼기`} onClick={() => onChange(value.filter((x) => x !== t))}>
-                <BoIcon name="x" size={12} />
-              </button>
-            }
-          >
-            {t}
-          </Token>
-        ))}
-        <input
-          id="bo-technique"
-          className="t-body"
-          placeholder="술식 추가"
-          autoComplete="off"
-          value={text}
-          onFocus={() => setOpen(true)}
-          onChange={(e) => {
-            setText(e.target.value);
-            setOpen(true);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              add(text);
-            } else if (e.key === 'Backspace' && !text && value.length) onChange(value.slice(0, -1));
-          }}
-        />
-      </div>
-      {open && suggestions.length > 0 && (
-        <DropdownMenu className="bo-menu bo-tags__menu" aria-label="술식 목록">
-          {suggestions.map((t) => (
-            <DropdownMenuItem key={t} onClick={() => add(t)}>
-              {t}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenu>
-      )}
     </div>
   );
 }
@@ -776,9 +714,18 @@ function Compatible({ draft, products, onChange }: { draft: Product; products: P
   );
 }
 
-/** 자료 다운로드 — PDF 올리기 · 이름 고치기 · 순서 · 삭제 */
+/**
+ * 자료 다운로드 — Figma 3397:61569
+ *  PDF 올리기(FileInput) → 칸 이름 줄(왼쪽 48 · 12 Regular) → 줄마다 [grip · file-text · 종류 176 · 자료명 300 · 언어 112 · 개정 88 · 파일명 … 휴지통]
+ *  줄 높이 36 · 줄 간격 8. 종류가 "사용설명서 (IFU)"면 사이트 관리 › 사용설명서에서 고를 수 있습니다.
+ */
+const langOptions = LANGS.map((l) => ({ value: l, label: langLabel[l] }));
+const guessKind = (name: string): Attachment['kind'] => (/ifu|manual/i.test(name) ? 'ifu' : /catalog/i.test(name) ? 'catalog' : /cert/i.test(name) ? 'cert' : 'tech');
+const guessLang = (name: string): Lang => (/_EN\b|_EN\./i.test(name) ? 'en' : /_KO\b|_KO\./i.test(name) ? 'ko' : 'ja');
+
 function Files({ draft, patch }: { draft: Product; patch: (p: Partial<Product>) => void }) {
   const { rowProps, handleProps } = useReorder(draft.files, (files) => patch({ files }));
+  const set = (id: string, v: Partial<Attachment>) => patch({ files: draft.files.map((x) => (x.id === id ? { ...x, ...v } : x)) });
   return (
     <>
       <DropZone
@@ -787,31 +734,42 @@ function Files({ draft, patch }: { draft: Product; patch: (p: Partial<Product>) 
         onFiles={(fs) => {
           const pdfs = fs.filter((f) => /\.pdf$/i.test(f.name));
           if (!pdfs.length) return toast('PDF 파일만 올릴 수 있어요');
-          patch({ files: [...draft.files, ...pdfs.map((f) => ({ id: uid('file'), title: f.name.replace(/\.pdf$/i, ''), fileName: f.name }))] });
+          const added: Attachment[] = pdfs.map((f) => ({ id: uid('file'), kind: guessKind(f.name), title: f.name.replace(/\.pdf$/i, ''), lang: guessLang(f.name), rev: '', fileName: f.name }));
+          patch({ files: [...draft.files, ...added] });
           toast(`파일 ${pdfs.length}개를 올렸어요`);
         }}
       />
       {draft.files.length > 0 && (
-        <ol className="bo-files">
-          {draft.files.map((f, i) => (
-            <li key={f.id} className="bo-files__row" {...rowProps(f.id)}>
-              <span className="bo-files__main">
-                <Grip {...handleProps(f.id, f.title || `${i + 1}번째 자료`)} />
-                <BoIcon name="file-text" size={16} />
-                <TextField
-                  className="bo-field-lg bo-files__title"
-                  aria-label={`${i + 1}번째 자료 이름`}
-                  value={f.title}
-                  onValueChange={(v) => patch({ files: draft.files.map((x) => (x.id === f.id ? { ...x, title: v } : x)) })}
-                />
-                <span className="t-body bo-muted bo-files__name">{f.fileName}</span>
-              </span>
-              <button type="button" className="bo-icon-btn" aria-label={`${f.title || `${i + 1}번째 자료`} 삭제`} onClick={() => patch({ files: draft.files.filter((x) => x.id !== f.id) })}>
-                <BoIcon name="trash-2" size={16} />
-              </button>
-            </li>
-          ))}
-        </ol>
+        <div className="bo-files">
+          <div className="bo-files__head t-supporting bo-muted" aria-hidden>
+            <span className="bo-files__kind">종류</span>
+            <span className="bo-files__title">자료명</span>
+            <span className="bo-files__lang">언어</span>
+            <span className="bo-files__rev">개정</span>
+            <span>파일</span>
+          </div>
+          <ol className="bo-files__list">
+            {draft.files.map((f, i) => {
+              const name = f.title || `${i + 1}번째 자료`;
+              return (
+                <li key={f.id} className="bo-files__row" {...rowProps(f.id)}>
+                  <span className="bo-files__main">
+                    <Grip {...handleProps(f.id, name)} />
+                    <BoIcon name="file-text" size={16} />
+                    <Select className="bo-files__kind" ariaLabel={`${name} 종류`} options={fileKinds} value={f.kind} onChange={(v) => set(f.id, { kind: v as Attachment['kind'] })} />
+                    <TextField className="bo-field-lg bo-files__title" aria-label={`${i + 1}번째 자료명`} value={f.title} onValueChange={(v) => set(f.id, { title: v })} />
+                    <Select className="bo-files__lang" ariaLabel={`${name} 언어`} options={langOptions} value={f.lang} onChange={(v) => set(f.id, { lang: v as Lang })} />
+                    <TextField className="bo-field-lg bo-files__rev" aria-label={`${name} 개정`} placeholder="25.12" value={f.rev} onValueChange={(v) => set(f.id, { rev: v })} />
+                    <span className="t-body bo-files__name">{f.fileName}</span>
+                  </span>
+                  <button type="button" className="bo-icon-btn" aria-label={`${name} 삭제`} onClick={() => patch({ files: draft.files.filter((x) => x.id !== f.id) })}>
+                    <BoIcon name="trash-2" size={16} />
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       )}
     </>
   );

@@ -5,7 +5,6 @@ import { Checkbox } from '../../../src/components/ui/Checkbox';
 import { DropdownMenu, DropdownMenuDivider, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { TextField } from '../../../src/components/ui/Field';
 import { SelectFilterToken } from '../../../src/components/ui/FilterToken';
-import { Pagination } from '../../../src/components/ui/Pagination';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { TokenButton } from '../../../src/components/ui/Token';
 import { Token } from '../../../src/components/ui/Token';
@@ -13,7 +12,7 @@ import { categoryPath, formatDate, hasLang, LANGS, langCode, STATUSES, statusLab
 import { href } from '../router';
 import { moveProducts, setStatus, toast, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
-import { RadioItem, SearchInput, StatusChip, useDismiss } from '../ui/controls';
+import { PagerGroup, RadioItem, SearchInput, StatusChip, useDismiss } from '../ui/controls';
 import { PageHead } from './PageHead';
 import { NewProductModal } from './NewProductModal';
 import './ProductListPage.css';
@@ -113,7 +112,6 @@ export function ProductListPage() {
   const sortRef = useDismiss(menu === 'sort', closeMenu);
   const viewRef = useDismiss(menu === 'view', closeMenu);
   const extraRef = useDismiss(menu === 'extra', closeMenu);
-  const sizeRef = useDismiss(menu === 'size', closeMenu);
 
   return (
     <div className="bo-page bo-page--flush bo-list">
@@ -310,24 +308,7 @@ export function ProductListPage() {
           <p className="t-supporting bo-muted">
             {rows.length}개 중 {rows.length ? (current - 1) * pageSize + 1 : 0}–{Math.min(current * pageSize, rows.length)}
           </p>
-          <div className="bo-list__pager">
-            <div className="bo-pop-anchor" ref={sizeRef}>
-              <Button variant="secondary" size="md" aria-expanded={menu === 'size'} onClick={() => setMenu(menu === 'size' ? null : 'size')}>
-                {pageSize}개씩 보기
-                <BoIcon name="chevron-down" size={16} />
-              </Button>
-              {menu === 'size' && (
-                <DropdownMenu className="bo-menu bo-menu--up" role="group" aria-label="한 페이지에 보기">
-                  {[10, 20, 50].map((n) => (
-                    <DropdownMenuItem key={n} highlighted={pageSize === n} onClick={() => (setPageSize(n), resetPage(), closeMenu())}>
-                      {n}개씩 보기
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenu>
-              )}
-            </div>
-            <Pagination page={current} total={pages} onChange={setPage} label="제품 목록 페이지" />
-          </div>
+          <PagerGroup page={current} total={pages} onPage={setPage} pageSize={pageSize} onPageSize={setPageSize} label="제품 목록 페이지" />
         </div>
       </div>
 

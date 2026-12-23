@@ -160,8 +160,10 @@ function FeedMain() {
                   <span className="bo-feed__title t-h4">{t.title}</span>
                   <span className="bo-feed__sub t-body">{t.sub}</span>
                 </span>
-                <span className="bo-feed__tag t-supporting">
-                  <BoIcon name={kindIcon[t.kind]} size={14} />
+                <span className="bo-feed__tag t-label">
+                  <span className="bo-feed__tag-icon" aria-hidden>
+                    <BoIcon name={kindIcon[t.kind]} size={14} />
+                  </span>
                   {kindLabel[t.kind]}
                 </span>
                 <span className="bo-feed__when t-body">{t.when}</span>

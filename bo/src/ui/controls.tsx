@@ -2,6 +2,9 @@ import { useEffect, useId, useRef, useState, type ReactNode, type DragEvent, typ
 import { FieldLabel } from '../../../src/components/ui/Field';
 import { Badge } from '../../../src/components/ui/Badge';
 import { TokenButton } from '../../../src/components/ui/Token';
+import { Button } from '../../../src/components/ui/Button';
+import { DropdownMenu, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
+import { Pagination } from '../../../src/components/ui/Pagination';
 import { BoIcon } from './BoIcon';
 import './controls.css';
 
@@ -12,8 +15,8 @@ import './controls.css';
 
 /**
  * Switch — Label Position=start
- *  Track: 폭 Control/Switch Track(48) · 높이 Spacing/6 · Radius/Full — on: Core/Accent · off: Border/Emphasized
- *  Thumb: on Spacing/5 · off Spacing/4, 흰색 — 라벨 Label · Text/Secondary · 간격 Spacing/2
+ *  Track: 폭 Control/Switch Track(BO 40) · 높이 Spacing/6 · Radius/Full — on: Core/Accent · off: Border/Emphasized
+ *  Thumb: Spacing/5(20) · 양끝 2, 흰색 — 라벨 Label · Text/Secondary · 간격 Spacing/2
  */
 export function Switch({
   checked,
@@ -560,5 +563,59 @@ export function StatusChip({
     <TokenButton tone={active ? 'blue' : 'default'} size="md" aria-pressed={active} onClick={onClick} endIcon={<Badge tone={tone === 'info' && !active ? 'gray' : tone}>{count}</Badge>}>
       {label}
     </TokenButton>
+  );
+}
+
+/**
+ * 목록 아래 [Pagination · 8 · "10개씩 보기"] — Figma 제품 목록 3397:53995(Ghost MD) · BEST 3562:34348(Ghost SM)
+ *  "N개씩 보기"를 누르면 위로 목록이 열리고(오른쪽 끝 맞춤), 고르면 첫 페이지로 갑니다.
+ */
+export function PagerGroup({
+  page,
+  total,
+  onPage,
+  pageSize,
+  onPageSize,
+  label,
+  buttonSize = 'md',
+}: {
+  page: number;
+  total: number;
+  onPage: (p: number) => void;
+  pageSize: number;
+  onPageSize: (n: number) => void;
+  label: string;
+  buttonSize?: 'sm' | 'md';
+}) {
+  const [open, setOpen] = useState(false);
+  const close = useRef(() => setOpen(false)).current;
+  const ref = useDismiss(open, close);
+  return (
+    <div className="bo-pager">
+      <Pagination page={page} total={total} onChange={onPage} label={label} />
+      <div className="bo-pop-anchor" ref={ref}>
+        <Button variant="ghost" size={buttonSize} aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((v) => !v)}>
+          {pageSize}개씩 보기
+          <BoIcon name="chevron-down" size={16} />
+        </Button>
+        {open && (
+          <DropdownMenu className="bo-menu bo-menu--up bo-menu--end" role="group" aria-label="한 페이지에 보기">
+            {[10, 20, 50].map((n) => (
+              <DropdownMenuItem
+                key={n}
+                highlighted={pageSize === n}
+                onClick={() => {
+                  onPageSize(n);
+                  onPage(1);
+                  setOpen(false);
+                }}
+              >
+                {n}개씩 보기
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenu>
+        )}
+      </div>
+    </div>
   );
 }

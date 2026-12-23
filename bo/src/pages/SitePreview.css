@@ -252,28 +252,33 @@
 /* 규격표 — 머리 줄 #e5e5e5 · 칸 안쪽 9/8/9/10 · Supporting */
 .bo-pv__table-wrap {
   overflow-x: auto;
-  border: var(--border-width) solid var(--unbound-pv-line);
-  border-radius: 6px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 12px; /* Figma Frame 203 r12 (변수 없음) */
 }
 .bo-pv__table {
   width: 100%;
   border-collapse: collapse;
-  color: var(--unbound-pv-text);
+  table-layout: fixed;
 }
 .bo-pv__table th,
 .bo-pv__table td {
-  padding: 9px 8px 9px 10px;
-  border-top: var(--border-width) solid var(--unbound-pv-line);
+  height: 36px; /* TableCell 36 */
+  padding: 8px 12px;
   text-align: left;
-  font-weight: 400;
+  color: var(--text-secondary);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .bo-pv__table thead th {
-  border-top: 0;
-  background: var(--unbound-pv-fill);
+  background: var(--core-row-hover);
+  border-bottom: var(--border-width) solid var(--border-default);
 }
-.bo-pv__table td {
-  color: var(--unbound-pv-sub);
+.bo-pv__table tbody td {
+  background: var(--core-background-surface);
+}
+.bo-pv__table tbody tr:not(:last-child) td {
+  border-bottom: var(--border-width) solid var(--border-default);
 }
 
 .bo-pv__compat {

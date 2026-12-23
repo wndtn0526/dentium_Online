@@ -36,6 +36,7 @@
 
   --bo-nav-width: 260px; /* SideNav 260 */
   --bo-page-pad: 48px; /* content body 안쪽 48 (변수 없음) */
+  --core-row-hover: #f9f9f9; /* Core/Row Hover — 브라이트몰 Library 변수(tokens.css에 아직 없어 값만 옮김) */
 }
 
 body {

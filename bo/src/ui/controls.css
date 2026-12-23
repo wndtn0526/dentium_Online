@@ -34,16 +34,16 @@
   flex: none;
   display: inline-flex;
   align-items: center;
-  width: 48px; /* Control/Switch Track */
+  width: 40px; /* Control/Switch Track — BO 40 (Figma 3509:65143) */
   height: var(--spacing-6);
-  padding-left: var(--spacing-1);
+  padding-left: var(--spacing-half);
   border-radius: var(--radius-full);
   background: var(--border-emphasized);
   transition: background-color 0.15s;
 }
 .bo-switch__thumb {
-  width: var(--spacing-4);
-  height: var(--spacing-4);
+  width: var(--spacing-5);
+  height: var(--spacing-5);
   border-radius: 50%;
   background: var(--core-background-surface);
   transition: transform 0.15s, width 0.15s, height 0.15s;
@@ -52,10 +52,6 @@
   justify-content: flex-end;
   padding: 0 var(--spacing-half) 0 0;
   background: var(--core-accent);
-}
-.bo-switch__track.is-on .bo-switch__thumb {
-  width: var(--spacing-5);
-  height: var(--spacing-5);
 }
 .bo-switch__input:focus-visible + .bo-switch__track {
   outline: 2px solid var(--core-accent);
@@ -402,4 +398,11 @@
     opacity: 0;
     transform: translate(-50%, 8px);
   }
+}
+
+/* ---------- 목록 아래 [Pagination · 8 · N개씩 보기] ---------- */
+.bo-pager {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* 변수 없음 */
 }
