@@ -385,6 +385,23 @@
   justify-content: space-between;
   gap: 16px;
 }
+/* 범례 · 조회 기간 248 · 최근 7일/30일 — 간격 16, 좁으면 다음 줄로 */
+.bo-chart__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 16px;
+}
+.bo-chart__tools .bo-seg {
+  --bo-seg-rest: var(--text-secondary);
+}
+.bo-chart__tools .bo-seg__item.is-selected {
+  color: var(--text-primary);
+}
+.bo-chart__period {
+  width: 248px;
+}
 .bo-chart__legend {
   display: flex;
   align-items: center;
@@ -470,6 +487,15 @@
   white-space: nowrap;
   transform: translateX(-50%);
 }
+/* 마우스를 올린 날 — 날짜와 값이 이웃한 선 · 점 위에 올라옵니다 */
+.bo-chart__point.is-at {
+  z-index: 1;
+}
+.bo-chart__point.is-at .bo-chart__value {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--core-background-surface);
+}
 .bo-chart__day {
   position: absolute;
   top: 238px;
@@ -484,7 +510,7 @@
     0 calc(-1 * var(--border-width)) 0 var(--border-default),
     0 var(--border-width) 0 var(--border-default);
 }
-/* 제품(400: 순위 40 · 썸네일 32 · 이름) · 간격 8 · 카테고리(채움) · 제품 조회 126 · 견적 문의 126(오른쪽 맞춤) */
+/* 제품(400: 순위 20 · 썸네일 32 · 이름) · 간격 8 · 카테고리(채움) · 제품 조회 126 · 견적 문의 126(오른쪽 맞춤) */
 .bo-top-row {
   display: flex;
   align-items: center;
@@ -505,7 +531,7 @@
 }
 .bo-top-row__rank {
   flex: none;
-  width: 40px;
+  width: 20px;
 }
 .bo-top-row__product .ds-thumb,
 .bo-top-row__product .bo-thumb-32 {

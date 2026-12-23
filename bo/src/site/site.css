@@ -224,57 +224,10 @@
   white-space: nowrap;
 }
 
-/* DateInput · lg + Date Picker Popover 248 — Calendar 안쪽 12 · 간격 8 · 칸 32 (Figma 3562:31098) */
+/* 라벨 · 설명 묶음 */
 .bo-label-desc {
   display: flex;
   flex-direction: column;
-}
-.bo-period .date-input {
-  position: relative;
-}
-.bo-period .date-input__field {
-  width: 100%;
-  height: var(--element-large);
-  padding: 0 calc(var(--spacing-2) - var(--field-stroke-inset));
-  border-radius: var(--radius-element);
-}
-.bo-period .date-input__value.is-placeholder {
-  color: var(--text-secondary);
-}
-.bo-period .date-input__icon {
-  width: 16px;
-  height: 16px;
-}
-.bo-period .date-picker {
-  width: 248px;
-}
-.bo-period .calendar {
-  gap: 8px;
-  padding: calc(12px - var(--border-width));
-}
-.bo-period .calendar__weekdays,
-.bo-period .calendar__week {
-  grid-template-columns: repeat(7, 32px);
-}
-.bo-period .calendar__weeks {
-  gap: 8px;
-}
-.bo-period .calendar__week,
-.bo-period .calendar-day {
-  height: 32px;
-}
-.bo-period .calendar-day {
-  width: 32px;
-}
-.bo-period .calendar-day__circle {
-  width: 28px;
-  height: 28px;
-}
-.bo-period .calendar-day--range-start {
-  border-radius: 14px 0 0 14px;
-}
-.bo-period .calendar-day--range-end {
-  border-radius: 0 14px 14px 0;
 }
 
 /* 이미지 자리 — Core/Background Muted · r8 · 가운데 [이름 / 크기] 14 Text/Secondary */

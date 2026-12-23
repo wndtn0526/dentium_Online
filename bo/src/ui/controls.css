@@ -94,6 +94,57 @@
   box-shadow: var(--elevation-low);
 }
 
+/* ---------- DateInput(lg · md) + Date Picker Popover 248 — Calendar 안쪽 12 · 간격 8 · 칸 32 (Figma 3562:31098) ---------- */
+.bo-date--lg .date-input__field {
+  height: var(--element-large);
+}
+.bo-date--md .date-input__field {
+  height: var(--element-medium);
+}
+.bo-date .date-input__field {
+  width: 100%;
+  padding: 0 calc(var(--spacing-2) - var(--field-stroke-inset));
+  border-radius: var(--radius-element);
+}
+.bo-date .date-input__value.is-placeholder {
+  color: var(--text-secondary);
+}
+.bo-date .date-input__icon {
+  width: 16px;
+  height: 16px;
+}
+.bo-date .date-picker {
+  width: 248px;
+}
+.bo-date .calendar {
+  gap: 8px;
+  padding: calc(12px - var(--border-width));
+}
+.bo-date .calendar__weekdays,
+.bo-date .calendar__week {
+  grid-template-columns: repeat(7, 32px);
+}
+.bo-date .calendar__weeks {
+  gap: 8px;
+}
+.bo-date .calendar__week,
+.bo-date .calendar-day {
+  height: 32px;
+}
+.bo-date .calendar-day {
+  width: 32px;
+}
+.bo-date .calendar-day__circle {
+  width: 28px;
+  height: 28px;
+}
+.bo-date .calendar-day--range-start {
+  border-radius: 14px 0 0 14px;
+}
+.bo-date .calendar-day--range-end {
+  border-radius: 0 14px 14px 0;
+}
+
 /* ---------- Radio / RadioListItem · sm ---------- */
 .bo-radio {
   position: relative;

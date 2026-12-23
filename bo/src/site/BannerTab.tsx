@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { Button } from '../../../src/components/ui/Button';
 import { today, uid, type Lang } from '../data';
-import { NewProductModal } from '../pages/NewProductModal';
 import { toast } from '../store';
 import { Grip, Select, useReorder } from '../ui/controls';
 import { linkOptions, periodText, setSite, useSite, type Banner } from './siteData';
-import { ColHead, DescField, DetailHead, HeadActions, ImageBox, ImageInput, LangSeg, LiveBadge, PeriodField, PickRow, Split, plusIcon, useDraft } from './siteUi';
+import { ColHead, DescField, DetailHead, ImageBox, ImageInput, LangSeg, LiveBadge, PeriodField, PickRow, Split, plusIcon, useDraft } from './siteUi';
 
 /** 올린 파일 이름 — 목업이라 화면에서만 기억합니다 */
 const fileNames = new Map<string, string>();
@@ -16,15 +15,13 @@ const nameOf = (src?: string) => (src ? (fileNames.get(src) ?? src.split('/').po
  *  왼쪽 479: "배너" · "드래그해서 순서를 변경할 수 있어요" · [배너 추가 SM]
  *           줄 56(안쪽 0/40 · 아래 선): 손잡이 · [이름 / 기간] … 스위치 · 배지(노출 중 Green · 예약 Neutral)
  *  오른쪽: [이름 · 배지 / "첨부 이미지가 없는 언어는 대표 언어 이미지로 노출돼요"] … 취소 · 저장
- *         언어(SegmentedControl) → 미리보기 1092×240 → [배너 이미지 · 배너 이름 · 연결 페이지 | 노출 기간 248] 한 줄(간격 16)
- *  머리 오른쪽: [+ 새 제품 등록]
+ *         언어(SegmentedControl) → [배너 이미지 · 배너 이름 · 연결 페이지 | 노출 기간 248] 한 줄(간격 16) → 미리보기 1092×240
  */
 export function BannerTab() {
   const banners = useSite((s) => s.banners);
   const [selId, setSelId] = useState(banners[0]?.id ?? '');
   const sel = banners.find((b) => b.id === selId) ?? banners[0];
   const now = today();
-  const [creating, setCreating] = useState(false);
   const { rowProps, handleProps } = useReorder(banners, (next) => {
     setSite({ banners: next });
     toast('배너 순서를 저장했어요');
@@ -39,12 +36,6 @@ export function BannerTab() {
 
   return (
     <>
-      <HeadActions>
-        <Button variant="primary" size="md" icon={plusIcon} onClick={() => setCreating(true)}>
-          새 제품 등록
-        </Button>
-      </HeadActions>
-      {creating && <NewProductModal onClose={() => setCreating(false)} />}
       <Split
         list={
           <>
@@ -119,13 +110,6 @@ function BannerDetail({ banner, today: now }: { banner: Banner; today: string })
         onSave={save}
       />
       <LangSeg value={lang} onChange={setLang} filled={(l) => !!draft.images[l]} />
-      <ImageBox
-        className="bo-banner-preview"
-        src={shown}
-        label="배너 이미지"
-        size="1920 × 422"
-        action={fallback ? <span className="bo-imgbox__note t-supporting">日本語 이미지로 보여요</span> : undefined}
-      />
       <div className="bo-frow bo-frow--banner">
         <ImageInput
           className="bo-grow"
@@ -167,6 +151,13 @@ function BannerDetail({ banner, today: now }: { banner: Banner; today: string })
           onChange={(v) => patch({ from: v.from, to: v.to })}
         />
       </div>
+      <ImageBox
+        className="bo-banner-preview"
+        src={shown}
+        label="배너 이미지"
+        size="1920 × 422"
+        action={fallback ? <span className="bo-imgbox__note t-supporting">日本語 이미지로 보여요</span> : undefined}
+      />
     </>
   );
 }

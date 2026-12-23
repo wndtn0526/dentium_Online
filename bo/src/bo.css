@@ -156,7 +156,7 @@ body {
 .bo-lnb__item > .ds-icon {
   flex: none;
 }
-/* 묶음 펼침 표시 — 16 칸 안에 20 chevron(Figma "Expand"), 선 Text/Secondary */
+/* 묶음 펼침 표시 — chevron 16(Figma "Expand"), 선 Text/Secondary */
 .bo-lnb__item .ds-snav__end {
   color: var(--text-secondary);
 }
@@ -164,7 +164,6 @@ body {
   display: block;
   width: 16px;
   height: 16px;
-  overflow: hidden;
 }
 .bo-nav__expand .ds-icon {
   display: block;

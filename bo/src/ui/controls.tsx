@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode, type DragEvent, type KeyboardEvent } from 'react';
+import { DateRangeInput, type DateRangeValue } from '../../../src/components/ui/DatePicker';
 import { FieldLabel } from '../../../src/components/ui/Field';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { Badge } from '../../../src/components/ui/Badge';
@@ -49,6 +50,7 @@ export function Switch({
  * SegmentedControl · MD
  *  틀: Core/Background Muted · 안쪽 Spacing/half · 높이 Element/Medium · r10
  *  항목: 좌우 Spacing/3 · r8 · Label — 선택: Core/Background Surface + Elevation/Low · Text/Accent, 나머지 #595959
+ *  value가 ''이면 아무 항목도 고르지 않은 상태입니다 (대시보드에서 조회 기간을 직접 골랐을 때)
  */
 export function SegmentedControl<T extends string>({
   options,
@@ -57,7 +59,7 @@ export function SegmentedControl<T extends string>({
   label,
 }: {
   options: readonly { value: T; label: string }[];
-  value: T;
+  value: T | '';
   onChange: (v: T) => void;
   label: string;
 }) {
@@ -78,7 +80,7 @@ export function SegmentedControl<T extends string>({
           type="button"
           role="radio"
           aria-checked={o.value === value}
-          tabIndex={o.value === value ? 0 : -1}
+          tabIndex={o.value === value || (value === '' && i === 0) ? 0 : -1}
           className={`bo-seg__item t-label ${o.value === value ? 'is-selected' : ''}`}
           onClick={() => onChange(o.value)}
           onKeyDown={(e) => onKey(e, i)}
@@ -294,6 +296,18 @@ export function Select({
 /** 목록 사진 — Thumbnail(안쪽 테두리 Border/Default) · 표 32 · 고르기 목록과 순서 줄 40. 사진이 없으면 자리 아이콘 */
 export function ListThumb({ src, size = 32 }: { src?: string | null; size?: 32 | 40 }) {
   return <Thumbnail bordered className={`bo-thumb-${size}`} src={src ?? undefined} variant={src ? 'image' : 'placeholder'} iconSize={16} alt="" />;
+}
+
+/**
+ * DateInput + Date Picker Popover(248 · Calendar Mode=Range)
+ *  높이 Element/Large(lg · 배너 노출 기간) · Element/Medium(md · 대시보드 조회 기간)
+ */
+export function DateInput({
+  size = 'lg',
+  className = '',
+  ...input
+}: { id?: string; value: DateRangeValue; onChange: (v: DateRangeValue) => void; placeholder: string; size?: 'lg' | 'md'; className?: string }) {
+  return <DateRangeInput className={`bo-date bo-date--${size} ${className}`.trim()} {...input} />;
 }
 
 /** TextInput (startIcon=search) — 높이 Element/Large(lg) · Element/Medium(md) */

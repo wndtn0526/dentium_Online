@@ -1,9 +1,10 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type PointerEvent, type ReactNode } from 'react';
+import type { DateRangeValue } from '../../../src/components/ui/DatePicker';
 import { LANGS, langLabel, STATUSES, statusLabel, type Lang } from '../data';
 import { go, href, type DashTab } from '../router';
 import { toast, useStore } from '../store';
 import { BoIcon, type BoIconName } from '../ui/BoIcon';
-import { ListThumb } from '../ui/controls';
+import { DateInput, ListThumb, SegmentedControl } from '../ui/controls';
 import { TitleHead } from './PageHead';
 import './DashboardPage.css';
 
@@ -77,7 +78,6 @@ const CHANGES = [
 ];
 
 /** 최근 7일(12. 15 – 12. 21) · 이전 7일 — 방문 값은 Figma 그래프 점 위치에서 읽은 값 */
-const DAYS = ['12. 15 (화)', '12. 16 (수)', '12. 17 (목)', '12. 18 (금)', '12. 19 (토)', '12. 20 (일)', '12. 21 (월)'];
 type MetricId = 'visit' | 'view' | 'search' | 'quote';
 type Metric = { id: MetricId; label: string; unit: string; cur: number[]; prev: number[]; delta: 'pct' | 'count' };
 const METRICS: Metric[] = [
@@ -86,6 +86,22 @@ const METRICS: Metric[] = [
   { id: 'search', label: '검색', unit: '건', cur: [29, 31, 33, 28, 13, 12, 30], prev: [30, 32, 34, 29, 14, 12, 30], delta: 'pct' },
   { id: 'quote', label: '견적 문의', unit: '건', cur: [2, 1, 2, 1, 0, 0, 3], prev: [1, 2, 1, 1, 0, 0, 2], delta: 'count' },
 ];
+/** 날짜는 1970-01-01부터 센 일수로 다룹니다 */
+const DAY = 86_400_000;
+const LAST_KEY = '2026-12-21';
+const dayNo = (key: string) => Date.parse(`${key}T00:00:00Z`) / DAY;
+const LAST = dayNo(LAST_KEY);
+const dayLabel = (n: number) => {
+  const d = new Date(n * DAY);
+  return `${d.getUTCMonth() + 1}. ${String(d.getUTCDate()).padStart(2, '0')} (${'일월화수목금토'[d.getUTCDay()]})`;
+};
+/** 하루 값 — 최근 14일은 위 표 그대로, 그 전은 같은 요일 값을 조금씩 바꾼 목업 */
+const valueOn = (m: Metric, n: number) => {
+  const ago = LAST - n;
+  if (ago < 7) return m.cur[6 - ago];
+  if (ago < 14) return m.prev[13 - ago];
+  return Math.round(m.prev[6 - (ago % 7)] * (0.86 + ((n * 37) % 23) / 100));
+};
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 const fmt = (n: number) => n.toLocaleString('ko-KR');
 const deltaText = (m: Metric) => {
@@ -246,10 +262,32 @@ function SideBlock({ title, sub, children }: { title: string; sub?: string; chil
    통계
    ========================================================================== */
 
+const SPANS = [
+  { value: '7', label: '최근 7일' },
+  { value: '30', label: '최근 30일' },
+] as const;
+const NO_RANGE: DateRangeValue = { from: '', to: '' };
+
 function StatsMain() {
   const [metricId, setMetricId] = useState<MetricId>('visit');
   const [allTop, setAllTop] = useState(false);
   const metric = METRICS.find((m) => m.id === metricId) ?? METRICS[0];
+
+  // 그래프 기간 — 최근 7일 · 30일. 조회 기간을 시작일 · 종료일까지 고르면 그 기간이 먼저입니다.
+  const [span, setSpan] = useState<(typeof SPANS)[number]['value']>('7');
+  const [range, setRange] = useState(NO_RANGE);
+  const picked = !!range.from && !!range.to;
+  const end = picked ? dayNo(range.to) : LAST;
+  const days = picked ? end - dayNo(range.from) + 1 : Number(span);
+  const serie = (last: number) => Array.from({ length: days }, (_, i) => valueOn(metric, last - days + 1 + i));
+  const names = { cur: picked ? '선택 기간' : `최근 ${span}일`, prev: picked ? '이전 기간' : `이전 ${span}일` };
+  const pickRange = (v: DateRangeValue) => {
+    if (v.from && v.to && dayNo(v.from) > LAST) {
+      setRange(NO_RANGE);
+      return toast('아직 통계가 없는 기간이에요');
+    }
+    setRange(v.to > LAST_KEY ? { ...v, to: LAST_KEY } : v);
+  };
   const products = useStore((s) => s.products);
   const categories = useStore((s) => s.categories);
   return (
@@ -278,18 +316,30 @@ function StatsMain() {
           <h2 id="dash-chart" className="t-h2">
             최근 {metric.label}
           </h2>
-          <div className="bo-chart__legend t-body" aria-hidden>
-            <span className="bo-chart__key">
-              <LegendLine />
-              최근 7일
-            </span>
-            <span className="bo-chart__key">
-              <LegendLine dashed />
-              이전 7일
-            </span>
+          <div className="bo-chart__tools">
+            <div className="bo-chart__legend t-body" aria-hidden>
+              <span className="bo-chart__key">
+                <LegendLine />
+                {names.cur}
+              </span>
+              <span className="bo-chart__key">
+                <LegendLine dashed />
+                {names.prev}
+              </span>
+            </div>
+            <DateInput size="md" className="bo-chart__period" value={range} onChange={pickRange} placeholder="조회 기간을 선택해 주세요" />
+            <SegmentedControl
+              label="그래프 기간"
+              options={SPANS}
+              value={picked ? '' : span}
+              onChange={(v) => {
+                setSpan(v);
+                setRange(NO_RANGE);
+              }}
+            />
           </div>
         </div>
-        <LineChart metric={metric} />
+        <LineChart metric={metric} end={end} cur={serie(end)} prev={serie(end - days)} names={names} />
       </section>
 
       <section className="bo-feed bo-feed--top" aria-labelledby="dash-top">
@@ -418,10 +468,42 @@ function ZeroKeywords({ className }: { className: string }) {
 
 /* ==========================================================================
    그래프 — Figma "그래프" 1139×256
-   눈금 4줄(top 20 · 88 · 156 · 224, left 40), 날짜 칸 = (폭 − 40) / 7, 점은 칸 가운데
+   눈금 4줄(top 20 · 88 · 156 · 224, left 40), 날짜 칸 = (폭 − 40) / 날짜 수, 점은 칸 가운데
+   7일이 넘으면 날짜는 7개까지만 적고, 값은 마우스를 올린 날만 보여 줍니다(글자가 겹치지 않게).
    ========================================================================== */
 
-const CH = { top: 20, base: 224, left: 40 };
+const CH = { top: 20, base: 224, left: 40, width: 1099, round: 100 };
+
+/**
+ * 꺾은선 — 꼭짓점마다 반경 100으로 둥글립니다(Figma 선의 Corner radius, 짧은 구간은 절반까지).
+ * ys: 둥글린 선 위의 점 높이 — 점과 값 글자가 선에서 떨어지지 않게 여기에 둡니다.
+ */
+function roundLine(pts: [number, number][]) {
+  let d = `M ${pts[0].join(' ')}`;
+  const ys = pts.map((p) => p[1]);
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [x, y] = pts[i];
+    const back = [pts[i - 1][0] - x, pts[i - 1][1] - y];
+    const next = [pts[i + 1][0] - x, pts[i + 1][1] - y];
+    const [bl, nl] = [Math.hypot(back[0], back[1]), Math.hypot(next[0], next[1])];
+    const cross = next[0] * back[1] - next[1] * back[0];
+    const turn = Math.PI - Math.acos(Math.max(-1, Math.min(1, (back[0] * next[0] + back[1] * next[1]) / (bl * nl))));
+    const tan = Math.tan(turn / 2);
+    if (tan < 0.001) {
+      d += ` L ${x} ${y}`;
+      continue;
+    }
+    const cut = Math.min(CH.round * tan, bl / 2, nl / 2);
+    const r = cut / tan;
+    d += ` L ${x + (back[0] / bl) * cut} ${y + (back[1] / bl) * cut} A ${r} ${r} 0 0 ${cross > 0 ? 1 : 0} ${x + (next[0] / nl) * cut} ${y + (next[1] / nl) * cut}`;
+    // 원의 중심은 두 선이 이루는 각의 이등분선 위 — 꼭짓점 x에서 원이 지나는 높이
+    const mid = [back[0] / bl + next[0] / nl, back[1] / bl + next[1] / nl];
+    const far = r / Math.cos(turn / 2) / Math.hypot(mid[0], mid[1]);
+    const cy = y + mid[1] * far;
+    ys[i] = cy - Math.sign(cy - y) * Math.sqrt(Math.max(0, r * r - (mid[0] * far) ** 2));
+  }
+  return { d: pts.length > 1 ? `${d} L ${pts[pts.length - 1].join(' ')}` : d, ys };
+}
 
 /** 눈금 3칸 위 끝 — 가장 큰 값 위에 값 글자가 들어갈 만큼 여유를 두고 1 · 1.5 · 2 · 2.5 · 3 · 4 · 5 · 6 · 8 단위로 */
 function niceTop(max: number) {
@@ -434,36 +516,57 @@ function niceTop(max: number) {
   return Math.ceil(want) * 3;
 }
 
-function LineChart({ metric }: { metric: Metric }) {
-  const top = niceTop(Math.max(...metric.cur, ...metric.prev));
+function LineChart({ metric, end, cur, prev, names }: { metric: Metric; end: number; cur: number[]; prev: number[]; names: { cur: string; prev: string } }) {
+  const n = cur.length;
+  const dense = n > 7;
+  const every = Math.ceil(n / 7);
+  const [at, setAt] = useState<number | null>(null);
+  const day = (i: number) => dayLabel(end - n + 1 + i);
+  const top = niceTop(Math.max(...cur, ...prev));
   const y = (v: number) => CH.base - (v / top) * (CH.base - CH.top);
-  const xPct = (i: number) => `calc(${CH.left}px + (100% - ${CH.left}px) * ${(i + 0.5) / DAYS.length})`;
-  const pts = (vals: number[]) => vals.map((v, i) => `${(i + 0.5) * 100},${y(v)}`).join(' ');
-  const summary = `최근 7일 ${metric.label}: ${DAYS.map((d, i) => `${d} ${fmt(metric.cur[i])}${metric.unit}`).join(', ')} · 이전 7일 합계 ${fmt(sum(metric.prev))}${metric.unit}`;
+  const xPct = (i: number) => `calc(${CH.left}px + (100% - ${CH.left}px) * ${(i + 0.5) / n})`;
+  const line = (vals: number[]) => roundLine(vals.map((v, i) => [((i + 0.5) * CH.width) / n, y(v)]));
+  const curLine = line(cur);
+  const values = dense ? `${day(0)}부터 ${day(n - 1)}까지 합계 ${fmt(sum(cur))}${metric.unit}` : cur.map((v, i) => `${day(i)} ${fmt(v)}${metric.unit}`).join(', ');
+  const summary = `${names.cur} ${metric.label}: ${values} · ${names.prev} 합계 ${fmt(sum(prev))}${metric.unit}`;
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const i = Math.floor(((e.clientX - r.left - CH.left) / (r.width - CH.left)) * n);
+    setAt(i >= 0 && i < n ? i : null);
+  };
   return (
-    <div className="bo-chart" role="img" aria-label={summary}>
+    <div className="bo-chart" role="img" aria-label={summary} onPointerMove={dense ? onMove : undefined} onPointerLeave={() => setAt(null)}>
       {[0, 1, 2, 3].map((k) => (
         <span key={k} className={`bo-chart__grid ${k === 0 ? 'is-base' : ''}`} style={{ top: CH.base - k * ((CH.base - CH.top) / 3) }}>
           <span className="bo-chart__tick t-supporting">{fmt((top / 3) * k)}</span>
         </span>
       ))}
-      <svg className="bo-chart__lines" viewBox={`0 0 ${DAYS.length * 100} 256`} preserveAspectRatio="none" aria-hidden>
-        <polyline className="bo-chart__prev" points={pts(metric.prev)} />
-        <polyline className="bo-chart__cur" points={pts(metric.cur)} />
+      <svg className="bo-chart__lines" viewBox={`0 0 ${CH.width} 256`} preserveAspectRatio="none" aria-hidden>
+        <path className="bo-chart__prev" d={line(prev).d} />
+        <path className="bo-chart__cur" d={curLine.d} />
       </svg>
-      {metric.cur.map((v, i) => (
-        <span key={i} className="bo-chart__point" style={{ left: xPct(i), top: y(v) }} aria-hidden>
-          <span className="bo-chart__value t-label">
-            {fmt(v)}
-            {metric.unit}
-          </span>
-        </span>
-      ))}
-      {DAYS.map((d, i) => (
-        <span key={d} className="bo-chart__day t-supporting" style={{ left: xPct(i) }} aria-hidden>
-          {d}
-        </span>
-      ))}
+      {cur.map(
+        (v, i) =>
+          (n <= 31 || i === at) && (
+            <span key={i} className={`bo-chart__point ${i === at ? 'is-at' : ''}`.trim()} style={{ left: xPct(i), top: curLine.ys[i] }} aria-hidden>
+              {(!dense || i === at) && (
+                <span className="bo-chart__value t-label">
+                  {dense && `${day(i)} `}
+                  {fmt(v)}
+                  {metric.unit}
+                </span>
+              )}
+            </span>
+          ),
+      )}
+      {cur.map(
+        (_, i) =>
+          (n - 1 - i) % every === 0 && (
+            <span key={i} className="bo-chart__day t-supporting" style={{ left: xPct(i) }} aria-hidden>
+              {day(i)}
+            </span>
+          ),
+      )}
     </div>
   );
 }

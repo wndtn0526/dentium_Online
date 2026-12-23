@@ -123,7 +123,7 @@ function SideNav({ route }: { route: BoRoute }) {
                 start={<BoIcon name={m.icon} size={16} />}
                 end={
                   <span className="bo-nav__expand" aria-hidden>
-                    <BoIcon name={open ? 'chevron-down' : 'chevron-right'} size={20} />
+                    <BoIcon name={open ? 'chevron-down' : 'chevron-right'} size={16} />
                   </span>
                 }
                 onClick={() => setClosed((c) => ({ ...c, [m.key]: open }))}

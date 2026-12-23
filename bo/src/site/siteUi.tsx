@@ -2,11 +2,11 @@ import { createContext, useContext, useId, useState, type ReactNode } from 'reac
 import { createPortal } from 'react-dom';
 import { Badge } from '../../../src/components/ui/Badge';
 import { Button } from '../../../src/components/ui/Button';
-import { DateRangeInput, type DateRangeValue } from '../../../src/components/ui/DatePicker';
+import type { DateRangeValue } from '../../../src/components/ui/DatePicker';
 import { FieldLabel, TextField } from '../../../src/components/ui/Field';
 import { LANGS, langLabel, type Lang } from '../data';
 import { BoIcon } from '../ui/BoIcon';
-import { Grip, SegmentedControl, Switch, useReorder, ListThumb } from '../ui/controls';
+import { DateInput, Grip, SegmentedControl, Switch, useReorder, ListThumb } from '../ui/controls';
 import { liveState } from './siteData';
 
 /* ==========================================================================
@@ -26,7 +26,7 @@ export function useDraft<T>(source: T, key: string) {
   return { draft, setDraft, dirty, reset: () => setDraft(source) };
 }
 
-/** 머리 오른쪽 버튼 자리 — 탭마다 다른 버튼(배너 "새 제품 등록" · 추천 제품 · 사용설명서 "저장하기")을 SitePage 머리에 그립니다 */
+/** 머리 오른쪽 버튼 자리 — 탭마다 다른 버튼(추천 제품 · 사용설명서 "저장하기")을 SitePage 머리에 그립니다 */
 export const HeadSlot = createContext<HTMLElement | null>(null);
 export function HeadActions({ children }: { children: ReactNode }) {
   const slot = useContext(HeadSlot);
@@ -211,9 +211,9 @@ export function PeriodField({
 }) {
   const id = useId();
   return (
-    <div className={`ds-field bo-period ${className}`.trim()}>
+    <div className={`ds-field ${className}`.trim()}>
       <LabelDesc id={id} label={label} required={required} description={description} />
-      <DateRangeInput id={id} value={value} onChange={onChange} placeholder="날짜를 선택해 주세요" />
+      <DateInput id={id} value={value} onChange={onChange} placeholder="날짜를 선택해 주세요" />
     </div>
   );
 }
