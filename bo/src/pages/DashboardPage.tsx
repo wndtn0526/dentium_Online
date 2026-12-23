@@ -11,7 +11,7 @@ import './DashboardPage.css';
 /**
  * 홈 — Figma "[일본몰_BO] 현황"(3459:7965)
  *  홈피드 3509:52930 · 대시보드(통계) 3468:45788
- *  지표 카드를 고르면 나오는 아래 표 — 제품 조회 3699:137795 · 검색 3699:137863 · 견적 문의 3699:137931
+ *  지표 카드를 고르면 나오는 아래 표 — 방문 3691:16699 · 제품 조회 3699:137795 · 검색 3699:137863 · 견적 문의 3699:137931
  *  머리: 위 32(대시보드 48) · 제목 탭 줄(좌우 40) · 간격 32 · Divider(LNB 끝부터 오른쪽 48 앞까지)
  *  본문 줄: 왼쪽(flex) | 세로 Divider | 오른쪽 요약 400 — 세로 선은 화면 바닥까지
  *  숫자는 목업이라 아래 데이터에 두고, 제품 현황만 제품 데이터에서 셉니다.
@@ -155,12 +155,16 @@ const TOP_QUOTES: TopRow[] = [
   { id: 'graft-x1d', cur: 1, prev: 0 },
   { id: 'membrane-soft', cur: 1, prev: 1 },
 ];
-/** 지표 카드마다 아래에 나오는 표. page: 처음에 보이는 줄 수, count: 값 칸 제목(없으면 칸 제목 없이 조회 수 · 견적 문의), more: "더 보기"가 있는지(없으면 그 자리에 "증감") */
-const TOP_TABLES: Record<MetricId, { title: string; rows: TopRow[]; page: number; count?: string; more: boolean }> = {
-  visit: { title: '많이 본 제품', rows: TOP_VIEWS, page: 4, more: true },
-  view: { title: '많이 본 제품', rows: TOP_VIEWS, page: 6, count: '조회 수', more: true },
-  search: { title: '많이 검색한 제품', rows: TOP_SEARCHES, page: 6, count: '검색 수', more: false },
-  quote: { title: '많이 문의한 제품', rows: TOP_QUOTES, page: 6, count: '문의 수', more: true },
+const TOP_PAGE = 6;
+/** 방문 표에 보이는 날 수 — 처음 7일, "더 보기"로 14일 */
+const DAY_PAGE = 7;
+const DAY_ALL = 14;
+/** 지표 카드마다 아래에 나오는 표 — rows가 있으면 제품 순위, 없으면(방문) 날짜별. more: 마지막 칸 제목이 "더 보기"인지(아니면 "증감") */
+const STATS_TABLES: Record<MetricId, { title: string; count: string; more: boolean; rows?: TopRow[] }> = {
+  visit: { title: '날짜', count: '방문 수', more: true },
+  view: { title: '많이 본 제품', count: '조회 수', more: true, rows: TOP_VIEWS },
+  search: { title: '많이 검색한 제품', count: '검색 수', more: false, rows: TOP_SEARCHES },
+  quote: { title: '많이 문의한 제품', count: '문의 수', more: true, rows: TOP_QUOTES },
 };
 
 /* ==========================================================================
@@ -362,14 +366,14 @@ function StatsMain() {
         <LineChart metric={metric} end={end} cur={serie(end)} prev={serie(end - days)} names={names} />
       </section>
 
-      <TopProducts key={metric.id} metric={metric} />
+      <StatsTable key={metric.id} metric={metric} />
     </>
   );
 }
 
-/** 고른 지표의 제품 순위 — 방문은 조회 수 · 견적 문의, 나머지는 최근 7일 · 이전 7일 · 증감 */
-function TopProducts({ metric }: { metric: Metric }) {
-  const { title, rows, page, count, more } = TOP_TABLES[metric.id];
+/** 고른 지표의 표 — 방문은 날짜별(7일 전 같은 요일과 비교), 나머지는 제품 순위(최근 7일 · 이전 7일 비교) */
+function StatsTable({ metric }: { metric: Metric }) {
+  const { title, count, more, rows } = STATS_TABLES[metric.id];
   const [all, setAll] = useState(false);
   const products = useStore((s) => s.products);
   const categories = useStore((s) => s.categories);
@@ -379,47 +383,42 @@ function TopProducts({ metric }: { metric: Metric }) {
       className="bo-feed__more t-h4"
       aria-expanded={all}
       aria-controls="dash-top-list"
-      onClick={() => (rows.length > page ? setAll((v) => !v) : toast('최근 7일 순위는 여기까지예요'))}
+      onClick={() => (rows && rows.length <= TOP_PAGE ? toast('최근 7일 순위는 여기까지예요') : setAll((v) => !v))}
     >
       {all ? '접기' : '더 보기'}
     </button>
   );
+  const nums = (cur: number, prev: number) =>
+    [
+      { label: count, value: `${fmt(cur)}${metric.unit}` },
+      { label: '이전 7일', value: `${fmt(prev)}${metric.unit}`, prev: true },
+      { label: '증감', value: deltaText(metric, cur, prev) },
+    ].map((c) => (
+      <span key={c.label} className={`bo-top-row__num ${c.prev ? 'bo-top-row__num--prev' : ''}`.trim()} aria-label={`${c.label} ${c.value}`}>
+        {c.value}
+      </span>
+    ));
   return (
-    <section className="bo-feed bo-feed--top" aria-labelledby="dash-top">
-      {count ? (
-        <div className="bo-feed__bar bo-feed__bar--cols t-h4">
-          <h2 id="dash-top" className="bo-top-row__product t-h4">
-            {title}
-          </h2>
-          <span className="bo-top-row__cat">카테고리</span>
-          <span className="bo-top-row__num">{count}</span>
-          <span className="bo-top-row__num">이전 7일</span>
-          <span className="bo-top-row__num">{more ? moreButton : '증감'}</span>
-        </div>
-      ) : (
-        <div className="bo-feed__bar">
-          <h2 id="dash-top" className="t-h4">
-            {title}
-          </h2>
-          {moreButton}
-        </div>
-      )}
+    <section className="bo-feed bo-feed--top" aria-label={rows ? title : `날짜별 ${metric.label}`}>
+      <div className="bo-feed__bar bo-feed__bar--cols t-h4">
+        {rows ? <h2 className="bo-top-row__product t-h4">{title}</h2> : <span className="bo-top-row__date">{title}</span>}
+        {rows && <span className="bo-top-row__cat">카테고리</span>}
+        <span className="bo-top-row__num">{count}</span>
+        <span className="bo-top-row__num">이전 7일</span>
+        <span className="bo-top-row__num">{more ? moreButton : '증감'}</span>
+      </div>
       <ol id="dash-top-list" className="bo-feed__list">
-        {(all ? rows : rows.slice(0, page)).map((t, i) => {
+        {!rows &&
+          Array.from({ length: all ? DAY_ALL : DAY_PAGE }, (_, i) => LAST - i).map((n) => (
+            <li key={n} className="bo-top-row bo-top-row--day t-body">
+              <span className="bo-top-row__date">{dayLabel(n)}</span>
+              {nums(valueOn(metric, n), valueOn(metric, n - 7))}
+            </li>
+          ))}
+        {(all ? rows : rows?.slice(0, TOP_PAGE))?.map((t, i) => {
           const p = products.find((x) => x.id === t.id);
           if (!p) return null;
           const cat = categories.find((c) => c.id === p.categoryId);
-          const quotes = TOP_QUOTES.find((q) => q.id === t.id)?.cur ?? 0;
-          const cells = count
-            ? [
-                { label: count, value: `${fmt(t.cur)}${metric.unit}` },
-                { label: '이전 7일', value: `${fmt(t.prev)}${metric.unit}`, prev: true },
-                { label: '증감', value: deltaText(metric, t.cur, t.prev) },
-              ]
-            : [
-                { label: '제품 조회', value: `${fmt(t.cur)}회` },
-                { label: '견적 문의', value: `${quotes}건` },
-              ];
           return (
             <li key={t.id}>
               <a className="bo-top-row t-body" href={href.edit(p.id)}>
@@ -429,11 +428,7 @@ function TopProducts({ metric }: { metric: Metric }) {
                   <span className="bo-top-row__name">{p.name}</span>
                 </span>
                 <span className="bo-top-row__cat">{cat?.name.ko ?? '—'}</span>
-                {cells.map((c) => (
-                  <span key={c.label} className={`bo-top-row__num ${c.prev ? 'bo-top-row__num--prev' : ''}`.trim()} aria-label={`${c.label} ${c.value}`}>
-                    {c.value}
-                  </span>
-                ))}
+                {nums(t.cur, t.prev)}
               </a>
             </li>
           );

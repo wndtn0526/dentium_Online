@@ -504,7 +504,7 @@
   transform: translateX(-50%);
 }
 
-/* ---------- 대시보드: 많이 본 제품 — 구역 제목(위아래 선) · 줄 64(안쪽 16/40) ---------- */
+/* ---------- 대시보드: 고른 카드의 표 — 칸 제목 줄(위아래 선) · 줄 64(안쪽 16/40) ---------- */
 .bo-feed--top .bo-feed__bar {
   box-shadow:
     0 calc(-1 * var(--border-width)) 0 var(--border-default),
@@ -523,7 +523,16 @@
   color: var(--text-primary);
   text-decoration: none;
 }
-.bo-top-row:hover {
+/* 방문 — 날짜별 줄 52(누르는 줄이 아니라 hover 없음): 날짜(채움) · 값 126씩 */
+.bo-top-row--day {
+  height: 52px;
+}
+.bo-top-row__date {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+a.bo-top-row:hover {
   background: var(--core-row-hover); /* 홈피드 줄과 같은 hover */
 }
 .bo-top-row__product {
