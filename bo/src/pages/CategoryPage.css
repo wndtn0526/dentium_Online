@@ -1,0 +1,205 @@
+/* 카테고리 — Figma 3397:60669
+ * content body 안쪽 48 · 40 · 0 · 0. 왼쪽 분류 480(LNB에 붙음) | 세로 Divider | 오른쪽 상세(안쪽 40 · 24 · 24 · 40, 간격 24).
+ * 줄 높이 56 · 왼쪽 40(하위 분류 80) · 오른쪽 24 · 끝에 더보기(…). 레이아웃 간격은 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다. */
+.bo-cat-page {
+  gap: 0; /* 머리 Divider 바로 아래에 목록 */
+  padding-right: 40px;
+  padding-bottom: 0;
+}
+.bo-cat {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 137px); /* 위 48 + 머리 89 아래를 화면 끝까지 — 세로 Divider가 바닥까지 */
+}
+.bo-cat__divider {
+  flex: none;
+  width: 1px;
+  margin-left: -1px; /* Figma: 목록 480 안쪽 끝에 선 · 상세 1084 */
+  background: var(--border-default);
+}
+
+/* ---------- 분류 목록 ---------- */
+.bo-cat__tree {
+  flex: none;
+  width: 480px;
+  padding-right: 1px; /* Figma Frame 77: 목록 479 + 세로 Divider 1 (Divider가 이 1px 위에 겹칩니다) */
+}
+.bo-cat__tree-head {
+  display: flex;
+  align-items: center; /* 제목 묶음(52) 가운데에 버튼 */
+  justify-content: space-between;
+  gap: 16px;
+  padding: 40px 24px 8px 40px;
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-cat__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-cat__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 24px 0 40px;
+  border-bottom: var(--border-width) solid var(--border-default);
+  background: var(--core-background-surface);
+}
+.bo-cat__row.is-child {
+  padding-left: 80px; /* Figma Frame 60: 하위 분류 왼쪽 80 */
+}
+.bo-cat__row.is-selected {
+  background: var(--primary-300);
+}
+.bo-cat__fold,
+.bo-cat__fold-space {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--icon-primary);
+  cursor: pointer;
+}
+.bo-cat__fold-space {
+  display: none; /* 하위 분류가 없는 1단계(Figma: 하이드로겔 드레싱 등)는 접기 자리를 두지 않습니다 */
+}
+.bo-cat__name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.bo-cat__name > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-cat__row.is-off .bo-cat__name,
+.bo-cat__row.is-off .bo-grip {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+.bo-cat__row.is-child .bo-grip {
+  margin-left: 0;
+}
+
+/* ---------- 상세 ---------- */
+.bo-cat__detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 40px 24px 24px 40px;
+}
+.bo-cat__detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+/* 머리 오른쪽: Switch · 16 · [취소 · 8 · 저장] (Figma 3397:60669) */
+.bo-cat__detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* 변수 없음 */
+}
+.bo-cat__detail-buttons {
+  display: flex;
+  gap: 8px;
+}
+.bo-cat__title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bo-cat__title h2 {
+  margin: 0;
+}
+.bo-cat__names {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.bo-cat__order-head {
+  align-items: flex-end;
+}
+.bo-cat__order-head h3 {
+  margin: 0;
+}
+.bo-cat__products {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-cat__none {
+  margin: 0;
+  padding: 24px;
+  border: var(--border-width) dashed var(--border-emphasized);
+  border-radius: 8px;
+}
+
+/* 노출 순서 줄 — 안쪽 8 · 테두리 Border/Default · r8 (제품 편집의 호환 부품 줄과 같은 모양) */
+.bo-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 8px;
+  background: var(--core-background-surface);
+}
+.bo-order-row__main,
+.bo-order-row__end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.bo-order-row__index {
+  width: 32px;
+  padding-left: 4px;
+}
+.bo-order-row__name {
+  overflow: hidden;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.bo-order-row__name:hover {
+  text-decoration: underline;
+}
+.bo-thumb-40 {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.bo-text-btn {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.bo-text-btn:disabled {
+  color: var(--text-secondary);
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* 줄 끝 더보기 — Button Ghost · SM · Icon Only(28) + DropdownMenu(삭제하기, 다른 BO 메뉴처럼 버튼 오른쪽 끝에 맞춰 4 아래) */
+.bo-cat__more {
+  flex: none;
+}

@@ -14,6 +14,10 @@
 .ds-breadcrumbs__sep {
   color: var(--text-secondary);
 }
+.ds-breadcrumbs__sep--chevron {
+  display: inline-flex;
+  color: var(--icon-secondary);
+}
 .ds-breadcrumbs__link {
   display: inline-flex;
   align-items: center;

@@ -1,0 +1,477 @@
+import { useState, type ReactNode } from 'react';
+import { Thumbnail } from '../../../src/components/ui/Thumbnail';
+import { LANGS, langLabel, STATUSES, statusLabel, type Lang } from '../data';
+import { go, href, type DashTab } from '../router';
+import { toast, useStore } from '../store';
+import { BoIcon, type BoIconName } from '../ui/BoIcon';
+import { TitleHead } from './PageHead';
+import './DashboardPage.css';
+
+/**
+ * 홈 — Figma "[일본몰_BO] 현황"(3459:7965)
+ *  홈피드 3509:52930 · 대시보드(통계) 3468:45788
+ *  머리: 위 32(대시보드 48) · 제목 탭 줄(좌우 40) · 간격 32 · Divider(LNB 끝부터 오른쪽 48 앞까지)
+ *  본문 줄: 왼쪽(flex) | 세로 Divider | 오른쪽 요약 400 — 세로 선은 화면 바닥까지
+ *  숫자는 목업이라 아래 데이터에 두고, 제품 현황만 제품 데이터에서 셉니다.
+ */
+
+const homePages = [
+  { id: 'feed', label: '홈피드', to: href.dashboard('feed') },
+  { id: 'stats', label: '대시보드', to: href.dashboard('stats') },
+] as const;
+
+export function DashboardPage({ tab }: { tab: DashTab }) {
+  const feed = tab === 'feed';
+  return (
+    <div className="bo-page bo-dash-page">
+      <TitleHead pages={homePages} current={tab} />
+      <div className={`bo-dash ${feed ? 'bo-dash--feed' : 'bo-dash--stats'}`}>
+        <div className="bo-dash__main">{feed ? <FeedMain /> : <StatsMain />}</div>
+        <aside className="bo-dash__side" aria-label={feed ? '요약' : '언어 · 검색어 통계'}>
+          {feed ? <FeedSide /> : <StatsSide />}
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   목업 데이터
+   ========================================================================== */
+
+type TodoKind = 'quote' | 'qna' | 'check' | 'lang';
+const kindLabel: Record<TodoKind, string> = { quote: '견적 문의', qna: '제품 Q&A', check: '공개 전 점검', lang: '번역 미입력' };
+/** 구분 태그 아이콘 — Figma 그대로 */
+const kindIcon: Record<TodoKind, BoIconName> = { quote: 'mail', qna: 'message-circle', check: 'list-checks', lang: 'languages' };
+
+/** who: 요청자(치과 · 고객 · 시스템) */
+type Todo = { id: string; kind: TodoKind; who: string; title: string; sub: string; when: string; productId?: string };
+const QNA_SUB = '질문내용 Text...질문내용 Text...질문내용 Text...';
+const quote = (id: string, who: string, sub: string, when: string): Todo => ({ id, kind: 'quote', who, title: '견적 문의드립니다.', sub, when });
+
+/** 앞 5줄은 Figma 그대로, 뒤 8줄은 "더 보기"로 펼쳤을 때 보이는 목업 */
+const TODOS: Todo[] = [
+  quote('q1', '브라이트 치과', 'OSTEON™ Xeno 외 3개', '1시간 전'),
+  { id: 'a1', kind: 'qna', who: '김브라이트', title: 'OSTEON™ Xeno', sub: QNA_SUB, when: '1시간 전', productId: 'osteon-xeno' },
+  { id: 'l1', kind: 'lang', who: '시스템', title: 'MONALISA High Elastic Filler', sub: '영어 문구가 비어 있습니다', when: '7시간 전', productId: 'monalisa' },
+  { id: 'c1', kind: 'check', who: '시스템', title: 'Bright Oral-Pack', sub: '필수 항목 2개 남음 · 대표 이미지 · 규격', when: '2026. 12. 18', productId: 'oral-pack' },
+  { id: 'c2', kind: 'check', who: '시스템', title: 'bright Implant', sub: '필수 항목 1개 남음 · 일본어 소개 문구', when: '2026. 12. 18', productId: 'bright-implant' },
+  quote('q2', '스마일 치과', 'Collagen Graft x2D 외 1개', '2026. 12. 18'),
+  { id: 'a2', kind: 'qna', who: '다나카 유키', title: 'Collagen Membrane Hard', sub: QNA_SUB, when: '2026. 12. 17', productId: 'membrane-hard' },
+  quote('q3', '오사카 덴탈 클리닉', 'bright Implant', '2026. 12. 17'),
+  { id: 'l2', kind: 'lang', who: '시스템', title: 'Bright Oral-Pack', sub: '영어 문구가 비어 있습니다', when: '2026. 12. 16', productId: 'oral-pack' },
+  { id: 'c3', kind: 'check', who: '시스템', title: 'MONALISA High Elastic Filler', sub: '필수 항목 1개 남음 · 영어 소개 문구', when: '2026. 12. 16', productId: 'monalisa' },
+  quote('q4', '요코하마 치과', 'OSTEON™ Xeno Collagen 외 2개', '2026. 12. 15'),
+  { id: 'a3', kind: 'qna', who: '사토 켄', title: 'Bright Hydrogel Dressing Gel', sub: QNA_SUB, when: '2026. 12. 15', productId: 'hydrogel-gel' },
+  { id: 'l3', kind: 'lang', who: '시스템', title: 'OSTEON™ 3 Collagen', sub: '일본어 문구가 비어 있습니다', when: '2026. 12. 14', productId: 'osteon-3-collagen' },
+];
+const TODO_PAGE = 5;
+
+/** 최근 변경 — 바뀐 내용 줄은 Figma 그대로(이전 Text/Secondary → 이후 Text/Primary), 누르면 바뀐 곳으로 */
+const DIFF = '변경사항...Text...변경사항...Text...';
+const CHANGES = [
+  { id: 'h1', who: '김프로', initial: '김', what: "'OSTEON™ Xeno' 소개 문구를 수정했습니다", when: '1시간 전', to: href.edit('osteon-xeno') },
+  { id: 'h2', who: '김프로', initial: '김', what: "'Collagen Graft x2D' 상태를 공개로 바꿨습니다", when: '2시간 전', to: href.edit('graft-x2d') },
+  { id: 'h3', who: '김프로', initial: '김', what: "'멤브레인' 제품 노출 순서를 바꿨습니다", when: '3시간 전', to: href.categories('membrane') },
+  { id: 'h4', who: '김프로', initial: '김', what: "분류 '치주팩'을 추가했습니다", when: '4시간 전', to: href.categories('perio') },
+];
+
+/** 최근 7일(12. 15 – 12. 21) · 이전 7일 — 방문 값은 Figma 그래프 점 위치에서 읽은 값 */
+const DAYS = ['12. 15 (화)', '12. 16 (수)', '12. 17 (목)', '12. 18 (금)', '12. 19 (토)', '12. 20 (일)', '12. 21 (월)'];
+type MetricId = 'visit' | 'view' | 'search' | 'quote';
+type Metric = { id: MetricId; label: string; unit: string; cur: number[]; prev: number[]; delta: 'pct' | 'count' };
+const METRICS: Metric[] = [
+  { id: 'visit', label: '방문', unit: '회', cur: [212, 226, 238, 205, 96, 88, 219], prev: [190, 201, 214, 188, 82, 75, 196], delta: 'pct' },
+  { id: 'view', label: '제품 조회', unit: '회', cur: [640, 690, 712, 615, 288, 264, 703], prev: [598, 632, 664, 574, 262, 241, 651], delta: 'pct' },
+  { id: 'search', label: '검색', unit: '건', cur: [29, 31, 33, 28, 13, 12, 30], prev: [30, 32, 34, 29, 14, 12, 30], delta: 'pct' },
+  { id: 'quote', label: '견적 문의', unit: '건', cur: [2, 1, 2, 1, 0, 0, 3], prev: [1, 2, 1, 1, 0, 0, 2], delta: 'count' },
+];
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+const fmt = (n: number) => n.toLocaleString('ko-KR');
+const deltaText = (m: Metric) => {
+  const cur = sum(m.cur);
+  const prev = sum(m.prev);
+  const d = m.delta === 'count' ? cur - prev : Math.round(((cur - prev) / prev) * 100);
+  return `${d > 0 ? '+' : d < 0 ? '-' : '±'}${Math.abs(d)}${m.delta === 'count' ? m.unit : '%'}`;
+};
+
+/** 최근 7일 방문 1,284회를 언어별로 */
+const LANG_VISITS: Record<Lang, number> = { ja: 1066, en: 124, ko: 94 };
+const TOP_KEYWORDS = [
+  { word: '검색어 1', n: 34 },
+  { word: '검색어 2', n: 27 },
+  { word: '검색어 3', n: 19 },
+  { word: '검색어 4', n: 12 },
+  { word: '검색어 5', n: 8 },
+];
+const ZERO_KEYWORDS = [
+  { word: '검색어 A', n: 5 },
+  { word: '검색어 B', n: 3 },
+  { word: '검색어 C', n: 2 },
+  { word: '검색어 D', n: 1 },
+];
+/** 많이 본 제품 — 최근 7일. 앞 4줄은 Figma 순서 · 조회 수, 뒤 4줄은 "더 보기"로 펼치는 목업.
+ *  견적 문의는 합이 위 "견적 문의 9건"이 되도록 나눴습니다(Figma는 모두 4건). */
+const TOP_PRODUCTS = [
+  { id: 'osteon-xeno', views: 1204, quotes: 4 },
+  { id: 'membrane-hard', views: 641, quotes: 2 },
+  { id: 'graft-x1d', views: 498, quotes: 1 },
+  { id: 'membrane-soft', views: 327, quotes: 1 },
+  { id: 'graft-x2d', views: 289, quotes: 0 },
+  { id: 'osteon-xeno-collagen', views: 214, quotes: 1 },
+  { id: 'oral-pack', views: 156, quotes: 0 },
+  { id: 'monalisa', views: 98, quotes: 0 },
+];
+const TOP_PAGE = 4;
+
+/* ==========================================================================
+   홈피드 — 구역 제목(Background/Wash On Web, 아래 선) · 줄 56 / 변경 116
+   ========================================================================== */
+
+function FeedMain() {
+  const [all, setAll] = useState(false);
+  const shown = all ? TODOS : TODOS.slice(0, TODO_PAGE);
+  const open = (t: Todo) => {
+    if (t.productId && (t.kind === 'check' || t.kind === 'lang')) go(href.edit(t.productId));
+    else toast(`${kindLabel[t.kind]} 상세 화면은 시안에 아직 없어요`);
+  };
+  return (
+    <>
+      <section className="bo-feed" aria-labelledby="feed-todo">
+        <div className="bo-feed__bar">
+          <h2 id="feed-todo" className="t-h4">
+            해야할 일 ({TODOS.length})
+          </h2>
+          {TODOS.length > TODO_PAGE && (
+            <button type="button" className="bo-feed__more t-h4" aria-expanded={all} aria-controls="feed-todo-list" onClick={() => setAll((v) => !v)}>
+              {all ? '접기' : '더 보기'}
+            </button>
+          )}
+        </div>
+        <ul id="feed-todo-list" className="bo-feed__list">
+          {shown.map((t) => (
+            <li key={t.id}>
+              <button type="button" className="bo-feed__todo" onClick={() => open(t)}>
+                <span className="bo-feed__who t-body">
+                  <BoIcon name="forward-filled" size={16} />
+                  <span className="bo-feed__clip">{t.who}</span>
+                </span>
+                <span className="bo-feed__task">
+                  <span className="bo-feed__title t-h4">{t.title}</span>
+                  <span className="bo-feed__sub t-body">{t.sub}</span>
+                </span>
+                <span className="bo-feed__tag t-label">
+                  <span className="bo-feed__tag-icon" aria-hidden>
+                    <BoIcon name={kindIcon[t.kind]} size={14} />
+                  </span>
+                  {kindLabel[t.kind]}
+                </span>
+                <span className="bo-feed__when t-body">{t.when}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bo-feed" aria-labelledby="feed-changes">
+        <div className="bo-feed__bar">
+          <h2 id="feed-changes" className="t-h4">
+            최근 변경 ({CHANGES.length})
+          </h2>
+          <a className="bo-feed__more t-h4" href={href.menu('log')}>
+            더 보기
+          </a>
+        </div>
+        <ul className="bo-feed__list">
+          {CHANGES.map((c) => (
+            <li key={c.id}>
+              <a className="bo-feed__change" href={c.to}>
+                <span className="bo-avatar-initials" aria-hidden>
+                  {c.initial}
+                </span>
+                <span className="bo-feed__change-body t-body">
+                  <span className="bo-feed__change-head">
+                    <span className="bo-feed__change-title">
+                      <span className="bo-feed__clip">{c.what}</span>
+                      <span className="bo-feed__time">{c.when}</span>
+                    </span>
+                    <span className="bo-feed__by">{c.who}님</span>
+                  </span>
+                  <span className="bo-feed__diff">
+                    <span className="bo-feed__before">{DIFF}</span> → {DIFF}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}
+
+function FeedSide() {
+  const products = useStore((s) => s.products);
+  return (
+    <>
+      <SideBlock title="제품 현황" sub={`전체 ${products.length}개`}>
+        {STATUSES.map((s) => (
+          <ValueRow key={s} label={statusLabel[s]} value={`${products.filter((p) => p.status === s).length}개`} />
+        ))}
+      </SideBlock>
+      <SideBlock title="최근 7일 통계">
+        {METRICS.map((m) => (
+          <ValueRow key={m.id} label={m.label} value={`${fmt(sum(m.cur))}${m.unit}`} />
+        ))}
+      </SideBlock>
+      <ZeroKeywords className="bo-feed-side" />
+    </>
+  );
+}
+
+/** 홈피드 오른쪽 묶음 — 안쪽 32/40 · 아래 선 · 제목 Large Text · 간격 16 */
+function SideBlock({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
+  return (
+    <section className="bo-feed-side">
+      <div className="bo-dash__group-head">
+        <h2 className="t-large">{title}</h2>
+        {sub && <p className="bo-dash__label t-body">{sub}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/* ==========================================================================
+   통계
+   ========================================================================== */
+
+function StatsMain() {
+  const [metricId, setMetricId] = useState<MetricId>('visit');
+  const [allTop, setAllTop] = useState(false);
+  const metric = METRICS.find((m) => m.id === metricId) ?? METRICS[0];
+  const products = useStore((s) => s.products);
+  const categories = useStore((s) => s.categories);
+  return (
+    <>
+      <div className="bo-dash__kpis" role="group" aria-label="최근 7일 지표 — 고르면 아래 그래프가 바뀝니다">
+        {METRICS.map((m) => (
+          <button key={m.id} type="button" className={`bo-kpi ${m.id === metricId ? 'is-selected' : ''}`} aria-pressed={m.id === metricId} onClick={() => setMetricId(m.id)}>
+            <span className="bo-kpi__label t-body">{m.label}</span>
+            <span className="bo-kpi__value t-h1">
+              {fmt(sum(m.cur))}
+              {m.unit}
+            </span>
+            <span className="bo-kpi__compare t-body">
+              <span className="bo-kpi__prev">
+                이전 7일 {fmt(sum(m.prev))}
+                {m.unit}
+              </span>
+              <span>{deltaText(m)}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <section className="bo-dash__block bo-dash__chart-block" aria-labelledby="dash-chart">
+        <div className="bo-chart__head">
+          <h2 id="dash-chart" className="t-h2">
+            최근 {metric.label}
+          </h2>
+          <div className="bo-chart__legend t-body" aria-hidden>
+            <span className="bo-chart__key">
+              <LegendLine />
+              최근 7일
+            </span>
+            <span className="bo-chart__key">
+              <LegendLine dashed />
+              이전 7일
+            </span>
+          </div>
+        </div>
+        <LineChart metric={metric} />
+      </section>
+
+      <section className="bo-feed bo-feed--top" aria-labelledby="dash-top">
+        <div className="bo-feed__bar">
+          <h2 id="dash-top" className="t-h4">
+            많이 본 제품
+          </h2>
+          <button type="button" className="bo-feed__more t-h4" aria-expanded={allTop} aria-controls="dash-top-list" onClick={() => setAllTop((v) => !v)}>
+            {allTop ? '접기' : '더 보기'}
+          </button>
+        </div>
+        <ol id="dash-top-list" className="bo-feed__list">
+          {(allTop ? TOP_PRODUCTS : TOP_PRODUCTS.slice(0, TOP_PAGE)).map((t, i) => {
+            const p = products.find((x) => x.id === t.id);
+            if (!p) return null;
+            const cat = categories.find((c) => c.id === p.categoryId);
+            return (
+              <li key={t.id}>
+                <a className="bo-top-row t-body" href={href.edit(p.id)}>
+                  <span className="bo-top-row__product">
+                    <span className="bo-top-row__rank">{i + 1}</span>
+                    <Thumbnail className="bo-thumb-32" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} iconSize={16} />
+                    <span className="bo-top-row__name">{p.name}</span>
+                  </span>
+                  <span className="bo-top-row__cat">{cat?.name.ko ?? '—'}</span>
+                  <span className="bo-top-row__num" aria-label={`제품 조회 ${fmt(t.views)}회`}>
+                    {fmt(t.views)}회
+                  </span>
+                  <span className="bo-top-row__num" aria-label={`견적 문의 ${t.quotes}건`}>
+                    {t.quotes}건
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    </>
+  );
+}
+
+function StatsSide() {
+  const total = sum(Object.values(LANG_VISITS));
+  return (
+    <>
+      <SideGroup title="언어별 방문">
+        {LANGS.map((l) => {
+          const pct = Math.round((LANG_VISITS[l] / total) * 100);
+          return (
+            <div key={l} className="bo-dash__lang">
+              <div className="bo-dash__row t-body">
+                <span className="bo-dash__label">{langLabel[l]}</span>
+                <span className="bo-dash__lang-value">
+                  <span className="bo-dash__pct">{pct}%</span>
+                  <span className="t-h4">{fmt(LANG_VISITS[l])}회</span>
+                </span>
+              </div>
+              <span className="bo-dash__bar" aria-hidden>
+                <span style={{ width: `${(LANG_VISITS[l] / total) * 100}%` }} />
+              </span>
+            </div>
+          );
+        })}
+      </SideGroup>
+      <hr className="bo-dash__rule bo-dash__rule--raw" />
+      <SideGroup title="많이 찾은 검색어">
+        {TOP_KEYWORDS.map((k) => (
+          <ValueRow key={k.word} label={k.word} value={`${k.n}회`} />
+        ))}
+      </SideGroup>
+      <hr className="bo-dash__rule bo-dash__rule--raw" />
+      <ZeroKeywords className="bo-dash__group" />
+    </>
+  );
+}
+
+/* ==========================================================================
+   오른쪽 요약 조각
+   ========================================================================== */
+
+function SideGroup({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
+  return (
+    <section className="bo-dash__group">
+      <div className="bo-dash__group-head">
+        <h2 className="t-h2">{title}</h2>
+        {sub && <p className="bo-dash__label t-body">{sub}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** 이름(Body · Text/Secondary) … 값(H4 · Text/Primary) */
+function ValueRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="bo-dash__row">
+      <span className="bo-dash__label t-body">{label}</span>
+      <span className="t-h4">{value}</span>
+    </div>
+  );
+}
+
+/** 제품을 찾지 못한 검색어 — 홈피드 · 대시보드 공통: 제목 Large Text · 줄 · 안내(#595959) · 가운데 버튼 */
+function ZeroKeywords({ className }: { className: string }) {
+  return (
+    <section className={className} aria-labelledby={`${className}-zero`}>
+      <h2 id={`${className}-zero`} className="t-large">
+        제품을 찾지 못한 검색어
+      </h2>
+      {ZERO_KEYWORDS.map((k) => (
+        <ValueRow key={k.word} label={k.word} value={`${k.n}회`} />
+      ))}
+      <p className="bo-dash__note t-body">
+        방문자가 검색했지만 결과가 0건인 키워드입니다.
+        <br />
+        키워드가 제대로 들어가 있는지 확인이 필요해요.
+      </p>
+      <div className="bo-feed__btn-row">
+        <a className="bo-feed__pill t-label" href={href.menu('keywords')}>
+          검색어 통계 전체 보기
+        </a>
+      </div>
+    </section>
+  );
+}
+
+/* ==========================================================================
+   그래프 — Figma "그래프" 1139×256
+   눈금 4줄(top 20 · 88 · 156 · 224, left 40), 날짜 칸 = (폭 − 40) / 7, 점은 칸 가운데
+   ========================================================================== */
+
+const CH = { top: 20, base: 224, left: 40 };
+
+/** 눈금 3칸 위 끝 — 가장 큰 값 위에 값 글자가 들어갈 만큼 여유를 두고 1 · 1.5 · 2 · 2.5 · 3 · 4 · 5 · 6 · 8 단위로 */
+function niceTop(max: number) {
+  const want = Math.max((max * 1.05) / 3, 1);
+  const p = 10 ** Math.floor(Math.log10(want));
+  for (const c of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) {
+    const step = c * p;
+    if (step >= want && Number.isInteger(step)) return step * 3;
+  }
+  return Math.ceil(want) * 3;
+}
+
+function LineChart({ metric }: { metric: Metric }) {
+  const top = niceTop(Math.max(...metric.cur, ...metric.prev));
+  const y = (v: number) => CH.base - (v / top) * (CH.base - CH.top);
+  const xPct = (i: number) => `calc(${CH.left}px + (100% - ${CH.left}px) * ${(i + 0.5) / DAYS.length})`;
+  const pts = (vals: number[]) => vals.map((v, i) => `${(i + 0.5) * 100},${y(v)}`).join(' ');
+  const summary = `최근 7일 ${metric.label}: ${DAYS.map((d, i) => `${d} ${fmt(metric.cur[i])}${metric.unit}`).join(', ')} · 이전 7일 합계 ${fmt(sum(metric.prev))}${metric.unit}`;
+  return (
+    <div className="bo-chart" role="img" aria-label={summary}>
+      {[0, 1, 2, 3].map((k) => (
+        <span key={k} className={`bo-chart__grid ${k === 0 ? 'is-base' : ''}`} style={{ top: CH.base - k * ((CH.base - CH.top) / 3) }}>
+          <span className="bo-chart__tick t-supporting">{fmt((top / 3) * k)}</span>
+        </span>
+      ))}
+      <svg className="bo-chart__lines" viewBox={`0 0 ${DAYS.length * 100} 256`} preserveAspectRatio="none" aria-hidden>
+        <polyline className="bo-chart__prev" points={pts(metric.prev)} />
+        <polyline className="bo-chart__cur" points={pts(metric.cur)} />
+      </svg>
+      {metric.cur.map((v, i) => (
+        <span key={i} className="bo-chart__point" style={{ left: xPct(i), top: y(v) }} aria-hidden>
+          <span className="bo-chart__value t-label">
+            {fmt(v)}
+            {metric.unit}
+          </span>
+        </span>
+      ))}
+      {DAYS.map((d, i) => (
+        <span key={d} className="bo-chart__day t-supporting" style={{ left: xPct(i) }} aria-hidden>
+          {d}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function LegendLine({ dashed = false }: { dashed?: boolean }) {
+  return (
+    <svg width="20" height="2" viewBox="0 0 20 2" aria-hidden>
+      <line x1="0" y1="1" x2="20" y2="1" className={`bo-chart__key-line ${dashed ? 'is-prev' : ''}`} />
+    </svg>
+  );
+}

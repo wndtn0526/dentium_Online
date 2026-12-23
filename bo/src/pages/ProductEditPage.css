@@ -1,0 +1,562 @@
+/* ==========================================================================
+   제품 편집 — Figma 3397:61569
+   content body(안쪽 48) 안에 머리(Frame 80: 머리 + 간격 24 + Divider)와 세 칸(Frame 81)이 간격 없이 붙습니다.
+   세 칸(Frame 81, 간격 40): 네비게이션 248 | Divider | 입력(채움) | 오른쪽 묶음 369
+   오른쪽 묶음(Frame 188, 간격 24): Divider | 사이트 미리보기 344
+   ========================================================================== */
+.bo-edit {
+  --unbound-edit-tertiary: #8c8c8c; /* Figma: 원문 참고 · 분류 경로 글자 (변수 없음) */
+
+  gap: 0;
+  padding-bottom: 0; /* content body 안쪽 48 · 48 · 0 · 0 — 세 칸 사이 세로 Divider가 바닥까지 */
+}
+.bo-edit__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-edit__dirty {
+  margin-left: var(--spacing-2);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* 네비게이션 248(안쪽 왼쪽 40) | 간격 40 · Divider · 간격 40 | 입력(채움) | 간격 40 | Divider · 간격 24 · 미리보기 344 — Figma Frame 81 · Frame 188 */
+.bo-edit__cols {
+  display: grid;
+  grid-template-columns: 248px 1px minmax(0, 1fr) 369px;
+  gap: 40px;
+  min-height: calc(100vh - 137px);
+}
+.bo-edit__vr {
+  background: var(--border-default); /* Divider · vertical · subtle */
+}
+/* 미리보기 쪽만 Divider와 간격 24 — 카드 테두리 1 + 안쪽 12가 더해져 카드 안 글자는 Divider에서 37 */
+.bo-edit__right {
+  display: flex;
+  gap: 24px;
+  min-width: 0;
+}
+.bo-edit__right > .bo-edit__vr {
+  flex: none;
+  width: 1px;
+}
+.bo-edit__right > .bo-edit__side {
+  flex: 1;
+}
+.bo-edit__nav,
+.bo-edit__side {
+  position: sticky; /* 편집하는 동안 옆 칸이 함께 보이도록 (Figma는 정지 화면) */
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding-top: 40px;
+}
+.bo-edit__nav {
+  padding-left: 40px;
+}
+.bo-edit__nav h2,
+.bo-edit__side h2 {
+  margin: 0;
+}
+.bo-edit__links {
+  display: flex;
+  flex-direction: column;
+}
+.bo-edit__links .ds-snav {
+  color: var(--text-accent);
+}
+
+/* 공개 전 점검 — 완료: Text/Accent · 아직(선택 포함): Text/Secondary · 아이콘 16 · 간격 8 */
+.bo-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+.bo-checks li.is-done {
+  color: var(--text-accent);
+}
+.bo-checks .ds-icon {
+  flex: none;
+}
+
+/* ---------- 가운데: 입력 (모든 줄 간격 24) ---------- */
+.bo-edit__form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding-top: 40px;
+  padding-bottom: 48px;
+}
+.bo-edit__sec {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.bo-edit__sec > .bo-seg {
+  align-self: flex-start; /* SegmentedControl은 내용 폭 */
+}
+.bo-edit__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+.bo-edit__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Tokenizer · sm — 라벨 Label · Text/Primary, 칸 36 · Border/Emphasized · Radius/Element */
+.bo-tags-field {
+  position: relative;
+}
+.bo-tags-field .ds-field-label {
+  color: var(--text-primary);
+}
+.bo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-1);
+  min-height: var(--element-large);
+  padding: var(--spacing-1) var(--spacing-2);
+  border: var(--border-width) solid var(--border-emphasized);
+  border-radius: var(--radius-element);
+  background: var(--core-background-surface);
+}
+.bo-tags:focus-within {
+  border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+}
+.bo-tags input {
+  flex: 1;
+  min-width: 80px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text-primary);
+}
+.bo-tags input::placeholder {
+  color: var(--text-secondary);
+}
+.bo-tags__menu {
+  right: 0;
+}
+.bo-token-x {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* 썸네일 — 120 · 간격 8 · 삭제 버튼(Remove 28 · r10 · #000 50%) */
+.bo-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-photo {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-element);
+}
+.bo-photo__img {
+  width: 100%;
+  height: 100%;
+}
+.bo-photo__drag {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: grab;
+}
+.bo-photo__drag:focus-visible {
+  outline: 2px solid var(--core-accent);
+  outline-offset: 2px;
+}
+.bo-photo__remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-element);
+  background: rgb(0 0 0 / 50%); /* Figma Remove #000 50% (변수 없음) */
+  color: var(--text-on-dark);
+  cursor: pointer;
+}
+.bo-photo__remove .ds-icon {
+  width: 20px;
+  height: 20px;
+}
+.bo-photo:hover .bo-photo__remove,
+.bo-photo:focus-within .bo-photo__remove {
+  display: inline-flex;
+}
+
+/* 한 줄 소개 — 라벨 아래 설명(목록카드 · 상세 상단)이 붙고 칸 */
+.bo-oneline__label p {
+  margin: 0;
+}
+.bo-ref {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+}
+.bo-ref .ds-badge {
+  flex: none;
+}
+.bo-ref__text {
+  overflow: hidden;
+  color: var(--unbound-edit-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 특징 포인트 — 번호 + 제목 240 (= 260) · 간격 16 · 설명 */
+.bo-points {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bo-points > p {
+  margin: 0;
+  color: var(--text-primary);
+}
+.bo-points__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-points__row {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 16px;
+}
+.bo-points__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.bo-points__no {
+  flex: none;
+  width: 12px;
+  text-align: center;
+}
+.bo-points .ds-field__control {
+  height: var(--element-large);
+  min-width: 0;
+}
+.bo-points > span {
+  margin-top: 4px; /* 목록과 버튼 사이 8 */
+}
+.bo-optional {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.bo-detail-img {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-detail-img img {
+  width: 240px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-element);
+}
+
+/* 규격 항목 — Token MD · 항목 추가 Ghost SM */
+.bo-axes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--element-small);
+}
+.bo-axes > .t-label {
+  flex: none;
+  color: var(--text-primary);
+}
+.bo-axes__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.bo-axes__input.ds-field__control {
+  width: 120px;
+  height: var(--element-small);
+}
+
+/* 규격 표 — Border/Default · r12 · 머리 칸 36(Core/Background Muted) · 줄 안쪽 6/8 · 간격 8 */
+.bo-spec {
+  overflow: hidden;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+}
+.bo-spec__head,
+.bo-spec__row {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+}
+.bo-spec__head {
+  height: 36px;
+  border-bottom: var(--border-width) solid var(--border-default);
+  background: var(--core-background-muted);
+  color: var(--text-secondary);
+}
+.bo-spec__head .t-label {
+  padding-left: 4px;
+}
+.bo-spec__row {
+  padding-block: 6px;
+  border-bottom: var(--border-width) solid var(--border-default);
+  background: var(--core-background-surface);
+}
+.bo-spec__row:last-child {
+  border-bottom: 0;
+}
+.bo-spec__row .ds-field__control {
+  height: var(--element-large);
+  min-width: 0;
+}
+.bo-spec__row .bo-icon-btn {
+  justify-self: center;
+}
+.bo-spec__empty {
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+}
+
+/* 호환 부품 — 검색 · 줄(안쪽 8 · r8 · Border/Default) 간격 8 */
+.bo-compat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-compat__menu {
+  right: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.bo-compat__opt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.bo-compat__text {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.bo-compat__text > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-compat__text .t-body {
+  color: var(--text-primary);
+}
+.bo-compat__cat {
+  color: var(--unbound-edit-tertiary);
+}
+
+/* 자료 다운로드 — 줄 간격 8 · 이름 칸 320 */
+/* 자료 다운로드 표 — Figma 3397:61569: 칸 이름 줄(왼쪽 48 = grip 16 · 8 · 아이콘 16 · 8) · 줄 36 · 줄 간격 8 */
+.bo-files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-files__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 48px;
+}
+.bo-files__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-files__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bo-files__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--icon-secondary);
+}
+.bo-files__kind {
+  flex: 0 1 176px; /* 넓을 땐 Figma 폭 그대로, 좁으면 줄어듭니다 */
+  min-width: 140px;
+}
+.bo-files__title {
+  flex: 0 1 300px;
+  min-width: 120px;
+}
+.bo-files__lang {
+  flex: 0 1 112px;
+  min-width: 96px;
+}
+.bo-files__rev {
+  flex: 0 1 88px;
+  min-width: 72px;
+}
+/* 파일명이 남는 폭을 쓰고 가장 먼저 줄어듭니다 */
+.bo-files__head > span:last-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.bo-files__name {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 오른쪽: 조회 통계 ---------- */
+.bo-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bo-stats dl {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+.bo-stats dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bo-stats dt {
+  color: var(--text-secondary);
+}
+.bo-stats dd {
+  margin: 0;
+  color: var(--text-primary);
+}
+.bo-stats__history {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* 변경 이력 · 미리보기 모달 */
+.bo-history {
+  display: flex;
+  flex-direction: column;
+  max-height: 360px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.bo-history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-history li:last-child {
+  border-bottom: 0;
+}
+.bo-preview-modal {
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+/* ---------- 좁은 화면 (Figma는 1920만 있음) ----------
+ * 1440 미만: 왼쪽 네비게이션 칸을 숨기고 가운데 · 미리보기 두 칸 (공개 전 점검은 공개 · 저장 때 대화상자로 알려 줍니다)
+ * 1100 미만: 미리보기를 입력 아래로 */
+@media (max-width: 1439px) {
+  .bo-edit__cols {
+    grid-template-columns: minmax(0, 1fr) 369px;
+  }
+  .bo-edit__form {
+    padding-left: 40px; /* 네비게이션 칸이 빠지면 입력 칸이 LNB에 붙지 않도록 */
+  }
+  .bo-edit__nav,
+  .bo-edit__nav + .bo-edit__vr {
+    display: none;
+  }
+}
+@media (max-width: 1099px) {
+  .bo-edit__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bo-edit__vr {
+    display: none;
+  }
+  .bo-edit__side {
+    position: static;
+    max-width: 520px;
+    padding: 0 0 48px 40px;
+  }
+  .bo-edit__form {
+    padding-bottom: 0;
+  }
+}

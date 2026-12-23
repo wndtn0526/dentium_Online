@@ -1,0 +1,290 @@
+/* 제품 목록 — content body 안쪽 48 · 40 · 48 · 0, 상태 칩 · 검색 줄 · 표는 왼쪽 40 (Figma 3364:3011) */
+.bo-list {
+  padding-right: 40px;
+}
+.bo-list__chips,
+.bo-list__search,
+.bo-list__body {
+  padding-left: 40px;
+}
+/* 제품 목록 — Figma 3364:3011
+ * content body 안쪽 48 · 간격 24 / 검색 줄 56 / 표 묶음 간격 8 — 레이아웃 간격은 Figma에서 변수 없이 쓴 값이라 px 그대로 둡니다. */
+
+.bo-list__chips,
+.bo-list__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.bo-list__chips .ds-badge {
+  min-width: 0;
+}
+
+/* 검색 줄: [제품명 또는 코드 280 · 초기화]          [정렬 · 화면설정] */
+.bo-list__search {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bo-list__query {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.bo-list__field {
+  width: 280px;
+}
+.bo-list__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 2px; /* 버튼 SM(28)을 입력칸(32) 가운데에 */
+}
+
+.bo-list__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- 메뉴 · 팝오버 자리 ---------- */
+.bo-pop-anchor {
+  position: relative;
+}
+.bo-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  min-width: 200px;
+}
+.bo-menu--end {
+  left: auto;
+  right: 0;
+}
+.bo-menu--up {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+.bo-menu__title {
+  margin: 0;
+  padding: var(--spacing-1) var(--spacing-2);
+  color: var(--text-secondary);
+}
+.bo-menu--work .bo-menu__title {
+  color: var(--text-primary);
+}
+.bo-menu--checks {
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--spacing-2);
+}
+.bo-add-token b {
+  font-weight: 700; /* Figma "추가" Bold */
+}
+.bo-field-md .ds-field__control {
+  height: var(--element-medium);
+}
+.bo-field-lg .ds-field__control {
+  height: var(--element-large);
+}
+
+/* ---------- 표 (TableHeaderCell Balanced · TableCell Spacious) ---------- */
+.bo-table-wrap {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 12px; /* r12 (변수 없음) */
+}
+.bo-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.bo-table__col {
+  width: 11.57%; /* 181 / 1564 */
+}
+.bo-table th {
+  height: 36px;
+  padding: 0 var(--spacing-3);
+  background: var(--core-background-muted);
+  color: var(--text-secondary);
+  text-align: left;
+  white-space: nowrap;
+}
+.bo-table td {
+  height: 44px;
+  padding: 0 var(--spacing-4);
+  border-top: var(--border-width) solid var(--border-default);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+.bo-table th:first-child,
+.bo-table td:first-child {
+  padding: 0 0 0 var(--spacing-3);
+}
+.bo-table tr.is-selected td {
+  background: var(--background-wash-on-web);
+}
+.bo-table .ds-checkbox {
+  gap: 0;
+}
+.bo-table__name {
+  color: inherit;
+  text-decoration: none;
+}
+.bo-table__name:hover {
+  text-decoration: underline;
+}
+.bo-table__empty {
+  padding: 40px 16px !important;
+  color: var(--text-secondary) !important;
+  text-align: center;
+}
+.bo-thumb-32 {
+  width: 32px;
+  height: 32px;
+}
+.bo-langs {
+  display: inline-flex;
+  gap: 4px;
+}
+.bo-langs .ds-token {
+  height: 20px; /* 입력 언어 토큰 20 */
+}
+.bo-langs .ds-token.is-empty {
+  color: var(--text-secondary);
+}
+.bo-table .xds-button {
+  text-decoration: none;
+}
+
+.bo-list__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bo-list__foot p {
+  margin: 0;
+}
+.bo-list__pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- 하단 플로팅 바 (3397:40605) ---------- */
+.bo-bar {
+  position: fixed;
+  left: calc(var(--bo-nav-width) + (100vw - var(--bo-nav-width)) / 2);
+  bottom: 32px; /* 화면 아래 32 */
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 12px 10px 20px; /* 10 · 12 · 10 · 20 (변수 없음) */
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: var(--core-background-surface);
+  /* 테두리는 Figma처럼 안쪽(INSIDE) — 높이 52 안에 그립니다 */
+  box-shadow: inset 0 0 0 var(--border-width) var(--border-default), var(--elevation-medium);
+  white-space: nowrap;
+}
+.bo-bar__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.bo-bar__divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-default);
+}
+.bo-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- 카테고리 변경 팝오버 (3397:57883) ---------- */
+.bo-popover {
+  position: absolute;
+  z-index: 30;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: 12px;
+  background: var(--core-background-surface);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); /* Figma 그림자 값(스타일 없음) */
+}
+.bo-move {
+  bottom: calc(100% + 16px);
+  left: 50%;
+  width: 340px;
+  transform: translateX(-50%);
+  white-space: normal;
+}
+.bo-move__head {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 12px;
+}
+.bo-move__head p {
+  margin: 0;
+}
+.bo-move__head .bo-search {
+  margin-top: var(--spacing-1);
+}
+.bo-move__list {
+  display: flex;
+  flex-direction: column;
+  max-height: 260px;
+  padding: 0 8px 8px;
+  overflow-y: auto;
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-move__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+.bo-move__row.is-child {
+  padding-left: 32px;
+}
+.bo-move__row.is-picked {
+  background: var(--core-background-muted);
+}
+.bo-move__row .bo-radio {
+  padding-block: var(--spacing-half);
+}
+.bo-move__badges {
+  display: inline-flex;
+  gap: 4px;
+}
+.bo-move__none {
+  margin: 0;
+  padding: 16px 8px;
+}
+.bo-move__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 12px 12px 16px;
+}
+.bo-move__foot p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-move__btns {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}

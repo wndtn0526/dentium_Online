@@ -1,0 +1,408 @@
+/* BO 전용 컴포넌트 — 값은 토큰, Figma에서 변수 없이 쓴 값만 px(주석) */
+
+.bo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.bo-muted {
+  color: var(--text-secondary);
+}
+
+/* ---------- Switch ---------- */
+.bo-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  cursor: pointer;
+}
+.bo-switch__label {
+  color: var(--text-secondary);
+}
+.bo-switch__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.bo-switch__track {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  width: 40px; /* Control/Switch Track — BO 40 (Figma 3509:65143) */
+  height: var(--spacing-6);
+  padding-left: var(--spacing-half);
+  border-radius: var(--radius-full);
+  background: var(--border-emphasized);
+  transition: background-color 0.15s;
+}
+.bo-switch__thumb {
+  width: var(--spacing-5);
+  height: var(--spacing-5);
+  border-radius: 50%;
+  background: var(--core-background-surface);
+  transition: transform 0.15s, width 0.15s, height 0.15s;
+}
+.bo-switch__track.is-on {
+  justify-content: flex-end;
+  padding: 0 var(--spacing-half) 0 0;
+  background: var(--core-accent);
+}
+.bo-switch__input:focus-visible + .bo-switch__track {
+  outline: 2px solid var(--core-accent);
+  outline-offset: 2px;
+}
+.bo-switch.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ---------- SegmentedControl · MD ---------- */
+.bo-seg {
+  display: inline-flex;
+  gap: var(--spacing-half);
+  height: var(--element-medium);
+  padding: var(--spacing-half);
+  border-radius: 10px; /* r10 (변수 없음) */
+  background: var(--core-background-muted);
+}
+.bo-seg__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--spacing-3);
+  border: 0;
+  border-radius: 8px; /* r8 (변수 없음) */
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.bo-seg__item.is-selected {
+  background: var(--core-background-surface);
+  color: var(--text-primary);
+  box-shadow: var(--elevation-low);
+}
+
+/* ---------- Radio / RadioListItem · sm ---------- */
+.bo-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  padding-block: var(--spacing-1);
+  cursor: pointer;
+  min-width: 0;
+}
+.bo-radio__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.bo-radio__dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--spacing-5);
+  height: var(--line-height-body);
+}
+.bo-radio__dot::before {
+  content: '';
+  box-sizing: border-box;
+  width: 18px; /* Control/Small */
+  height: 18px;
+  border: 1.5px solid var(--border-emphasized);
+  border-radius: 50%;
+  background: var(--core-background-surface);
+}
+.bo-radio__input:checked + .bo-radio__dot::before {
+  border-color: var(--core-accent);
+  background: radial-gradient(circle, var(--core-on-accent) 0 calc(var(--spacing-2) / 2), var(--core-accent) calc(var(--spacing-2) / 2 + 0.5px));
+}
+.bo-radio__input:focus-visible + .bo-radio__dot::before {
+  outline: 2px solid var(--core-accent);
+  outline-offset: 2px;
+}
+.bo-radio__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ---------- TextInput (search) ---------- */
+.bo-search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  height: var(--element-large);
+  padding: var(--spacing-1) var(--spacing-2);
+  border: var(--border-width) solid var(--border-emphasized);
+  border-radius: var(--radius-element);
+  background: var(--core-background-surface);
+  color: var(--icon-secondary);
+}
+.bo-search--md {
+  height: var(--element-medium);
+}
+.bo-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--font-size-base); /* Body Text 14/20 */
+  line-height: var(--line-height-body);
+}
+.bo-search input::placeholder {
+  color: var(--text-secondary);
+}
+.bo-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.bo-search:focus-within {
+  border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+}
+
+/* ---------- Selector + 목록 팝오버 (Select) ---------- */
+.bo-select__head {
+  display: flex;
+  flex-direction: column;
+}
+.bo-select__head p {
+  margin: 0;
+}
+.bo-select__box {
+  position: relative;
+}
+.bo-select__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  width: 100%;
+  height: var(--element-large);
+  padding: var(--spacing-1) var(--spacing-2);
+  border: var(--border-width) solid var(--border-emphasized);
+  border-radius: var(--radius-element);
+  background: var(--core-background-surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.bo-select--md .bo-select__trigger {
+  height: var(--element-medium);
+}
+.bo-select__trigger.is-placeholder {
+  color: var(--text-secondary);
+}
+.bo-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-select__icon {
+  flex: none;
+  color: var(--icon-secondary);
+  transition: transform 0.15s;
+}
+.bo-select__trigger.is-open .bo-select__icon {
+  transform: rotate(180deg);
+}
+/* state=focused — 열려 있거나 포커스 */
+.bo-select__trigger:focus,
+.bo-select__trigger.is-open {
+  border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+  outline: 0;
+}
+.ds-field__status.is-error .bo-select__trigger {
+  border-color: var(--status-error);
+  box-shadow: var(--input-ring-error);
+}
+.ds-field__status.is-error .bo-select__icon {
+  color: var(--status-error);
+}
+@media (hover: hover) {
+  /* state=hover — Input Ring/Hover */
+  .bo-select__trigger:hover:not(:focus):not(.is-open) {
+    box-shadow: var(--input-ring-hover);
+  }
+}
+.bo-select__list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  min-width: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  box-shadow: var(--elevation-medium); /* Popover · Elevation/Medium */
+}
+.bo-select__list.is-up {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+.bo-select__list .ds-dropdown-item {
+  cursor: pointer;
+}
+
+/* ---------- FileInput · dropzone ---------- */
+.bo-drop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.bo-drop__head p {
+  margin: 0;
+}
+.bo-drop__zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  width: 100%;
+  padding: var(--spacing-6) var(--spacing-4);
+  border: var(--border-width) dashed var(--border-emphasized);
+  border-radius: var(--radius-element);
+  background: var(--core-background-surface);
+  color: var(--icon-secondary);
+  cursor: pointer;
+}
+.bo-drop__zone--compact {
+  padding-block: var(--spacing-6);
+}
+.bo-drop__zone.is-over,
+.bo-drop__zone:focus-visible {
+  border-color: var(--core-accent);
+  background: var(--core-background-muted);
+  outline: 0;
+}
+
+/* ---------- Modal ---------- */
+.bo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--core-overlay);
+  backdrop-filter: blur(4px); /* Figma 배경 블러 8 */
+  overflow-y: auto;
+}
+.bo-modal__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* 간격 20 (변수 없음) */
+  max-width: 100%;
+  padding: 24px;
+  border-radius: 16px; /* r16 (변수 없음) */
+  background: var(--core-background-surface);
+  outline: 0;
+}
+.bo-modal__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bo-modal__title {
+  flex: 1;
+  margin: 0;
+  font-size: 17px; /* 텍스트 스타일 없이 Medium 17/24 */
+  line-height: 24px;
+  font-weight: 500;
+}
+.bo-modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.bo-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: var(--icon-primary);
+  cursor: pointer;
+}
+.bo-icon-btn:hover {
+  background: var(--core-overlay-hover);
+}
+
+/* ---------- 순서 바꾸기 ---------- */
+.bo-grip {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--icon-primary);
+  cursor: grab;
+  touch-action: none;
+}
+.bo-grip:focus-visible {
+  outline: 2px solid var(--core-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+[data-dragging] {
+  opacity: 0.4;
+}
+[data-drop='before'] {
+  box-shadow: inset 0 2px 0 var(--core-accent);
+}
+[data-drop='after'] {
+  box-shadow: inset 0 -2px 0 var(--core-accent);
+}
+/* 가로로 놓인 목록(사진)은 왼쪽 · 오른쪽에 표시 */
+[data-axis='x'][data-drop='before'] {
+  box-shadow: -6px 0 0 -4px var(--core-accent);
+}
+[data-axis='x'][data-drop='after'] {
+  box-shadow: 6px 0 0 -4px var(--core-accent);
+}
+
+/* ---------- Toast (BO 확인용, Figma에 없는 요소) ---------- */
+.bo-toast {
+  position: fixed;
+  left: calc(50% + 130px); /* 사이드 메뉴(260)를 뺀 본문 가운데 */
+  bottom: 100px;
+  z-index: 60;
+  transform: translateX(-50%);
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-element);
+  background: var(--core-accent);
+  color: var(--core-on-accent);
+  box-shadow: var(--elevation-medium);
+  animation: bo-toast-in 0.2s ease-out;
+}
+@keyframes bo-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+/* ---------- 목록 아래 [Pagination · 8 · N개씩 보기] ---------- */
+.bo-pager {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* 변수 없음 */
+}

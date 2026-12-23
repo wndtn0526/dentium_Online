@@ -1,0 +1,308 @@
+/* ==========================================================================
+   덴티움 일본법인 BO — Figma "[BO] 일본법인"(3287:62741)
+   BO 프레임은 디자인 시스템 컬렉션 모드를 Typography · Spacing = "Pad · Mobile", Size = "BO · Pad · Mobile" 로 씁니다.
+   메인 사이트 tokens.css는 이 값을 1023px 이하에서만 쓰므로, BO에서는 화면 폭과 상관없이 항상 이 모드로 둡니다.
+   ========================================================================== */
+:root {
+  --spacing-1: 4px;
+  --spacing-1-half: 6px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+
+  --element-small: 28px;
+  --element-medium: 32px;
+  --element-large: 36px;
+
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 17px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 29px;
+  --font-size-4xl: 35px;
+  --line-height-h6: 16px;
+  --line-height-body: 20px;
+  --line-height-large: 24px;
+  --line-height-h2: 28px;
+  --line-height-h1: 32px;
+  --line-height-display3: 36px;
+  --line-height-display2: 44px;
+
+  --bo-nav-width: 260px; /* SideNav 260 */
+  --bo-page-pad: 48px; /* content body 안쪽 48 (변수 없음) */
+  --core-row-hover: #f9f9f9; /* Core/Row Hover — 브라이트몰 Library 변수(tokens.css에 아직 없어 값만 옮김) */
+}
+
+body {
+  background: var(--core-background-surface);
+}
+
+/* 텍스트 스타일 "Label Text"는 Pretendard Medium(500) */
+.t-label {
+  font-weight: 500;
+}
+
+/* ---------- 앱 틀 ---------- */
+.bo-app {
+  min-height: 100vh;
+}
+/* ---------- LNB — Figma 3529:9144 ---------- */
+.bo-nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: var(--bo-nav-width);
+  background: var(--core-background-surface);
+  box-shadow: inset calc(-1 * var(--border-width)) 0 0 var(--border-default); /* 오른쪽 선 — Figma 안쪽 선이라 폭 260 안에서 */
+}
+/* 회사 — 84 · 안쪽 24/24/20/24 · 간격 12 (변수 없음) */
+.bo-nav__company {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 24px 20px;
+  color: var(--text-primary);
+}
+/* 회사 로고 40 — Primary/300, 모서리 13 + Corner smoothing 0.6(변수 없음). CSS에 corner smoothing이 없어 Figma 방식으로 계산한 경로로 자릅니다.
+ * 안의 icon/building 22 — 선 Surface/Card */
+.bo-nav__logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--primary-300);
+  color: var(--surface-card);
+  clip-path: path('M20 0c6.5271 0 9.7906 0 12.3354 1.1453a13 13 0 0 1 6.5193 6.5193c1.1453 2.5448 1.1453 5.8083 1.1453 12.3354L40 20c0 6.5271 0 9.7906 -1.1453 12.3354a13 13 0 0 1 -6.5193 6.5193c-2.5448 1.1453 -5.8083 1.1453 -12.3354 1.1453L20 40c-6.5271 0 -9.7906 0 -12.3354 -1.1453a13 13 0 0 1 -6.5193 -6.5193c-1.1453 -2.5448 -1.1453 -5.8083 -1.1453 -12.3354L0 20c0 -6.5271 0 -9.7906 1.1453 -12.3354a13 13 0 0 1 6.5193 -6.5193c2.5448 -1.1453 5.8083 -1.1453 12.3354 -1.1453Z');
+}
+/* 내 메뉴 — 안쪽 0/16/16/16 · 간격 4 · 아래 Border/Default */
+.bo-nav__mine {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 16px 16px;
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-default); /* 아래 선 — Figma 안쪽 선(높이 84 안) */
+}
+/* 메뉴 — 안쪽 16 · 간격 4, 남는 높이를 채우고 넘치면 스크롤 */
+.bo-nav__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  margin: 0;
+  padding: 16px;
+  overflow-y: auto;
+  list-style: none;
+}
+.bo-nav__list > li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/* 하위 메뉴 — 왼쪽 16, 목록은 왼쪽 선(Border/Default 1, Figma 안쪽 선) + 왼쪽 8 */
+.bo-nav__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 0 16px;
+  padding: 0 0 0 8px;
+  box-shadow: inset var(--border-width) 0 0 var(--border-default);
+  list-style: none;
+}
+/* 하단 — 48 · 안쪽 8/16 · 위 Border/Default */
+.bo-nav__foot {
+  flex: none;
+  padding: 8px 16px;
+  box-shadow: inset 0 var(--border-width) 0 var(--border-default); /* 위 선 — Figma 안쪽 선(높이 48 안) */
+}
+
+/* .SideNavItem md — LNB 인스턴스는 라벨 Label Text · Text/Secondary, 아이콘 Icon/Small 16 · Text/Secondary.
+ * 지금 메뉴(Selected)는 라벨 H4 · Text/Primary, 아이콘 Text/Primary.
+ * SideNav.css가 bo.css 뒤에 들어오므로 .bo-nav를 붙여 우선순위를 올립니다. */
+.bo-nav .bo-lnb__item {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.bo-nav .bo-lnb__item.is-selected {
+  color: var(--text-primary);
+}
+.bo-lnb__item > .ds-icon {
+  flex: none;
+}
+/* 묶음 펼침 표시 — 16 칸 안에 20 chevron(Figma "Expand"), 선 Text/Secondary */
+.bo-lnb__item .ds-snav__end {
+  color: var(--text-secondary);
+}
+.bo-nav__expand {
+  display: block;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+}
+.bo-nav__expand .ds-icon {
+  display: block;
+}
+/* 내 프로필 — 안쪽 왼쪽 6 · 간격 6 (Avatar Tiny 20) */
+.bo-nav .bo-lnb__item--profile {
+  gap: 6px;
+  padding-left: 6px;
+}
+/* Avatar · Tiny · Image — 20 스쿼클: 모서리 6 + Corner smoothing 0.6 (변수 없음) */
+.bo-avatar-tiny {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.bo-avatar-tiny img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: path('M10.4 0c3.3603 0 5.0405 0 6.324 0.654a6 6 0 0 1 2.6221 2.6221c0.654 1.2835 0.654 2.9637 0.654 6.324L20 10.4c0 3.3603 0 5.0405 -0.654 6.324a6 6 0 0 1 -2.6221 2.6221c-1.2835 0.654 -2.9637 0.654 -6.324 0.654L9.6 20c-3.3603 0 -5.0405 0 -6.324 -0.654a6 6 0 0 1 -2.6221 -2.6221c-0.654 -1.2835 -0.654 -2.9637 -0.654 -6.324L0 9.6c0 -3.3603 0 -5.0405 0.654 -6.324a6 6 0 0 1 2.6221 -2.6221c1.2835 -0.654 2.9637 -0.654 6.324 -0.654Z');
+}
+
+.bo-main {
+  min-width: 0;
+  margin-left: var(--bo-nav-width);
+}
+.bo-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* content body 간격 24 */
+  padding: var(--bo-page-pad);
+}
+
+/* 제품 관리 화면 — Figma 3441:33228: content body 왼쪽 0(LNB에 바로 붙음) · 오른쪽 40(편집 48).
+ * 머리와 본문 칸은 안쪽 왼쪽 40, 머리 Divider는 LNB 끝부터 이어집니다. */
+.bo-page--flush {
+  padding-left: 0;
+}
+.bo-page--flush .bo-head {
+  padding-left: 40px;
+}
+
+/* ---------- 페이지 머리: [브레드크럼 · 제목] · 간격 24 · Divider (Figma Frame 36 · Frame 80) ---------- */
+.bo-top {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* 변수 없음 */
+}
+.bo-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-head__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+}
+.bo-head__title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+}
+.bo-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* 제품 관리: 제목이 곧 탭 — 간격 16, 다른 화면 제목은 Text/Disabled (hover 베리언트 없음) */
+.bo-head__titles {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.bo-head__title--other {
+  color: var(--text-disabled);
+  text-decoration: none;
+}
+
+/* 버튼 아이콘 칸 — BO 버튼은 Icon/Small 16 프레임(라벨이 x 36에서 시작). 공용 Button.css는 20 칸이라 아이콘 크기에 맞춥니다 */
+.xds-button__icon:has(> .ds-icon) {
+  width: auto;
+  height: auto;
+}
+
+/* DropdownMenuItem 호버 — 베리언트가 Rest · Highlighted · Disabled뿐이라 마우스를 올린 항목이 Highlighted가 됩니다.
+ * 지금 값이라 강조된 항목은 다른 항목에 마우스가 올라가 있는 동안 Rest로 돌아가, 강조는 늘 하나만 보입니다.
+ * 셀렉트 목록(.bo-select__list)은 키보드와 함께 스크립트로 강조를 옮깁니다. */
+@media (hover: hover) {
+  .ds-dropdown:not(.bo-select__list) .ds-dropdown-item:not(:disabled):hover {
+    background: var(--core-background-muted);
+  }
+  .ds-dropdown:not(.bo-select__list):has(.ds-dropdown-item:not(:disabled):hover) .ds-dropdown-item.is-highlighted:not(:hover) {
+    background: none;
+  }
+}
+
+/* 입력칸 글자는 Body Text(14/20) — Field.css의 `font: inherit`가 .t-body를 덮어 16px로 커지던 것을 되돌립니다.
+ * bo.css가 Field.css보다 먼저 들어오므로 body를 붙여 우선순위를 올립니다. */
+body .ds-field__control {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+}
+
+/* 입력칸은 마우스로 눌러도 늘 focused 모양(Core/Accent 테두리 + Input Ring/Focus 안쪽 3) */
+.ds-field__control:focus {
+  border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+}
+.ds-field__status.is-error .ds-field__control:focus {
+  border-color: var(--status-error);
+}
+
+/* 버튼 글자 뒤에 붙는 chevron — Button 간격 Spacing/2 */
+.xds-button__label:has(> .ds-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+/* ---------- 공용: 섹션 제목 ---------- */
+.bo-sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bo-sec-head h2,
+.bo-sec-head p {
+  margin: 0;
+}
+.bo-sec-head__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+/* ---------- 플레이스홀더(아직 Figma가 없는 메뉴) ---------- */
+.bo-empty {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 320px;
+  border: var(--border-width) dashed var(--border-emphasized);
+  border-radius: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.bo-empty p {
+  margin: 0;
+}
