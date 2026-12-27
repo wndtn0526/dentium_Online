@@ -86,7 +86,7 @@ export function PickFinder({
             <>
               <h3 className="bo-find__title t-h3">
                 <span>{query ? `‘${q.trim()}’ 검색 결과` : categoryPath(cats, sel!)}</span>
-                <Badge tone="gray">{found.length}개</Badge>
+                <Badge tone="info">{found.length}개</Badge>
               </h3>
               <ul className="bo-find__rows">
                 {found.map((x) => {

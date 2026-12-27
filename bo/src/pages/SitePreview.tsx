@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Button } from '../../../src/components/ui/Button';
 import { DropdownMenu, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
-import { fileKinds, LANGS, langLabel, type Category, type Lang, type Product } from '../data';
+import { axisName, fileKinds, LANGS, langLabel, specLeaves, type Category, type Lang, type Product, type SpecNode, type SpecSheet } from '../data';
 import { toast } from '../store';
 import { BoIcon } from '../ui/BoIcon';
 import { SegmentedControl, useDismiss } from '../ui/controls';
@@ -110,7 +110,7 @@ export function SitePreview({
               </div>
             ))}
           </section>
-          {product.specRows.length > 0 && <SpecMatrix product={product} />}
+          {product.specSheet.cols.length > 0 && product.specSheet.rows.length > 0 && <SheetTable sheet={product.specSheet} />}
           {compat.length > 0 && (
             <section className="bo-pv__sec" aria-label="호환 부품">
               <h3 className="t-h2">호환 부품</h3>
@@ -136,7 +136,10 @@ export function SitePreview({
               <div className="bo-pv__files">
                 {product.files.map((f) => (
                   <div key={f.id} className="bo-pv__box bo-pv__file">
-                    <span className="t-supporting">{fileKinds.find((k) => k.value === f.kind)?.label ?? f.title}</span>
+                    <span className="bo-pv__file-name t-supporting">
+                      <BoIcon name="file-text" size={16} />
+                      {fileKinds.find((k) => k.value === f.kind)?.label ?? f.title}
+                    </span>
                     <span className="t-supporting bo-pv__sub">PDF</span>
                   </div>
                 ))}
@@ -159,7 +162,7 @@ function ListCard({ product, category, oneLine }: { product: Product; category: 
       <p className="t-body bo-pv__muted">{category}</p>
       <p className="t-large bo-pv__title">{product.name || '제품명'}</p>
       <p className="t-body bo-pv__muted">{oneLine || '한 줄 소개'}</p>
-      <p className="t-supporting bo-pv__muted">品番 {product.code || product.specRows[0]?.code || '-'}</p>
+      <p className="t-supporting bo-pv__muted">品番 {product.code || specLeaves(product.specTree, product.specAxes.length)[0]?.code || '-'}</p>
       <Button variant="secondary" size="md" className="bo-pv__add" icon={<BoIcon name="plus" size={16} />} onClick={demo}>
         문의 리스트에 담기
       </Button>
@@ -172,10 +175,15 @@ function DetailCard({ product, category, oneLine, features }: { product: Product
   const [photo, setPhoto] = useState(0);
   const [qty, setQty] = useState(1);
   const axes = product.specAxes;
-  const options = useMemo(() => axes.map((_, i) => [...new Set(product.specRows.map((r) => r.values[i]?.trim()).filter(Boolean))] as string[]), [axes, product.specRows]);
   const [picked, setPicked] = useState<string[]>([]);
-  const sel = axes.map((_, i) => (picked[i] && options[i].includes(picked[i]) ? picked[i] : options[i][0] ?? ''));
-  const row = product.specRows.find((r) => axes.every((_, i) => (r.values[i]?.trim() ?? '') === sel[i]));
+  // 위 단계에서 고른 값의 하위만 보여 줍니다. 고른 값이 없어졌으면 첫 값
+  const steps: { name: string; options: SpecNode[]; sel?: SpecNode }[] = [];
+  for (let i = 0, nodes = product.specTree; i < axes.length && nodes.length; i++) {
+    const sel = nodes.find((n) => n.name === picked[i]) ?? nodes[0];
+    steps.push({ name: axisName(axes, i), options: nodes, sel });
+    nodes = sel.children;
+  }
+  const leaf = steps.length === axes.length ? steps.at(-1)?.sel : undefined;
   const main = product.photos[Math.min(photo, product.photos.length - 1)];
 
   return (
@@ -203,43 +211,32 @@ function DetailCard({ product, category, oneLine, features }: { product: Product
         </span>
       )}
       <p className="bo-pv__price t-body">가격은 문의하시면 메일로 안내드립니다</p>
-      {product.specRows.length > 0 &&
-        axes.map((a, i) => (
-          <div key={`${a}-${i}`} className="bo-pv__opt">
-            <p className="t-supporting">{a}</p>
-            <span className="bo-pv__opt-list">
-              {options[i].map((o) => (
-                <Button
-                  key={o}
-                  variant={o === sel[i] ? 'primary' : 'secondary'}
-                  size="sm"
-                  aria-pressed={o === sel[i]}
-                  onClick={() => {
-                    const next = [...sel];
-                    next[i] = o;
-                    setPicked(next);
-                  }}
-                >
-                  {o}
-                </Button>
-              ))}
-            </span>
-          </div>
-        ))}
-      {product.specRows.length > 0 && (
+      {steps.map((s, i) => (
+        <div key={i} className="bo-pv__opt">
+          <p className="t-supporting">{s.name}</p>
+          <span className="bo-pv__opt-list">
+            {s.options.map((o) => (
+              <Button key={o.id} variant={o === s.sel ? 'primary' : 'secondary'} size="sm" aria-pressed={o === s.sel} onClick={() => setPicked([...steps.map((x) => x.sel?.name ?? '').slice(0, i), o.name, ...picked.slice(i + 1)])}>
+                {o.name}
+              </Button>
+            ))}
+          </span>
+        </div>
+      ))}
+      {steps.length > 0 && (
         <>
           <p className="t-supporting bo-muted">선택한 규격</p>
           <div className="bo-pv__picked">
             <span className="bo-pv__picked-text">
               <span className="bo-pv__combo t-supporting">
-                {sel.filter(Boolean).map((v, i) => (
+                {steps.map((s, i) => (
                   <span key={i} className="bo-pv__combo-part">
                     {i > 0 && <BoIcon name="x" size={16} />}
-                    {v}
+                    {s.sel?.name}
                   </span>
                 ))}
               </span>
-              <span className="t-supporting bo-pv__sub">品番 {row?.code || '없는 조합'}</span>
+              <span className="t-supporting bo-pv__sub">品番 {leaf?.code || '-'}</span>
             </span>
             <span className="bo-pv__qty">
               <button type="button" aria-label="수량 빼기" disabled={qty <= 1} onClick={() => setQty((q) => Math.max(1, q - 1))}>
@@ -269,34 +266,34 @@ function DetailCard({ product, category, oneLine, features }: { product: Product
 
 /**
  * 규격표 — Figma 3414:17912 Frame 133: 제목 · 16 · 표(Border/Default · r12)
- *  칸: 품번 · 규격 항목들(같은 폭) — 머리 TableHeaderCell(Core/Row Hover) · 줄 TableCell 36(마지막 줄 빼고 아래 선)
+ *  제품 편집 '규격 표' 탭의 표 그대로 — 칸은 같은 폭(76보다 좁아지면 가로 스크롤), 머리 TableHeaderCell(Core/Row Hover) · 줄 TableCell 36(마지막 줄 빼고 아래 선)
  */
-function SpecMatrix({ product }: { product: Product }) {
-  const axes = product.specAxes;
+function SheetTable({ sheet }: { sheet: SpecSheet }) {
   return (
     <section className="bo-pv__sec" aria-label="규격표">
       <h3 className="t-h2">규격표</h3>
       <div className="bo-pv__table-wrap">
-        <table className="bo-pv__table">
+        <table className="bo-pv__table" style={{ minWidth: (sheet.cols.length + 1) * 76 }}>
           <thead>
             <tr>
               <th className="t-label" scope="col">
-                품번
+                {sheet.head || '-'}
               </th>
-              {axes.map((a, i) => (
-                <th key={i} className="t-label" scope="col">
-                  {a || '-'}
+              {sheet.cols.map((c) => (
+                <th key={c.id} className="t-label" scope="col">
+                  {c.name || '-'}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {product.specRows.map((r) => (
+            {sheet.rows.map((r) => (
               <tr key={r.id}>
-                <td className="t-label">{r.code || '-'}</td>
-                {axes.map((_, i) => (
-                  <td key={i} className="t-label">
-                    {r.values[i]?.trim() || '-'}
+                <td className="t-label">{r.name || '-'}</td>
+                {(r.kind === 'merged' ? r.cells.slice(0, 1) : r.cells).map((c, i) => (
+                  <td key={i} className="t-label" colSpan={r.kind === 'merged' ? sheet.cols.length : undefined}>
+                    {r.kind === 'color' && <i className="bo-pv__dot" style={{ background: c.color ?? '#e5e5e5' }} aria-hidden />}
+                    {c.text.trim() || '-'}
                   </td>
                 ))}
               </tr>

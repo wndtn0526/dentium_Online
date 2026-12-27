@@ -98,6 +98,17 @@
   flex: none;
 }
 
+/* 탭 내용 — 간격 8 (자료 다운로드 16) */
+.bo-edit__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.bo-edit__panel--files {
+  gap: 16px;
+}
+
 /* ---------- 가운데: 입력 (모든 줄 간격 24) ---------- */
 .bo-edit__form {
   display: flex;
@@ -165,15 +176,6 @@
 }
 .bo-tags__menu {
   right: 0;
-}
-.bo-token-x {
-  display: inline-flex;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: none;
-  color: inherit;
-  cursor: pointer;
 }
 
 /* 썸네일 — 120 · 간격 8 · 삭제 버튼(Remove 28 · r10 · #000 50%) */
@@ -310,73 +312,6 @@
   border-radius: var(--radius-element);
 }
 
-/* 규격 항목 — Token MD · 항목 추가 Ghost SM */
-.bo-axes {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: var(--element-small);
-}
-.bo-axes > .t-label {
-  flex: none;
-  color: var(--text-primary);
-}
-.bo-axes__list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.bo-axes__input.ds-field__control {
-  width: 120px;
-  height: var(--element-small);
-}
-
-/* 규격 표 — Border/Default · r12 · 머리 칸 36(Core/Row Hover, 칸 24 | 1fr씩 | 24 · 안쪽 12) · 줄 안쪽 6/8 · 간격 8 */
-.bo-spec {
-  overflow: hidden;
-  border-radius: var(--radius-container);
-  box-shadow: 0 0 0 var(--border-width) var(--border-default); /* Figma 바깥쪽 선 */
-}
-.bo-spec__head,
-.bo-spec__row {
-  display: grid;
-  align-items: center;
-  gap: 8px;
-  padding: 0 8px;
-}
-.bo-spec__head {
-  gap: 0;
-  height: 36px;
-  padding: 0;
-  background: var(--core-row-hover);
-  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-default); /* 아래 선 — 줄 36 안쪽 */
-  color: var(--text-secondary);
-}
-.bo-spec__head .t-label {
-  padding: 0 12px;
-}
-/* 줄 49 = 6 · 칸 36 · 6 · 아래 선 1 (마지막 줄 48) */
-.bo-spec__row {
-  padding-block: 6px;
-  background: var(--core-background-surface);
-}
-.bo-spec__row:not(:last-child) {
-  border-bottom: var(--border-width) solid var(--border-default);
-}
-.bo-spec__row .ds-field__control {
-  height: var(--element-large);
-  min-width: 0;
-}
-.bo-spec__row .bo-icon-btn {
-  justify-self: center;
-}
-.bo-spec__empty {
-  margin: 0;
-  padding: 16px;
-  text-align: center;
-}
-
 /* 호환 부품 — 검색 · 줄(안쪽 8 · r8 · Border/Default) 간격 8 */
 .bo-compat {
   display: flex;
@@ -409,9 +344,9 @@
   color: var(--text-primary);
 }
 
-/* 자료 다운로드 — 줄 간격 8 · 이름 칸 320 */
-/* 자료 다운로드 표 — Figma 3397:61569: 칸 이름 줄(왼쪽 48 = grip 16 · 8 · 아이콘 16 · 8) · 줄 36 · 줄 간격 8 */
+/* 자료 다운로드 표 — Figma 3776:119140: 칸 이름 줄(왼쪽 48 = grip 16 · 8 · 아이콘 16 · 8) · 줄 36 · 줄 간격 8 */
 .bo-files {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -445,22 +380,22 @@
   color: var(--icon-secondary);
 }
 .bo-files__kind {
-  flex: 0 1 176px; /* 넓을 땐 Figma 폭 그대로, 좁으면 줄어듭니다 */
-  min-width: 140px;
+  flex: 0 1 140px; /* 넓을 땐 Figma 폭 그대로, 좁으면 줄어듭니다 */
+  min-width: 120px;
 }
 .bo-files__title {
-  flex: 0 1 300px;
+  flex: 0 1 240px;
   min-width: 120px;
 }
 .bo-files__lang {
-  flex: 0 1 112px;
-  min-width: 96px;
+  flex: 0 1 120px;
+  min-width: 88px;
 }
 .bo-files__rev {
-  flex: 0 1 88px;
-  min-width: 72px;
+  flex: 0 1 64px;
+  min-width: 56px;
 }
-/* 파일명이 남는 폭을 쓰고 가장 먼저 줄어듭니다 */
+/* 파일명이 남는 폭을 씁니다 */
 .bo-files__head > span:last-child {
   flex: 1 1 0;
   min-width: 0;
@@ -472,6 +407,34 @@
   color: var(--text-secondary);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* 좁은 창 — 파일명은 입력칸 아래 줄로 (Figma에 없는 폭) */
+@container (max-width: 780px) {
+  .bo-files__main {
+    flex-wrap: wrap;
+  }
+  .bo-files__kind {
+    flex-basis: 120px;
+  }
+  .bo-files__title {
+    flex: 1 1 120px;
+  }
+  .bo-files__lang {
+    flex-basis: 88px;
+  }
+  .bo-files__rev {
+    flex-basis: 56px;
+  }
+  .bo-files__name {
+    flex: 1 0 100%;
+    padding-left: 48px;
+  }
+  .bo-files__head {
+    padding-right: 32px;
+  }
+  .bo-files__head > span:last-child {
+    display: none;
+  }
 }
 
 /* ---------- 오른쪽: 조회 통계 ---------- */

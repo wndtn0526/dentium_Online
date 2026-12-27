@@ -104,9 +104,24 @@ const valueOn = (m: Metric, n: number) => {
   return Math.round(m.prev[6 - (ago % 7)] * (0.86 + ((n * 37) % 23) / 100));
 };
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+/** 조회 기간 — end: 마지막 날, days: 날 수. 비교 대상은 바로 앞 같은 길이의 기간 */
+type Period = { end: number; days: number; cur: string; prev: string };
+const daysOf = (m: Metric, last: number, days: number) => Array.from({ length: days }, (_, i) => valueOn(m, last - days + 1 + i));
+const totalOf = (m: Metric, { end, days }: Period) => ({ cur: sum(daysOf(m, end, days)), prev: sum(daysOf(m, end - days, days)) });
+const isLastWeek = ({ end, days }: Period) => end === LAST && days === 7;
+/** 제품 순위 — 최근 7일은 표 그대로, 다른 기간은 지표의 기간 합계 비율로 늘리거나 줄인 목업(제품마다 조금씩 다르게) */
+const rowsIn = (m: Metric, rows: TopRow[], period: Period): TopRow[] => {
+  if (isLastWeek(period)) return rows;
+  const t = totalOf(m, period);
+  const [c, p] = [sum(m.cur), sum(m.prev)];
+  return rows
+    .map((r, i) => ({ id: r.id, cur: Math.round((r.cur * t.cur * (1 + (((i * 7) % 5) - 2) / 60)) / c), prev: Math.round((r.prev * t.prev * (1 + (((i * 5) % 7) - 3) / 60)) / p) }))
+    .sort((a, b) => b.cur - a.cur);
+};
 const fmt = (n: number) => n.toLocaleString('ko-KR');
 /** 증감 — 견적 문의는 건수 차이, 나머지는 % (같으면 0건 · 0%) */
 const deltaText = (m: Metric, cur: number, prev: number) => {
+  if (m.delta === 'pct' && !prev) return cur ? '-' : '0%';
   const d = m.delta === 'count' ? cur - prev : Math.round(((cur - prev) / prev) * 100);
   return `${d > 0 ? '+' : ''}${d}${m.delta === 'count' ? m.unit : '%'}`;
 };
@@ -156,7 +171,7 @@ const TOP_QUOTES: TopRow[] = [
   { id: 'membrane-soft', cur: 1, prev: 1 },
 ];
 const TOP_PAGE = 6;
-/** 방문 표에 보이는 날 수 — 처음 7일, "더 보기"로 14일 */
+/** 방문 표에 처음 보이는 날 수 — "더 보기"로 최근 7일은 14일, 나머지는 고른 기간 전체 */
 const DAY_PAGE = 7;
 const DAY_ALL = 14;
 /** 지표 카드마다 아래에 나오는 표 — rows가 있으면 제품 순위, 없으면(방문) 날짜별. more: 마지막 칸 제목이 "더 보기"인지(아니면 "증감") */
@@ -299,14 +314,13 @@ function StatsMain() {
   const [metricId, setMetricId] = useState<MetricId>('visit');
   const metric = METRICS.find((m) => m.id === metricId) ?? METRICS[0];
 
-  // 그래프 기간 — 최근 7일 · 30일. 조회 기간을 시작일 · 종료일까지 고르면 그 기간이 먼저입니다.
+  // 조회 기간 — 최근 7일 · 30일. 시작일 · 종료일까지 고르면 그 기간이 먼저입니다. 카드 · 그래프 · 표가 모두 따릅니다(Figma 3699:138239 · 138501 · 138240).
   const [span, setSpan] = useState<(typeof SPANS)[number]['value']>('7');
   const [range, setRange] = useState(NO_RANGE);
   const picked = !!range.from && !!range.to;
   const end = picked ? dayNo(range.to) : LAST;
   const days = picked ? end - dayNo(range.from) + 1 : Number(span);
-  const serie = (last: number) => Array.from({ length: days }, (_, i) => valueOn(metric, last - days + 1 + i));
-  const names = { cur: picked ? '선택 기간' : `최근 ${span}일`, prev: picked ? '이전 기간' : `이전 ${span}일` };
+  const period: Period = { end, days, cur: picked ? '선택 기간' : `최근 ${span}일`, prev: picked ? '이전 선택 기간' : `이전 ${span}일` };
   const pickRange = (v: DateRangeValue) => {
     if (v.from && v.to && dayNo(v.from) > LAST) {
       setRange(NO_RANGE);
@@ -316,23 +330,26 @@ function StatsMain() {
   };
   return (
     <>
-      <div className="bo-dash__kpis" role="group" aria-label="최근 7일 지표 — 고르면 아래 그래프와 표가 바뀝니다">
-        {METRICS.map((m) => (
-          <button key={m.id} type="button" className={`bo-kpi ${m.id === metricId ? 'is-selected' : ''}`} aria-pressed={m.id === metricId} onClick={() => setMetricId(m.id)}>
-            <span className="bo-kpi__label t-body">{m.label}</span>
-            <span className="bo-kpi__value t-h1">
-              {fmt(sum(m.cur))}
-              {m.unit}
-            </span>
-            <span className="bo-kpi__compare t-body">
-              <span className="bo-kpi__prev">
-                이전 7일 {fmt(sum(m.prev))}
+      <div className="bo-dash__kpis" role="group" aria-label={`${period.cur} 지표 — 고르면 아래 그래프와 표가 바뀝니다`}>
+        {METRICS.map((m) => {
+          const t = totalOf(m, period);
+          return (
+            <button key={m.id} type="button" className={`bo-kpi ${m.id === metricId ? 'is-selected' : ''}`} aria-pressed={m.id === metricId} onClick={() => setMetricId(m.id)}>
+              <span className="bo-kpi__label t-body">{m.label}</span>
+              <span className="bo-kpi__value t-h1">
+                {fmt(t.cur)}
                 {m.unit}
               </span>
-              <span>{deltaText(m, sum(m.cur), sum(m.prev))}</span>
-            </span>
-          </button>
-        ))}
+              <span className="bo-kpi__compare t-body">
+                <span className="bo-kpi__prev">
+                  {period.prev}
+                  {!picked && ` ${fmt(t.prev)}${m.unit}`}
+                </span>
+                <span>{deltaText(m, t.cur, t.prev)}</span>
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       <section className="bo-dash__block bo-dash__chart-block" aria-labelledby="dash-chart">
@@ -344,16 +361,16 @@ function StatsMain() {
             <div className="bo-chart__legend t-body" aria-hidden>
               <span className="bo-chart__key">
                 <LegendLine />
-                {names.cur}
+                {period.cur}
               </span>
               <span className="bo-chart__key">
                 <LegendLine dashed />
-                {names.prev}
+                {period.prev}
               </span>
             </div>
             <DateInput size="md" className="bo-chart__period" value={range} onChange={pickRange} placeholder="조회 기간을 선택해 주세요" />
             <SegmentedControl
-              label="그래프 기간"
+              label="조회 기간"
               options={SPANS}
               value={picked ? '' : span}
               onChange={(v) => {
@@ -363,17 +380,20 @@ function StatsMain() {
             />
           </div>
         </div>
-        <LineChart metric={metric} end={end} cur={serie(end)} prev={serie(end - days)} names={names} />
+        <LineChart metric={metric} end={end} cur={daysOf(metric, end, days)} prev={daysOf(metric, end - days, days)} names={period} />
       </section>
 
-      <StatsTable key={metric.id} metric={metric} />
+      <StatsTable key={`${metric.id}-${end}-${days}`} metric={metric} period={period} />
     </>
   );
 }
 
-/** 고른 지표의 표 — 방문은 날짜별(7일 전 같은 요일과 비교), 나머지는 제품 순위(최근 7일 · 이전 7일 비교) */
-function StatsTable({ metric }: { metric: Metric }) {
-  const { title, count, more, rows } = STATS_TABLES[metric.id];
+/** 고른 지표의 표 — 방문은 날짜별(앞 기간의 같은 차례 날과 비교), 나머지는 제품 순위. 조회 기간을 따릅니다 */
+function StatsTable({ metric, period }: { metric: Metric; period: Period }) {
+  const { title, count, more, rows: weekRows } = STATS_TABLES[metric.id];
+  const rows = weekRows && rowsIn(metric, weekRows, period);
+  const { end, days } = period;
+  const dayAll = isLastWeek(period) ? DAY_ALL : days;
   const [all, setAll] = useState(false);
   const products = useStore((s) => s.products);
   const categories = useStore((s) => s.categories);
@@ -383,7 +403,11 @@ function StatsTable({ metric }: { metric: Metric }) {
       className="bo-feed__more t-h4"
       aria-expanded={all}
       aria-controls="dash-top-list"
-      onClick={() => (rows && rows.length <= TOP_PAGE ? toast('최근 7일 순위는 여기까지예요') : setAll((v) => !v))}
+      onClick={() => {
+        if (rows && rows.length <= TOP_PAGE) toast(`${period.cur} 순위는 여기까지예요`);
+        else if (!rows && dayAll <= DAY_PAGE) toast(`${period.cur} 방문은 여기까지예요`);
+        else setAll((v) => !v);
+      }}
     >
       {all ? '접기' : '더 보기'}
     </button>
@@ -391,7 +415,7 @@ function StatsTable({ metric }: { metric: Metric }) {
   const nums = (cur: number, prev: number) =>
     [
       { label: count, value: `${fmt(cur)}${metric.unit}` },
-      { label: '이전 7일', value: `${fmt(prev)}${metric.unit}`, prev: true },
+      { label: period.prev, value: `${fmt(prev)}${metric.unit}`, prev: true },
       { label: '증감', value: deltaText(metric, cur, prev) },
     ].map((c) => (
       <span key={c.label} className={`bo-top-row__num ${c.prev ? 'bo-top-row__num--prev' : ''}`.trim()} aria-label={`${c.label} ${c.value}`}>
@@ -404,15 +428,15 @@ function StatsTable({ metric }: { metric: Metric }) {
         {rows ? <h2 className="bo-top-row__product t-h4">{title}</h2> : <span className="bo-top-row__date">{title}</span>}
         {rows && <span className="bo-top-row__cat">카테고리</span>}
         <span className="bo-top-row__num">{count}</span>
-        <span className="bo-top-row__num">이전 7일</span>
+        <span className="bo-top-row__num">{period.prev}</span>
         <span className="bo-top-row__num">{more ? moreButton : '증감'}</span>
       </div>
       <ol id="dash-top-list" className="bo-feed__list">
         {!rows &&
-          Array.from({ length: all ? DAY_ALL : DAY_PAGE }, (_, i) => LAST - i).map((n) => (
+          Array.from({ length: all ? dayAll : Math.min(DAY_PAGE, days) }, (_, i) => end - i).map((n) => (
             <li key={n} className="bo-top-row bo-top-row--day t-body">
               <span className="bo-top-row__date">{dayLabel(n)}</span>
-              {nums(valueOn(metric, n), valueOn(metric, n - 7))}
+              {nums(valueOn(metric, n), valueOn(metric, n - days))}
             </li>
           ))}
         {(all ? rows : rows?.slice(0, TOP_PAGE))?.map((t, i) => {

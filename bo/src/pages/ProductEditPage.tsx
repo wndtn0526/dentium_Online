@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Badge } from '../../../src/components/ui/Badge';
 import { Breadcrumbs } from '../../../src/components/ui/Breadcrumbs';
 import { Button } from '../../../src/components/ui/Button';
@@ -6,14 +6,16 @@ import { Divider } from '../../../src/components/ui/Divider';
 import { DropdownMenu, DropdownMenuDivider, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { FieldLabel, TextAreaField, TextField } from '../../../src/components/ui/Field';
 import { SideNavItem } from '../../../src/components/ui/SideNav';
+import { Tabs } from '../../../src/components/ui/Tabs';
 import { Thumbnail } from '../../../src/components/ui/Thumbnail';
-import { Token } from '../../../src/components/ui/Token';
-import { categoryPath, LANGS, langLabel, STATUSES, statusLabel, fileKinds, uid, vendors, type Attachment, type Intro, type Lang, type Product, type Status } from '../data';
+import { categoryPath, LANGS, langLabel, STATUSES, statusLabel, fileKinds, specLeaves, uid, vendors, type Attachment, type Intro, type Lang, type Product, type Status } from '../data';
 import { href } from '../router';
 import { moveProducts, setStatus, toast, updateProduct, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
 import { DropZone, Grip, Modal, SearchInput, SegmentedControl, Select, useDismiss, useReorder, ListThumb } from '../ui/controls';
 import { SitePreview } from './SitePreview';
+import { SpecEditor, type OpenState } from './SpecEditor';
+import { SpecSheet } from './SpecSheet';
 import './ProductEditPage.css';
 
 /** 왼쪽 네비게이션 — Figma 3397:61569 그대로 5개(규격은 없음) */
@@ -25,6 +27,15 @@ const SECTIONS = [
   { id: 'files', label: '자료 다운로드' },
 ] as const;
 type SectionId = (typeof SECTIONS)[number]['id'];
+/** 소개 문구 아래 탭 — 호환 부품 · 자료 다운로드는 네비게이션에서도 엽니다 */
+const TABS = [
+  { id: 'spec', label: '규격' },
+  { id: 'sheet', label: '규격 표' },
+  { id: 'compat', label: '호환 부품' },
+  { id: 'files', label: '자료 다운로드' },
+] as const;
+type TabId = (typeof TABS)[number]['id'];
+const isTabSection = (s: SectionId | TabId): s is 'compat' | 'files' => s === 'compat' || s === 'files';
 const statusTone: Record<Status, 'green' | 'gray'> = { public: 'green', ready: 'gray', hidden: 'gray' };
 
 /** 저장하지 않은 입력 — 다른 화면에 다녀와도 남아 있게 제품별로 들고 있습니다(새로고침하면 사라집니다). */
@@ -61,6 +72,9 @@ function Editor({ saved }: { saved: Product }) {
   const [draft, setDraftState] = useState<Product>(() => drafts.get(saved.id) ?? structuredClone(saved));
   const [lang, setLang] = useState<Lang>('ja');
   const [section, setSection] = useState<SectionId>('basic');
+  const [tab, setTab] = useState<TabId>('spec');
+  const [specOpen, setSpecOpen] = useState<OpenState>({});
+  const tabsRef = useRef<HTMLElement>(null);
   const [statusOpen, setStatusOpen] = useState(false);
   const [dialog, setDialog] = useState<null | 'history' | 'preview' | 'blocked'>(null);
   const [tried, setTried] = useState(false);
@@ -83,12 +97,12 @@ function Editor({ saved }: { saved: Product }) {
     { label: '제품명 · 카테고리', done: !!draft.name.trim() && !!draft.categoryId, required: true },
     { label: '대표 사진', done: draft.photos.length > 0, required: true },
     { label: '일본어 소개 문구', done: !!draft.intro.ja.oneLine.trim(), required: true },
-    { label: '규격 1줄 이상', done: draft.specRows.some((r) => r.code.trim()), required: true },
+    { label: '규격 1줄 이상', done: draft.specAxes.length ? specLeaves(draft.specTree, draft.specAxes.length).some((l) => l.code.trim()) : !!draft.code.trim(), required: true },
     { label: '영어 · 한국어 문구 (선택)', done: !!draft.intro.en.oneLine.trim() && !!draft.intro.ko.oneLine.trim(), required: false },
   ];
   const requiredLeft = checks.filter((c) => c.required && !c.done).length;
 
-  // 네비게이션: 화면 위쪽 120 선을 지난 마지막 섹션 (맨 아래까지 내리면 마지막 섹션)
+  // 네비게이션: 화면 위쪽 120 선을 지난 마지막 섹션. 탭 자리(맨 아래까지 내렸을 때 포함)는 연 탭이 호환 부품 · 자료 다운로드일 때 그 항목
   useEffect(() => {
     const onScroll = () => {
       if (Date.now() < holding.current) return;
@@ -98,16 +112,21 @@ function Editor({ saved }: { saved: Product }) {
         const el = refs.current[s.id];
         if (el && el.getBoundingClientRect().top <= 120) cur = s.id;
       }
-      setSection(atEnd ? 'files' : cur);
+      const inTabs = atEnd || (tabsRef.current?.getBoundingClientRect().top ?? Infinity) <= 120;
+      setSection(inTabs ? (isTabSection(tab) ? tab : 'intro') : cur);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [tab]);
   const goTo = (sid: SectionId) => {
     setSection(sid);
     holding.current = Date.now() + 900;
-    const el = refs.current[sid];
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: 'smooth' });
+    if (isTabSection(sid)) setTab(sid);
+    // 탭을 바꾸면 화면 높이가 달라지므로 그려진 뒤에 옮깁니다.
+    requestAnimationFrame(() => {
+      const el = isTabSection(sid) ? tabsRef.current : refs.current[sid];
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: 'smooth' });
+    });
   };
 
   // 저장하지 않은 입력이 있으면 새로고침 · 창 닫기 때 브라우저가 확인합니다.
@@ -268,22 +287,32 @@ function Editor({ saved }: { saved: Product }) {
             <SegmentedControl label="입력 언어" options={LANGS.map((l) => ({ value: l, label: langLabel[l] }))} value={lang} onChange={setLang} />
             <IntroFields key={lang} lang={lang} draft={draft} patchIntro={patchIntro} />
           </section>
-          <Divider />
 
-          <section className="bo-edit__sec" aria-labelledby="sec-spec">
-            <SpecTable draft={draft} patch={patch} />
-          </section>
-          <Divider />
-
-          <section ref={setRef('compat')} className="bo-edit__sec" aria-labelledby="sec-compat">
-            <SecHead id="sec-compat" title="호환 부품" desc="상세페이지에 관련 제품으로 함께 노출됩니다" />
-            <Compatible draft={draft} products={products} onChange={(compatible) => patch({ compatible })} />
-          </section>
-          <Divider />
-
-          <section ref={setRef('files')} className="bo-edit__sec" aria-labelledby="sec-files">
-            <SecHead id="sec-files" title="자료 다운로드" desc="상세페이지에 보입니다 · 사용설명서는 사용설명서(IFU) 페이지에도 보입니다" />
-            <Files draft={draft} patch={patch} />
+          <section ref={tabsRef} className="bo-edit__sec" aria-label="규격 · 규격 표 · 호환 부품 · 자료 다운로드">
+            <div className="bo-tabs">
+              <Tabs tabs={TABS} value={tab} onChange={(id) => setTab(id as TabId)} label="제품 상세 정보" idPrefix="edit" />
+            </div>
+            <div className={`bo-edit__panel ${tab === 'files' ? 'bo-edit__panel--files' : ''}`.trim()} role="tabpanel" id="edit-panel" aria-labelledby={`edit-tab-${tab}`}>
+              {tab === 'spec' && (
+                <>
+                  <SecHead id="sec-spec" title="규격" desc="상세페이지의 규격 선택을 만들 수 있습니다" />
+                  <SpecEditor draft={draft} patch={patch} open={specOpen} setOpen={setSpecOpen} />
+                </>
+              )}
+              {tab === 'sheet' && <SpecSheet sheet={draft.specSheet} onChange={(specSheet) => patch({ specSheet })} />}
+              {tab === 'compat' && (
+                <>
+                  <SecHead id="sec-compat" title="호환 부품" desc="상세페이지에 관련 제품으로 함께 노출됩니다" />
+                  <Compatible draft={draft} products={products} onChange={(compatible) => patch({ compatible })} />
+                </>
+              )}
+              {tab === 'files' && (
+                <>
+                  <SecHead id="sec-files" title="자료 다운로드" desc="상세페이지에 보입니다 · 사용설명서는 사용설명서(IFU) 페이지에도 보입니다" />
+                  <Files draft={draft} patch={patch} />
+                </>
+              )}
+            </div>
           </section>
         </div>
         {/* 오른쪽 묶음(Figma Frame 188): Divider · 간격 24 · 사이트 미리보기 · 조회 통계 */}
@@ -373,15 +402,12 @@ function Editor({ saved }: { saved: Product }) {
   );
 }
 
-function SecHead({ id, title, desc, action }: { id: string; title: string; desc: string; action?: ReactNode }) {
+function SecHead({ id, title, desc }: { id: string; title: string; desc: string }) {
   return (
     <div className="bo-sec-head">
-      <div className="bo-sec-head__row">
-        <h2 id={id} className="t-h2">
-          {title}
-        </h2>
-        {action}
-      </div>
+      <h2 id={id} className="t-h2">
+        {title}
+      </h2>
       <p className="t-body bo-muted">{desc}</p>
     </div>
   );
@@ -521,142 +547,6 @@ function IntroFields({ lang, draft, patchIntro }: { lang: Lang; draft: Product; 
   );
 }
 
-/** 규격 — 규격 항목(열) · 줄 추가 · 끌어서 순서 · 엑셀에서 복사한 표 붙여 넣기 */
-function SpecTable({ draft, patch }: { draft: Product; patch: (p: Partial<Product>) => void }) {
-  const rows = draft.specRows;
-  const axes = draft.specAxes;
-  const { rowProps, handleProps } = useReorder(rows, (specRows) => patch({ specRows }));
-  const [newAxis, setNewAxis] = useState<string | null>(null);
-  const cols = { gridTemplateColumns: `16px repeat(${axes.length + 1}, minmax(0, 1fr)) 16px` };
-  const headCols = { gridTemplateColumns: `24px repeat(${axes.length + 1}, minmax(0, 1fr)) 24px` };
-  const blankRow = () => ({ id: uid('row'), code: '', values: axes.map(() => '') });
-  const setCell = (rid: string, col: number, v: string) =>
-    patch({ specRows: rows.map((r) => (r.id === rid ? (col < 0 ? { ...r, code: v } : { ...r, values: r.values.map((x, i) => (i === col ? v : x)) }) : r)) });
-
-  // 엑셀 붙여 넣기: 탭 · 줄바꿈이 있으면 그 칸부터 표로 채웁니다(모자라는 줄은 새로 만듭니다). col -1 = 품번
-  const onPaste = (e: ClipboardEvent<HTMLInputElement>, rowIdx: number, col: number) => {
-    const text = e.clipboardData.getData('text');
-    if (!/[\t\n]/.test(text.trim())) return;
-    e.preventDefault();
-    const grid = text.replace(/\r/g, '').replace(/\n+$/, '').split('\n').map((l) => l.split('\t'));
-    const next = rows.map((r) => ({ ...r, values: [...r.values] }));
-    grid.forEach((cells, i) => {
-      const ri = rowIdx + i;
-      if (!next[ri]) next[ri] = blankRow();
-      cells.forEach((v, j) => {
-        const c = col + j;
-        if (c === -1) next[ri].code = v.trim();
-        else if (c >= 0 && c < axes.length) next[ri].values[c] = v.trim();
-      });
-    });
-    patch({ specRows: next });
-    toast(`${grid.length}줄을 붙여 넣었어요`);
-  };
-
-  return (
-    <>
-      <SecHead
-        id="sec-spec"
-        title="규격"
-        desc="상세페이지의 규격 선택을 만들 수 있습니다"
-        action={
-          <Button variant="secondary" size="md" icon={<BoIcon name="plus" size={16} />} onClick={() => patch({ specRows: [...rows, blankRow()] })}>
-            줄 추가
-          </Button>
-        }
-      />
-      <div className="bo-axes">
-        <span className="t-label">규격 항목</span>
-        <span className="bo-axes__list">
-          {axes.map((a, i) => (
-            <Token
-              key={`${a}-${i}`}
-              tone="default"
-              size="md"
-              endIcon={
-                axes.length > 1 && (
-                  <button
-                    type="button"
-                    className="bo-token-x"
-                    aria-label={`${a} 항목 빼기`}
-                    onClick={() => patch({ specAxes: axes.filter((_, j) => j !== i), specRows: rows.map((r) => ({ ...r, values: r.values.filter((_, j) => j !== i) })) })}
-                  >
-                    <BoIcon name="x" size={12} />
-                  </button>
-                )
-              }
-            >
-              {a}
-            </Token>
-          ))}
-          {newAxis === null ? (
-            axes.length < 3 && (
-              <Button variant="ghost" size="sm" icon={<BoIcon name="plus" size={16} />} onClick={() => setNewAxis('')}>
-                항목 추가
-              </Button>
-            )
-          ) : (
-            <input
-              className="bo-axes__input ds-field__control t-supporting"
-              autoFocus
-              aria-label="새 규격 항목 이름"
-              placeholder="예) 길이"
-              value={newAxis}
-              onChange={(e) => setNewAxis(e.target.value)}
-              onBlur={() => {
-                const v = newAxis.trim();
-                if (v && !axes.includes(v)) patch({ specAxes: [...axes, v], specRows: rows.map((r) => ({ ...r, values: [...r.values, ''] })) });
-                setNewAxis(null);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') e.currentTarget.blur();
-                if (e.key === 'Escape') setNewAxis(null);
-              }}
-            />
-          )}
-        </span>
-      </div>
-      <div className="bo-spec" role="table" aria-label="규격표">
-        <div className="bo-spec__head" role="row" style={headCols}>
-          <span />
-          <span className="t-label" role="columnheader">
-            품번
-          </span>
-          {axes.map((a, i) => (
-            <span key={`${a}-${i}`} className="t-label" role="columnheader">
-              {a}
-            </span>
-          ))}
-          <span />
-        </div>
-        {rows.map((r, ri) => (
-          <div key={r.id} className="bo-spec__row" role="row" style={cols} {...rowProps(r.id)}>
-            <Grip {...handleProps(r.id, `${ri + 1}번째 줄`)} />
-            <input className="ds-field__control t-body" aria-label={`${ri + 1}번째 줄 품번`} placeholder="품번" value={r.code} onChange={(e) => setCell(r.id, -1, e.target.value)} onPaste={(e) => onPaste(e, ri, -1)} />
-            {axes.map((a, ci) => (
-              <input
-                key={`${a}-${ci}`}
-                className="ds-field__control t-body"
-                aria-label={`${ri + 1}번째 줄 ${a}`}
-                placeholder={a}
-                value={r.values[ci] ?? ''}
-                onChange={(e) => setCell(r.id, ci, e.target.value)}
-                onPaste={(e) => onPaste(e, ri, ci)}
-              />
-            ))}
-            <button type="button" className="bo-icon-btn" aria-label={`${ri + 1}번째 줄 삭제`} onClick={() => patch({ specRows: rows.filter((x) => x.id !== r.id) })}>
-              <BoIcon name="trash-2" size={16} />
-            </button>
-          </div>
-        ))}
-        {!rows.length && (
-          <p className="bo-spec__empty t-body bo-muted">아직 규격이 없어요. 줄 추가를 누르거나, 엑셀에서 복사한 표를 첫 줄 품번 칸에 붙여 넣으세요.</p>
-        )}
-      </div>
-    </>
-  );
-}
-
 /** 호환 부품 — 제품명 · 품번으로 찾아 추가, 끌어서 순서 */
 function Compatible({ draft, products, onChange }: { draft: Product; products: Product[]; onChange: (v: string[]) => void }) {
   const categories = useStore((s) => s.categories);
@@ -715,9 +605,9 @@ function Compatible({ draft, products, onChange }: { draft: Product; products: P
 }
 
 /**
- * 자료 다운로드 — Figma 3397:61569
- *  PDF 올리기(FileInput) → 칸 이름 줄(왼쪽 48 · 12 Regular) → 줄마다 [grip · file-text · 종류 176 · 자료명 300 · 언어 112 · 개정 88 · 파일명 … 휴지통]
- *  줄 높이 36 · 줄 간격 8. 종류가 "사용설명서 (IFU)"면 사이트 관리 › 사용설명서에서 고를 수 있습니다.
+ * 자료 다운로드 — Figma 3776:119140
+ *  PDF 올리기(FileInput) → 칸 이름 줄(왼쪽 48 · 12 Regular) → 줄마다 [grip · file-text · 종류 140 · 자료명 240 · 언어 120 · 개정 64 · 파일명 … 휴지통]
+ *  줄 높이 36 · 줄 간격 8. 칸 이름은 아래 칸에 맞춥니다(Figma 3776:119140은 칸 이름 줄만 예전 폭). 종류가 "사용설명서 (IFU)"면 사이트 관리 › 사용설명서에서 고를 수 있습니다.
  */
 const langOptions = LANGS.map((l) => ({ value: l, label: langLabel[l] }));
 const guessKind = (name: string): Attachment['kind'] => (/ifu|manual/i.test(name) ? 'ifu' : /catalog/i.test(name) ? 'catalog' : /cert/i.test(name) ? 'cert' : 'tech');

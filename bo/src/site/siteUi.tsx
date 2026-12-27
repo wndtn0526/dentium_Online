@@ -1,5 +1,4 @@
-import { createContext, useContext, useId, useState, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
+import { useId, useState, type ReactNode } from 'react';
 import { Badge } from '../../../src/components/ui/Badge';
 import { Button } from '../../../src/components/ui/Button';
 import type { DateRangeValue } from '../../../src/components/ui/DatePicker';
@@ -26,13 +25,6 @@ export function useDraft<T>(source: T, key: string) {
   return { draft, setDraft, dirty, reset: () => setDraft(source) };
 }
 
-/** 머리 오른쪽 버튼 자리 — 탭마다 다른 버튼(추천 제품 · 사용설명서 "저장하기")을 SitePage 머리에 그립니다 */
-export const HeadSlot = createContext<HTMLElement | null>(null);
-export function HeadActions({ children }: { children: ReactNode }) {
-  const slot = useContext(HeadSlot);
-  return slot && createPortal(children, slot);
-}
-
 export function Split({ list, detail, className = '' }: { list: ReactNode; detail: ReactNode; className?: string }) {
   return (
     <div className={`bo-split ${className}`.trim()}>
@@ -54,6 +46,25 @@ export function ColHead({ id, title, desc, action }: { id?: string; title: React
         {desc && <p className="t-body bo-muted">{desc}</p>}
       </div>
       {action}
+    </div>
+  );
+}
+
+/** 머리 오른쪽 — [추가 동작 · 16 · 취소 · 8 · 저장] */
+export function SaveButtons({ extra, onCancel, onSave, saveLabel = '저장' }: { extra?: ReactNode; onCancel?: () => void; onSave: () => void; saveLabel?: string }) {
+  return (
+    <div className="bo-dhead__actions">
+      {extra}
+      <span className="bo-dhead__buttons">
+        {onCancel && (
+          <Button variant="secondary" size="md" onClick={onCancel}>
+            취소
+          </Button>
+        )}
+        <Button variant="primary" size="md" onClick={onSave}>
+          {saveLabel}
+        </Button>
+      </span>
     </div>
   );
 }
@@ -86,19 +97,7 @@ export function DetailHead({
         </div>
         {desc && <p className="t-body bo-muted">{desc}</p>}
       </div>
-      <div className="bo-dhead__actions">
-        {extra}
-        <span className="bo-dhead__buttons">
-          {onCancel && (
-            <Button variant="secondary" size="md" onClick={onCancel}>
-              취소
-            </Button>
-          )}
-          <Button variant="primary" size="md" onClick={onSave}>
-            저장
-          </Button>
-        </span>
-      </div>
+      <SaveButtons extra={extra} onCancel={onCancel} onSave={onSave} />
     </div>
   );
 }

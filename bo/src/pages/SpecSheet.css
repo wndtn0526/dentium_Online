@@ -1,0 +1,119 @@
+/* ==========================================================================
+   제품 편집 · 규격 표 탭 — Figma 3776:126869
+   ========================================================================== */
+.bo-sheet__top {
+  --field-label-color: var(--text-accent);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bo-sheet__top p {
+  margin: 0;
+}
+.bo-sheet__btns {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+/* 표 — 선 1(안쪽 선이 자리를 차지함) · r12, 줄 53 = 10 · 칸 32 · 10 · 아래 선 1 (마지막 줄 52) */
+.bo-sheet {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+  background: var(--core-background-surface);
+}
+.bo-sheet__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  min-width: 100%;
+  padding: 10px;
+}
+.bo-sheet__row:not(:last-child) {
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-sheet__row--head {
+  padding-inline: 34px; /* 줄의 grip · 더보기 자리(10 + 16 + 8) */
+  background: var(--core-row-hover);
+}
+/* 첫 칸 180 | 나머지 96씩 — 폭이 남으면 같은 비율로 늘고, 모자라면 표가 가로로 스크롤됩니다 */
+.bo-sheet__cells {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+}
+.bo-sheet__cell.ds-field__control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--element-medium);
+  padding: 0 calc(var(--spacing-3) - var(--border-width));
+}
+.bo-sheet__cell:focus-within {
+  border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+}
+.bo-sheet__cell > input {
+  flex: 1;
+  width: 0; /* 칸 폭은 열 비율로만 정합니다(입력칸 기본 폭이 표를 넓히지 않게) */
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text-accent);
+  font: inherit;
+  font-weight: var(--label-weight);
+}
+.bo-sheet__cell > input::placeholder {
+  color: var(--text-disabled);
+  font-weight: 400;
+}
+/* 색 + 글자 — 점 8 · 간격 4 · 글자 Text/Secondary */
+.bo-sheet__cell.is-color > input {
+  color: var(--text-secondary);
+}
+.bo-sheet__dot {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+/* 점이 작아 누르는 자리만 넓힙니다 */
+.bo-sheet__dot::after {
+  position: absolute;
+  inset: -8px;
+  content: '';
+}
+.bo-sheet__dot:focus-within {
+  outline: 2px solid var(--core-accent);
+  outline-offset: 2px;
+}
+
+.bo-sheet__menu {
+  display: inline-flex;
+  flex: none;
+}
+.bo-sheet__dots {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--icon-primary);
+  cursor: pointer;
+}
+.bo-sheet__dots.is-soft {
+  color: var(--icon-secondary);
+}
+.bo-sheet__pop.bo-menu {
+  position: fixed;
+  top: auto;
+  left: auto;
+}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Badge } from '../../../src/components/ui/Badge';
 import { Button } from '../../../src/components/ui/Button';
 import { TextField } from '../../../src/components/ui/Field';
-import { blankProduct, categoryPath, copyProduct, statusLabel, type Status } from '../data';
+import { blankProduct, categoryPath, copyProduct, specLeaves, statusLabel, type Status } from '../data';
 import { go, href } from '../router';
 import { addProduct, toast, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
@@ -99,7 +99,7 @@ export function NewProductModal({ onClose }: { onClose: () => void }) {
             <span className="bo-new__copy-text">
               <span className="bo-new__copy-title">{source.name}에서 가져옵니다</span>
               <span className="bo-new__copy-desc">
-                사진 {source.photos.length}장 · 규격 {source.specRows.length}줄 · 소개 문구
+                사진 {source.photos.length}장 · 규격 {specLeaves(source.specTree, source.specAxes.length).length}줄 · 소개 문구
               </span>
             </span>
             <BoIcon name="chevron-right" size={16} />

@@ -1,0 +1,210 @@
+/* ==========================================================================
+   제품 편집 · 규격 탭 — Figma 3397:61569 · 3776:128217 · 3776:128315 · 3776:128569
+   변수에 연결되지 않은 Figma 값은 px로 둡니다.
+   ========================================================================== */
+
+/* 추가 · 이름 칸의 안내 글자는 Text/Disabled */
+.bo-ph-soft::placeholder {
+  color: var(--text-disabled);
+}
+
+/* ---------- 단계 이름 칸 156 × 32 · 간격 8 · 단계 추가까지 4 ---------- */
+.bo-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.bo-steps__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bo-steps__item {
+  position: relative;
+  width: 156px;
+}
+/* 단계 빼기 — 칸에 마우스를 올리거나 들어가 있을 때만 (Figma에 없는 요소) */
+.bo-steps__x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: var(--core-background-surface);
+  color: var(--icon-secondary);
+  cursor: pointer;
+  opacity: 0;
+}
+.bo-steps__item:hover .bo-steps__x,
+.bo-steps__item:focus-within .bo-steps__x {
+  opacity: 1;
+}
+.bo-steps__note {
+  margin-left: 4px; /* 단계 추가와 간격 8 */
+}
+
+/* 단계 없음 — 상자 안쪽 16 · r12 */
+.bo-spec-single {
+  padding: 16px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+}
+.bo-spec-single p {
+  margin: 0;
+}
+
+/* ---------- 표 — 바깥 선 Border/Default · r12, 줄 37(아래 선 1 포함): 안쪽 16 · 이름 400 | 품번 300 | 지우기 142 ---------- */
+.bo-spec {
+  border-radius: var(--radius-container);
+  background: var(--core-background-surface);
+  box-shadow: 0 0 0 var(--border-width) var(--border-default); /* Figma 바깥쪽 선 */
+}
+.bo-spec__row {
+  display: grid;
+  grid-template-columns: minmax(0, 400fr) minmax(0, 300fr) minmax(64px, 142fr);
+  align-items: center;
+  height: 37px;
+  padding: 0 16px;
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-spec__row--head {
+  border-radius: var(--radius-container) var(--radius-container) 0 0;
+  background: var(--core-row-hover);
+  color: var(--text-secondary);
+}
+.bo-spec__end {
+  text-align: right;
+}
+.bo-spec__end .bo-text-btn {
+  color: var(--text-secondary);
+}
+.bo-spec__end .bo-text-btn:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+/* 이름 칸 — 단계마다 48씩 안으로: [grip 16 · 8 · chevron 16 · 14 · 이름 · 8 · n개] / 맨 아래 단계 [grip 16 · 4 · 이름] */
+.bo-spec__name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+[data-level='1'] > .bo-spec__name {
+  padding-left: 48px;
+}
+[data-level='2'] > .bo-spec__name {
+  padding-left: 96px;
+}
+.bo-spec__row[data-level]:not([data-level='0'], [data-level='1'], [data-level='2']) > .bo-spec__name {
+  padding-left: 144px;
+}
+.bo-spec__toggle {
+  display: inline-flex;
+  flex: none;
+  margin: 0 14px 0 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--icon-primary);
+  cursor: pointer;
+}
+.bo-spec__toggle:disabled {
+  cursor: default;
+}
+.bo-spec__name > .bo-muted {
+  flex: none;
+  margin-left: 8px;
+}
+.bo-spec__name--leaf {
+  gap: 4px;
+}
+.bo-spec__label {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: text;
+}
+.bo-spec__label:hover {
+  text-decoration: underline;
+}
+/* 이름 고치는 중 — 글자 자리는 그대로 두고 테두리만 (Figma에 없는 상태) */
+.bo-spec__rename.ds-field__control {
+  width: auto;
+  max-width: 100%;
+  height: var(--element-small);
+  margin-left: calc(-1 * var(--spacing-2));
+}
+.bo-spec__rename.is-strong {
+  font-weight: var(--label-weight);
+}
+
+/* 품번 */
+.bo-spec__state {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.bo-spec__count {
+  flex: none;
+  min-width: 64px;
+}
+.bo-spec__code {
+  display: block;
+}
+
+/* 추가 줄 — plus 12 · 8 · 칸 312 · 8 · 안내 / 가져오기 */
+.bo-spec__row--add {
+  display: block;
+}
+.bo-spec__name--add {
+  gap: 8px;
+  height: 36px;
+  color: var(--icon-secondary);
+}
+.bo-spec__name--add > .ds-icon {
+  flex: none;
+}
+.bo-spec__add.ds-field__control {
+  flex: 0 1 312px;
+  min-width: 120px;
+}
+.bo-spec__hint {
+  color: var(--text-disabled);
+  white-space: nowrap;
+}
+.bo-spec__note {
+  margin: 0;
+  padding: 8px 16px;
+}
+
+/* 가져오기 버튼 — 열려 있는 동안 hover 배경 (3776:128315) */
+.bo-spec__name--add .xds-button[aria-expanded='true'] {
+  background-image: linear-gradient(var(--core-overlay-hover), var(--core-overlay-hover));
+}
+
+/* 가져오기 — Popover 300 · 제목 줄(12 SemiBold · Text/Disabled · 안쪽 6/8/2) · 항목 36 */
+.bo-spec__from {
+  width: 300px;
+  box-shadow: inset 0 0 0 var(--dropdown-stroke) var(--border-default), var(--elevation-medium);
+}
+.bo-spec__from-title {
+  margin: 0;
+  padding: 6px 8px 2px;
+  color: var(--text-disabled);
+  line-height: 14px;
+}
+.bo-spec__from .ds-dropdown-item__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.bo-spec__from-sub {
+  color: var(--text-disabled);
+}

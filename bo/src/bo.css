@@ -290,6 +290,15 @@ body .ds-field__control {
   gap: var(--spacing-2);
 }
 
+/* ---------- 공용: Tabs / TabList · lg · hasDivider — 탭 간격 2 · 아래 Border/Default(안쪽 선 — 높이 36 그대로) ---------- */
+.bo-tabs {
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--border-default);
+  overflow-x: auto;
+}
+.bo-tabs .ds-tabs {
+  gap: var(--spacing-half);
+}
+
 /* ---------- 공용: 섹션 제목 ---------- */
 .bo-sec-head {
   display: flex;

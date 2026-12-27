@@ -20,7 +20,7 @@
 }
 .bo-order-row__index {
   flex: none;
-  width: 32px;
+  width: 20px;
 }
 .bo-order-row__name {
   overflow: hidden;

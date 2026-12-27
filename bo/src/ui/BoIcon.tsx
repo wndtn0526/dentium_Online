@@ -11,6 +11,13 @@ const extra = {
       <circle cx="12" cy="19" r="1" />
     </>
   ),
+  ellipsis: (
+    <>
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="19" cy="12" r="1" />
+      <circle cx="5" cy="12" r="1" />
+    </>
+  ),
   'grip-vertical': (
     <>
       <circle cx="9" cy="12" r="1" />
