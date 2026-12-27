@@ -61,6 +61,9 @@
 .bo-split--find {
   grid-template-columns: 639px 1px minmax(0, 1fr);
 }
+.bo-split--find .bo-split__detail {
+  padding-bottom: var(--bo-work-space);
+}
 .bo-split--find .bo-split__list {
   padding-bottom: 0;
 }

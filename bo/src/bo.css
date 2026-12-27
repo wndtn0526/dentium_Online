@@ -46,10 +46,15 @@
 
   --bo-nav-width: 260px; /* SideNav 260 */
   --bo-page-pad: 48px; /* content body 안쪽 48 (변수 없음) */
+  --bo-work-space: 40vh; /* 입력 화면 아래 여백 — 마지막 칸도 화면 가운데쯤까지 올려서 입력할 수 있게 (Figma에 없는 값) */
   --bo-text-soft: #8c8c8c; /* 옅은 설명 글자(변수 없음) — .bo-soft */
   --core-row-hover: #f9f9f9; /* Core/Row Hover — 브라이트몰 Library 변수(tokens.css에 아직 없어 값만 옮김) */
 }
 
+/* Enter · Tab으로 다음 칸에 갈 때 화면 맨 아래에 붙지 않게 */
+html {
+  scroll-padding-bottom: 160px;
+}
 body {
   background: var(--core-background-surface);
 }
