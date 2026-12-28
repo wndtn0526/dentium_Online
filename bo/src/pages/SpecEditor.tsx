@@ -178,7 +178,7 @@ export function SpecEditor({ draft, patch, open, setOpen }: { draft: Product; pa
           }}
           onChange={setTree}
         />
-        <p className="bo-spec__note t-body bo-soft">이름을 누르면 바로 고칩니다 · 끌어서 순서를 바꿉니다 · 품번 칸에서 Enter를 누르면 다음 줄로 넘어갑니다</p>
+        <p className="bo-spec__note t-body bo-soft">내용을 입력하면 규격이 등록됩니다</p>
       </div>
     </>
   );
