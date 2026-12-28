@@ -1,0 +1,18 @@
+/* 제목 줄이 있는 Popover — 규격표 행 · 열 메뉴(3805:21149 · 3808:23649), 자료 종류 목록(3805:19720)
+ * 제목 22 = 위 6 · 아래 2 + 12 SemiBold/14 · Text/Disabled, 구분선은 위아래 여백 없이 1 */
+.bo-menu__cap {
+  margin: 0;
+  padding: 6px 8px 2px;
+  color: var(--text-disabled);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 14px;
+}
+.ds-dropdown.bo-menu--edit {
+  width: 196px;
+  min-width: 0;
+  box-shadow: inset 0 0 0 var(--dropdown-stroke) var(--border-default), var(--elevation-medium);
+}
+.bo-menu--edit .ds-dropdown__divider {
+  padding-block: 0;
+}

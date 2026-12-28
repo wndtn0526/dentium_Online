@@ -66,6 +66,11 @@
   background-color: var(--core-accent);
   color: var(--core-on-accent);
 }
+/* Destructive — Status/Error Muted · 글자 Status/Error */
+.xds-button--destructive {
+  background-color: var(--status-error-muted);
+  color: var(--status-error);
+}
 
 /* ---------- State ---------- */
 /* Hover / Pressed — 기본 채우기 위에 오버레이를 한 겹 더 깝니다(Figma 채우기 순서와 같음). */

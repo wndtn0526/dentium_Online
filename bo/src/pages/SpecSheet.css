@@ -1,15 +1,22 @@
 /* ==========================================================================
-   제품 편집 · 규격 표 탭 — Figma 3776:126869
+   규격 표 — 제품 편집 · 규격 표 탭 3776:126869 · 주력 라인 3639:96498
    ========================================================================== */
+.bo-sheetbox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.bo-sheetbox.is-empty {
+  gap: 16px;
+}
 .bo-sheet__top {
-  --field-label-color: var(--text-accent);
-
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
-.bo-sheet__top p {
+.bo-sheet__top :is(h2, p) {
   margin: 0;
 }
 .bo-sheet__btns {
@@ -31,16 +38,17 @@
   gap: 8px;
   width: max-content;
   min-width: 100%;
-  padding: 10px;
+  padding: 10px 16px 10px 10px;
 }
 .bo-sheet__row:not(:last-child) {
   border-bottom: var(--border-width) solid var(--border-default);
 }
 .bo-sheet__row--head {
-  padding-inline: 34px; /* 줄의 grip · 더보기 자리(10 + 16 + 8) */
+  padding-right: 56px; /* 줄 끝 더보기 버튼 자리(8 + 32 + 16) */
+  padding-left: 34px; /* grip 자리(10 + 16 + 8) */
   background: var(--core-row-hover);
 }
-/* 첫 칸 180 | 나머지 96씩 — 폭이 남으면 같은 비율로 늘고, 모자라면 표가 가로로 스크롤됩니다 */
+/* 첫 칸 180 | 나머지는 남는 폭을 똑같이 — 88보다 좁아지면 표가 가로로 스크롤됩니다 */
 .bo-sheet__cells {
   display: grid;
   flex: 1;
@@ -65,18 +73,14 @@
   border: 0;
   outline: 0;
   background: none;
-  color: var(--text-accent);
+  color: var(--text-primary);
   font: inherit;
   font-weight: var(--label-weight);
 }
 .bo-sheet__cell > input::placeholder {
-  color: var(--text-disabled);
-  font-weight: 400;
-}
-/* 색 + 글자 — 점 8 · 간격 4 · 글자 Text/Secondary */
-.bo-sheet__cell.is-color > input {
   color: var(--text-secondary);
 }
+/* 색 + 글자 — 점 8 · 간격 4 */
 .bo-sheet__dot {
   position: relative;
   flex: none;
@@ -91,7 +95,25 @@
   inset: -8px;
   content: '';
 }
-.bo-sheet__dot:focus-within {
+/* 이미지 + 글자 — 사진 20 · 간격 4 (Figma에는 메뉴 이름만 있고 칸 모양이 없는 값) */
+.bo-sheet__img {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--icon-secondary);
+  cursor: pointer;
+}
+.bo-sheet__img img {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.bo-sheet__dot:focus-within,
+.bo-sheet__img:focus-within {
   outline: 2px solid var(--core-accent);
   outline-offset: 2px;
 }
@@ -100,17 +122,27 @@
   display: inline-flex;
   flex: none;
 }
+/* 머리 칸 더보기 16 */
 .bo-sheet__dots {
-  display: inline-flex;
+  display: inline-grid;
+  place-items: center;
   padding: 0;
   border: 0;
   border-radius: 4px;
   background: none;
-  color: var(--icon-primary);
+  color: var(--icon-secondary);
   cursor: pointer;
 }
-.bo-sheet__dots.is-soft {
-  color: var(--icon-secondary);
+/* 줄 끝 더보기 — Button(Ghost · MD · 아이콘만) 32 · r10 */
+.bo-sheet__dots--row {
+  width: var(--element-medium);
+  height: var(--element-medium);
+  border-radius: var(--radius-element);
+  color: var(--icon-primary);
+}
+.bo-sheet__dots:hover,
+.bo-sheet__dots[aria-expanded='true'] {
+  background: var(--core-overlay-hover);
 }
 .bo-sheet__pop.bo-menu {
   position: fixed;

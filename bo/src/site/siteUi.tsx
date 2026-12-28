@@ -136,6 +136,16 @@ function LabelDesc({ id, label, required, description, soft }: { id: string; lab
   );
 }
 
+/** 칸 묶음의 오류 표시 — Field(status=error)와 같은 모양: 안쪽 칸 테두리 · 연한 빨강 배경 · 아래 문구 */
+export function FieldError({ error, children }: { error?: string | null; children: ReactNode }) {
+  return (
+    <div className={`ds-field__status ${error ? 'is-error' : ''}`.trim()}>
+      {children}
+      {error && <p className="ds-field__message t-supporting">{error}</p>}
+    </div>
+  );
+}
+
 /** TextInput · lg — 라벨 아래 설명이 있는 한 줄 입력 */
 export function DescField({
   label,
@@ -153,41 +163,52 @@ export function DescField({
   );
 }
 
-/** FileInput · mode=input · size=lg — 라벨 · 설명 · [↑ 파일 선택 / 파일 이름] (이미지 파일) */
-export function ImageInput({
+/** FileInput · mode=input — 라벨 · 설명 · [↑ 파일 선택 / 파일 이름] (배너 이미지 lg · 주력 라인 자료 md) */
+export function FileInput({
   label,
   required,
   description,
+  soft,
   fileName,
   onFile,
+  accept = 'image/*',
+  size = 'lg',
+  error,
   className = '',
 }: {
   label: string;
   required?: boolean;
   description?: string;
+  /** 설명 글자를 옅게(.bo-soft) */
+  soft?: boolean;
   fileName?: string;
   onFile: (url: string, name: string) => void;
+  accept?: string;
+  size?: 'lg' | 'md';
+  error?: string;
   className?: string;
 }) {
   const id = useId();
   return (
-    <div className={`ds-field bo-field-lg ${className}`.trim()}>
-      <LabelDesc id={id} label={label} required={required} description={description} />
-      <label className="ds-field__control bo-file-input t-body">
-        <BoIcon name="arrow-up" size={16} />
-        <span className={fileName ? 'bo-file-input__name' : 'bo-file-input__placeholder'}>{fileName || '파일 선택'}</span>
-        <input
-          id={id}
-          type="file"
-          accept="image/*"
-          className="bo-sr"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) onFile(URL.createObjectURL(f), f.name);
-            e.target.value = '';
-          }}
-        />
-      </label>
+    <div className={`ds-field bo-field-${size} ${className}`.trim()}>
+      <LabelDesc id={id} label={label} required={required} description={description} soft={soft} />
+      <FieldError error={error}>
+        <label className="ds-field__control bo-file-input t-body">
+          <BoIcon name="arrow-up" size={16} />
+          <span className={fileName ? 'bo-file-input__name' : 'bo-file-input__placeholder'}>{fileName || '파일 선택'}</span>
+          <input
+            id={id}
+            type="file"
+            accept={accept}
+            className="bo-sr"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) onFile(URL.createObjectURL(f), f.name);
+              e.target.value = '';
+            }}
+          />
+        </label>
+      </FieldError>
     </div>
   );
 }

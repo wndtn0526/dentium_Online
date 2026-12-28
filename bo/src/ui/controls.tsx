@@ -11,6 +11,7 @@ import { BoIcon } from './BoIcon';
 import './controls.css';
 import './table.css';
 import './order-row.css';
+import './menu.css';
 
 /* ==========================================================================
    브라이트몰 Library 컴포넌트 중 메인 사이트 코드에 아직 없는 것 — BO에서 처음 씁니다.
@@ -141,6 +142,7 @@ export function Select({
   className = '',
   ariaLabel,
   quiet = false,
+  listTitle,
 }: {
   label?: string;
   required?: boolean;
@@ -155,6 +157,8 @@ export function Select({
   ariaLabel?: string;
   /** 고른 값 글자를 Text/Secondary로 (BEST 집계 설정 · 제품 편집 기본 정보) */
   quiet?: boolean;
+  /** 목록 맨 위 제목 줄 — Popover 3805:19720 "종류" */
+  listTitle?: string;
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -181,7 +185,7 @@ export function Select({
 
   const show = () => {
     const r = trigger.current?.getBoundingClientRect();
-    const need = Math.min(options.length * 38 + 8, 320) + 8;
+    const need = Math.min(options.length * 38 + 8 + (listTitle ? 24 : 0), 320) + 8;
     setUp(!!r && window.innerHeight - r.bottom < need && r.top > window.innerHeight - r.bottom);
     setActive(selectedIndex >= 0 ? selectedIndex : 0);
     setOpen(true);
@@ -265,6 +269,11 @@ export function Select({
           </button>
           {open && (
             <div ref={list} id={`${id}-list`} role="listbox" aria-labelledby={label ? `${id}-label` : undefined} aria-label={label ? undefined : ariaLabel} className={`ds-dropdown bo-select__list ${up ? 'is-up' : ''}`}>
+              {listTitle && (
+                <p className="bo-menu__cap" aria-hidden>
+                  {listTitle}
+                </p>
+              )}
               {options.map((o, i) => (
                 <div
                   key={o.value}

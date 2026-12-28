@@ -293,6 +293,7 @@ function SheetTable({ sheet }: { sheet: SpecSheet }) {
                 {(r.kind === 'merged' ? r.cells.slice(0, 1) : r.cells).map((c, i) => (
                   <td key={i} className="t-label" colSpan={r.kind === 'merged' ? sheet.cols.length : undefined}>
                     {r.kind === 'color' && <i className="bo-pv__dot" style={{ background: c.color ?? '#e5e5e5' }} aria-hidden />}
+                    {r.kind === 'image' && c.image && <img className="bo-pv__cell-img" src={c.image} alt="" />}
                     {c.text.trim() || '-'}
                   </td>
                 ))}

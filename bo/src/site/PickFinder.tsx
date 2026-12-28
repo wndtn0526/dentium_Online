@@ -5,6 +5,7 @@ import { SideNavItem } from '../../../src/components/ui/SideNav';
 import { categoryPath } from '../data';
 import { useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
+import { EmptyState } from '../ui/EmptyState';
 import { ListThumb, SearchInput } from '../ui/controls';
 import { ColHead } from './siteUi';
 
@@ -23,14 +24,15 @@ export function PickFinder({
   items,
   picked,
   onToggle,
-  max,
+  max = Infinity,
 }: {
   title: string;
-  desc: ReactNode;
+  /** 없으면 제목 줄을 그리지 않습니다 (제목이 따로 있는 창 안) */
+  desc?: ReactNode;
   items: FindItem[];
   picked: string[];
   onToggle: (id: string, on: boolean) => void;
-  max: number;
+  max?: number;
 }) {
   const cats = useStore((s) => s.categories);
   const [q, setQ] = useState('');
@@ -52,7 +54,7 @@ export function PickFinder({
   return (
     <section className="bo-find" aria-label={title}>
       <div className="bo-find__head">
-        <ColHead title={title} desc={desc} />
+        {desc && <ColHead title={title} desc={desc} />}
         <SearchInput value={q} onChange={setQ} placeholder="제품명 · 품번으로 검색" label={`${title} 검색`} />
       </div>
       <div className="bo-find__body">
@@ -111,13 +113,7 @@ export function PickFinder({
               </ul>
             </>
           ) : (
-            <div className="bo-find__empty" role="status">
-              <BoIcon name="search" size={28} strokeWidth={1.67} />
-              <div>
-                <p className="t-label">결과가 없습니다</p>
-                <p className="t-supporting bo-muted">검색어를 조정해 더 많은 결과를 확인해 보세요.</p>
-              </div>
-            </div>
+            <EmptyState compact icon={<BoIcon name="search" size={28} strokeWidth={1.67} />} title="결과가 없습니다" desc="검색어를 조정해 더 많은 결과를 확인해 보세요." />
           )}
         </div>
       </div>

@@ -1,0 +1,177 @@
+/* ==========================================================================
+   고르는 창 1200 × 620 — Figma 자료 추가 3761:21537 · 3805:19253 · 3805:19769
+   안쪽 선은 Border/Default, 칸을 나누는 선(세로 · 아래)은 #d9d9d9(변수 없음)
+   ========================================================================== */
+.bo-addm.bo-modal__panel {
+  gap: 0;
+  max-width: calc(100vw - 48px); /* 좁은 화면 */
+  padding: 0;
+}
+.bo-addm .bo-modal__head {
+  height: 73px;
+  padding: 0 24px;
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-addm .bo-modal__title {
+  color: var(--text-accent);
+  font-weight: 600;
+}
+.bo-addm .bo-modal__head .ds-icon {
+  width: 24px;
+  height: 24px;
+}
+.bo-addm .bo-modal__foot {
+  padding: 16px;
+  border-top: var(--border-width) solid #d9d9d9;
+}
+/* 높이 478 — 목록은 안에서 스크롤, 직접 올리기의 오류 문구가 늘면 창이 함께 늘어납니다 */
+.bo-addm__body {
+  display: grid;
+  grid-template-columns: 820fr 380fr;
+  min-height: 478px;
+}
+.bo-addm__left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: var(--border-width) solid #d9d9d9;
+}
+.bo-addm__right,
+.bo-addm__files {
+  position: relative;
+  min-width: 0;
+}
+.bo-addm__scroll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  overflow-y: auto;
+}
+.bo-addm__scroll--flush {
+  gap: 0;
+  padding: 0;
+}
+.bo-addm :is(h3, p, ul) {
+  margin: 0;
+}
+.bo-addm ul {
+  padding: 0;
+  list-style: none;
+}
+.bo-addm h3 {
+  color: var(--text-accent);
+}
+
+/* 지금 목록 — 줄 56 · 간격 8 */
+.bo-addm__picked {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-addm__picked .bo-order-row {
+  flex: none;
+  height: 56px;
+  padding: 0 8px;
+}
+.bo-addm__picked .bo-order-row__main > :first-child {
+  flex: none;
+}
+.bo-addm__picked .xds-button {
+  flex: none;
+}
+.bo-addm__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-accent);
+}
+.bo-addm__text > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 올리는 방법 — 65 = 16 · 32 · 16 · 선 1 */
+.bo-addm__mode {
+  --bo-seg-rest: var(--bo-text-soft);
+
+  padding: 16px 24px;
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-addm__cols {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+.bo-addm .bo-addm__tree {
+  padding: 8px;
+  border-right: var(--border-width) solid var(--border-default);
+}
+.bo-addm__tree .ds-snav {
+  height: 36px;
+}
+.bo-addm__count {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  color: var(--text-accent);
+  font-size: 13px; /* 개수 13 (변수 없음) */
+}
+.bo-addm__rows .bo-find__row {
+  gap: 16px;
+  border-top: var(--border-width) solid var(--border-default);
+}
+.bo-addm__meta {
+  flex: none;
+  color: #595959; /* 변수 없음 */
+}
+
+/* 직접 올리기 — 안쪽 24 · 간격 24 */
+.bo-addm__form {
+  --field-label-color: var(--text-accent);
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+.bo-addm__trio {
+  display: grid;
+  grid-template-columns: 377.5fr 180.75fr 180.75fr;
+  align-items: start;
+  gap: 16px;
+}
+.bo-addm__add {
+  align-self: flex-end;
+}
+
+/* 제품 찾기를 창에 맞춤 — 트리와 결과가 안에서 스크롤 */
+.bo-addm .bo-find__head {
+  padding: 16px 24px;
+}
+.bo-addm .bo-find__body {
+  position: relative;
+  min-height: 0;
+}
+.bo-addm :is(.bo-find__tree, .bo-find__result) {
+  height: 0;
+  min-height: 100%;
+  overflow-y: auto;
+}
+.bo-addm .bo-find__tree {
+  padding: 8px;
+  gap: 0;
+}
+
+@media (max-width: 1099px) {
+  .bo-addm__cols {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+}

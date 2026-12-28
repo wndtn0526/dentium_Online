@@ -371,19 +371,6 @@
 .bo-find__row .is-disabled .ds-checkbox__label {
   color: var(--text-disabled);
 }
-/* EmptyState — 안쪽 16 · 아이콘 28 · 간격 8 (3636:67458) */
-.bo-find__empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 16px;
-  color: var(--icon-primary);
-  text-align: center;
-}
-.bo-find__empty > svg {
-  margin: -2px; /* EmptyState · Icon 자리 24, 아이콘 28 */
-}
 
 /* ---------- 순서 목록 ---------- */
 .bo-olist {

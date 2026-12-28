@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react';
 import type { Lang } from '../data';
+import { initialLines, type Line } from './linesData';
 
 /**
- * 사이트 관리 — Figma 3465:8227 (배너 3509:48286 · BEST 3562:34348 · 추천 제품 3601:51111 · 사용설명서 3636:68705)
+ * 사이트 관리 — Figma 3465:8227 (배너 3509:48286 · BEST 3562:34348 · 추천 제품 3601:51111 · 사용설명서 3636:68705 · 주력 라인 3639:96498)
  * 목업이라 새로고침하면 처음 데이터로 돌아갑니다.
  */
 export type SiteTab = 'banner' | 'best' | 'picks' | 'manuals' | 'lines' | 'new' | 'promos' | 'notices';
@@ -80,6 +81,7 @@ export type SiteState = {
   /** 메인 "제품 사용설명서를 바로 확인하세요" — `${제품 id}/${파일 id}` */
   manuals: string[];
   manualsVisible: boolean;
+  lines: Line[];
 };
 
 const initial: SiteState = {
@@ -96,6 +98,7 @@ const initial: SiteState = {
   picksVisible: true,
   manuals: ['bright-implant/f2', 'bright-implant/f1', 'osteon-xeno/f1', 'membrane-hard/f1', 'graft-x2d/f1'],
   manualsVisible: true,
+  lines: initialLines(),
 };
 
 let state = initial;

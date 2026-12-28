@@ -1,0 +1,33 @@
+/* EmptyState (EmptyState.tsx 주석 참고) */
+.bo-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 24px;
+  color: var(--icon-primary);
+  text-align: center;
+}
+.bo-none--compact {
+  gap: 8px;
+  padding: 16px;
+}
+.bo-none--dashed {
+  padding: calc(16px - var(--border-width));
+  border: var(--border-width) dashed var(--border-default);
+  border-radius: 8px;
+}
+.bo-none p {
+  margin: 0;
+}
+/* 아이콘 자리 24 — 더 큰 아이콘(28)은 자리를 넘칩니다 */
+.bo-none__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+.bo-none__icon > svg {
+  flex: none;
+}

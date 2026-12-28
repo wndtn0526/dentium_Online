@@ -29,20 +29,23 @@ export type Point = { id: string; title: string; desc: string };
 export type Intro = { oneLine: string; features: string; points: Point[]; detailImage: string | null };
 /** 규격 — 단계(직경 › 길이)마다 한 층인 트리. 품번은 맨 아래 단계에만 씁니다(단계를 더해도 위 층에 남아 있어, 다시 빼면 돌아옵니다). */
 export type SpecNode = { id: string; name: string; code: string; children: SpecNode[] };
-/** 규격 표 한 줄 — kind: 글자 · 색 + 글자 · 한 칸으로 합치기(첫 칸 값만 씀) */
-export type SheetRowKind = 'text' | 'color' | 'merged';
-export type SheetCell = { text: string; color?: string };
+/** 규격 표 한 줄 — kind: 글자 · 색 + 글자 · 이미지 + 글자 · 한 칸으로 합치기(첫 칸 값만 씀) */
+export type SheetRowKind = 'text' | 'color' | 'image' | 'merged';
+export type SheetCell = { text: string; color?: string; image?: string };
 export type SheetRow = { id: string; name: string; kind: SheetRowKind; cells: SheetCell[] };
 /** 규격 표 — 머리 줄(head: 첫 칸, cols: 나머지 칸)과 줄들. 상세페이지에 그대로 나옵니다. */
 export type SpecSheet = { head: string; cols: { id: string; name: string }[]; rows: SheetRow[] };
 /** 자료 다운로드 한 줄 — Figma 3397:61569: 종류 · 자료명 · 언어 · 개정 · 파일 */
-export type FileKind = 'ifu' | 'catalog' | 'tech' | 'cert';
+export type FileKind = 'ifu' | 'catalog' | 'protocol' | 'tech' | 'cert';
 export const fileKinds: readonly { value: FileKind; label: string }[] = [
   { value: 'ifu', label: '사용설명서 (IFU)' },
   { value: 'catalog', label: '제품 카탈로그' },
   { value: 'tech', label: '기술 자료' },
   { value: 'cert', label: '인증서' },
 ];
+/** 주력 라인에 직접 올리는 자료의 종류 — Figma 3805:19720 */
+export const lineFileKinds: readonly { value: FileKind; label: string }[] = [fileKinds[0], fileKinds[1], { value: 'protocol', label: '수술 프로토콜' }];
+export const fileKindLabel = (k: FileKind) => [...fileKinds, ...lineFileKinds].find((x) => x.value === k)?.label ?? '';
 export type Attachment = { id: string; kind: FileKind; title: string; lang: Lang; rev: string; fileName: string };
 export type Photo = { id: string; src: string };
 export type HistoryEntry = { at: string; who: string; what: string };
@@ -109,10 +112,21 @@ function specs(axes: string[], prefix: string, options: string[][], count: numbe
   });
   return { specAxes: axes, specTree: tree, specSheet: { head: '품번', cols: axes.map((name) => ({ id: uid('col'), name })), rows } };
 }
-const noSheet = (): SpecSheet => ({ head: '', cols: [], rows: [] });
+export const noSheet = (): SpecSheet => ({ head: '', cols: [], rows: [] });
+export const hasSheet = (s: SpecSheet) => s.cols.length > 0 || s.rows.length > 0;
+/** '규격표 만들기'로 만든 처음 표 — Figma 3805:20696 (열 6개 · Cap Color는 색, Body Length는 한 칸) */
+export const starterSheet = (): SpecSheet => {
+  const colors = ['#e5e5e5', '#584400', '#0c5700', '#00458c', '#89001a', '#6e3500'];
+  const row = (name: string, kind: SheetRowKind = 'text'): SheetRow => ({ id: uid('row'), name, kind, cells: colors.map((color) => (kind === 'color' ? { text: '', color } : { text: '' })) });
+  return {
+    head: 'Fixture',
+    cols: colors.map(() => ({ id: uid('col'), name: '' })),
+    rows: [row('Cap Color', 'color'), row('Platform Diameter'), row('Body Diameter'), row('Thread Depth'), row('Bevel Height'), row('Body Length', 'merged')],
+  };
+};
 
 /** bright Implant — Figma 3397:61569(규격) · 3776:126869(규격 표)의 값 */
-const fixtureSpecs = (): Pick<Product, 'specAxes' | 'specTree' | 'specSheet'> => {
+export const fixtureSpecs = (): Pick<Product, 'specAxes' | 'specTree' | 'specSheet'> => {
   const len = ['07 mm', '09 mm', '11 mm', '13 mm', '15 mm'];
   const codeOf = (dia: string, l: string) => `BFX${dia.replace(/\D/g, '')}${l.replace(' mm', '')}`;
   const group = (dia: string, lens: string[], missing = '') => specNode(dia, '', lens.map((l) => specNode(l, l === missing ? '' : codeOf(dia, l))));

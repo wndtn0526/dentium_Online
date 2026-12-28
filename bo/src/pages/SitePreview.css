@@ -335,3 +335,12 @@
   flex: none;
   color: var(--icon-secondary);
 }
+.bo-pv__cell-img {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+  border-radius: 4px;
+  object-fit: cover;
+  vertical-align: middle;
+}

@@ -178,7 +178,7 @@ export function SpecEditor({ draft, patch, open, setOpen }: { draft: Product; pa
           }}
           onChange={setTree}
         />
-        <p className="bo-spec__note t-body bo-soft">내용을 입력하면 규격이 등록됩니다</p>
+        <p className="bo-spec__note t-body bo-muted">내용을 입력하면 규격이 등록됩니다</p>
       </div>
     </>
   );

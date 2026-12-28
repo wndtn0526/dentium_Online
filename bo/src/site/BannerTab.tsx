@@ -4,7 +4,7 @@ import { today, uid, type Lang } from '../data';
 import { toast } from '../store';
 import { Grip, Select, useReorder } from '../ui/controls';
 import { linkOptions, periodText, setSite, useSite, type Banner } from './siteData';
-import { ColHead, DescField, DetailHead, ImageBox, ImageInput, LangSeg, LiveBadge, PeriodField, PickRow, Split, plusIcon, useDraft } from './siteUi';
+import { ColHead, DescField, DetailHead, ImageBox, FileInput, LangSeg, LiveBadge, PeriodField, PickRow, Split, plusIcon, useDraft } from './siteUi';
 
 /** 올린 파일 이름 — 목업이라 화면에서만 기억합니다 */
 const fileNames = new Map<string, string>();
@@ -111,7 +111,7 @@ function BannerDetail({ banner, today: now }: { banner: Banner; today: string })
       />
       <LangSeg value={lang} onChange={setLang} filled={(l) => !!draft.images[l]} />
       <div className="bo-frow bo-frow--banner">
-        <ImageInput
+        <FileInput
           className="bo-grow"
           label="배너 이미지"
           required={lang === 'ja'}

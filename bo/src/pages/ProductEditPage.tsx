@@ -299,7 +299,7 @@ function Editor({ saved }: { saved: Product }) {
                   <SpecEditor draft={draft} patch={patch} open={specOpen} setOpen={setSpecOpen} />
                 </>
               )}
-              {tab === 'sheet' && <SpecSheet sheet={draft.specSheet} onChange={(specSheet) => patch({ specSheet })} />}
+              {tab === 'sheet' && <SpecSheet title={<h2 className="t-h2">규격표</h2>} sheet={draft.specSheet} onChange={(specSheet) => patch({ specSheet })} />}
               {tab === 'compat' && (
                 <>
                   <SecHead id="sec-compat" title="호환 부품" desc="상세페이지에 관련 제품으로 함께 노출됩니다" />

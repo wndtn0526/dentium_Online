@@ -1,0 +1,261 @@
+/* ==========================================================================
+   사이트 관리 · 주력 라인 — Figma 3639:96498 · 3808:24073 · 3808:26704
+   변수에 연결되지 않은 Figma 값은 px로 두고 주석을 남깁니다.
+   ========================================================================== */
+
+/* 고른 줄 — Core/Row Hover (배너 목록에는 없는 표시) */
+.bo-split--lines .bo-pickrow.is-selected {
+  background: var(--core-row-hover);
+}
+.bo-split--lines .bo-split__detail {
+  padding-bottom: var(--bo-work-space);
+}
+
+.bo-line {
+  --field-label-color: var(--text-accent);
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.bo-line .ds-field__control:not(.bo-sheet__cell) {
+  color: var(--text-accent);
+}
+.bo-w-280 {
+  flex: none;
+  width: 280px;
+  max-width: 100%;
+}
+
+/* 타입 상자 — 선 1 · r12 · 안쪽 16 · 간격 24 */
+.bo-line__box {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 16px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+}
+.bo-line__types {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bo-line__types > div {
+  min-width: 0;
+  overflow-x: auto; /* 타입이 많으면 이 안에서 넘겨 봅니다 */
+}
+.bo-line__types > .xds-button {
+  flex: none;
+}
+.bo-line__part {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* 점선 자리 — '이미지 추가하기' · '+ 제품 추가' : Border/Default 4,4 · r8 · 14 Text/Secondary */
+.bo-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: var(--border-width) dashed var(--border-default);
+  border-radius: 8px;
+  background: var(--core-background-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.bo-tile:hover {
+  background: var(--core-row-hover);
+}
+.bo-tile:focus-visible,
+.bo-tile:focus-within {
+  outline: 2px solid var(--core-accent);
+  outline-offset: 2px;
+}
+.ds-field__status.is-error > .bo-tile {
+  border-color: var(--status-error);
+}
+
+/* ---------- 대표 이미지 344 | 24 | 이름 · 소개 · 규격 요약 ---------- */
+.bo-line__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+.bo-line__image {
+  width: 344px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.bo-line__texts {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.bo-line__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bo-line__pair {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 4px;
+}
+
+/* ---------- 특징 — [손잡이 · 번호 46 | 8 | 제목] 16 [설명] 16 [삭제] ---------- */
+.bo-feats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-feats__row {
+  display: grid;
+  grid-template-columns: minmax(0, 318.7fr) minmax(0, 682.3fr) auto;
+  align-items: start;
+  gap: 16px;
+  opacity: 0.8; /* Frame 240 ~ 244 */
+}
+.bo-feats__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.bo-feats__no {
+  flex: none;
+  width: 22px;
+}
+.bo-feats__desc.ds-field__control {
+  height: auto;
+  min-height: 76px;
+  field-sizing: content; /* 줄 수만큼 늘어남 — 지원하지 않는 브라우저는 아래 모서리를 끌어 늘립니다 */
+  resize: vertical;
+}
+.bo-feats__row > .bo-text-btn {
+  color: var(--text-accent);
+}
+
+/* ---------- 규격표 아래 문구 — 표와 24, 다음 구역과 48 ---------- */
+.bo-line__notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+/* ---------- 구성 제품 — 카드 194 × 260 · 안쪽 4 · 간격 4 ---------- */
+.bo-lprods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: -8px 0 0; /* 머리와 카드 사이 8 */
+  padding: 0;
+  list-style: none;
+}
+.bo-lprods__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 195px;
+  min-height: 260px;
+  padding: 4px;
+}
+.bo-lprods__card > .t-label {
+  overflow: hidden;
+  color: var(--text-accent);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-lprods__card > .t-label.bo-muted {
+  color: var(--text-secondary);
+}
+.bo-lprods__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.bo-lprods__photo .ds-thumb--placeholder {
+  background: var(--core-background-muted);
+}
+.bo-lprods__add {
+  width: 187px;
+  height: 187px;
+}
+
+/* ---------- 관련 자료 ---------- */
+.bo-ldocs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-ldocs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-ldocs__head,
+.bo-ldocs__row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 160fr) minmax(0, 280fr) 64px 48px minmax(0, 180fr) minmax(0, 160fr) minmax(64px, 94fr);
+  align-items: center;
+  gap: 8px;
+}
+.bo-ldocs__head > :first-child {
+  grid-column: 2;
+}
+.bo-ldocs__row {
+  min-height: 36px;
+  color: #595959; /* 변수 없음 */
+}
+.bo-ldocs__row > span:not(.bo-ldocs__end) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-ldocs__title {
+  color: var(--text-accent);
+}
+.bo-ldocs__end {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.bo-ldocs__end .bo-text-btn {
+  color: inherit;
+}
+
+/* 좁은 화면 — 특징은 설명을 아래로, 자료는 언어 · 개정 · 파일을 접습니다 */
+@container (max-width: 719px) {
+  .bo-feats__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .bo-feats__desc {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .bo-ldocs__head,
+  .bo-ldocs__row {
+    grid-template-columns: 16px minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr) 64px;
+  }
+  :is(.bo-ldocs__head > :nth-child(n + 3):nth-child(-n + 5), .bo-ldocs__row > :nth-child(n + 4):nth-child(-n + 6)) {
+    display: none;
+  }
+}

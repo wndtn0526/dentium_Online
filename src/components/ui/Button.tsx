@@ -3,7 +3,7 @@ import './Button.css';
 
 /**
  * XDS Button — 브라이트몰 Library "Button" (183:266)
- *  Variant : Ghost · Secondary · Primary
+ *  Variant : Ghost · Secondary · Primary · Destructive(Status/Error Muted · 글자 Status/Error)
  *  Size    : LG(44) · MD(38) · SM(34) — Size 변수 Element/Large · Medium · Small
  *  Label   : Label(17 SemiBold). 화면에서 다른 텍스트 스타일을 덮어쓴 경우 textStyle로 지정합니다(예: 규격 버튼 H5).
  *  State   : Rest / Hover / Pressed / Disabled / Focused — CSS 의사 클래스와 props 로 표현합니다.
@@ -13,7 +13,7 @@ import './Button.css';
  *   - Focused  → 2px Core/Accent 테두리. 규격 선택처럼 "선택됨" 표시에 씁니다(selected).
  */
 type ButtonProps = ComponentPropsWithRef<'button'> & {
-  variant?: 'ghost' | 'secondary' | 'primary';
+  variant?: 'ghost' | 'secondary' | 'primary' | 'destructive';
   size?: 'lg' | 'md' | 'sm';
   /** 라벨 텍스트 스타일 클래스 — 기본 t-label */
   textStyle?: string;
