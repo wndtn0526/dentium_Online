@@ -59,6 +59,10 @@
   min-width: 0;
 }
 
+/* 구역 오른쪽 버튼은 제목 윗줄에 맞춤 (제품 편집의 규격표는 가운데) */
+.bo-line .bo-sheet__top {
+  align-items: flex-start;
+}
 .bo-line__part > .bo-sheet__top .t-label {
   color: var(--text-accent);
 }

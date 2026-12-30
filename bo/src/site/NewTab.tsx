@@ -179,7 +179,6 @@ function NewDetail({ item, no, products }: { item: NewItem; no: number; products
         </div>
         <p className="t-body bo-muted">이미지, 카테고리, 제품명, 품번은 연결한 제품에서 가져옵니다</p>
       </div>
-      <Divider />
       <LangSeg value={lang} onChange={setLang} />
       <div className="bo-frow">
         <TextField className="bo-field-lg bo-w-280" label="라인 이름" required={ja} value={draft.name[lang]} placeholder={(!ja && draft.name.ja) || '예시) bright Implant'} onValueChange={(v) => patch({ name: { ...draft.name, [lang]: v } })} error={ja ? need.err('name') : undefined} />
@@ -217,6 +216,7 @@ function NewDetail({ item, no, products }: { item: NewItem; no: number; products
           </div>
         </div>
       </div>
+      <Divider />
       <Part
         title="최근 공급 시작 제품"
         desc="드래그 해서 순서를 변경해요"

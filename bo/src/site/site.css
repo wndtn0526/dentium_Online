@@ -69,9 +69,10 @@
 }
 
 /* 목록 머리 — Frame 185: 좌우 40 · [제목 20 SemiBold / 설명 14] 간격 4 … 버튼 */
+/* 머리 오른쪽 버튼은 제목 윗줄에 맞춤 — 설명이 없으면 제목이 버튼 높이(32) 가운데 */
 .bo-colhead {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 4px;
   padding: 0 40px;
@@ -83,8 +84,10 @@
 .bo-dhead__text {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 4px;
   min-width: 0;
+  min-height: var(--element-medium);
 }
 .bo-colhead p,
 .bo-dhead p {
@@ -94,7 +97,7 @@
 /* 상세 머리 — Frame 184: [제목 · 배지 / 설명] … [추가 동작 · 16 · 취소 · 8 · 저장] */
 .bo-dhead {
   display: flex;
-  align-items: flex-end; /* 버튼은 설명 줄 아래에 맞춤 */
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
 }

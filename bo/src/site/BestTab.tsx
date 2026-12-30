@@ -213,10 +213,10 @@ function BestSettingsPanel({ best }: { best: BestSettings }) {
           저장
         </Button>
       </div>
-      <Select quiet label="집계 기준" options={basisOptions} value={draft.basis} onChange={(v) => setDraft((d) => ({ ...d, basis: v as BestSettings['basis'] }))} />
+      <Select label="집계 기준" options={basisOptions} value={draft.basis} onChange={(v) => setDraft((d) => ({ ...d, basis: v as BestSettings['basis'] }))} />
       <div className="bo-best__pair">
-        <Select quiet label="집계 기간" options={periodOptions} value={draft.period} onChange={(v) => setDraft((d) => ({ ...d, period: v as BestPeriod }))} />
-        <Select quiet label="순위 업데이트 기간" options={updateOptions} value={draft.update} onChange={(v) => setDraft((d) => ({ ...d, update: v as BestSettings['update'] }))} />
+        <Select label="집계 기간" options={periodOptions} value={draft.period} onChange={(v) => setDraft((d) => ({ ...d, period: v as BestPeriod }))} />
+        <Select label="순위 업데이트 기간" options={updateOptions} value={draft.update} onChange={(v) => setDraft((d) => ({ ...d, update: v as BestSettings['update'] }))} />
       </div>
       <Divider />
       <p className="bo-best__last">

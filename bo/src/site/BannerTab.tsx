@@ -4,7 +4,7 @@ import { today, uid, type Lang } from '../data';
 import { toast } from '../store';
 import { Grip, Select, useReorder } from '../ui/controls';
 import { linkOptions, periodText, setSite, useSite, type Banner } from './siteData';
-import { ColHead, DescField, DetailHead, ImageBox, FileInput, LangSeg, LiveBadge, PeriodField, PickRow, Split, plusIcon, useDraft } from './siteUi';
+import { ColHead, DescField, DetailHead, ImageBox, FileInput, LangSeg, LiveBadge, PeriodField, PickRow, Split, useDraft } from './siteUi';
 
 /** 올린 파일 이름 — 목업이라 화면에서만 기억합니다 */
 const fileNames = new Map<string, string>();
@@ -43,7 +43,7 @@ export function BannerTab() {
               title="배너"
               desc="드래그해서 순서를 변경할 수 있어요"
               action={
-                <Button variant="secondary" size="sm" icon={plusIcon} onClick={add}>
+                <Button variant="secondary" size="md" onClick={add}>
                   배너 추가
                 </Button>
               }

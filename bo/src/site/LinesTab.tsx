@@ -54,7 +54,7 @@ export function LinesTab() {
             title="주력 라인 그룹"
             desc="드래그해서 노출 순서를 변경할 수 있어요"
             action={
-              <Button variant="secondary" size="sm" icon={plusIcon} onClick={add}>
+              <Button variant="secondary" size="md" onClick={add}>
                 그룹 추가
               </Button>
             }

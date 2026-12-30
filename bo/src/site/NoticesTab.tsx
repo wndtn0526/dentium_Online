@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Divider } from '../../../src/components/ui/Divider';
 import { TextAreaField, TextField } from '../../../src/components/ui/Field';
 import type { Lang } from '../data';
 import { toast } from '../store';
@@ -10,7 +11,7 @@ import './noticesTab.css';
 
 /**
  * 안내 문구 — Figma 40000075:38790
- *  [언어 … 취소 · 저장하기] → 상단 안내 띠 배너(모든 페이지) → 주문 안내(제목 · 설명 · 네 단계)
+ *  [언어 … 취소 · 저장하기] → 상단 안내 띠 배너(모든 페이지) → 선 → 주문 안내(제목 · 설명 · 네 단계)
  */
 export function NoticesTab() {
   const saved = useSite((s) => s.notices);
@@ -43,6 +44,7 @@ export function NoticesTab() {
       </div>
       <ColHead title="상단 안내 띠 배너" desc="모든 페이지 맨 위에 보이는 문구에요" />
       <TextField className="bo-field-lg bo-notices__strip" label="띠 배너 내용" required={ja} {...field(draft.strip, (strip) => patch({ strip }), '예시) 가격과 주문은 메일로 안내드립니다.')} error={ja ? need.err('strip') : undefined} />
+      <Divider />
       <ColHead title="주문 안내" desc="메인 사이트 하단에 ‘메일로 문의하기’ 버튼과 함께 보여요" />
       <div className="bo-notices__guide">
         <div className="bo-notices__pair">
@@ -54,7 +56,7 @@ export function NoticesTab() {
             const put = (p: Partial<typeof s>) => patch({ steps: draft.steps.map((x, j) => (j === i ? { ...x, ...p } : x)) });
             return (
               <li key={i}>
-                <span className="t-h2">{i + 1}</span>
+                <span className="t-h2">{String(i + 1).padStart(2, '0')}</span>
                 <TextField className="bo-field-lg" aria-label={`${i + 1}단계 제목`} {...field(s.title, (title) => put({ title }), '제목을 입력해 주세요')} />
                 <TextAreaField aria-label={`${i + 1}단계 설명`} {...field(s.desc, (desc) => put({ desc }), '설명을 입력해 주세요')} />
               </li>

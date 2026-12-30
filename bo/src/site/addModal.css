@@ -95,7 +95,11 @@
   white-space: nowrap;
 }
 
-/* 제품 추가 창 — 이름 Text/Primary · 분류 Text/Secondary */
+/* 제품 추가 창(40000068:22804) — 안쪽 좌우 24(자료 추가 창은 16), 이름 Text/Primary · 분류 Text/Secondary */
+.bo-addm--product.bo-addm .bo-modal__foot,
+.bo-addm--product .bo-addm__scroll {
+  padding-inline: 24px;
+}
 .bo-addm--product .bo-addm__text {
   color: var(--text-primary);
 }
@@ -175,7 +179,10 @@
   overflow-y: auto;
 }
 .bo-addm .bo-find__tree {
-  padding: 24px 16px 8px 24px;
+  padding: 24px 24px 8px;
+}
+.bo-addm .bo-find__body {
+  grid-template-columns: 268px minmax(0, 1fr);
 }
 
 @media (max-width: 1099px) {
