@@ -1,0 +1,133 @@
+/* ==========================================================================
+   사이트 관리 · 기획전 — Figma 40000075:23758
+   ========================================================================== */
+.bo-split--promos .bo-split__detail {
+  padding-bottom: var(--bo-work-space);
+}
+
+/* 상태 배지 줄 · 8 · 목록 */
+.bo-promos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-promos__filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px; /* 변수 없음 */
+  padding: 0 40px;
+}
+.bo-promos__filter > button {
+  display: flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  cursor: pointer;
+}
+/* 고른 상태 — Figma에는 '전체'를 고른 모습만 있어, 나머지는 같은 색 테두리로 표시합니다 */
+.bo-promos__filter > button[aria-pressed='true']:not(:first-child) {
+  outline: 1.5px solid var(--core-accent);
+  outline-offset: 1px;
+}
+.bo-promos__filter > button:focus-visible {
+  outline: 2px solid var(--core-accent);
+  outline-offset: 2px;
+}
+
+/* 제목 · 기간 / 소개 · 캘린더 — 두 칸 */
+.bo-promo__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(280px, 50% - 8px), 1fr));
+  align-items: start;
+  gap: 24px 16px;
+}
+
+/* 표 — 선 1 · r12, 머리 41(Core/Row Hover) · 줄 61(아래 선 1) */
+.bo-ptable {
+  container-type: inline-size;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+}
+.bo-ptable__head,
+.bo-ptable__row {
+  display: grid;
+  grid-template-columns: 144px 180px minmax(0, 1fr) minmax(0, 1fr) 248px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.bo-ptable__head {
+  padding: 10px 56px 10px 12px;
+  border-bottom: var(--border-width) solid var(--border-default);
+  border-radius: calc(var(--radius-container) - var(--border-width)) calc(var(--radius-container) - var(--border-width)) 0 0;
+  background: var(--core-row-hover);
+  color: var(--text-secondary);
+}
+.bo-ptable__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-ptable__row {
+  grid-template-columns: 144px 180px minmax(0, 1fr) minmax(0, 1fr) 248px minmax(0, 1fr) 32px;
+  padding: 10px 16px 10px 10px;
+}
+.bo-ptable__row:not(:last-child) {
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-ptable__product {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.bo-ptable__product > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.bo-ptable__product > span:last-child > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-ptable__cell {
+  min-width: 0;
+}
+.bo-line .bo-ptable .ds-field__control {
+  padding-inline: calc(var(--spacing-3) - var(--border-width));
+  color: var(--text-primary);
+  font-weight: var(--label-weight);
+}
+
+/* 좁은 화면 — 칸 이름을 붙여 두 칸씩 쌓습니다 */
+@container (max-width: 959px) {
+  .bo-ptable__head {
+    display: none;
+  }
+  .bo-ptable__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px;
+  }
+  .bo-ptable__product {
+    grid-column: 1;
+  }
+  .bo-ptable__remove {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .bo-ptable__cell::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 20px;
+  }
+}
+@container (max-width: 559px) {
+  .bo-ptable__cell {
+    grid-column: 1 / -1;
+  }
+}

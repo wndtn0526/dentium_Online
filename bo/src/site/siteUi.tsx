@@ -1,9 +1,10 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode, type RefObject } from 'react';
 import { Badge } from '../../../src/components/ui/Badge';
 import { Button } from '../../../src/components/ui/Button';
 import type { DateRangeValue } from '../../../src/components/ui/DatePicker';
 import { FieldLabel, TextField } from '../../../src/components/ui/Field';
 import { LANGS, langLabel, type Lang } from '../data';
+import { toast } from '../store';
 import { BoIcon } from '../ui/BoIcon';
 import { DateInput, Grip, SegmentedControl, Switch, useReorder, ListThumb } from '../ui/controls';
 import { liveState } from './siteData';
@@ -23,6 +24,46 @@ export function useDraft<T>(source: T, key: string) {
   }
   const dirty = JSON.stringify(draft) !== JSON.stringify(source);
   return { draft, setDraft, dirty, reset: () => setDraft(source) };
+}
+
+/** 저장 전 사본 — 다른 줄 · 다른 탭에 다녀와도 남아 있습니다(새로고침하면 사라집니다). 고른 항목이 바뀌는 화면은 key를 주고 새로 엽니다. */
+const kept = new Map<string, unknown>();
+export function useKeptDraft<T>(key: string, source: T) {
+  const [draft, set] = useState<T>(() => (kept.has(key) ? (kept.get(key) as T) : source));
+  const done = () => void kept.delete(key);
+  return {
+    draft,
+    setDraft: (next: T) => {
+      kept.set(key, next);
+      set(next);
+    },
+    dirty: JSON.stringify(draft) !== JSON.stringify(source),
+    /** 저장한 뒤 */
+    done,
+    reset: () => {
+      done();
+      set(source);
+    },
+  };
+}
+
+/** 저장할 때 빠진 필수값 — 저장을 눌렀을 때부터 칸마다 표시하고, 첫 칸으로 옮겨 줍니다 */
+export type Problem = { key: string; text: string };
+export const problemsOf = (...list: [ok: boolean, key: string, text: string][]): Problem[] => list.filter(([ok]) => !ok).map(([, key, text]) => ({ key, text }));
+export function useRequired(problems: Problem[], box: RefObject<HTMLElement | null>, onFail?: () => void) {
+  const [tried, setTried] = useState(false);
+  return {
+    err: (key: string) => (tried ? problems.find((x) => x.key === key)?.text : undefined),
+    check: () => {
+      setTried(problems.length > 0);
+      if (!problems.length) return true;
+      onFail?.();
+      toast(problems[0].text);
+      window.setTimeout(() => box.current?.querySelector('.is-error')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50);
+      return false;
+    },
+    clear: () => setTried(false),
+  };
 }
 
 export function Split({ list, detail, className = '' }: { list: ReactNode; detail: ReactNode; className?: string }) {
@@ -66,6 +107,24 @@ export function SaveButtons({ extra, onCancel, onSave, saveLabel = '저장' }: {
         </Button>
       </span>
     </div>
+  );
+}
+
+/** [취소 · 저장하기] — 바뀐 내용이 있을 때만 되돌리고 저장합니다. check가 false면(필수값 빠짐) 저장하지 않습니다. */
+export function DraftButtons({ dirty, onReset, onSave, check }: { dirty: boolean; onReset: () => void; onSave: () => void; check?: () => boolean }) {
+  return (
+    <SaveButtons
+      saveLabel="저장하기"
+      onCancel={() => {
+        onReset();
+        if (dirty) toast('바꾼 내용을 되돌렸어요');
+      }}
+      onSave={() => {
+        if (check && !check()) return;
+        if (dirty) onSave();
+        else toast('바뀐 내용이 없어요');
+      }}
+    />
   );
 }
 
@@ -213,13 +272,15 @@ export function FileInput({
   );
 }
 
-/** DateInput · lg — 라벨 · 설명 · [시작 → 끝 📅] (피커 248 · Calendar Mode=Range) */
+/** DateInput · lg — 라벨 · 설명 · [시작 → 끝 📅] (피커 248 · Calendar Mode=Range). single이면 하루만 */
 export function PeriodField({
   label,
   required,
   description,
   value,
   onChange,
+  single,
+  error,
   className = '',
 }: {
   label: string;
@@ -227,13 +288,17 @@ export function PeriodField({
   description?: string;
   value: DateRangeValue;
   onChange: (v: DateRangeValue) => void;
+  single?: boolean;
+  error?: string;
   className?: string;
 }) {
   const id = useId();
   return (
     <div className={`ds-field ${className}`.trim()}>
       <LabelDesc id={id} label={label} required={required} description={description} />
-      <DateInput id={id} value={value} onChange={onChange} placeholder="날짜를 선택해 주세요" />
+      <FieldError error={error}>
+        <DateInput id={id} value={value} onChange={onChange} single={single} placeholder="날짜를 선택해 주세요" />
+      </FieldError>
     </div>
   );
 }

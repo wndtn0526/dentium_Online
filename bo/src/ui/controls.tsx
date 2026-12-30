@@ -7,6 +7,7 @@ import { TokenButton } from '../../../src/components/ui/Token';
 import { Button } from '../../../src/components/ui/Button';
 import { DropdownMenu, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { Pagination } from '../../../src/components/ui/Pagination';
+import { formatDate } from '../data';
 import { BoIcon } from './BoIcon';
 import './controls.css';
 import './table.css';
@@ -309,14 +310,15 @@ export function ListThumb({ src, size = 32 }: { src?: string | null; size?: 32 |
 
 /**
  * DateInput + Date Picker Popover(248 · Calendar Mode=Range)
- *  높이 Element/Large(lg · 배너 노출 기간) · Element/Medium(md · 대시보드 조회 기간)
+ *  높이 Element/Large(lg · 배너 노출 기간) · Element/Medium(md · 대시보드 조회 기간) · 날짜 모양 '2026. 12. 18'
+ *  single이면 하루만 고릅니다(신제품 "일본 공급 시작일")
  */
 export function DateInput({
   size = 'lg',
   className = '',
   ...input
-}: { id?: string; value: DateRangeValue; onChange: (v: DateRangeValue) => void; placeholder: string; size?: 'lg' | 'md'; className?: string }) {
-  return <DateRangeInput className={`bo-date bo-date--${size} ${className}`.trim()} {...input} />;
+}: { id?: string; value: DateRangeValue; onChange: (v: DateRangeValue) => void; placeholder: string; size?: 'lg' | 'md'; single?: boolean; className?: string }) {
+  return <DateRangeInput className={`bo-date bo-date--${size} ${className}`.trim()} format={formatDate} {...input} />;
 }
 
 /** TextInput (startIcon=search) — 높이 Element/Large(lg) · Element/Medium(md) */

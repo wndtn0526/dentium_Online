@@ -59,6 +59,12 @@
   min-width: 0;
 }
 
+.bo-line__part > .bo-sheet__top .t-label {
+  color: var(--text-accent);
+}
+.bo-line__part--tight {
+  gap: 8px;
+}
 /* 점선 자리 — '이미지 추가하기' · '+ 제품 추가' : Border/Default 4,4 · r8 · 14 Text/Secondary */
 .bo-tile {
   position: relative;
@@ -139,6 +145,7 @@
 .bo-feats__no {
   flex: none;
   width: 22px;
+  color: var(--text-accent);
 }
 .bo-feats__desc.ds-field__control {
   height: auto;

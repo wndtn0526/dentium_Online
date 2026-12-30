@@ -106,6 +106,9 @@
   padding: 0 calc(var(--spacing-2) - var(--field-stroke-inset));
   border-radius: var(--radius-element);
 }
+.ds-field__status.is-error .date-input__field {
+  border-color: var(--status-error);
+}
 .bo-date .date-input__value.is-placeholder {
   color: var(--text-secondary);
 }

@@ -24,7 +24,7 @@ export const MENU: MenuItem[] = [
   { key: 'inquiry', label: '문의', icon: 'message-circle', children: [{ key: 'quotes', label: '견적 문의' }, { key: 'qna', label: '제품 Q&A' }] },
   { key: 'content', label: '콘텐츠', icon: 'file-text', children: [{ key: 'notice', label: '공지사항' }, { key: 'faq', label: 'FAQ' }, { key: 'guide', label: '직구 가이드' }] },
   { key: 'stats', label: '통계', icon: 'chart-column', children: [{ key: 'visits', label: '접속 통계' }, { key: 'keywords', label: '검색어' }] },
-  { key: 'settings', label: '설정', icon: 'settings', children: [{ key: 'terms', label: '이용약관' }, { key: 'footer', label: '푸터 정보' }, { key: 'seo', label: 'SEO 관리' }, { key: 'log', label: '작업 이력' }] },
+  { key: 'settings', label: '설정', icon: 'settings', children: [{ key: 'terms', label: '이용약관' }, { key: 'footer', label: '푸터 정보' }, { key: 'seo', label: 'SEO 관리' }, { key: 'pm', label: '담당 PM' }, { key: 'log', label: '작업 이력' }] },
 ];
 /** LNB 위쪽 "내 메뉴" */
 const MINE = [

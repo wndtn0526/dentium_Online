@@ -95,6 +95,14 @@
   white-space: nowrap;
 }
 
+/* 제품 추가 창 — 이름 Text/Primary · 분류 Text/Secondary */
+.bo-addm--product .bo-addm__text {
+  color: var(--text-primary);
+}
+.bo-addm--product .bo-addm__text .bo-soft {
+  color: var(--text-secondary);
+}
+
 /* 올리는 방법 — 65 = 16 · 32 · 16 · 선 1 */
 .bo-addm__mode {
   --bo-seg-rest: var(--bo-text-soft);
@@ -123,6 +131,7 @@
   padding: 0 24px;
   color: var(--text-accent);
   font-size: 13px; /* 개수 13 (변수 없음) */
+  font-weight: 400;
 }
 .bo-addm__rows .bo-find__row {
   gap: 16px;
@@ -166,8 +175,7 @@
   overflow-y: auto;
 }
 .bo-addm .bo-find__tree {
-  padding: 8px;
-  gap: 0;
+  padding: 24px 16px 8px 24px;
 }
 
 @media (max-width: 1099px) {

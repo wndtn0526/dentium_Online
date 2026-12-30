@@ -18,14 +18,15 @@ type Picked = { id: string; start: ReactNode; name: string; sub: string };
 
 /**
  * 고르는 창 — Figma 자료 추가 3761:21537 · 3805:19253 · 3805:19769 (1200 × 620)
+ *  제품 추가 40000068:22804 — 왼쪽은 추천 제품의 '제품 찾기'를 창에 맞춘 것, 오른쪽 머리는 제목만
  *  머리 73 → [고르기 820 | 지금 목록 380] → 아래 69(취소 · 적용). '적용'을 눌러야 화면에 들어가고, 저장은 화면의 '저장하기'에서 합니다.
  */
-function AddModal({ title, listTitle, place, picked, onRemove, onClose, onApply, children }: { title: string; listTitle: string; place: string; picked: Picked[]; onRemove: (id: string) => void; onClose: () => void; onApply: () => void; children: ReactNode }) {
+function AddModal({ title, listTitle, place, picked, onRemove, onClose, onApply, children }: { title: string; listTitle: string; place?: string; picked: Picked[]; onRemove: (id: string) => void; onClose: () => void; onApply: () => void; children: ReactNode }) {
   return (
     <Modal
       title={title}
       width={1200}
-      className="bo-addm"
+      className={`bo-addm ${place ? '' : 'bo-addm--product'}`.trim()}
       onClose={onClose}
       footer={
         <>
@@ -44,7 +45,7 @@ function AddModal({ title, listTitle, place, picked, onRemove, onClose, onApply,
           <div className="bo-addm__scroll">
             <div>
               <h3 className="t-h3">{listTitle}</h3>
-              <p className="t-supporting bo-soft">{place}</p>
+              {place && <p className="t-supporting bo-soft">{place}</p>}
             </div>
             <ul className="bo-addm__picked">
               {picked.map((x) => (
@@ -69,8 +70,8 @@ function AddModal({ title, listTitle, place, picked, onRemove, onClose, onApply,
   );
 }
 
-/** 구성 제품 추가 — 추천 제품의 '제품 찾기'를 같은 창 안에 넣은 것 (Figma에는 창이 없음) */
-export function ProductModal({ place, value, onClose, onApply }: { place: string; value: string[]; onClose: () => void; onApply: (ids: string[]) => void }) {
+/** 제품 추가 — 주력 라인 '구성 제품' · 신제품 '최근 공급 시작 제품' · 기획전 '제품 및 혜택' */
+export function ProductModal({ listTitle, value, onClose, onApply }: { listTitle: string; value: string[]; onClose: () => void; onApply: (ids: string[]) => void }) {
   const products = useStore((s) => s.products);
   const cats = useStore((s) => s.categories);
   const [ids, setIds] = useState(value);
@@ -78,8 +79,7 @@ export function ProductModal({ place, value, onClose, onApply }: { place: string
   return (
     <AddModal
       title="제품 추가"
-      listTitle="구성 제품"
-      place={place}
+      listTitle={listTitle}
       picked={ids.flatMap((id) => {
         const p = products.find((x) => x.id === id);
         return p ? [{ id, start: <ListThumb size={40} src={p.photos[0]?.src} />, name: p.name, sub: categoryPath(cats, p.categoryId) }] : [];
@@ -89,6 +89,7 @@ export function ProductModal({ place, value, onClose, onApply }: { place: string
       onApply={() => onApply(ids)}
     >
       <PickFinder
+        inModal
         title="제품 찾기"
         items={products.map((p) => ({ id: p.id, categoryId: p.categoryId, name: p.name, keywords: p.code, thumb: p.photos[0]?.src ?? null }))}
         picked={ids}

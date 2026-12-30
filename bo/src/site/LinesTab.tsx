@@ -1,15 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useRef, useState } from 'react';
 import { Button } from '../../../src/components/ui/Button';
 import { FieldLabel, TextAreaField, TextField } from '../../../src/components/ui/Field';
-import { Thumbnail } from '../../../src/components/ui/Thumbnail';
 import { hasSheet, starterSheet, uid, type Attachment, type Lang, type Product } from '../data';
 import { SpecSheet } from '../pages/SpecSheet';
 import { toast, useStore } from '../store';
-import { BoIcon } from '../ui/BoIcon';
-import { Grip, SegmentedControl, Switch, useReorder } from '../ui/controls';
+import { Grip, SegmentedControl, useReorder } from '../ui/controls';
 import { EmptyState } from '../ui/EmptyState';
 import { DocModal, ProductModal } from './AddModal';
 import { blankFeature, blankType, docView, l10n, lineProblems, say, typeName, typeNames, type L10n, type Line, type LineFeature, type LineType } from './linesData';
+import { ImageSlot, Part, ProductCards, productsOf } from './productParts';
 import { setSite, useSite } from './siteData';
 import { ColHead, FieldError, LangSeg, PickRow, SaveButtons, Split, plusIcon } from './siteUi';
 import './lines.css';
@@ -23,7 +22,7 @@ let lastId = '';
  *  왼쪽 479: '주력 라인 그룹' [그룹 추가] → 줄 56: 손잡이 · [이름 / 타입들] … 스위치, 고른 줄은 Core/Row Hover
  *  오른쪽: 라인(언어 · 이름 · 한 줄 소개) → 타입 [타입 추가] → 타입 상자
  */
-export function LinesTab({ saveRef }: { saveRef: RefObject<() => void> }) {
+export function LinesTab() {
   const lines = useSite((s) => s.lines);
   const [selId, setSelId] = useState(lastId);
   const sel = lines.find((l) => l.id === selId) ?? lines[0];
@@ -78,12 +77,12 @@ export function LinesTab({ saveRef }: { saveRef: RefObject<() => void> }) {
           </ol>
         </>
       }
-      detail={sel ? <LineDetail key={sel.id} line={sel} onShow={(v) => show(sel, v)} saveRef={saveRef} /> : null}
+      detail={sel ? <LineDetail key={sel.id} line={sel} /> : null}
     />
   );
 }
 
-function LineDetail({ line, onShow, saveRef }: { line: Line; onShow: (v: boolean) => void; saveRef: RefObject<() => void> }) {
+function LineDetail({ line }: { line: Line }) {
   const [draft, setState] = useState(() => kept.get(line.id) ?? line);
   const [lang, setLang] = useState<Lang>('ja');
   const [typeId, setTypeId] = useState(draft.types[0]?.id ?? '');
@@ -136,17 +135,13 @@ function LineDetail({ line, onShow, saveRef }: { line: Line; onShow: (v: boolean
     setTried(false);
     if (dirty) toast('바꾼 내용을 되돌렸어요');
   };
-  // 머리의 '저장하기'도 같은 동작
-  useEffect(() => {
-    saveRef.current = save;
-  });
 
   return (
     <div className="bo-line" ref={box}>
       <ColHead
         title={say(draft.name, lang) || '이름 없음'}
         desc={typeNames(draft, lang) || '\u00a0'}
-        action={<SaveButtons extra={<Switch label="사이트에 표시" checked={line.visible} onChange={onShow} />} saveLabel="저장하기" onCancel={cancel} onSave={save} />}
+        action={<SaveButtons saveLabel="저장하기" onCancel={cancel} onSave={save} />}
       />
       <LangSeg value={lang} onChange={setLang} />
       <div className="bo-frow">
@@ -213,7 +208,7 @@ function TypeFields({ line, type, lang, patch, err }: { line: Line; type: LineTy
   /** 다른 언어의 빈 칸에는 대표 언어 글자를 흐리게 보여 줍니다 */
   const hint = (t: L10n, example: string) => (!ja && t.ja) || example;
   const place = `${say(line.name, lang) || '이름 없음'} · ${typeName(type, lang)}`;
-  const items = type.products.map((id) => products.find((p) => p.id === id)).filter((p): p is Product => !!p);
+  const items = productsOf(type.products, products);
   const close = () => setModal(null);
 
   return (
@@ -222,7 +217,7 @@ function TypeFields({ line, type, lang, patch, err }: { line: Line; type: LineTy
         <div className="ds-field">
           <FieldLabel required>대표 이미지</FieldLabel>
           <FieldError error={err('image')}>
-            <LineImage src={type.image} onChange={(image) => patch({ image })} />
+            <ImageSlot label="대표 이미지" src={type.image} onChange={(image) => patch({ image })} />
           </FieldError>
         </div>
         <div className="bo-line__texts">
@@ -292,14 +287,14 @@ function TypeFields({ line, type, lang, patch, err }: { line: Line; type: LineTy
       )}
 
       <Part title="구성 제품" desc="앞 3개 제품이 메인에 보여요">
-        <Products items={items} onChange={(next) => patch({ products: next.map((p) => p.id) })} onAdd={() => setModal({ name: 'product' })} />
+        <ProductCards items={items} onChange={(next) => patch({ products: next.map((p) => p.id) })} onAdd={() => setModal({ name: 'product' })} />
       </Part>
 
       <Docs type={type} products={products} patch={patch} onAdd={(edit) => setModal({ name: 'doc', edit })} />
 
       {modal?.name === 'product' && (
         <ProductModal
-          place={place}
+          listTitle="구성 제품"
           value={type.products}
           onClose={close}
           onApply={(ids) => {
@@ -322,50 +317,6 @@ function TypeFields({ line, type, lang, patch, err }: { line: Line; type: LineTy
         />
       )}
     </>
-  );
-}
-
-/** 타입 상자 안의 구역 — [라벨 · 12 설명 … 버튼] · 16 · 내용 */
-function Part({ title, desc, action, children }: { title: string; desc: string; action?: ReactNode; children?: ReactNode }) {
-  return (
-    <section className="bo-line__part" aria-label={title}>
-      <div className="bo-sheet__top">
-        <div>
-          <p className="t-label">{title}</p>
-          <p className="t-supporting bo-soft">{desc}</p>
-        </div>
-        {action}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-/** 대표 이미지 344 — 비어 있으면 점선 '이미지 추가하기', 있으면 마우스를 올렸을 때 삭제 버튼(제품 사진과 같은 동작) */
-function LineImage({ src, onChange }: { src: string | null; onChange: (src: string | null) => void }) {
-  if (src)
-    return (
-      <div className="bo-photo bo-line__image">
-        <Thumbnail className="bo-photo__img" src={src} alt="대표 이미지" />
-        <button type="button" className="bo-photo__remove" aria-label="대표 이미지 삭제" onClick={() => onChange(null)}>
-          <BoIcon name="x" size={16} />
-        </button>
-      </div>
-    );
-  return (
-    <label className="bo-tile bo-line__image t-body">
-      이미지 추가하기
-      <input
-        type="file"
-        accept="image/*"
-        className="bo-sr"
-        onChange={(e) => {
-          const f = e.target.files?.[0];
-          if (f) onChange(URL.createObjectURL(f));
-          e.target.value = '';
-        }}
-      />
-    </label>
   );
 }
 
@@ -398,36 +349,6 @@ function Features({ items, lang, onChange }: { items: LineFeature[]; lang: Lang;
         );
       })}
     </ol>
-  );
-}
-
-/** 구성 제품 — 카드 194(사진 186 · 이름 · 카테고리), 끝에 점선 '+ 제품 추가' 187. 순서와 삭제는 제품 사진과 같은 방식(끌기 · 마우스를 올리면 ×) */
-function Products({ items, onChange, onAdd }: { items: Product[]; onChange: (next: Product[]) => void; onAdd: () => void }) {
-  const cats = useStore((s) => s.categories);
-  const { rowProps, handleProps } = useReorder(items, onChange, 'x');
-  const add = (
-    <button type="button" className="bo-tile bo-lprods__add t-body" onClick={onAdd}>
-      + 제품 추가
-    </button>
-  );
-  if (!items.length) return add;
-  return (
-    <ul className="bo-lprods">
-      {items.map((p) => (
-        <li key={p.id} className="bo-lprods__card" data-axis="x" {...rowProps(p.id)}>
-          <div className="bo-photo bo-lprods__photo">
-            <Thumbnail className="bo-photo__img" src={p.photos[0]?.src} variant={p.photos[0] ? 'image' : 'placeholder'} alt="" />
-            <button type="button" className="bo-photo__drag" {...handleProps(p.id, p.name)} />
-            <button type="button" className="bo-photo__remove" aria-label={`${p.name} 빼기`} onClick={() => onChange(items.filter((x) => x.id !== p.id))}>
-              <BoIcon name="x" size={16} />
-            </button>
-          </div>
-          <span className="t-label">{p.name}</span>
-          <span className="t-label bo-muted">{cats.find((c) => c.id === p.categoryId)?.name.ko}</span>
-        </li>
-      ))}
-      <li className="bo-lprods__card">{add}</li>
-    </ul>
   );
 }
 

@@ -1,9 +1,11 @@
 import { useSyncExternalStore } from 'react';
 import type { Lang } from '../data';
 import { initialLines, type Line } from './linesData';
+import { initialNews, initialNotices, initialPromos, initialStrip, type NewItem, type Notices, type Promo, type Strip } from './tabsData';
 
 /**
- * 사이트 관리 — Figma 3465:8227 (배너 3509:48286 · BEST 3562:34348 · 추천 제품 3601:51111 · 사용설명서 3636:68705 · 주력 라인 3639:96498)
+ * 사이트 관리 — Figma 3465:8227 (배너 3509:48286 · BEST 3562:34348 · 추천 제품 3601:51111 · 사용설명서 3636:68705 · 주력 라인 3639:96498
+ *  · 신제품 3819:28571 · 기획전 40000075:23758 · 안내 문구 40000075:38790)
  * 목업이라 새로고침하면 처음 데이터로 돌아갑니다.
  */
 export type SiteTab = 'banner' | 'best' | 'picks' | 'manuals' | 'lines' | 'new' | 'promos' | 'notices';
@@ -17,6 +19,8 @@ export const SITE_TABS: readonly { id: SiteTab; label: string }[] = [
   { id: 'promos', label: '기획전' },
   { id: 'notices', label: '안내 문구' },
 ];
+/** 화면 제목 줄의 '사이트에 표시'로 구역 전체를 켜고 끄는 탭 */
+export type SiteSection = Exclude<SiteTab, 'banner' | 'best'>;
 export const isSiteTab = (v: string | undefined): v is SiteTab => SITE_TABS.some((t) => t.id === v);
 
 /* ---------- 배너 ---------- */
@@ -76,12 +80,18 @@ export type SiteState = {
   excluded: string[];
   /** 순위 고정 — 제품 id → 고정한 순위 */
   pinned: Record<string, number>;
+  /** 구역 전체를 사이트에 표시 */
+  shown: Record<SiteSection, boolean>;
   picks: string[];
-  picksVisible: boolean;
   /** 메인 "제품 사용설명서를 바로 확인하세요" — `${제품 id}/${파일 id}` */
   manuals: string[];
-  manualsVisible: boolean;
   lines: Line[];
+  /** 신제품 페이지 — 띠 배너 · 이번 달 신제품 · 최근 공급 시작 제품(페이지에 하나뿐인 구역이라 신제품들이 함께 씁니다) */
+  strip: Strip;
+  news: NewItem[];
+  recent: string[];
+  promos: Promo[];
+  notices: Notices;
 };
 
 const initial: SiteState = {
@@ -94,11 +104,15 @@ const initial: SiteState = {
   best: { basis: 'both', period: '30', update: 'mon', lastUpdated: '2026-12-21' },
   excluded: ['osteon-3', 'graft-x2d'],
   pinned: { 'osteon-xeno': 1 },
+  shown: { picks: true, manuals: true, lines: true, new: true, promos: true, notices: true },
   picks: ['bright-implant', 'membrane-soft', 'osteon-xeno', 'monalisa', 'oral-pack', 'membrane-hard', 'graft-x1d', 'osteon-xeno-collagen', 'hydrogel-sheet', 'osteon-3-collagen'],
-  picksVisible: true,
   manuals: ['bright-implant/f2', 'bright-implant/f1', 'osteon-xeno/f1', 'membrane-hard/f1', 'graft-x2d/f1'],
-  manualsVisible: true,
   lines: initialLines(),
+  strip: initialStrip,
+  news: initialNews(),
+  recent: ['bright-implant', 'osteon-xeno', 'membrane-hard', 'graft-x1d'],
+  promos: initialPromos(),
+  notices: initialNotices,
 };
 
 let state = initial;

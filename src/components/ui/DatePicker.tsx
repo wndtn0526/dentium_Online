@@ -55,17 +55,20 @@ type DayState = 'default' | 'today' | 'selected' | 'in-range' | 'range-start' | 
  *    시작일만 고른 상태에서 같은 날을 다시 누르면 선택을 지웁니다.
  *  - 종료일을 고르는 동안(필터 동작 기준 3167:27785 → 3205:7161): 시작일은 Range Start, 시작일 다음 날부터
  *    마우스(또는 키보드 포커스)가 놓인 날까지 In Range로 미리 보여 줍니다. 새 베리언트 없이 정의된 상태만 씁니다.
+ *  - single: 하루만 고릅니다. 누른 날이 from · to에 함께 들어가고 바로 끝납니다.
  */
 export function RangeCalendar({
   value,
   onChange,
   onComplete,
+  single = false,
   today = toKey(new Date()),
 }: {
   value: DateRangeValue;
   onChange: (v: DateRangeValue) => void;
   /** 종료일까지 고르면 호출 — 팝오버를 닫을 때 씁니다 */
   onComplete?: () => void;
+  single?: boolean;
   today?: string;
 }) {
   const initial = fromKey(value.from || value.to || today);
@@ -116,6 +119,11 @@ export function RangeCalendar({
       setView({ y: d.getFullYear(), m: d.getMonth() });
     }
     setFocusKey(k);
+    if (single) {
+      onChange({ from: k, to: k });
+      onComplete?.();
+      return;
+    }
     if (from && !to) {
       if (k === from) return onChange({ from: '', to: '' });
       if (k < from) return onChange({ from: k, to: '' });
@@ -168,7 +176,7 @@ export function RangeCalendar({
                   tabIndex={k === visibleFocus ? 0 : -1}
                   aria-pressed={ends}
                   aria-current={k === today ? 'date' : undefined}
-                  aria-label={`${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일${k === from ? ', 시작일' : ''}${k === to ? ', 종료일' : ''}`}
+                  aria-label={`${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일${single ? (k === from ? ', 고른 날' : '') : `${k === from ? ', 시작일' : ''}${k === to ? ', 종료일' : ''}`}`}
                   onClick={() => pick(k)}
                   onKeyDown={(e) => onKeyDown(e, k)}
                   onPointerEnter={() => setPreviewKey(k)}
@@ -199,6 +207,8 @@ export function DateRangeInput({
   className = '',
   placeholder,
   id,
+  single = false,
+  format = (key) => key,
 }: {
   value: DateRangeValue;
   onChange: (v: DateRangeValue) => void;
@@ -206,6 +216,10 @@ export function DateRangeInput({
   /** 비어 있을 때 "시작일 → 종료일" 대신 보일 문구 (일본법인 BO "날짜를 선택해 주세요") */
   placeholder?: string;
   id?: string;
+  /** 하루만 고르기 (일본법인 BO "일본 공급 시작일") */
+  single?: boolean;
+  /** 칸에 보일 날짜 모양 — 기본 'YYYY-MM-DD' */
+  format?: (key: string) => string;
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -234,23 +248,25 @@ export function DateRangeInput({
         className={`date-input__field ${open ? 'is-focused' : ''}`}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={empty ? '기간 선택' : `기간 ${value.from || '처음'}부터 ${value.to || '끝'}까지`}
+        aria-label={single ? (empty ? '날짜 선택' : `날짜 ${value.from}`) : empty ? '기간 선택' : `기간 ${value.from || '처음'}부터 ${value.to || '끝'}까지`}
         onClick={() => setOpen((v) => !v)}
       >
         {empty && placeholder ? (
           <span className="date-input__value t-body is-placeholder">{placeholder}</span>
+        ) : single ? (
+          <span className="date-input__value t-body">{value.from && format(value.from)}</span>
         ) : (
           <span className={`date-input__value t-body ${empty ? 'is-placeholder' : ''}`}>
-            <span className={value.from ? '' : 'is-placeholder'}>{value.from || '시작일'}</span>
+            <span className={value.from ? '' : 'is-placeholder'}>{value.from ? format(value.from) : '시작일'}</span>
             <Icon name="arrow-right" size={16} className="date-input__arrow" />
-            <span className={value.to ? '' : 'is-placeholder'}>{value.to || '종료일'}</span>
+            <span className={value.to ? '' : 'is-placeholder'}>{value.to ? format(value.to) : '종료일'}</span>
           </span>
         )}
         <Icon name="calendar" className="date-input__icon" />
       </button>
       {open && (
-        <div className="date-picker" role="dialog" aria-label="기간 선택" onKeyDown={(e) => e.key === 'Escape' && closeToField()}>
-          <RangeCalendar value={value} onChange={onChange} onComplete={closeToField} />
+        <div className="date-picker" role="dialog" aria-label={single ? '날짜 선택' : '기간 선택'} onKeyDown={(e) => e.key === 'Escape' && closeToField()}>
+          <RangeCalendar value={value} onChange={onChange} onComplete={closeToField} single={single} />
         </div>
       )}
     </div>

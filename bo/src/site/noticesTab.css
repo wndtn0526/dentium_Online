@@ -1,0 +1,51 @@
+/* 사이트 관리 · 안내 문구 — Figma 40000075:38790 (안쪽 위 40 · 왼쪽 40 · 아래 80, 간격 24) */
+.bo-notices {
+  padding: 40px 0 80px 40px;
+}
+.bo-notices .bo-colhead {
+  padding: 0;
+}
+.bo-notices__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bo-notices__strip {
+  max-width: 800px;
+}
+.bo-notices__guide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* 제목 538 | 설명 538 */
+.bo-notices__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  align-items: start;
+  gap: 16px;
+  max-width: 1092px;
+}
+/* 네 단계 — 카드 선 1 · r12 · 안쪽 16 · 간격 8 */
+.bo-notices__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bo-notices__steps > li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-container);
+}
+.bo-notices__steps .t-h2 {
+  color: var(--text-accent);
+}

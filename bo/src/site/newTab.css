@@ -1,0 +1,78 @@
+/* ==========================================================================
+   사이트 관리 · 신제품 — Figma 3819:28571
+   ========================================================================== */
+
+/* 띠 배너 설정 — 안쪽 24 · 왼쪽 40 · 간격 24, 아래 선은 본문 폭 */
+.bo-strip {
+  padding: 24px 0 24px 40px;
+}
+.bo-strip .bo-colhead {
+  padding: 0;
+}
+/* [표시 115 | 문구 1fr | 설명 1fr | 연결 페이지 1fr] 간격 16 */
+.bo-strip__row {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.bo-strip__row > .bo-switch {
+  height: var(--element-large);
+  margin-top: 24px; /* 라벨 20 · 간격 4 — 입력칸 줄에 맞춤 */
+}
+
+/* 고른 신제품 — 머리 16 · 연결한 제품 80 · 8 · 안내 */
+.bo-new__top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-new__top > p {
+  margin: 0;
+}
+.bo-new__product {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+.bo-new__photo {
+  flex: none;
+  width: 80px;
+  height: 80px;
+}
+.bo-new__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text-primary);
+}
+.bo-new__info > .t-h3 {
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 키비주얼 280 | 16 | 공급 시작일 · 24 · 핵심 특징 */
+.bo-new__visual {
+  width: 280px;
+}
+.bo-new__facts {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+@media (max-width: 1099px) {
+  .bo-strip__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bo-strip__row > .bo-switch {
+    justify-self: start;
+    margin-top: 0;
+  }
+}
