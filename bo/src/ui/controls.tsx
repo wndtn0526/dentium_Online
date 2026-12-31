@@ -142,7 +142,6 @@ export function Select({
   error,
   className = '',
   ariaLabel,
-  quiet = false,
   listTitle,
 }: {
   label?: string;
@@ -156,8 +155,6 @@ export function Select({
   error?: string | null;
   className?: string;
   ariaLabel?: string;
-  /** 고른 값 글자를 Text/Secondary로 (BEST 집계 설정 · 제품 편집 기본 정보) */
-  quiet?: boolean;
   /** 목록 맨 위 제목 줄 — Popover 3805:19720 "종류" */
   listTitle?: string;
 }) {
@@ -233,7 +230,7 @@ export function Select({
   };
 
   return (
-    <div className={`ds-field bo-select bo-select--${size} ${quiet ? 'bo-select--quiet' : ''} ${className}`.trim()}>
+    <div className={`ds-field bo-select bo-select--${size} ${className}`.trim()}>
       {(label || description) && (
         <div className="bo-select__head">
           {label && (

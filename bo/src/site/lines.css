@@ -4,6 +4,7 @@
    ========================================================================== */
 
 /* 고른 줄 — Core/Row Hover (배너 목록에는 없는 표시) */
+.bo-split--promos .bo-pickrow.is-selected,
 .bo-split--lines .bo-pickrow.is-selected {
   background: var(--core-row-hover);
 }
@@ -18,9 +19,6 @@
   flex-direction: column;
   gap: 24px;
   min-width: 0;
-}
-.bo-line .ds-field__control:not(.bo-sheet__cell) {
-  color: var(--text-accent);
 }
 .bo-w-280 {
   flex: none;

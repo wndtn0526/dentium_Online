@@ -8,6 +8,9 @@ export type BoRoute =
   | { name: 'categories'; id: string | null }
   | { name: 'edit'; id: string }
   | { name: 'site'; tab: SiteTab; excluded: boolean }
+  | { name: 'quotes' }
+  | { name: 'quote'; no: number }
+  | { name: 'qna'; id: string | null }
   | { name: 'menu'; key: string };
 
 export function parse(hash: string): BoRoute {
@@ -22,6 +25,10 @@ export function parse(hash: string): BoRoute {
     const tab = parts[0] === 'site' && isSiteTab(parts[1]) ? parts[1] : 'banner';
     return { name: 'site', tab, excluded: tab === 'best' && parts[2] === 'excluded' };
   }
+  if (parts[0] === 'inquiry' || (parts[0] === 'm' && (parts[1] === 'quotes' || parts[1] === 'qna'))) {
+    if (parts[1] === 'qna') return { name: 'qna', id: parts[2] ?? null };
+    return parts[2] ? { name: 'quote', no: Number(parts[2]) } : { name: 'quotes' };
+  }
   if (parts[0] === 'm' && parts[1] && parts[1] !== 'dashboard') return { name: 'menu', key: parts[1] };
   // 첫 화면(#/) · 그 밖의 주소는 대시보드
   return { name: 'dashboard', tab: parts[0] === 'dashboard' && parts[1] === 'stats' ? 'stats' : 'feed' };
@@ -33,6 +40,9 @@ export const href = {
   products: '#/products',
   categories: (id?: string) => (id ? `#/products/categories/${encodeURIComponent(id)}` : '#/products/categories'),
   edit: (id: string) => `#/products/${encodeURIComponent(id)}`,
+  quotes: '#/inquiry/quotes',
+  quote: (no: number) => `#/inquiry/quotes/${no}`,
+  qna: (id?: string) => (id ? `#/inquiry/qna/${encodeURIComponent(id)}` : '#/inquiry/qna'),
   menu: (key: string) => `#/m/${encodeURIComponent(key)}`,
   site: (tab: SiteTab = 'banner') => `#/site/${tab}`,
   excluded: '#/site/best/excluded',

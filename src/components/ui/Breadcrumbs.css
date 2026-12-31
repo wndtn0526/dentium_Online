@@ -23,6 +23,9 @@
 .ds-breadcrumbs__link--current {
   color: var(--text-primary);
 }
+.ds-breadcrumbs__link--quiet {
+  color: var(--text-secondary);
+}
 
 /* ---------- 셀렉트 (Menu Chevron) ---------- */
 .ds-breadcrumbs__select {

@@ -1,0 +1,586 @@
+/* ==========================================================================
+   문의 — Figma 견적 문의 목록 40000068:16940 · 상세 40000091:71733 · 제품 Q&A 40000218:27561
+   변수에 연결되지 않은 Figma 값은 px로 두고 주석을 남깁니다.
+   ========================================================================== */
+
+/* ---------- 틀 — 위 48 · 오른쪽 48 · 왼쪽 0, 아래 두 칸은 화면 바닥까지 ---------- */
+.bo-inq {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: var(--bo-page-pad) var(--bo-page-pad) 0 0;
+}
+.bo-inq .bo-head {
+  padding-left: 40px;
+}
+.bo-inq > .bo-none {
+  padding-block: 80px;
+}
+.bo-inq__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.bo-inq__title .bo-head__title {
+  overflow-wrap: anywhere;
+}
+.bo-inq__cols {
+  display: grid;
+  flex: 1;
+}
+
+/* ---------- 목록 ---------- */
+.bo-w-256 {
+  flex: none;
+  width: 256px;
+  max-width: 100%;
+}
+.bo-w-200 {
+  flex: none;
+  width: 200px;
+}
+/* 검색 칸에 라벨이 없어 [정렬 · 화면설정]과 가운데를 맞춥니다 */
+.bo-inq-list .bo-list__search {
+  align-items: center;
+}
+.ds-dropdown.bo-inq__period {
+  min-width: 160px;
+}
+/* 요청 사항 열이 남는 폭을 쓰고, 1080보다 좁아지면 표가 옆으로 밀립니다 */
+.bo-table--quotes {
+  min-width: 1300px;
+}
+.bo-qcol--check {
+  width: 48px;
+}
+.bo-qcol--no {
+  width: 64px;
+}
+.bo-qcol--at,
+.bo-qcol--person {
+  width: 160px;
+}
+.bo-qcol--clinic,
+.bo-qcol--email {
+  width: 180px;
+}
+.bo-qcol--items {
+  width: 240px;
+}
+.bo-qcol--state {
+  width: 120px;
+}
+@media (max-width: 1599px) {
+  .bo-table--quotes {
+    min-width: 1080px;
+  }
+  .bo-qcol--at,
+  .bo-qcol--email {
+    width: 164px;
+  }
+  .bo-qcol--clinic {
+    width: 136px;
+  }
+  .bo-qcol--person {
+    width: 112px;
+  }
+  .bo-qcol--items {
+    width: 208px;
+  }
+  .bo-qcol--state {
+    width: 104px;
+  }
+}
+.bo-table--quotes td:not(:first-child) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-table--quotes tbody tr:not(.is-empty) {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .bo-table--quotes tbody tr:not(.is-empty):not(.is-selected):hover td {
+    background: var(--core-row-hover);
+  }
+}
+/* 화면 폭에 맞추는 표 */
+.bo-table--fit {
+  min-width: 0;
+}
+.bo-table--fit td {
+  height: 44px;
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+.bo-dcol--qty,
+.bo-dcol--kind {
+  width: 160px;
+}
+.bo-dcol--at {
+  width: 200px;
+}
+.bo-dcol--who {
+  width: 140px;
+}
+/* 문의 제품 — 선이 안쪽(칸은 선 안에서 시작) */
+.bo-table-wrap--inner {
+  border: var(--border-width) solid var(--border-default);
+  box-shadow: none;
+}
+
+/* ---------- 상세 — [내용 | Divider | 처리 상태 · 담당자 440] ---------- */
+.bo-inq__cols--quote {
+  grid-template-columns: minmax(0, 1fr) 1px 440px;
+}
+@media (max-width: 1439px) {
+  .bo-dcol--qty,
+  .bo-dcol--who {
+    width: 88px;
+  }
+  .bo-dcol--at {
+    width: 112px;
+  }
+  .bo-dcol--kind {
+    width: 120px;
+  }
+}
+@media (max-width: 1279px) {
+  .bo-inq__cols--quote {
+    grid-template-columns: minmax(0, 1fr) 1px 340px;
+  }
+  .bo-dcol--at {
+    width: 92px;
+  }
+  .bo-dcol--kind {
+    width: 84px;
+  }
+  .bo-dcol--who {
+    width: 72px;
+  }
+}
+.bo-inq__main,
+.bo-inq__side {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+  padding: 40px 40px var(--bo-work-space);
+}
+.bo-inq__side {
+  padding-right: 0;
+}
+/* 구역 — 제목 20 · 간격 16 */
+.bo-inq__sec {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.bo-inq__sec h2,
+.bo-inq__sec p {
+  margin: 0;
+}
+.bo-inq__sec h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bo-inq__info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.bo-inq__info--one {
+  grid-template-columns: minmax(0, 1fr);
+}
+.bo-inq__info dt {
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+}
+.bo-inq__info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.bo-inq__pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* 탭 줄 · 오른쪽 칸 구분선은 칸 끝까지 */
+.bo-inq__tabs {
+  margin-inline: -40px;
+  padding-left: 40px;
+}
+.bo-inq__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.bo-inq__line {
+  width: auto;
+  margin-left: -40px;
+}
+/* 기록 목록 — 왼쪽 8에 세로 선(Border/Emphasized) · 24 */
+.bo-inq__rail {
+  margin: 0 0 0 8px;
+  padding: 0 0 0 24px;
+  border-left: var(--border-width) solid var(--border-emphasized);
+  list-style: none;
+}
+.bo-inq__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: 12px;
+}
+.bo-inq__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.bo-inq__when {
+  display: flex;
+  gap: 4px;
+}
+
+/* 상담 기록 입력 */
+.bo-consult {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bo-consult__text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-consult__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bo-consult__buttons {
+  display: flex;
+  gap: 8px;
+}
+.bo-consult-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.bo-consult-row > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.bo-consult-row > button {
+  flex: none;
+}
+.bo-consult-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- 담당 PM — MultiSelector · Badges · lg ---------- */
+.bo-pmfield {
+  position: relative;
+}
+.bo-pmfield__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--element-large);
+  padding-inline: calc(12px - var(--border-width));
+  border: var(--border-width) solid var(--border-emphasized);
+  border-radius: var(--radius-element);
+  background: var(--core-background-surface);
+}
+.bo-pmfield__box.is-open,
+.bo-pmfield__box:has(> .bo-pmfield__open:focus-visible) {
+  border-color: var(--core-accent);
+  box-shadow: var(--input-ring-focus);
+}
+/* 칸 전체가 여는 버튼 — 배지의 ×만 그 위에 놓입니다 */
+.bo-pmfield__open {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+  background: none;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .bo-pmfield__box:not(.is-open):hover {
+    box-shadow: var(--input-ring-hover);
+  }
+}
+.bo-pmfield__chips {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  pointer-events: none;
+}
+.bo-pmfield__measure {
+  position: absolute;
+  right: 35px; /* 화살표 16 · 간격 8 · 안쪽 11 */
+  left: 11px;
+  overflow: hidden;
+  visibility: hidden;
+}
+.bo-pmfield__measure > span {
+  flex: none;
+}
+.bo-pmfield__icon {
+  position: relative;
+  flex: none;
+  color: var(--icon-secondary);
+  pointer-events: none;
+}
+.bo-pmfield__chips:not(.bo-pmfield__measure) > .bo-pmchip {
+  flex: 0 1 auto; /* 하나만 있어도 칸보다 길면 줄임표 */
+  min-width: 0;
+}
+.bo-pmchip__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bo-pmchip button {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.bo-pmchip button:focus-visible {
+  outline: 2px solid var(--core-accent);
+  border-radius: 4px;
+}
+
+/* 팝오버 — 칸 · 버튼 아래 4, 폭 400 · 안쪽 4 · 간격 2 */
+.bo-pmsend {
+  position: relative;
+}
+.bo-pmpop {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 400px;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: var(--radius-container);
+  background: var(--core-background-surface);
+  box-shadow: inset 0 0 0 var(--border-width) var(--border-default), var(--elevation-medium);
+}
+.bo-inq__sec .bo-pmpop__cap {
+  padding: 6px 8px 2px;
+  color: var(--text-secondary);
+}
+.bo-inq__sec .bo-pmpop__none {
+  padding: 8px;
+  color: var(--text-secondary);
+}
+.bo-pmrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: var(--radius-element);
+}
+.bo-pmrow .ds-checkbox {
+  flex: 1;
+  min-width: 0;
+  padding-block: 8px;
+}
+.bo-pmrow .ds-checkbox__label {
+  color: var(--text-accent);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.bo-pmrow .ds-checkbox.is-disabled .ds-checkbox__label {
+  color: var(--text-disabled);
+}
+.bo-pmpop__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-inline: -1px;
+  padding: 10px 9px 8px;
+  border-top: var(--border-width) solid var(--border-default);
+}
+
+/* ---------- 제품 Q&A — [목록 520 | Divider | 질문 · 답변] ---------- */
+.bo-inq__cols--qna {
+  grid-template-columns: clamp(400px, 30vw, 520px) 1px minmax(0, 1fr); /* 1734부터 520 */
+}
+.bo-qna__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 40px 40px 48px;
+}
+.bo-qna__list .bo-list__chips {
+  padding-left: 0;
+}
+.bo-qna__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 -4px;
+  padding: 0;
+  list-style: none;
+}
+.bo-qna__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px;
+  border-radius: var(--radius-element);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.bo-qna__row.is-selected {
+  background: var(--core-background-muted);
+}
+@media (hover: hover) {
+  .bo-qna__row:not(.is-selected):hover {
+    background: var(--core-row-hover);
+  }
+}
+.bo-qna__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.bo-qna__text > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-qna__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 40px 0 var(--bo-work-space) 40px;
+}
+.bo-qna__detail p,
+.bo-qna__detail h2 {
+  margin: 0;
+}
+.bo-qna__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+@media (max-width: 1439px) {
+  .bo-qna__head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+}
+.bo-qna__head > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.bo-qna__head h2 {
+  overflow-wrap: anywhere;
+}
+.bo-qna__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+}
+.bo-qna__detail > .ds-field {
+  --field-label-color: var(--text-accent);
+}
+.bo-qna__product {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+}
+.bo-qna__product > a {
+  flex: none;
+  text-decoration: none;
+}
+.bo-thumb-64 {
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+/* 질문 상자 — 안쪽 16 · 간격 8 · r12 */
+.bo-qna__question {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--radius-container);
+  background: var(--core-background-muted);
+}
+.bo-qna__answer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bo-qna__answer .ds-textarea {
+  height: 144px; /* TextArea · lg */
+}
+
+/* ---------- 확인 창 — Dialog 480 · r12, 머리 · 본문 · 버튼 줄 사이에 선 ---------- */
+.bo-dialog.bo-modal__panel {
+  gap: 0;
+  padding: 0;
+  border-radius: var(--radius-container);
+}
+.bo-dialog > p {
+  margin: 0;
+  padding: 16px;
+}
+.bo-dialog .bo-modal__head {
+  padding: 16px;
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.bo-dialog .bo-modal__title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  line-height: var(--line-height-h2);
+}
+.bo-dialog .bo-icon-btn {
+  width: 28px;
+  height: 28px;
+}
+.bo-dialog .bo-modal__foot {
+  padding: 16px;
+  border-top: var(--border-width) solid var(--border-default);
+}

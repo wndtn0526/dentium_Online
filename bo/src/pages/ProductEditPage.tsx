@@ -258,8 +258,8 @@ function Editor({ saved }: { saved: Product }) {
                 onValueChange={(v) => patch({ name: v })}
                 error={tried && !draft.name.trim() ? '제품명을 입력해 주세요.' : undefined}
               />
-              <Select quiet label="카테고리" required options={catOptions} value={draft.categoryId} onChange={(v) => patch({ categoryId: v })} placeholder="카테고리 선택" />
-              <Select quiet label="입점사" options={vendors.map((v) => ({ value: v, label: v }))} value={draft.vendor} onChange={(v) => patch({ vendor: v })} />
+              <Select label="카테고리" required options={catOptions} value={draft.categoryId} onChange={(v) => patch({ categoryId: v })} placeholder="카테고리 선택" />
+              <Select label="입점사" options={vendors.map((v) => ({ value: v, label: v }))} value={draft.vendor} onChange={(v) => patch({ vendor: v })} />
             </div>
           </section>
           <Divider />

@@ -12,11 +12,12 @@ import './Breadcrumbs.css';
  *  - Menu Chevron(20) : 같은 단계의 다른 카테고리로 옮겨 가는 셀렉트 (Figma "브래드크럼 패널 셀렉트 노출 기준")
  *    1Depth 는 1Depth 전체, 2Depth 부터는 같은 부모 아래의 카테고리를 panelContent(204)에 나열하고 현재 항목은 Selected.
  *  Hovered 베리언트는 Rest와 모양이 같아 별도 스타일이 없습니다.
+ *  - quiet: 앞 단계를 Supporting · Text/Secondary로 (일본법인 BO 문의 40000091:71733). 주소가 없는 단계는 링크가 아닌 글자
  */
 export type CrumbOption = { label: string; href: string; selected?: boolean };
 export type Crumb = { label: string; href?: string; menu?: boolean; options?: CrumbOption[] };
 
-export function Breadcrumbs({ items, className = '' }: { items: Crumb[]; className?: string }) {
+export function Breadcrumbs({ items, className = '', quiet = false }: { items: Crumb[]; className?: string; quiet?: boolean }) {
   const last = items.length - 1;
   return (
     <nav className={`ds-breadcrumbs ${className}`.trim()} aria-label="현재 위치">
@@ -28,7 +29,7 @@ export function Breadcrumbs({ items, className = '' }: { items: Crumb[]; classNa
                 /
               </span>
             )}
-            <CrumbLink crumb={c} current={i === last} />
+            <CrumbLink crumb={c} current={i === last} quiet={quiet} />
           </li>
         ))}
       </ol>
@@ -36,13 +37,13 @@ export function Breadcrumbs({ items, className = '' }: { items: Crumb[]; classNa
   );
 }
 
-function CrumbLink({ crumb, current }: { crumb: Crumb; current: boolean }) {
+function CrumbLink({ crumb, current, quiet }: { crumb: Crumb; current: boolean; quiet: boolean }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLSpanElement>(null);
   const close = useCallback(() => setOpen(false), []);
   useDismiss(rootRef, open, close);
 
-  const textClass = `ds-breadcrumbs__link ${current ? 'ds-breadcrumbs__link--current t-label' : 't-body'}`;
+  const textClass = `ds-breadcrumbs__link ${current ? 'ds-breadcrumbs__link--current t-label' : quiet ? 'ds-breadcrumbs__link--quiet t-supporting' : 't-body'}`;
 
   if (crumb.options && crumb.options.length > 0) {
     return (
@@ -74,13 +75,13 @@ function CrumbLink({ crumb, current }: { crumb: Crumb; current: boolean }) {
   }
 
   const chevron = crumb.menu && <Icon name="chevron-down" />;
-  return current ? (
-    <span className={textClass} aria-current="page">
+  return current || !crumb.href ? (
+    <span className={textClass} aria-current={current ? 'page' : undefined}>
       {crumb.label}
       {chevron}
     </span>
   ) : (
-    <a className={textClass} href={crumb.href ?? '#'}>
+    <a className={textClass} href={crumb.href}>
       {crumb.label}
       {chevron}
     </a>

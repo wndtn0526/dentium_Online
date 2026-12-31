@@ -1,4 +1,4 @@
-import { useId, type ChangeEvent, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
+import { useId, type ChangeEvent, type InputHTMLAttributes, type ReactNode, type Ref, type TextareaHTMLAttributes } from 'react';
 import { Icon } from './Icon';
 import './Field.css';
 
@@ -130,9 +130,8 @@ export function TextAreaField({
   className = '',
   value,
   onValueChange,
-  placeholder,
-  name,
-}: Base & { value: string; onValueChange: (v: string) => void; placeholder?: string; name?: string }) {
+  ...input
+}: Base & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'onChange' | 'className'> & { value: string; onValueChange: (v: string) => void }) {
   const id = useId();
   const msgId = `${id}-msg`;
   return (
@@ -145,13 +144,12 @@ export function TextAreaField({
       <Status error={error} id={msgId}>
         <textarea
           id={id}
-          name={name}
           className="ds-field__control ds-textarea t-body"
           value={value}
-          placeholder={placeholder}
           onChange={(e) => onValueChange(e.target.value)}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? msgId : undefined}
+          {...input}
         />
       </Status>
     </div>

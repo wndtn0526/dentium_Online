@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Badge } from '../../../src/components/ui/Badge';
 import { Button } from '../../../src/components/ui/Button';
 import { Checkbox } from '../../../src/components/ui/Checkbox';
-import { DropdownMenu, DropdownMenuDivider, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
+import { DropdownMenu, DropdownMenuItem } from '../../../src/components/ui/DropdownMenu';
 import { TextField } from '../../../src/components/ui/Field';
 import { SelectFilterToken } from '../../../src/components/ui/FilterToken';
 import { TokenButton } from '../../../src/components/ui/Token';
@@ -11,6 +11,8 @@ import { categoryPath, formatDate, hasLang, LANGS, langCode, STATUSES, statusLab
 import { href } from '../router';
 import { moveProducts, setStatus, toast, useStore } from '../store';
 import { BoIcon } from '../ui/BoIcon';
+import { downloadCsv } from '../ui/csv';
+import { ListTools, SelectionBar, StatusMenu } from '../ui/ListTools';
 import { PagerGroup, RadioItem, SearchInput, StatusChip, useDismiss, ListThumb } from '../ui/controls';
 import { PageHead } from './PageHead';
 import { NewProductModal } from './NewProductModal';
@@ -20,6 +22,8 @@ type SortKey = 'updated' | 'name' | 'inquiries';
 const sortLabel: Record<SortKey, string> = { updated: '최근 수정순', name: '제품명순', inquiries: '문의 많은순' };
 type Col = 'image' | 'category' | 'langs' | 'inquiries' | 'status' | 'updated';
 const colLabel: Record<Col, string> = { image: '제품 이미지', category: '카테고리', langs: '입력 언어', inquiries: '문의 수 (30일)', status: '상태', updated: '최근 수정일' };
+const SORTS = (Object.keys(sortLabel) as SortKey[]).map((id) => ({ id, label: sortLabel[id] }));
+const COLS = (Object.keys(colLabel) as Col[]).map((id) => ({ id, label: colLabel[id] }));
 type Extra = 'missingLang' | 'hasInquiry';
 const extraLabel: Record<Extra, string> = { missingLang: '입력 언어', hasInquiry: '문의' };
 const statusTone: Record<Status, 'green' | 'yellow' | 'gray'> = { public: 'green', ready: 'yellow', hidden: 'gray' };
@@ -42,7 +46,7 @@ export function ProductListPage() {
   const [pageSize, setPageSize] = useState(10);
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<string[]>([]);
-  const [menu, setMenu] = useState<null | 'sort' | 'view' | 'extra' | 'size' | 'work' | 'move'>(null);
+  const [menu, setMenu] = useState<null | 'extra' | 'move'>(null);
   const [creating, setCreating] = useState(false);
   const closeMenu = () => setMenu(null);
 
@@ -94,12 +98,7 @@ export function ProductListPage() {
   const download = (list: Product[]) => {
     const head = ['품번', '제품명', '카테고리', '입력 언어', '문의 수 (30일)', '상태', '최근 수정일'];
     const body = list.map((p) => [p.code, p.name, categoryPath(categories, p.categoryId), LANGS.filter((l) => hasLang(p, l)).map((l) => langCode[l]).join(' '), p.inquiries30d, statusLabel[p.status], formatDate(p.updatedAt)]);
-    const csv = '\ufeff' + [head, ...body].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-    a.download = `제품목록_${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    downloadCsv('제품목록', head, body);
     toast(`${list.length}개 제품을 엑셀(CSV)로 내려받았어요`);
   };
 
@@ -108,8 +107,6 @@ export function ProductListPage() {
     .flatMap((c) => [c, ...categories.filter((x) => x.parentId === c.id)])
     .map((c) => ({ id: c.id, label: categoryPath(categories, c.id) }));
 
-  const sortRef = useDismiss(menu === 'sort', closeMenu);
-  const viewRef = useDismiss(menu === 'view', closeMenu);
   const extraRef = useDismiss(menu === 'extra', closeMenu);
 
   return (
@@ -150,37 +147,7 @@ export function ProductListPage() {
             초기화
           </Button>
         </div>
-        <div className="bo-list__tools">
-          <div className="bo-pop-anchor" ref={sortRef}>
-            <Button variant="ghost" size="sm" icon={<BoIcon name="arrow-up-down" size={16} />} aria-expanded={menu === 'sort'} onClick={() => setMenu(menu === 'sort' ? null : 'sort')}>
-              정렬
-            </Button>
-            {menu === 'sort' && (
-              <DropdownMenu className="bo-menu bo-menu--end" role="group" aria-label="정렬">
-                {(Object.keys(sortLabel) as SortKey[]).map((k) => (
-                  <DropdownMenuItem key={k} highlighted={sort === k} aria-pressed={sort === k} onClick={() => (setSort(k), closeMenu())}>
-                    {sortLabel[k]}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenu>
-            )}
-          </div>
-          <div className="bo-pop-anchor" ref={viewRef}>
-            <Button variant="ghost" size="sm" icon={<BoIcon name="funnel" size={16} />} aria-expanded={menu === 'view'} onClick={() => setMenu(menu === 'view' ? null : 'view')}>
-              화면설정
-            </Button>
-            {menu === 'view' && (
-              <DropdownMenu className="bo-menu bo-menu--end bo-menu--checks" role="group" aria-label="보이는 열">
-                <p className="bo-menu__title t-supporting">보이는 열</p>
-                {(Object.keys(colLabel) as Col[]).map((c) => (
-                  <Checkbox key={c} listItem checked={cols.includes(c)} onChange={(on) => setCols((v) => (on ? [...v, c] : v.filter((x) => x !== c)))}>
-                    {colLabel[c]}
-                  </Checkbox>
-                ))}
-              </DropdownMenu>
-            )}
-          </div>
-        </div>
+        <ListTools sorts={SORTS} sort={sort} onSort={setSort} cols={COLS} shown={cols} onShown={setCols} />
       </div>
 
       <div className="bo-list__body">
@@ -325,8 +292,6 @@ export function ProductListPage() {
   );
 }
 
-/** 상태 칩 — Token MD + 개수 Badge(전체 Info · 공개 Green · 준비 중 Yellow · 숨김 Gray) */
-
 /** 하단 플로팅 바 — 선택한 제품에 한꺼번에 하는 작업 */
 function FloatingBar({
   ids,
@@ -337,60 +302,31 @@ function FloatingBar({
 }: {
   ids: string[];
   menu: string | null;
-  setMenu: (m: null | 'work' | 'move') => void;
+  setMenu: (m: null | 'move') => void;
   onDownload: () => void;
   onClear: () => void;
 }) {
   const close = () => setMenu(null);
-  const workRef = useDismiss(menu === 'work', close);
   const moveRef = useDismiss(menu === 'move', close);
   return (
-    <div className="bo-bar" role="region" aria-label="선택한 제품 작업">
-      <span className="bo-bar__count">
-        <Badge tone="info">{ids.length}개</Badge>
-        <span className="t-body">선택됨</span>
-      </span>
-      <span className="bo-bar__divider" aria-hidden />
-      <div className="bo-bar__actions">
-        <div className="bo-pop-anchor" ref={workRef}>
-          <Button variant="ghost" size="md" selected={menu === 'work'} aria-expanded={menu === 'work'} aria-haspopup="true" onClick={() => setMenu(menu === 'work' ? null : 'work')}>
-            작업하기
-            <BoIcon name="chevron-down" size={16} />
-          </Button>
-          {menu === 'work' && (
-            <DropdownMenu className="bo-menu bo-menu--up" role="group" aria-label="작업하기">
-              <p className="bo-menu__title t-label">상태 변경</p>
-              <DropdownMenuDivider />
-              {STATUSES.map((s) => (
-                <DropdownMenuItem
-                  key={s}
-                  onClick={() => {
-                    setStatus(ids, s, `상태를 ${statusLabel[s]}(으)로 변경`);
-                    toast(`${ids.length}개 제품을 ${statusLabel[s]}(으)로 바꿨어요`);
-                    close();
-                  }}
-                >
-                  {statusLabel[s]}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenu>
-          )}
-        </div>
-        <div className="bo-pop-anchor" ref={moveRef}>
-          <Button variant="ghost" size="md" selected={menu === 'move'} aria-expanded={menu === 'move'} aria-haspopup="dialog" onClick={() => setMenu(menu === 'move' ? null : 'move')}>
-            카테고리 변경
-          </Button>
-          {menu === 'move' && <MovePopover ids={ids} onClose={close} />}
-        </div>
-        <Button variant="secondary" size="md" icon={<BoIcon name="download" size={16} />} onClick={onDownload}>
-          엑셀 다운로드
+    <SelectionBar count={ids.length} label="선택한 제품 작업" onClear={onClear}>
+      <StatusMenu
+        options={STATUSES.map((s) => ({ id: s, label: statusLabel[s] }))}
+        onPick={(s) => {
+          setStatus(ids, s, `상태를 ${statusLabel[s]}(으)로 변경`);
+          toast(`${ids.length}개 제품을 ${statusLabel[s]}(으)로 바꿨어요`);
+        }}
+      />
+      <div className="bo-pop-anchor" ref={moveRef}>
+        <Button variant="ghost" size="md" selected={menu === 'move'} aria-expanded={menu === 'move'} aria-haspopup="dialog" onClick={() => setMenu(menu === 'move' ? null : 'move')}>
+          카테고리 변경
         </Button>
+        {menu === 'move' && <MovePopover ids={ids} onClose={close} />}
       </div>
-      <span className="bo-bar__divider" aria-hidden />
-      <Button variant="ghost" size="md" onClick={onClear}>
-        선택 해제
+      <Button variant="secondary" size="md" icon={<BoIcon name="download" size={16} />} onClick={onDownload}>
+        엑셀 다운로드
       </Button>
-    </div>
+    </SelectionBar>
   );
 }
 

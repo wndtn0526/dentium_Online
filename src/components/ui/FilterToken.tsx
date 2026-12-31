@@ -24,7 +24,7 @@ function useOpen() {
   return { open, setOpen, close, rootRef };
 }
 
-function TokenTrigger({ label, value, active, open, onClick }: { label: string; value: string; active: boolean; open: boolean; onClick: () => void }) {
+export function TokenTrigger({ label, value, active, open, onClick }: { label: string; value: string; active: boolean; open: boolean; onClick: () => void }) {
   return (
     <TokenButton
       tone={active ? 'blue' : 'default'}

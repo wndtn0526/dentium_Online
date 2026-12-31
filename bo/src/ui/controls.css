@@ -264,10 +264,6 @@
 .bo-select__trigger.is-placeholder {
   color: var(--text-secondary);
 }
-/* 고른 값도 Text/Secondary — 제품 편집 기본 정보 */
-.bo-select--quiet .bo-select__trigger {
-  color: var(--text-secondary);
-}
 .bo-select__value {
   flex: 1;
   min-width: 0;
